@@ -701,6 +701,7 @@ def _playwright_check(
                 ]
                 deep_summary = run_deep_crawl(
                     page,
+                    product_id=product_id,
                     base_origin=base_origin,
                     start_url=crawl_start,
                     screenshot_dir=screenshot_dir,

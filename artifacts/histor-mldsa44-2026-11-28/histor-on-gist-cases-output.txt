@@ -1,0 +1,8 @@
+vectors.json sha256 21804ef95e2001191b691c86e092761cc2db81aa124cab89c58b0bb1fef338b6
+pq-cosigned              expect note accept  same  receipt-anchor-log: verified | witness-pq-1: verified
+classical-only           expect note accept  same  receipt-anchor-log: verified | witness-classical-3: verified
+mixed-three-witnesses    expect note accept  same  receipt-anchor-log: verified | witness-pq-1: verified | witness-pq-2: verified | witness-classical-3: verified
+pq-cosig-tampered        expect note reject  same  receipt-anchor-log: verified | witness-pq-1: invalid
+unknown-key-only         expect note reject  same  witness-unknown: ignored
+unsigned-checkpoint      expect note reject  same  (note): refused: a note has a blank line between text and signatures
+all six as the file says

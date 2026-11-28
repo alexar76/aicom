@@ -1,0 +1,66 @@
+[
+ {
+  "kind": "api-token-literal",
+  "path": "mcp-registry/servers/amazon-qbusiness-anonymous/server.yaml"
+ },
+ {
+  "kind": "api-token-literal",
+  "path": "mcp-registry/servers/aws-api/server.yaml"
+ },
+ {
+  "kind": "api-token-literal",
+  "path": "mcp-registry/servers/aws-appsync/server.yaml"
+ },
+ {
+  "kind": "api-token-literal",
+  "path": "mcp-registry/servers/aws-bedrock-custom-model-import/server.yaml"
+ },
+ {
+  "kind": "api-token-literal",
+  "path": "mcp-registry/servers/aws-location/server.yaml"
+ },
+ {
+  "kind": "api-token-literal",
+  "path": "mcp-registry/servers/aws-msk/server.yaml"
+ },
+ {
+  "kind": "api-token-literal",
+  "path": "mcp-registry/servers/aws-pricing/server.yaml"
+ },
+ {
+  "kind": "api-token-literal",
+  "path": "mcp-registry/servers/awslabs-ccapi/server.yaml"
+ },
+ {
+  "kind": "api-token-literal",
+  "path": "mcp-registry/servers/awslabs-cfn/server.yaml"
+ },
+ {
+  "kind": "api-token-literal",
+  "path": "mcp-registry/servers/awslabs-cost-explorer/server.yaml"
+ },
+ {
+  "kind": "api-token-literal",
+  "path": "mcp-registry/servers/awslabs-iam/server.yaml"
+ },
+ {
+  "kind": "api-token-literal",
+  "path": "mcp-registry/servers/awslabs-nova-canvas/server.yaml"
+ },
+ {
+  "kind": "api-token-literal",
+  "path": "mcp-registry/servers/awslabs-s3-tables/server.yaml"
+ },
+ {
+  "kind": "api-token-literal",
+  "path": "mcp-registry/servers/slack/server.yaml"
+ },
+ {
+  "kind": "api-token-literal",
+  "path": "saf-mcp/mitigations/SAF-M-63/embedding_sanitization.py"
+ },
+ {
+  "kind": "api-token-literal",
+  "path": "saf-mcp/mitigations/SAF-M-63/embedding_sanitization.py"
+ }
+]

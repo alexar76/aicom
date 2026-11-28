@@ -1,0 +1,53 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.zhaoxinghua09-cell/synomosai-governance-mcp",
+  "description": "AI governance assessment: A³ scorecard, ISO 42001 evidence chain, compliance checklist, PII scan.",
+  "title": "SynomosAI Governance MCP",
+  "repository": {
+    "url": "https://github.com/zhaoxinghua09-cell/synomosai-governance-mcp",
+    "source": "github",
+    "id": "1423336164"
+  },
+  "version": "1.2.2",
+  "websiteUrl": "https://github.com/zhaoxinghua09-cell/synomosai-governance-mcp",
+  "icons": [
+    {
+      "src": "https://cdn.jsdelivr.net/gh/zhaoxinghua09-cell/synomosai-governance-mcp@main/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ],
+      "theme": "light"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "synomosai-governance-mcp",
+      "version": "1.2.2",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "license": "Code MIT; docs CC BY 4.0",
+      "publisher": "SynomosAI / Zhao Xinghua (Steven Zhao)",
+      "runtime_egress": "none",
+      "scope_note": "Assessment artifacts only; not third-party certification or legal advice.",
+      "tool_count": 6,
+      "verify_command": "uvx synomosai-governance-mcp",
+      "dev.modelmarket.histor/tool-sets": {
+        "mtl": "1",
+        "sets": [
+          {
+            "digest": "sha256-xEd+9RsYjBtHRjfkaRC0qdVojB43uynXRmO6U1/bLbs=",
+            "count": 6
+          }
+        ]
+      }
+    }
+  }
+}

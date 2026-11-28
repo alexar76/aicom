@@ -185,7 +185,7 @@ satellites:
       - '[![aimarket-mcp MCP server](https://glama.ai/mcp/servers/alexar76/aimarket-mcp/badges/score.svg)](https://glama.ai/mcp/servers/alexar76/aimarket-mcp)'
       - '<img src="docs/badges/mcp.svg" alt="MCP gateway" />'
       - '<img src="docs/badges/transport.svg" alt="stdio + HTTP" />'
-      - '<img src="docs/badges/tests.svg" alt="14 tests passing" />'
+      - '<img src="docs/badges/tests.svg" alt="109 tests passing" />'
   aimarket-school:
     repo: aimarket-school
     workflow: ci.yml

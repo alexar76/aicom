@@ -7,12 +7,20 @@
     "url": "https://github.com/alexar76/gaia",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://modelmarket.dev/tools/",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://modelmarket.dev/tools/mcp/weather"
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "addonDeclaration": {
+        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/weather/by-hash/bc425d0867fc0225185af0826825b6b262544ac0637fee973b8b95e44a4937fb.json",
+        "hash": "sha256:bc425d0867fc0225185af0826825b6b262544ac0637fee973b8b95e44a4937fb"
+      }
+    }
+  }
 }

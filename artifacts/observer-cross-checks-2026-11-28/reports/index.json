@@ -1,0 +1,150 @@
+{
+  "kind": "histor-peer-cross-checks",
+  "v": 1,
+  "generated_at": "2026-11-28T12:22:59Z",
+  "about": "Observers HISTOR compares its records with, and where each comparison is published. Method and verdicts: https://github.com/alexar76/histor/blob/main/docs/cross-check.md",
+  "peers": [
+    {
+      "slug": "crawlcheck",
+      "name": "CrawlCheck",
+      "operator": "VSNARY",
+      "contact": "contact@crawlcheck.io",
+      "page": "https://crawlcheck.io/spec/mcp-lockfile",
+      "since": "2026-11-07",
+      "method": "digest",
+      "schedule": "daily 12:00 UTC (histor-peers.timer)",
+      "path": "/datasets/peers/crawlcheck/",
+      "sources": [
+        {
+          "name": "feed",
+          "url": "https://crawlcheck.io/api/v1/mcp/changes?limit=500"
+        },
+        {
+          "name": "list",
+          "url": "https://crawlcheck.io/data/xcheck/histor/latest.jsonl"
+        }
+      ],
+      "window_hours": 24,
+      "aliases": [
+        "/datasets/xcheck-crawlcheck/"
+      ],
+      "last_day": "2026-11-28",
+      "last_results": {
+        "feed": {
+          "rows": 846,
+          "counts": {
+            "agree": 634,
+            "agree_nearby": 0,
+            "disagree": 16,
+            "histor_no_digest": 189,
+            "not_listed": 7,
+            "theirs_no_digest": 0,
+            "bad_row": 0
+          }
+        },
+        "list": {
+          "rows": 30,
+          "counts": {
+            "agree": 29,
+            "agree_nearby": 0,
+            "disagree": 0,
+            "histor_no_digest": 1,
+            "not_listed": 0,
+            "theirs_no_digest": 0,
+            "bad_row": 0
+          }
+        }
+      }
+    },
+    {
+      "slug": "scraperwatch",
+      "name": "ScraperWatch",
+      "contact": "ops@scraperwatch.com",
+      "page": "https://scraperwatch.com/mcp-changes/",
+      "since": "2026-11-01",
+      "method": "field-diff",
+      "schedule": "daily 12:00 UTC (histor-peers.timer)",
+      "path": "/datasets/peers/scraperwatch/",
+      "last_day": "2026-11-27",
+      "last_results": {
+        "days": [
+          "2026-11-27"
+        ],
+        "forward": {
+          "same change in HISTOR": 123,
+          "partly in HISTOR": 51,
+          "HISTOR has no definitions in the window": 35,
+          "server instructions only (HISTOR does not record them)": 9,
+          "not seen as a change in HISTOR": 1
+        },
+        "reverse": {
+          "HISTOR has no successful read before one of the two peer reads": 7,
+          "only members the peer does not hash changed": 3,
+          "only dates, version strings, numbers or whitespace changed": 1,
+          "listed by the peer the day before": 1
+        },
+        "likelyMisses": 0
+      }
+    },
+    {
+      "slug": "mcp-transparency-log",
+      "name": "MCP Transparency Log",
+      "contact": "https://github.com/yassinht/mcp-transparency-log/issues",
+      "page": "https://github.com/yassinht/mcp-transparency-log",
+      "since": "2026-11-17",
+      "method": "digest",
+      "schedule": "daily 12:00 UTC (histor-peers.timer)",
+      "path": "/datasets/peers/mcp-transparency-log/",
+      "sources": [
+        {
+          "name": "list",
+          "url": "https://yassinht.github.io/mcp-transparency-log/data/peers/tool-digests-latest.jsonl"
+        }
+      ],
+      "window_hours": 24,
+      "max_rows": 1000,
+      "last_day": "2026-11-28",
+      "last_results": {
+        "list": {
+          "error": "ConnectionResetError: [Errno 104] Connection reset by peer"
+        }
+      }
+    },
+    {
+      "slug": "heldfast",
+      "name": "heldfast",
+      "operator": "rufat325",
+      "contact": "https://github.com/rufat325/heldfast/issues",
+      "page": "https://github.com/rufat325/heldfast-feed",
+      "since": "2026-11-27",
+      "method": "fingerprints",
+      "schedule": "daily 12:00 UTC (histor-peers.timer)",
+      "path": "/datasets/peers/heldfast/",
+      "sources": [
+        {
+          "name": "state",
+          "url": "https://github.com/rufat325/heldfast-feed/tree/main/state"
+        }
+      ],
+      "format": "heldfast",
+      "max_rows": 1000,
+      "last_day": "2026-11-27",
+      "last_results": {
+        "state": {
+          "rows": 897,
+          "counts": {
+            "agree": 427,
+            "disagree": 0,
+            "changed_after": 57,
+            "read_after": 37,
+            "histor_no_extras": 8,
+            "histor_no_toolset": 21,
+            "not_listed": 10,
+            "theirs_no_tools": 337,
+            "bad_row": 0
+          }
+        }
+      }
+    }
+  ]
+}

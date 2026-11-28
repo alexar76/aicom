@@ -29,5 +29,8 @@
     "typescript": "^5.4.3",
     "vite": "^6.4.5",
     "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "follow-redirects": "1.16.3"
   }
 }

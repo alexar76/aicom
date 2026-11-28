@@ -27,7 +27,6 @@ import yaml
 
 from core.child_env import is_sensitive, scrub_child_env
 from core.logging_utils import log_suppressed
-from web.backend.services.demo_credentials import effective_sandbox_demo_password_for_compose
 from web.backend.services.sandbox_docker import docker_available, docker_cli_env, pick_loopback_port
 from web.backend.services.sandbox_preview_network import (
     prepare_isolation_for_compose,
@@ -48,6 +47,9 @@ def compose_preview_enabled() -> bool:
 COMPOSE_NAMES = ("docker-compose.yml", "compose.yaml", "compose.yml")
 
 _MAX_COMPOSE_BYTES = 1_000_000
+from web.backend.services.product_release_security import publishes_store_port
+
+_PRODUCT_RUNTIME_VARS = {"SECRET_KEY", "JWT_SECRET", "SESSION_SECRET", "POSTGRES_PASSWORD", "SANDBOX_DEMO_PASSWORD"}
 _INTERPOLATION_RE = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)")
 _DOCKER_CLIENT_ENV = ("DOCKER_HOST", "DOCKER_CERT_PATH", "DOCKER_TLS_VERIFY", "DOCKER_CONFIG")
 _FORBIDDEN_SERVICE_KEYS = {
@@ -168,7 +170,7 @@ def validate_generated_compose(compose_file: Path, code_dir: Path) -> list[str]:
 
     issues: list[str] = []
     for var in sorted(set(_INTERPOLATION_RE.findall(raw))):
-        if is_sensitive(var) or var.startswith("DOCKER_"):
+        if (is_sensitive(var) or var.startswith("DOCKER_")) and var not in _PRODUCT_RUNTIME_VARS:
             issues.append(f"compose references protected factory variable {var}")
 
     for top_key in ("include", "secrets", "configs"):
@@ -199,6 +201,8 @@ def validate_generated_compose(compose_file: Path, code_dir: Path) -> list[str]:
         if not isinstance(service, dict):
             issues.append(f"{prefix} must be a mapping")
             continue
+        if publishes_store_port(str(service_name), service):
+            issues.append(f"{prefix} may not publish a database or cache port")
         for key in sorted(_FORBIDDEN_SERVICE_KEYS):
             value = service.get(key)
             if value not in (None, False, "", [], {}):
@@ -440,11 +444,10 @@ def start_compose_preview(
     from core.demo_identity import sandbox_demo_email
 
     demo_email = sandbox_demo_email()
-    demo_pw = effective_sandbox_demo_password_for_compose()
     env["SANDBOX_DEMO_EMAIL"] = demo_email
-    env["SANDBOX_DEMO_PASSWORD"] = demo_pw
     env["VITE_SANDBOX_DEMO_EMAIL"] = demo_email
-    env["VITE_SANDBOX_DEMO_PASSWORD"] = demo_pw
+    from web.backend.services.product_secrets import product_runtime_keys
+    env.update(product_runtime_keys(code_dir.name))
 
     compose_fname = cf.name
     cmd = ["docker", "compose", "-p", project, "-f", compose_fname]

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.homouniversalis/astrologia-horoscopo-carta-natal-sinastria-oraculo-efemerides-constelaciones-familiares-tarot-bazi-maya-ching-cabala-diseno-humano-arquetipos-espiritual-alma-destino-ancestors",
+  "description": "Oráculo determinista de Astrología, Carta Natal, Sinastría 3D, Constelaciones y 7 Sabidurías MCP.",
+  "title": "Homo Universalis — Oráculo MCP de Astrología, Carta Natal, Sinastría, Efemérides y 7 Sabidurías",
+  "repository": {
+    "url": "https://github.com/David-Porto-Baraldes/Viveka_Web",
+    "source": "github",
+    "id": "1413071290"
+  },
+  "version": "1.5.2",
+  "websiteUrl": "https://homouniversalis.ai/es/",
+  "icons": [
+    {
+      "src": "https://homouniversalis.ai/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://homouniversalis.ai/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://homouniversalis.ai/mcp?pillar=hispano"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "dev.modelmarket.histor/tool-sets": {
+        "mtl": "1",
+        "sets": [
+          {
+            "digest": "sha256-XjNfOFJsqzhr+REpx3qBvGBgu/8Ci3K81bzz8iA9cEI=",
+            "count": 4
+          }
+        ]
+      }
+    }
+  }
+}

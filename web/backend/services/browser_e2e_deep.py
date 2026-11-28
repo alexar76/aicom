@@ -144,7 +144,7 @@ def exception_in_product_output(text: str) -> str:
     return ""
 
 
-def e2e_credentials() -> dict[str, str]:
+def e2e_credentials(product_id: str | None = None) -> dict[str, str]:
     """Login the crawl uses. Must be the same identity the sandbox preview seeds.
 
     Default used to be ``e2e-user@example.invalid`` / ``e2e-password-change-me``.
@@ -154,12 +154,12 @@ def e2e_credentials() -> dict[str, str]:
     ``AIFACTORY_E2E_*`` still overrides when an operator sets them.
     """
     from core.demo_identity import sandbox_demo_email
-    from web.backend.services.demo_credentials import effective_sandbox_demo_password_for_compose
+    from web.backend.services.vercel_bundle.env import demo_auth_env
 
     email = (os.environ.get("AIFACTORY_E2E_EMAIL") or "").strip() or sandbox_demo_email()
     password = (
         os.environ.get("AIFACTORY_E2E_PASSWORD") or ""
-    ).strip() or effective_sandbox_demo_password_for_compose()
+    ).strip() or demo_auth_env(product_id)["SANDBOX_DEMO_PASSWORD"]
     username = (os.environ.get("AIFACTORY_E2E_USERNAME") or "").strip() or email.split("@", 1)[0]
     full_name = (os.environ.get("AIFACTORY_E2E_FULL_NAME") or "").strip() or "Sandbox Demo"
     return {
@@ -423,6 +423,7 @@ def run_deep_crawl(
     max_forms_per_page: int,
     max_button_clicks_per_page: int,
     seed_urls: list[str] | None = None,
+    product_id: str | None = None,
 ) -> dict[str, Any]:
     """
     BFS over same-origin URLs discoverable via <a href>; exercises anchors, forms, and buttons per page.
@@ -442,7 +443,7 @@ def run_deep_crawl(
             seed = urljoin(base_origin.rstrip("/") + "/", seed.lstrip("/"))
         if same_origin(seed, base_origin) or seed.startswith(base_origin):
             queue.append((seed, 0))
-    creds = e2e_credentials()
+    creds = e2e_credentials(product_id)
 
     pages_out: list[dict[str, Any]] = []
     navigation_failures: list[dict[str, Any]] = []

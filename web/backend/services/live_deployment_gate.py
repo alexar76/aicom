@@ -616,7 +616,7 @@ def _issue_for_exception(*, where: str, status: int, hit: str, body: str) -> str
     )
 
 
-def _sweep_live_api(base: str) -> tuple[list[str], dict[str, Any]]:
+def _sweep_live_api(base: str, product_id: str | None = None) -> tuple[list[str], dict[str, Any]]:
     """Exercise every documented GET on the deployed origin, filling required query params."""
     from web.backend.services.product_demo_journey import (
         _find_login_paths,
@@ -625,7 +625,6 @@ def _sweep_live_api(base: str) -> tuple[list[str], dict[str, Any]]:
         sweep_get_endpoints,
     )
     from core.demo_identity import sandbox_demo_email
-    from web.backend.services.demo_credentials import effective_sandbox_demo_password_for_compose
 
     issues: list[str] = []
     report: dict[str, Any] = {"base": base}
@@ -644,7 +643,8 @@ def _sweep_live_api(base: str) -> tuple[list[str], dict[str, Any]]:
     if login_paths:
         try:
             email = sandbox_demo_email()
-            password = effective_sandbox_demo_password_for_compose()
+            from web.backend.services.vercel_bundle.env import demo_auth_env
+            password = demo_auth_env(product_id)["SANDBOX_DEMO_PASSWORD"]
             token, trace = attempt_login(base, login_paths[0], email, password)
             report["login"] = {k: v for k, v in trace.items() if k != "attempts"}
             report["login_attempts"] = (trace.get("attempts") or [])[:3]
@@ -754,7 +754,7 @@ def check_live_deployment(
 
     # HTTP sweep first: the TypeError in /api/advisory is visible without a browser, and a
     # missing Playwright must not skip a product that already leaked a Python exception.
-    api_issues, api_report = _sweep_live_api(origin)
+    api_issues, api_report = _sweep_live_api(origin, product_id) if product_id else _sweep_live_api(origin)
     out["api_sweep"] = api_report
     issues.extend(api_issues)
 
@@ -954,6 +954,7 @@ def check_live_deployment(
                     )
                 crawl = run_deep_crawl(
                     page,
+                    product_id=product_id,
                     base_origin=origin,
                     start_url=origin + "/",
                     screenshot_dir=None,

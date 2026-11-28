@@ -1,0 +1,39 @@
+{
+ "repos": 65,
+ "forks": 7,
+ "files": 30008,
+ "code": 10594,
+ "flows": 199,
+ "unpinned": 42,
+ "manifests": 502,
+ "manifests_ok": 423,
+ "manifest_errors": 26,
+ "inventory_only": 53,
+ "sast_loc": 1132275,
+ "sast_files": 6391,
+ "sast_skips": 0,
+ "sast_candidates": 1187,
+ "secret_candidates": 1716,
+ "structured_candidates": 16,
+ "own_dep_matches": 261,
+ "own_advisories": 152,
+ "own_affected_versions": 32,
+ "own_severity": {
+  "UNKNOWN": 201,
+  "MODERATE": 33,
+  "LOW": 4,
+  "HIGH": 20,
+  "CRITICAL": 3
+ },
+ "urls": 67,
+ "hosts": 42,
+ "https_ok": 65,
+ "http_https": 41,
+ "no_csp": 45,
+ "no_hsts": [
+  "https://magic-ai-factory.com/argus/",
+  "https://modeldev.modelmarket.dev/",
+  "https://modeldev.modelmarket.dev/bridges/",
+  "https://plinthdesk.com/"
+ ]
+}

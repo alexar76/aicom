@@ -69,8 +69,8 @@ Environment (values never come from argv — argv is world-readable in `ps`):
                                  a label is fresh when any receiver has it fresh
     AICOM_ALERT_BACKUP_HOSTS     backup labels that must be there, comma-separated
                                  (default: whatever the receivers report)
-    AICOM_ALERT_SKOPOS_URL       SKOPOS's read-only findings export, for every host's disk
-                                 and whether it still reports ("" = off)
+    AICOM_ALERT_SKOPOS_URL       SKOPOS's read-only findings export, for every host's disk,
+                                 its clock and whether it still reports ("" = off)
     AICOM_ALERT_SKOPOS_TOKEN     SKOPOS's export token (X-Skopos-Export-Token; secret)
     AICOM_ALERT_SKOPOS_HOSTS     expected SKOPOS server names, comma-separated. Missing
                                  hosts page even if absent from both export lists.
@@ -149,6 +149,10 @@ DISK_FINDINGS = ("Disk almost full", "Disk usage high")
 #: stopped reporting, and a disk at 85 % pages while there is still room to act.
 DISK_REPORT_STALE_HOURS = 0.5
 DISK_FULL_PCT = 85.0
+#: SKOPOS notes, on every report, how far the host's clock is from its own (whole seconds; a
+#: healthy host reads 0 or 1, the second being the report's travel). Five seconds is three days of
+#: the drift the HISTOR host had in November 2026 (1.5 s a day, 16 s by the time anyone looked).
+CLOCK_SKEW_MAX_S = 5
 BACKUP_STATUS_STALE_HOURS = 1.0   # the receiver republishes every 10 minutes
 BACKUP_MIN_FREE_GB = 10.0         # below this the receiver's next nights may not fit
 
@@ -1065,13 +1069,19 @@ def _newer_iso(a: str, b: str, now: float) -> bool:
 
 def probe_fleet(url: str, token: str, timeout: float = 20.0, now: float | None = None,
                 expected_hosts: list[str] | None = None) -> list[Check]:
-    """Is a host running out of disk, or no longer reporting?
+    """Is a host running out of disk, no longer reporting, or keeping the wrong time?
 
     On 2026-10-13 the root disk of admin-vps sat full for half an hour: a leaked cache
     filled it, the nightly backup refused to start, HISTOR lost writes — and nothing paged,
     because only the backup receiver's disk was watched. SKOPOS already receives every
     host's disk usage and writes its own findings at 85 % and 95 %; this reads them from
-    its read-only export, together with how old each host's last report is."""
+    its read-only export, together with how old each host's last report is.
+
+    The clock: on 2026-11-28 the HISTOR host was found 16 s behind. Its provider answers NTP from
+    one public server only, not the configured one, so systemd-timesyncd had run for 11 days
+    without a reply while the transparency log wrote that time into signed records. SKOPOS had the
+    number all along (every agent report is stamped by the host and compared with SKOPOS's clock);
+    nothing read it."""
     now = time.time() if now is None else now
     status, body, err = _get(url, timeout, headers={"X-Skopos-Export-Token": token})
     documents = body.get("documents") if isinstance(body, dict) else None
@@ -1087,6 +1097,21 @@ def probe_fleet(url: str, token: str, timeout: float = 20.0, now: float | None =
     agents = {str(a["server"])[:60]: a.get("last_seen_at")
               for a in enrolled if isinstance(a, dict) and a.get("server")}
     present = set(agents)
+    # One line per host that has reported its clock: the newest credential's number speaks for it.
+    clocks: dict[str, tuple[str, int]] = {}
+    for a in enrolled:
+        if not isinstance(a, dict) or not a.get("server"):
+            continue
+        skew = a.get("clock_skew_s")
+        if isinstance(skew, bool) or not isinstance(skew, int):
+            continue
+        host, seen = str(a["server"])[:60], str(a.get("last_seen_at") or "")
+        if host not in clocks or seen > clocks[host][0]:
+            clocks[host] = (seen, skew)
+    for host, (_seen, skew) in sorted(clocks.items()):
+        side = "behind" if skew > 0 else "ahead of"
+        checks.append(Check(f"host_clock[{host}]", abs(skew) <= CLOCK_SKEW_MAX_S,
+                            f"{abs(skew)} s {side} SKOPOS's clock" if skew else "same second as SKOPOS's clock"))
     for doc in documents:
         if not isinstance(doc, dict) or not doc.get("server"):
             continue
@@ -1723,6 +1748,9 @@ _EN: dict[str, tuple[str, str, str]] = {
     "host_reporting": (
         "{t} stopped reporting to SKOPOS", "{t} reports to SKOPOS again",
         "its disk, memory and load are no longer seen — check skopos-node.timer there"),
+    "host_clock": (
+        "the clock of {t} is off", "the clock of {t} is right again",
+        "everything that host signs or logs carries the wrong time — there: timedatectl timesync-status (Packet count 0 = no NTP answer; time.cloudflare.com answered where ntp.ubuntu.com did not)"),
     "backup_not_shrunk": (
         "the received backup of {t} shrank", "the received backup of {t} is whole again",
         "segments were compacted away: if a client deleted its archives first, they are gone for good — check the repo's transactions before anything else"),
@@ -2019,6 +2047,9 @@ _RU: dict[str, tuple[str, str, str]] = {
     "host_reporting": (
         "{t} перестал отчитываться в SKOPOS", "{t} снова отчитывается в SKOPOS",
         "его диск, память и нагрузку больше не видно — проверь там skopos-node.timer"),
+    "host_clock": (
+        "часы на {t} врут", "часы на {t} снова верные",
+        "всё, что этот сервер подписывает и пишет в журналы, несёт неверное время — там: timedatectl timesync-status (Packet count 0 = сервер времени не отвечает; time.cloudflare.com отвечал там, где ntp.ubuntu.com молчал)"),
     "backup_not_shrunk": (
         "бэкап {t} в хранилище уменьшился", "бэкап {t} в хранилище снова цел",
         "сегменты удалены сжатием: если клиент перед этим стёр архивы, они пропали насовсем — сначала проверь журнал транзакций репозитория"),

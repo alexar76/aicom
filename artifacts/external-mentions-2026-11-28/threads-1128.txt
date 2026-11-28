@@ -1,0 +1,50 @@
+== MCP org: tool definition integrity: 2
+   2026-11-28 open sambhav modelcontextprotocol/ruby-sdk | Track SEP-3371 (consistent SDK extension points): gaps on main | 0 c | https://github.com/modelcontextprotocol/ruby-sdk/issues/724
+   2026-11-28 open MicroMilo modelcontextprotocol/servers | filesystem: edit_file's edits[].oldText schema says "must match exactly", contradicting its too | 0 c | https://github.com/modelcontextprotocol/servers/issues/5688
+== x402 repo: new issues: 1
+   2026-11-28 open PhilBot402 x402-foundation/x402 | SDK drift detected 2026-11-28 | 0 c | https://github.com/x402-foundation/x402/issues/4499
+== MCP registry repo: new: 11
+   2026-11-27 closed rdimitrov modelcontextprotocol/registry | Unify submission validation and versioned route registration | 0 c | https://github.com/modelcontextprotocol/registry/pull/1935
+   2026-11-27 closed rdimitrov modelcontextprotocol/registry | Promote registry v1.8.21 to production | 0 c | https://github.com/modelcontextprotocol/registry/pull/1934
+   2026-11-27 closed rdimitrov modelcontextprotocol/registry | Apply publish size limits to /validate on both API versions | 0 c | https://github.com/modelcontextprotocol/registry/pull/1933
+   2026-11-27 closed rdimitrov modelcontextprotocol/registry | Bound server record and nested string sizes on publish and edit | 0 c | https://github.com/modelcontextprotocol/registry/pull/1932
+   2026-11-27 closed rdimitrov modelcontextprotocol/registry | Promote registry v1.8.20 to production | 0 c | https://github.com/modelcontextprotocol/registry/pull/1931
+   2026-11-27 closed rdimitrov modelcontextprotocol/registry | Validate generic OIDC extra claim types before matching | 0 c | https://github.com/modelcontextprotocol/registry/pull/1930
+   2026-11-27 closed rdimitrov modelcontextprotocol/registry | Promote registry v1.8.19 to production | 0 c | https://github.com/modelcontextprotocol/registry/pull/1929
+   2026-11-27 closed rdimitrov modelcontextprotocol/registry | Bound distinct package ownership checks on publish and edit | 0 c | https://github.com/modelcontextprotocol/registry/pull/1928
+== transparency log / witness agent: 78063
+   2026-11-28 open joeloverbeck joeloverbeck/baseball-highlights-unfolded | Read a Free Agent in the six-slot Press Box market | 0 c | https://github.com/joeloverbeck/baseball-highlights-unfolded/issues/32
+   2026-11-28 open miyanialkesh7 bilalnaseer/wsp-wordpress-mcp | Offer to help regularly, with some integration ideas | 0 c | https://github.com/bilalnaseer/wsp-wordpress-mcp/issues/79
+   2026-11-28 open nolanmak nolanmak/Jarvis | Render a per-tenant launchd plist with isolated paths and resource limits | 0 c | https://github.com/nolanmak/Jarvis/issues/2757
+   2026-11-28 open ashwin-agami AgamiAI/agami-core | Public benchmark harness: measure accuracy with and without the semantic model, same agent | 0 c | https://github.com/AgamiAI/agami-core/issues/735
+   2026-11-28 open nolanmak nolanmak/Jarvis | Epic: agent sees shared media and links (iMessage, WhatsApp, Instagram) | 0 c | https://github.com/nolanmak/Jarvis/issues/2756
+   2026-11-28 open lauremhsn lauremhsn/archival-photo-restoration | DDColor (ICCV 2023) in the grey ranking | 0 c | https://github.com/lauremhsn/archival-photo-restoration/issues/42
+   2026-11-28 open ovvesley UFFeScience/akoflow-community-explorer | WESAAC 2016 | Resolução de parciais próximos em 512 análises paralelas | 0 c | https://github.com/UFFeScience/akoflow-community-explorer/issues/746
+   2026-11-28 open rhgo1749 rhgo1749/hermes-antigravity-acp | feat(mux): add lightweight LRU + post-cooldown lane selection strategy | 0 c | https://github.com/rhgo1749/hermes-antigravity-acp/issues/117
+== eSIM agent / MCP: 183
+   2026-11-28 open Vode72 Vode72/fleetfreight-tms | Median month for country cargo crime level (D95) | 0 c | https://github.com/Vode72/fleetfreight-tms/pull/42
+   2026-11-28 open terokoskela7-cmyk terokoskela7-cmyk/talentmaster | feat(kuorma): ab_vuorotellen --odotettu-dokero — odotettu dokumentin kokoero (kaista auto) | 0 c | https://github.com/terokoskela7-cmyk/talentmaster/pull/1344
+   2026-11-28 open O-O1112 AstralSightStudios/AstroBox-Repo | Update resource: 弹弹泡泡 (2.0.1) | 0 c | https://github.com/AstralSightStudios/AstroBox-Repo/pull/2551
+   2026-11-28 closed O-O1112 AstralSightStudios/AstroBox-Repo | Update resource: 星际碰碰 (2.1.0) | 0 c | https://github.com/AstralSightStudios/AstroBox-Repo/pull/2550
+   2026-11-28 closed uio412-source uio412-source/my-website | data: 수집 2026-11-28 (Pickle49 · NH농협카드 이벤트 6페이지 9건) | 0 c | https://github.com/uio412-source/my-website/pull/340
+   2026-11-28 closed uio412-source uio412-source/my-website | data: 수집 2026-11-28 (Pickle45 · KB국민카드 이벤트 11페이지 9건) | 0 c | https://github.com/uio412-source/my-website/pull/335
+   2026-11-28 closed Dzbot01 Dzbot01/boosteryuk.com | PPOB: halaman order per layanan + order diproses server (saldo, riwayat, refund), News Update a | 1 c | https://github.com/Dzbot01/boosteryuk.com/pull/120
+   2026-11-28 closed danmindru danmindru/rare-big-deal | Land 22 Black Friday deals + official media (review run rbd-review-1128a) | 0 c | https://github.com/danmindru/rare-big-deal/pull/1447
+== JCS / RFC 8785 vectors: 364877
+   2026-11-28 open toskua facebookresearch/atlas-lean | Homological algebra: heterogeneous Hom pairings and counit cycles | 0 c | https://github.com/facebookresearch/atlas-lean/pull/11685
+   2026-11-28 open itsbryanlai itsbryanlai/hearth | feat: clean up archived worktrees and branches | 0 c | https://github.com/itsbryanlai/hearth/pull/28
+   2026-11-28 open github-actions[bot] shadrxcc/lifelineai | deps: update axios to 1.21.1 | 0 c | https://github.com/shadrxcc/lifelineai/pull/3
+   2026-11-28 open dependabot[bot] Vasanth-19/pets-workshop | Bump the npm-development group in /app/client with 2 updates | 0 c | https://github.com/Vasanth-19/pets-workshop/pull/1
+   2026-11-28 open Youssef-Tarek-Ali-26 Norn-cloud/norn | feat(supply-lab): Whole-Business xP&A DST, Stress-Test & Benchmark Harness (Layers 1–5) | 1 c | https://github.com/Norn-cloud/norn/pull/1994
+   2026-11-28 open siebengestirn siebengestirn/quant | Canonical identity consumer integration | 0 c | https://github.com/siebengestirn/quant/pull/86
+   2026-11-28 open Tristan-Stoltz-ERC Luminous-Dynamics/symthaea | feat(recovery): add MON-044 capture capability and negative-space evaluator | 0 c | https://github.com/Luminous-Dynamics/symthaea/pull/14150
+   2026-11-28 open yukkysaito yukkysaito/godot_rviz2 | Update the README to the current viewer | 0 c | https://github.com/yukkysaito/godot_rviz2/pull/73
+== awesome lists MCP security / x402 (new PRs): 235015
+   2026-11-28 open garyljw garyljw/table-forge | Add a "Core rules" tickbox to the rules browser | 0 c | https://github.com/garyljw/table-forge/pull/11
+   2026-11-28 open dependabot[bot] sundsdal/transparent_banana | Bump minimatch and gaxios | 0 c | https://github.com/sundsdal/transparent_banana/pull/22
+   2026-11-28 open dependabot[bot] sundsdal/transparent_banana | Bump brace-expansion from 2.0.3 to 2.1.8 | 0 c | https://github.com/sundsdal/transparent_banana/pull/21
+   2026-11-28 open NecronomiconCoding nightly-labs/openbot | Avoid serving stale synced channel pages after a remote channel command | 0 c | https://github.com/nightly-labs/openbot/pull/18542
+   2026-11-28 open dharmendra-buildbase buildbase-app/reelforge-selling-public-site | feat(account): S10, Download my data and Delete my account in settings | 0 c | https://github.com/buildbase-app/reelforge-selling-public-site/pull/92
+   2026-11-28 open github-actions[bot] shadrxcc/lifelineai | deps: update react to 19.3.1 | 0 c | https://github.com/shadrxcc/lifelineai/pull/4
+   2026-11-28 open Pasanmith sarvodaya-connect/sarvodaya-connect | feat(dashboard): show the wordmark on a light band at the top of the sidebar | 0 c | https://github.com/sarvodaya-connect/sarvodaya-connect/pull/267
+   2026-11-28 open zovoranexia zovoranexia/670BIZ | Add backoffice: dashboard and business modules (Phase 4) | 0 c | https://github.com/zovoranexia/670BIZ/pull/2

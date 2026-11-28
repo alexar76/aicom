@@ -1,0 +1,23 @@
+== verifier keys
+  log type 0x01, key   32 bytes, key id recomputes, '+' in key material:  0, naive split gives 3 parts
+  w1  type 0x06, key 1312 bytes, key id recomputes, '+' in key material: 24, naive split gives 27 parts
+  w2  type 0x06, key 1312 bytes, key id recomputes, '+' in key material: 33, naive split gives 36 parts
+  w3  type 0x04, key   32 bytes, key id recomputes, '+' in key material:  0, naive split gives 3 parts
+== published seeds give the published keys (keys derived here, not by OpenSSL)
+  log same public key
+  w1  same public key
+  w2  same public key
+  w3  same public key
+== cases
+  pq-cosigned            note accept | receipt-anchor-log: verified | witness-pq-1: verified
+  classical-only         note accept | receipt-anchor-log: verified | witness-classical-3: verified
+  mixed-three-witnesses  note accept | receipt-anchor-log: verified | witness-pq-1: verified | witness-pq-2: verified | witness-classical-3: verified
+  pq-cosig-tampered      note reject | receipt-anchor-log: verified | witness-pq-1: invalid
+  unknown-key-only       note reject | witness-unknown: ignored (unknown key)
+  unsigned-checkpoint    note reject
+== deterministic ML-DSA-44 signature recomputed here from the seed (pq-cosigned, witness-pq-1)
+  same 2420 signature bytes
+== inclusion proof of anchor_example (RFC 9162)
+  leaf 5 of 7 folds to the root in the checkpoint
+
+all checks agree with the file

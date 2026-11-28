@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.homouniversalis/double-entry-accounting-financial-audit-reconciliation-xbrl-dora-compliance-sox-404-rag-citation-verification-hallucination-spreadsheet-gb-45438-tc260-pipl-veritas",
+  "description": "Zero-auth Double-Entry Ledger, XBRL, RAG Citation/Table Grounding, DORA, SOX 404, GB 45438 & TC260.",
+  "title": "Homo Universalis — Pacioli Double-Entry Financial Audit, XBRL, RAG Citation, DORA, SOX & GB 45438",
+  "repository": {
+    "url": "https://github.com/David-Porto-Baraldes/Viveka_Web",
+    "source": "github",
+    "id": "1413071290"
+  },
+  "version": "1.13.0",
+  "websiteUrl": "https://homouniversalis.ai/oracle/pacioli",
+  "icons": [
+    {
+      "src": "https://homouniversalis.ai/icon-diamond-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://homouniversalis.ai/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://homouniversalis.ai/mcp/diamond?pillar=pacioli-veritas"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "dev.modelmarket.histor/tool-sets": {
+        "mtl": "1",
+        "sets": [
+          {
+            "digest": "sha256-QVU4+ZAqkmF/fDsZ2/MsfjV5odxH7C7CvIOvJ8mZ8A8=",
+            "count": 12
+          }
+        ]
+      }
+    }
+  }
+}

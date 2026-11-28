@@ -463,7 +463,6 @@ def run_demo_journey(product_id: str, data_root: str | Path | None = None) -> di
     from core.demo_identity import sandbox_demo_email
     from core.paths import code_dir as resolve_code_dir
     from core.paths import resolve_data_root
-    from web.backend.services.demo_credentials import effective_sandbox_demo_password_for_compose
     from web.backend.services.sandbox_preview_api import (
         detect_fastapi_backend,
         start_fastapi_preview,
@@ -509,7 +508,8 @@ def run_demo_journey(product_id: str, data_root: str | Path | None = None) -> di
 
     base = f"http://127.0.0.1:{int(port)}"
     email = sandbox_demo_email()
-    password = effective_sandbox_demo_password_for_compose()
+    from web.backend.services.product_secrets import product_runtime_keys
+    password = product_runtime_keys(product_code.name)["SANDBOX_DEMO_PASSWORD"]
     report: dict[str, Any] = {
         "skipped": False,
         "base_url": base,

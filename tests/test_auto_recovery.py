@@ -141,7 +141,7 @@ def test_auto_recovery_skips_live_demo_login_401(monkeypatch):
         "orchestrator.auto_recovery.refresh_product_storefront_telemetry",
         lambda pid, **kw: {"ok": True, "release_score": 90, "demo_score": 100},
     )
-    monkeypatch.setattr("orchestrator.auto_recovery._probe_live_demo_login", lambda url: 401)
+    monkeypatch.setattr("orchestrator.auto_recovery._probe_live_demo_login", lambda url, product_id: 401)
     monkeypatch.setattr(
         "urllib.request.urlopen",
         lambda *a, **k: (_ for _ in ()).throw(RuntimeError("mesh skipped")),

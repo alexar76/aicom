@@ -2170,7 +2170,7 @@ def test_expected_host_missing_from_both_fleet_lists_pages(monkeypatch):
 
 
 def test_host_checks_speak_both_languages():
-    for key in ("fleet_status_published", "host_disk", "host_reporting"):
+    for key in ("fleet_status_published", "host_disk", "host_reporting", "host_clock"):
         assert key in alert._EN and key in alert._RU
 
 
@@ -2188,6 +2188,49 @@ def test_fresh_disk_numbers_page_in_minutes_not_hours(monkeypatch):
     doc["documents"][1]["disks_observed_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - 3600))
     checks = {c.name: c for c in alert.probe_fleet("https://s", "tok", now=NOW)}
     assert not checks["host_reporting[admin-vps]"].ok, "an hour without a report is a dead agent once reports are every 5 min"
+
+
+def test_a_host_whose_clock_is_off_pages(monkeypatch):
+    """2026-11-28: the HISTOR host got no NTP answer for 11 days and was 16 s behind while its log
+    signed those times. SKOPOS compares every report's stamp with its own clock; the export carries
+    the number per agent and this reads it."""
+    doc = _fleet_export(NOW)
+
+    def stamp(seconds_ago: int) -> str:
+        return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - seconds_ago))
+
+    doc["agents"] = [{"server": "admin-vps", "last_seen_at": stamp(200), "clock_skew_s": 1},
+                     {"server": "factory-vps", "last_seen_at": stamp(200), "clock_skew_s": 0},
+                     {"server": "histor-vps", "last_seen_at": stamp(200), "clock_skew_s": 16},
+                     {"server": "pingblip", "last_seen_at": stamp(200), "clock_skew_s": -7},
+                     {"server": "oracle", "last_seen_at": stamp(200), "clock_skew_s": 5},
+                     # an older SKOPOS, a host that never reported, and junk: no clock line at all
+                     {"server": "attested", "last_seen_at": stamp(200)},
+                     {"server": "indep", "last_seen_at": None, "clock_skew_s": None},
+                     {"server": "metis", "last_seen_at": stamp(200), "clock_skew_s": "16"},
+                     {"server": "factory", "last_seen_at": stamp(200), "clock_skew_s": True}]
+    monkeypatch.setattr(alert, "_get", lambda *a, **k: (200, doc, ""))
+    checks = {c.name: c for c in alert.probe_fleet("https://s", "tok", now=NOW)}
+    clock = {n: (c.ok, c.detail) for n, c in checks.items() if n.startswith("host_clock[")}
+    assert clock == {
+        "host_clock[admin-vps]": (True, "1 s behind SKOPOS's clock"),
+        "host_clock[factory-vps]": (True, "same second as SKOPOS's clock"),
+        "host_clock[histor-vps]": (False, "16 s behind SKOPOS's clock"),
+        "host_clock[pingblip]": (False, "7 s ahead of SKOPOS's clock"),
+        "host_clock[oracle]": (True, "5 s behind SKOPOS's clock"),
+    }
+    # two credentials for one host (a re-enrolment): the one that reported last speaks
+    doc["agents"] = [{"server": "histor-vps", "last_seen_at": stamp(86400), "clock_skew_s": 16},
+                     {"server": "histor-vps", "last_seen_at": stamp(200), "clock_skew_s": 0}]
+    checks = {c.name: c for c in alert.probe_fleet("https://s", "tok", now=NOW)}
+    assert checks["host_clock[histor-vps]"].ok
+    doc["agents"].reverse()
+    checks = {c.name: c for c in alert.probe_fleet("https://s", "tok", now=NOW)}
+    assert checks["host_clock[histor-vps]"].ok
+    # the page names the host in both languages and says where to look
+    for wording in (alert._EN, alert._RU):
+        broke, fixed, why = wording["host_clock"]
+        assert "{t}" in broke and "{t}" in fixed and "timedatectl" in why
 
 
 def test_an_agent_whose_reports_are_refused_pages_though_it_has_no_document(monkeypatch):

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.zhaoxinghua09-cell/medxpert-ortho-mcp",
+  "description": "Orthopedic device testing MCP: lab match, quotes, UDI, standards, timelines, gap reports. Offline.",
+  "title": "MedXpert 骨科器械检测对接（8 工具）",
+  "repository": {
+    "url": "https://github.com/zhaoxinghua09-cell/medxpert-ortho-mcp",
+    "source": "github"
+  },
+  "version": "0.1.2",
+  "websiteUrl": "https://medxpert.cn",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "medxpert-ortho-mcp",
+      "version": "0.1.2",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "description": "Directory of your own JSON datasets (labs/quotes/udi/standards/judgment_trees/timelines). Omit to use the bundled sample data.",
+          "name": "ORTHO_DATA_DIR"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "data_note": "All bundled datasets are illustrative samples, not an accreditation directory, a price commitment or a regulatory conclusion. Every tool result carries sample_data: true until ORTHO_DATA_DIR points at your own data.",
+      "license": "Apache-2.0",
+      "provenance": "Built 2026-11-16 to satisfy a dependency that four MedXpert expert packs had referenced since 2026 while it did not exist.",
+      "publisher": "MedXpert.org / Zhao Xinghua (Steven Zhao)",
+      "runtime_egress": "none (fully offline, stdlib only)",
+      "tool_count": 8,
+      "tools": "match_labs, calc_quote, check_udi, query_standard, find_judgment_tree, get_region_path, check_timeline, report_gap",
+      "verify_command": "uvx medxpert-ortho-mcp",
+      "dev.modelmarket.histor/tool-sets": {
+        "mtl": "1",
+        "sets": [
+          {
+            "digest": "sha256-5PChfr9dK57EOjHQfm7bM3CzTIXN7jKsDhJx4HzeNGU=",
+            "count": 8
+          }
+        ]
+      }
+    }
+  }
+}

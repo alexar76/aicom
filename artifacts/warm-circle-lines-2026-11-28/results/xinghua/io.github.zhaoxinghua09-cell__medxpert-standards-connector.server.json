@@ -1,0 +1,60 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.zhaoxinghua09-cell/medxpert-standards-connector",
+  "description": "Read-only local MCP index of medical-device standards (ISO/GB/YY/ASTM/IEC) with official links.",
+  "title": "MedXpert 标准检索连接器",
+  "repository": {
+    "url": "https://github.com/zhaoxinghua09-cell/medxpert-standards-connector",
+    "source": "github",
+    "id": "1392041207"
+  },
+  "version": "1.0.2",
+  "websiteUrl": "https://medxpert.cn",
+  "icons": [
+    {
+      "src": "https://cdn.jsdelivr.net/gh/zhaoxinghua09-cell/medxpert-standards-connector@v1.0.2/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ],
+      "theme": "light"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "medxpert-standards-connector",
+      "version": "1.0.2",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "description": "Optional directory of your own .md standard index files; defaults to the index bundled in the package.",
+          "name": "STD_REFS"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "license": "Apache-2.0 (code); content index All Rights Reserved",
+      "publisher": "MedXpert.org / Zhao Xinghua (Steven Zhao)",
+      "runtime_egress": "none",
+      "scope_note": "Returns standard metadata and official links only; it never reproduces copyrighted standard text and is not regulatory advice.",
+      "tool_count": 4,
+      "tools": "list_standards, search_standards, get_standard, standards_by_region",
+      "verify_command": "uvx medxpert-standards-connector",
+      "dev.modelmarket.histor/tool-sets": {
+        "mtl": "1",
+        "sets": [
+          {
+            "digest": "sha256-UKn90O2BjE3aSJtf1M6BT1J4ccez7ROD83DXUWmtJak=",
+            "count": 4
+          }
+        ]
+      }
+    }
+  }
+}

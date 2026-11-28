@@ -1,0 +1,2156 @@
+{
+ "peer": "ScraperWatch",
+ "days": [
+  "2026-11-19"
+ ],
+ "panel": 2995,
+ "panelInHistor": 2981,
+ "forward": {
+  "records": 199,
+  "verdicts": {
+   "same change in HISTOR": 189,
+   "server instructions only (HISTOR does not record them)": 4,
+   "partly in HISTOR": 4,
+   "HISTOR has no definitions in the window": 2
+  },
+  "items": 3589,
+  "itemsSeenByHistor": 3577,
+  "rows": [
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://agent402.tools/mcp",
+    "server": "io.github.MikeyPetrillo/agent402",
+    "historReads": 75,
+    "items": 2,
+    "itemsSeenByHistor": 2,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://api.bedrocknews.com/api/mcp",
+    "server": "com.bedrocknews/news",
+    "historReads": 4,
+    "items": 0,
+    "itemsSeenByHistor": 0,
+    "verdict": "server instructions only (HISTOR does not record them)"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://api.cars-data.com/mcp",
+    "server": "com.cars-data/car-specs-api",
+    "historReads": 4,
+    "items": 2,
+    "itemsSeenByHistor": 2,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://api.duvo.ai/v1/mcp",
+    "server": "io.github.duvoai/duvo",
+    "historReads": 28,
+    "items": 2,
+    "itemsSeenByHistor": 2,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://api.femtos.xyz/mcp",
+    "server": "xyz.femtos/mcp",
+    "historReads": 75,
+    "items": 3,
+    "itemsSeenByHistor": 3,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://api.ibanforge.com/mcp",
+    "server": "io.github.cammac-creator/ibanforge",
+    "historReads": 5,
+    "items": 4,
+    "itemsSeenByHistor": 4,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://api.metamesh-uga.dev/mcp",
+    "server": "dev.metamesh-uga/metamesh-uga",
+    "historReads": 0,
+    "verdict": "HISTOR has no definitions in the window"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://api.taptax.co.uk/mcp",
+    "server": "uk.co.taptax/taptax",
+    "historReads": 5,
+    "items": 7,
+    "itemsSeenByHistor": 7,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://api.webintel-api.workers.dev/mcp?ref=registry",
+    "server": "io.github.bck-stack/sitecheck-web-intel",
+    "historReads": 74,
+    "items": 154,
+    "itemsSeenByHistor": 154,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://api.xdata.kr/mcp",
+    "server": "kr.xdata/xdata-mcp",
+    "historReads": 74,
+    "items": 31,
+    "itemsSeenByHistor": 31,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://app.tolgee.io/mcp/developer",
+    "server": "io.github.tolgee/tolgee",
+    "historReads": 5,
+    "items": 4,
+    "itemsSeenByHistor": 4,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://app.zeno-works.ch/mcp",
+    "server": "ch.zeno-works/zeno",
+    "historReads": 75,
+    "items": 10,
+    "itemsSeenByHistor": 10,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://cablecert.regevidencehub.com/mcp",
+    "server": "io.github.ChanghuLiu/cablecert-qa",
+    "historReads": 5,
+    "items": 1,
+    "itemsSeenByHistor": 1,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://catalog.cresclab.com/api/mcp/",
+    "server": "com.cresclab.catalog/ai-catalog",
+    "historReads": 5,
+    "items": 0,
+    "itemsSeenByHistor": 0,
+    "verdict": "server instructions only (HISTOR does not record them)"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://cucutime.org/mcp",
+    "server": "org.cucutime/mcp",
+    "historReads": 5,
+    "items": 9,
+    "itemsSeenByHistor": 9,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://dchub.cloud/mcp/claude",
+    "server": "cloud.dchub/mcp-server",
+    "historReads": 0,
+    "verdict": "HISTOR has no definitions in the window"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://deed.page/mcp",
+    "server": "page.deed/deed-page",
+    "historReads": 74,
+    "items": 4,
+    "itemsSeenByHistor": 4,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://docs.developerhub.io/mcp",
+    "server": "io.developerhub/docs",
+    "historReads": 41,
+    "items": 2,
+    "itemsSeenByHistor": 2,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/19hz/mcp",
+    "server": "io.github.pipeworx-io/19hz",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/adsb/mcp",
+    "server": "io.github.pipeworx-io/adsb",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/airtable/mcp",
+    "server": "io.github.pipeworx-io/airtable",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/alienvault-otx/mcp",
+    "server": "io.github.pipeworx-io/alienvault-otx",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/arcgis-coquitlam/mcp",
+    "server": "io.github.pipeworx-io/arcgis-coquitlam",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/arcgis-lincolncountync/mcp",
+    "server": "io.github.pipeworx-io/arcgis-lincolncountync",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/arcgis-sarpycounty/mcp",
+    "server": "io.github.pipeworx-io/arcgis-sarpycounty",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/arcgis-tigard/mcp",
+    "server": "io.github.pipeworx-io/arcgis-tigard",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/arcgis-tucson/mcp",
+    "server": "io.github.pipeworx-io/arcgis-tucson",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/banxico/mcp",
+    "server": "io.github.pipeworx-io/banxico",
+    "historReads": 11,
+    "items": 21,
+    "itemsSeenByHistor": 18,
+    "verdict": "partly in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/boe-uk/mcp",
+    "server": "io.github.pipeworx-io/boe-uk",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/bonanza/mcp",
+    "server": "io.github.pipeworx-io/bonanza",
+    "historReads": 11,
+    "items": 21,
+    "itemsSeenByHistor": 18,
+    "verdict": "partly in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/box/mcp",
+    "server": "io.github.pipeworx-io/box",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/caniuse/mcp",
+    "server": "io.github.pipeworx-io/caniuse",
+    "historReads": 11,
+    "items": 21,
+    "itemsSeenByHistor": 18,
+    "verdict": "partly in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/cdc/mcp",
+    "server": "io.github.pipeworx-io/cdc",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/censys/mcp",
+    "server": "io.github.pipeworx-io/censys",
+    "historReads": 11,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/china-pharma/mcp",
+    "server": "io.github.pipeworx-io/china-pharma",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/chrome-web-store/mcp",
+    "server": "io.github.pipeworx-io/chrome-web-store",
+    "historReads": 11,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/chucknorris/mcp",
+    "server": "io.github.pipeworx-io/chucknorris",
+    "historReads": 11,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/circl-vulnerability-lookup/mcp",
+    "server": "io.github.pipeworx-io/circl-vulnerability-lookup",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/climate-feeds/mcp",
+    "server": "io.github.pipeworx-io/climate-feeds",
+    "historReads": 11,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/cmf-chile/mcp",
+    "server": "io.github.pipeworx-io/cmf-chile",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/coinpaprika/mcp",
+    "server": "io.github.pipeworx-io/coinpaprika",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/countries/mcp",
+    "server": "io.github.pipeworx-io/countries",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/crawlgraph/mcp",
+    "server": "io.github.pipeworx-io/crawlgraph",
+    "historReads": 11,
+    "items": 21,
+    "itemsSeenByHistor": 18,
+    "verdict": "partly in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/csv/mcp",
+    "server": "io.github.pipeworx-io/csv",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/data-aixmarseille/mcp",
+    "server": "io.github.pipeworx-io/data-aixmarseille",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/data-cincinnati/mcp",
+    "server": "io.github.pipeworx-io/data-cincinnati",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/data-cityofnewyork/mcp",
+    "server": "io.github.pipeworx-io/data-cityofnewyork",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/data-fulton/mcp",
+    "server": "io.github.pipeworx-io/data-fulton",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/data-la/mcp",
+    "server": "io.github.pipeworx-io/data-la",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/data-maryland/mcp",
+    "server": "io.github.pipeworx-io/data-maryland",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/data-ny/mcp",
+    "server": "io.github.pipeworx-io/data-ny",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/data-va/mcp",
+    "server": "io.github.pipeworx-io/data-va",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/datos-co/mcp",
+    "server": "io.github.pipeworx-io/datos-co",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/datos-gob-es/mcp",
+    "server": "io.github.pipeworx-io/datos-gob-es",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/delaware-code/mcp",
+    "server": "io.github.pipeworx-io/delaware-code",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/dexscreener/mcp",
+    "server": "io.github.pipeworx-io/dexscreener",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/digimon/mcp",
+    "server": "io.github.pipeworx-io/digimon",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/digitalnz/mcp",
+    "server": "io.github.pipeworx-io/digitalnz",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/discogs/mcp",
+    "server": "io.github.pipeworx-io/discogs",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/duration/mcp",
+    "server": "io.github.pipeworx-io/duration",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/emailable/mcp",
+    "server": "io.github.pipeworx-io/emailable",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/emojihub/mcp",
+    "server": "io.github.pipeworx-io/emojihub",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/epss/mcp",
+    "server": "io.github.pipeworx-io/epss",
+    "historReads": 11,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/esa-gaia/mcp",
+    "server": "io.github.pipeworx-io/esa-gaia",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/esef-filings/mcp",
+    "server": "io.github.pipeworx-io/esef-filings",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/estatesales-net/mcp",
+    "server": "io.github.pipeworx-io/estatesales-net",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/etsy/mcp",
+    "server": "io.github.pipeworx-io/etsy",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/eu-ctis/mcp",
+    "server": "io.github.pipeworx-io/eu-ctis",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/eu-funding-tenders/mcp",
+    "server": "io.github.pipeworx-io/eu-funding-tenders",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/eu-pesticides/mcp",
+    "server": "io.github.pipeworx-io/eu-pesticides",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/europeana/mcp",
+    "server": "io.github.pipeworx-io/europeana",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/faa-delays/mcp",
+    "server": "io.github.pipeworx-io/faa-delays",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/fara/mcp",
+    "server": "io.github.pipeworx-io/fara",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/ferc-eqr/mcp",
+    "server": "io.github.pipeworx-io/ferc-eqr",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/finnhub/mcp",
+    "server": "io.github.pipeworx-io/finnhub",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/flightaware/mcp",
+    "server": "io.github.pipeworx-io/flightaware",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/frankfurter/mcp",
+    "server": "io.github.pipeworx-io/frankfurter",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/futuur/mcp",
+    "server": "io.github.pipeworx-io/futuur",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/gamedeals/mcp",
+    "server": "io.github.pipeworx-io/gamedeals",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/geoapify/mcp",
+    "server": "io.github.pipeworx-io/geoapify",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/gistemp/mcp",
+    "server": "io.github.pipeworx-io/gistemp",
+    "historReads": 11,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/github_private/mcp",
+    "server": "io.github.pipeworx-io/github_private",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/gnews/mcp",
+    "server": "io.github.pipeworx-io/gnews",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/hawaii-code/mcp",
+    "server": "io.github.pipeworx-io/hawaii-code",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/health-canada-drugs/mcp",
+    "server": "io.github.pipeworx-io/health-canada-drugs",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/healthdata/mcp",
+    "server": "io.github.pipeworx-io/healthdata",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/holidays/mcp",
+    "server": "io.github.pipeworx-io/holidays",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/hsa-singapore/mcp",
+    "server": "io.github.pipeworx-io/hsa-singapore",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/hurricanes/mcp",
+    "server": "io.github.pipeworx-io/hurricanes",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/iati-datastore/mcp",
+    "server": "io.github.pipeworx-io/iati-datastore",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/icypeas/mcp",
+    "server": "io.github.pipeworx-io/icypeas",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/idaho-code/mcp",
+    "server": "io.github.pipeworx-io/idaho-code",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/intact/mcp",
+    "server": "io.github.pipeworx-io/intact",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/intercom/mcp",
+    "server": "io.github.pipeworx-io/intercom",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/ipaddress/mcp",
+    "server": "io.github.pipeworx-io/ipaddress",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/it-normattiva/mcp",
+    "server": "io.github.pipeworx-io/it-normattiva",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/kosis-kr/mcp",
+    "server": "io.github.pipeworx-io/kosis-kr",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/launchdarkly/mcp",
+    "server": "io.github.pipeworx-io/launchdarkly",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/launches/mcp",
+    "server": "io.github.pipeworx-io/launches",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/market-recap/mcp",
+    "server": "io.github.pipeworx-io/market-recap",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/matomo/mcp",
+    "server": "io.github.pipeworx-io/matomo",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/merriam-webster/mcp",
+    "server": "io.github.pipeworx-io/merriam-webster",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/mic/mcp",
+    "server": "io.github.pipeworx-io/mic",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/missouri-code/mcp",
+    "server": "io.github.pipeworx-io/missouri-code",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/nass/mcp",
+    "server": "io.github.pipeworx-io/nass",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/nc-medical-exclusions/mcp",
+    "server": "io.github.pipeworx-io/nc-medical-exclusions",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/ncbi-datasets/mcp",
+    "server": "io.github.pipeworx-io/ncbi-datasets",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/ncua/mcp",
+    "server": "io.github.pipeworx-io/ncua",
+    "historReads": 11,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/nebraska-code/mcp",
+    "server": "io.github.pipeworx-io/nebraska-code",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/neso/mcp",
+    "server": "io.github.pipeworx-io/neso",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/nevada-code/mcp",
+    "server": "io.github.pipeworx-io/nevada-code",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/nl-wetten/mcp",
+    "server": "io.github.pipeworx-io/nl-wetten",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/nplg-catalog/mcp",
+    "server": "io.github.pipeworx-io/nplg-catalog",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/oh-medical-exclusions/mcp",
+    "server": "io.github.pipeworx-io/oh-medical-exclusions",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/openaq/mcp",
+    "server": "io.github.pipeworx-io/openaq",
+    "historReads": 11,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/openf1/mcp",
+    "server": "io.github.pipeworx-io/openf1",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/openiban/mcp",
+    "server": "io.github.pipeworx-io/openiban",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/opensky/mcp",
+    "server": "io.github.pipeworx-io/opensky",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/openverse/mcp",
+    "server": "io.github.pipeworx-io/openverse",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/owasp/mcp",
+    "server": "io.github.pipeworx-io/owasp",
+    "historReads": 11,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/perm/mcp",
+    "server": "io.github.pipeworx-io/perm",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/phone/mcp",
+    "server": "io.github.pipeworx-io/phone",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/pulse-verity/mcp",
+    "server": "io.github.pipeworx-io/pulse-verity",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/pulsedive/mcp",
+    "server": "io.github.pipeworx-io/pulsedive",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/pypi/mcp",
+    "server": "io.github.pipeworx-io/pypi",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/quickgo/mcp",
+    "server": "io.github.pipeworx-io/quickgo",
+    "historReads": 11,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/radio/mcp",
+    "server": "io.github.pipeworx-io/radio",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/regulatory-catalysts/mcp",
+    "server": "io.github.pipeworx-io/regulatory-catalysts",
+    "historReads": 12,
+    "items": 22,
+    "itemsSeenByHistor": 22,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/sanctions-io/mcp",
+    "server": "io.github.pipeworx-io/sanctions-io",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/scrapingdog/mcp",
+    "server": "io.github.pipeworx-io/scrapingdog",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/sgd/mcp",
+    "server": "io.github.pipeworx-io/sgd",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/shopgoodwill/mcp",
+    "server": "io.github.pipeworx-io/shopgoodwill",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/soilgrids/mcp",
+    "server": "io.github.pipeworx-io/soilgrids",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/solscan/mcp",
+    "server": "io.github.pipeworx-io/solscan",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/spaceflight-news/mcp",
+    "server": "io.github.pipeworx-io/spaceflight-news",
+    "historReads": 11,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/statbel-be/mcp",
+    "server": "io.github.pipeworx-io/statbel-be",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/statuspage/mcp",
+    "server": "io.github.pipeworx-io/statuspage",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/stocktwits/mcp",
+    "server": "io.github.pipeworx-io/stocktwits",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/swissmedic/mcp",
+    "server": "io.github.pipeworx-io/swissmedic",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/swisstransport/mcp",
+    "server": "io.github.pipeworx-io/swisstransport",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/tarot/mcp",
+    "server": "io.github.pipeworx-io/tarot",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/tcm-products/mcp",
+    "server": "io.github.pipeworx-io/tcm-products",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/the-graph/mcp",
+    "server": "io.github.pipeworx-io/the-graph",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/the-guardian/mcp",
+    "server": "io.github.pipeworx-io/the-guardian",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/thegamesdb/mcp",
+    "server": "io.github.pipeworx-io/thegamesdb",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/timestamp/mcp",
+    "server": "io.github.pipeworx-io/timestamp",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/token-risk/mcp",
+    "server": "io.github.pipeworx-io/token-risk",
+    "historReads": 12,
+    "items": 22,
+    "itemsSeenByHistor": 22,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/trove/mcp",
+    "server": "io.github.pipeworx-io/trove",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/ucdp/mcp",
+    "server": "io.github.pipeworx-io/ucdp",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/uk-caselaw/mcp",
+    "server": "io.github.pipeworx-io/uk-caselaw",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/uk-flood-monitoring/mcp",
+    "server": "io.github.pipeworx-io/uk-flood-monitoring",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/unesco-uis/mcp",
+    "server": "io.github.pipeworx-io/unesco-uis",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/usajobs/mcp",
+    "server": "io.github.pipeworx-io/usajobs",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/usgs-critical-deposits/mcp",
+    "server": "io.github.pipeworx-io/usgs-critical-deposits",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/uspto-ptab/mcp",
+    "server": "io.github.pipeworx-io/uspto-ptab",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/utah-code/mcp",
+    "server": "io.github.pipeworx-io/utah-code",
+    "historReads": 11,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/vesselfinder/mcp",
+    "server": "io.github.pipeworx-io/vesselfinder",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/washington-code/mcp",
+    "server": "io.github.pipeworx-io/washington-code",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/west-virginia-rules/mcp",
+    "server": "io.github.pipeworx-io/west-virginia-rules",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/wikimedia-rest/mcp",
+    "server": "io.github.pipeworx-io/wikimedia-rest",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/wmata/mcp",
+    "server": "io.github.pipeworx-io/wmata",
+    "historReads": 11,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/zenquotes/mcp",
+    "server": "io.github.pipeworx-io/zenquotes",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://gateway.pipeworx.io/zyte/mcp",
+    "server": "io.github.pipeworx-io/zyte",
+    "historReads": 12,
+    "items": 21,
+    "itemsSeenByHistor": 21,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://glossary.penguindriver.com/mcp",
+    "server": "com.penguindriver/glossary",
+    "historReads": 5,
+    "items": 12,
+    "itemsSeenByHistor": 12,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://imperioutils.com/api/mcp",
+    "server": "com.imperioutils/fisco-it",
+    "historReads": 75,
+    "items": 7,
+    "itemsSeenByHistor": 7,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://isitdns.net/mcp",
+    "server": "net.isitdns/isitdns",
+    "historReads": 40,
+    "items": 7,
+    "itemsSeenByHistor": 7,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp.dropyour.io/mcp",
+    "server": "io.dropyour/dropyour",
+    "historReads": 74,
+    "items": 14,
+    "itemsSeenByHistor": 14,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp.hail.so",
+    "server": "io.github.hail-hq/hail-mcp",
+    "historReads": 75,
+    "items": 1,
+    "itemsSeenByHistor": 1,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp.jobmojito.com/mcp",
+    "server": "com.jobmojito/jobmojito",
+    "historReads": 75,
+    "items": 1,
+    "itemsSeenByHistor": 1,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp.justdomain.ai/",
+    "server": "ai.justdomain/just-domain",
+    "historReads": 22,
+    "items": 2,
+    "itemsSeenByHistor": 2,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp.moosetracker.app/mcp",
+    "server": "app.moosetracker/moose-tracker",
+    "historReads": 75,
+    "items": 25,
+    "itemsSeenByHistor": 25,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp.name.ai/mcp",
+    "server": "ai.name/nameai-mcp",
+    "historReads": 5,
+    "items": 6,
+    "itemsSeenByHistor": 6,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp.nanoodle.com/mcp",
+    "server": "io.github.nanoodlecom/nanoodle-mcp",
+    "historReads": 74,
+    "items": 2,
+    "itemsSeenByHistor": 2,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp.online-druck.biz",
+    "server": "biz.online-druck/druckprodukte",
+    "historReads": 75,
+    "items": 5,
+    "itemsSeenByHistor": 5,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp.remode.app/mcp?platform=mcp_registry",
+    "server": "io.github.deviljin17/remode",
+    "historReads": 5,
+    "items": 52,
+    "itemsSeenByHistor": 52,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp.retrodiffusion.ai/mcp",
+    "server": "ai.retrodiffusion/pixel-art",
+    "historReads": 52,
+    "items": 8,
+    "itemsSeenByHistor": 8,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp.signal8.ai/mcp",
+    "server": "ai.signal8/mcp",
+    "historReads": 74,
+    "items": 13,
+    "itemsSeenByHistor": 13,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp.socialdatax.com/kuaishou/mcp",
+    "server": "com.52choujiang/kuaishou-insights",
+    "historReads": 5,
+    "items": 2,
+    "itemsSeenByHistor": 2,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp.speakeroo.app/mcp",
+    "server": "app.speakeroo/speaking-coach",
+    "historReads": 39,
+    "items": 4,
+    "itemsSeenByHistor": 4,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp.switchapp.ai/mcp",
+    "server": "ai.switchapp/switch",
+    "historReads": 74,
+    "items": 7,
+    "itemsSeenByHistor": 7,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp.thecrowdspace.com/mcp",
+    "server": "com.thecrowdspace/crowdspace",
+    "historReads": 74,
+    "items": 3,
+    "itemsSeenByHistor": 3,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp.userintuition.ai/mcp",
+    "server": "ai.userintuition/research",
+    "historReads": 74,
+    "items": 3,
+    "itemsSeenByHistor": 3,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp.wagyu.xyz",
+    "server": "xyz.wagyu/wagyu",
+    "historReads": 5,
+    "items": 0,
+    "itemsSeenByHistor": 0,
+    "verdict": "server instructions only (HISTOR does not record them)"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp.wavedash.com/mcp",
+    "server": "io.github.wvdsh/wavedash",
+    "historReads": 5,
+    "items": 2,
+    "itemsSeenByHistor": 2,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://modelpricewatch.com/mcp",
+    "server": "com.modelpricewatch/mcp",
+    "historReads": 5,
+    "items": 0,
+    "itemsSeenByHistor": 0,
+    "verdict": "server instructions only (HISTOR does not record them)"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://panel.klyo.pl/mcp?profil=gry",
+    "server": "pl.klyo/games",
+    "historReads": 74,
+    "items": 1,
+    "itemsSeenByHistor": 1,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://sponsorlicencecost.co.uk/mcp",
+    "server": "uk.co.sponsorlicencecost/site",
+    "historReads": 27,
+    "items": 2,
+    "itemsSeenByHistor": 2,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://stock.penguindriver.com/mcp",
+    "server": "com.penguindriver/stock",
+    "historReads": 5,
+    "items": 28,
+    "itemsSeenByHistor": 28,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://stockbloc.ai.studio/api/mcp/rpc",
+    "server": "io.github.Jaywestphilly/stock-bloc",
+    "historReads": 5,
+    "items": 5,
+    "itemsSeenByHistor": 5,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://szymonpaluch.com/mcp",
+    "server": "com.szymonpaluch/mcp",
+    "historReads": 5,
+    "items": 7,
+    "itemsSeenByHistor": 7,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://theagentsbay.com/mcp/public/",
+    "server": "io.github.sobuk2500-max/agent-bay",
+    "historReads": 41,
+    "items": 20,
+    "itemsSeenByHistor": 20,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://tw-health-guide.panda198271.workers.dev/mcp",
+    "server": "dev.workers.panda198271.tw-health-guide/health-guide",
+    "historReads": 5,
+    "items": 20,
+    "itemsSeenByHistor": 20,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://tw-real-voices.panda198271.workers.dev/mcp",
+    "server": "dev.workers.panda198271.tw-real-voices/real-voices",
+    "historReads": 5,
+    "items": 10,
+    "itemsSeenByHistor": 10,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://tw-trip-guide.panda198271.workers.dev/mcp",
+    "server": "dev.workers.panda198271.tw-trip-guide/trip-guide",
+    "historReads": 5,
+    "items": 18,
+    "itemsSeenByHistor": 18,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://us-central1-swervie-prod.cloudfunctions.net/mcp",
+    "server": "io.github.Swervie/swervie",
+    "historReads": 7,
+    "items": 1,
+    "itemsSeenByHistor": 1,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://voices.penguindriver.com/mcp",
+    "server": "com.penguindriver/voices",
+    "historReads": 5,
+    "items": 10,
+    "itemsSeenByHistor": 10,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://www.dikoo.fr/mcp",
+    "server": "fr.dikoo/dikoo",
+    "historReads": 73,
+    "items": 1,
+    "itemsSeenByHistor": 1,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://www.lection.app/mcp",
+    "server": "io.github.eteleieto/lection-mcp",
+    "historReads": 5,
+    "items": 1,
+    "itemsSeenByHistor": 1,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://www.menloinsurance.com/mcp",
+    "server": "com.menloinsurance/mcp",
+    "historReads": 75,
+    "items": 7,
+    "itemsSeenByHistor": 7,
+    "verdict": "same change in HISTOR"
+   }
+  ]
+ },
+ "reverse": {
+  "endpointDaysWithHistorChange": 192,
+  "alsoInPeerLog": 186,
+  "notInPeerLog": 6,
+  "why": {
+   "listed by the peer the day before": 3,
+   "only members the peer does not hash changed": 2,
+   "only dates, version strings, numbers or whitespace changed": 1
+  },
+  "membersNotHashed": {
+   "_meta": 1
+  },
+  "likelyMisses": [],
+  "rows": [
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://www.afbudsrejser.dk/mcp",
+    "server": "dk.afbudsrejser/travel-search",
+    "histor": [
+     {
+      "at": "2026-11-18T03:09:31Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T03:39:39Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T04:10:05Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T04:40:59Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T05:11:11Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T05:41:26Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T06:11:47Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T06:41:52Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T07:16:04Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T07:46:27Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T08:17:03Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T08:47:53Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T09:18:19Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T09:48:38Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T10:19:29Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T10:50:09Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T11:20:53Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T11:51:47Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T12:22:40Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T12:53:26Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T13:24:14Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T13:55:02Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T14:26:09Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T14:56:47Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T15:27:44Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T15:58:25Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T16:29:22Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T16:59:28Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T17:29:32Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T17:59:34Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T18:29:37Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T18:59:44Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T19:29:50Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T19:59:57Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T20:30:02Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T21:00:26Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T21:31:40Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T22:02:01Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T22:32:36Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T23:02:41Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T23:32:42Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-19T00:02:49Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-19T00:32:59Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-19T01:03:02Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-19T01:33:07Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-19T02:03:12Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-19T02:33:17Z",
+      "kind": "tools"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": []
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://book.enhancedint.com/enhanced-intelligence/mcp",
+    "server": "com.enhancedint/enhanced-intelligence",
+    "histor": [
+     {
+      "at": "2026-11-18T08:16:54Z",
+      "kind": "tools"
+     }
+    ],
+    "protocol": [
+     "2026-07-28"
+    ],
+    "detail": {
+     "added": [],
+     "removed": [],
+     "changedFields": {
+      "inputSchema": 2
+     }
+    },
+    "why": "only dates, version strings, numbers or whitespace changed"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://biz.ossalt.jp/mcp",
+    "server": "jp.ossalt/jp-biz-tools",
+    "histor": [
+     {
+      "at": "2026-11-18T03:57:36Z",
+      "kind": "tools"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "detail": {
+     "added": [],
+     "removed": [],
+     "changedFields": {
+      "description": 13,
+      "inputSchema": 5
+     }
+    },
+    "robotsAllowsPeer": true,
+    "why": "listed by the peer the day before"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://fdc-property-finance-mcp.fdcommercial-uk.workers.dev/mcp",
+    "server": "io.github.fdcommercial/property-finance-mcp",
+    "histor": [
+     {
+      "at": "2026-11-18T04:14:00Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T04:14:00Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "detail": {
+     "added": [
+      "fd_compare_lenders",
+      "fd_contractor_day_rate",
+      "fd_lender_criteria_lookup"
+     ],
+     "removed": [],
+     "changedFields": {
+      "annotations": 6,
+      "description": 2,
+      "inputSchema": 3,
+      "title": 2
+     }
+    },
+    "robotsAllowsPeer": true,
+    "why": "listed by the peer the day before"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://weddingcostchecker.com/mcp",
+    "server": "com.weddingcostchecker/site",
+    "histor": [
+     {
+      "at": "2026-11-18T05:04:23Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-18T05:04:23Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "detail": {
+     "added": [],
+     "removed": [],
+     "changedFields": {
+      "description": 2,
+      "title": 1
+     }
+    },
+    "robotsAllowsPeer": true,
+    "why": "listed by the peer the day before"
+   },
+   {
+    "day": "2026-11-19",
+    "endpoint": "https://mcp-keyless.etherscan.io/mcp",
+    "server": "io.etherscan/etherscan-mcp",
+    "histor": [
+     {
+      "at": "2026-11-18T12:08:51Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "_meta"
+    ]
+   }
+  ]
+ },
+ "robotsRead": {
+  "biz.ossalt.jp": null,
+  "fdc-property-finance-mcp.fdcommercial-uk.workers.dev": null,
+  "weddingcostchecker.com": null
+ },
+ "generatedAt": "2026-11-19T12:13:07Z"
+}

@@ -341,7 +341,7 @@ Quality: coherent modules; distinctive interaction aligned with core_features.
 
 **Tests (full_software binding):** implement **implementation_contract.testing_contract** — run **component/unit** tests first, then **functional/integration** (HTTP + database, without relying on browser automation), then **UI/e2e** (Playwright/Cypress) last. Mirror commands in README from **verification_commands** in that order.
 
-**Sandbox + DB:** when **sandbox_demo_credentials** applies, seed the demo user on startup, wire env `SANDBOX_DEMO_EMAIL` / `SANDBOX_DEMO_PASSWORD`, and **prefill** email/password fields on auth forms when those env vars are set (factory iframe preview).
+**Sandbox + DB:** when **sandbox_demo_credentials** applies, seed the demo user on startup, wire env `SANDBOX_DEMO_EMAIL` / `SANDBOX_DEMO_PASSWORD`, on the server only. Leave password fields empty. Keep database and cache ports internal.
 
 **Demo usability:** ship **migration apply** on compose up (or documented `make migrate`); optional **POST /api/demo/seed** (dev-only) to insert chart/task fixtures so operators never see an empty dashboard after first boot.
 

@@ -1,0 +1,2377 @@
+[
+ {
+  "file": "ai-service-mesh/docker-compose.dashboard.yml",
+  "service": "mesh-dashboard",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8091:80"
+  ]
+ },
+ {
+  "file": "ai-service-mesh/docker-compose.override.yml",
+  "service": "aimarket-hub",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "ai-service-mesh/docker-compose.override.yml",
+  "service": "mesh-api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8095:8090"
+  ]
+ },
+ {
+  "file": "ai-service-mesh/docker-compose.yml",
+  "service": "aimarket-hub",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "9083:9083"
+  ]
+ },
+ {
+  "file": "ai-service-mesh/docker-compose.yml",
+  "service": "postgres",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "ai-service-mesh/docker-compose.yml",
+  "service": "mesh-api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "8090:8090"
+  ]
+ },
+ {
+  "file": "ai-service-mesh/docker-compose.yml",
+  "service": "mesh-dashboard",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "5173:80"
+  ]
+ },
+ {
+  "file": "ai-service-mesh/docker-compose.prod.yml",
+  "service": "mesh-api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8090:8090"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.secrets.yml",
+  "service": "app",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "app",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:${AICOM_PORT_FRONTEND:-9080}:8080",
+   "${ECO_BIND:-127.0.0.1}:${AICOM_PORT_API:-9081}:8081"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "prometheus",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:${AICOM_PORT_PROMETHEUS:-9090}:9090"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "grafana",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:${AICOM_PORT_GRAFANA:-9082}:3000"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "hub",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:${AIMARKET_HUB_PORT:-9083}:9083",
+   "${ECO_BIND:-127.0.0.1}:9420:8080"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "themis",
+  "privileged": false,
+  "network": "service:hub",
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "mesh-api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:${MESH_HOST_PORT:-8090}:8090"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "mesh-dashboard",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:8091:80"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "alien-monitor",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:${ALIEN_PORT:-9100}:9100"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "pulse-terminal",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:5199:5199"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "aicom-landing",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:3847:3847"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "gaia-backend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:9320:9320"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "gaia-frontend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:5185:80"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "atlas",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:9330:9330"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "basanos",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:9470:9470"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "chronos",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:9300:9300"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "oracle-family",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:9400:9400"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "oracles-landing",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:5180:80"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "platon-backend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:9200:9200"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "platon-frontend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:9201:80"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "momus-backend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:9410:9400"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "momus-treasury",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:9411:9401"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "momus-frontend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:5186:80"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "momus-canary",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:9450:9450"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "skopos-remediation",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:9402:9402"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "metis-node-a",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "metis-node-b",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "metis-coordinator",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:${METIS_COORDINATOR_HOST_PORT:-9111}:8080"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "skopos-postgres",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "skopos",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:8501:8501",
+   "${ECO_BIND:-127.0.0.1}:8502:8502"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "argus",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:8787:8787"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "argus-uni",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:8788:8787"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "dioscuri",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:8790:8790"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "helios",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:8791:8791"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "helios-worker",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "lottery-chain",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "lottery-deploy",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "lottery-relayer",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:8390:8090"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "lottery-agent",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "lottery-showcase",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:5182:5182"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "lottery-relayer-uni",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:9195:9195"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "logos",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ECO_BIND:-127.0.0.1}:9460:9460"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.everything.yml",
+  "service": "logos-postgres",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.split.yml",
+  "service": "app",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:${AICOM_PORT_API:-9081}:8081"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.split.yml",
+  "service": "frontend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:${AICOM_PORT_FRONTEND:-9080}:8080"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.split.yml",
+  "service": "pipeline-worker",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.split.yml",
+  "service": "director-worker",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.pg.yml",
+  "service": "app",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.pg.yml",
+  "service": "postgres",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.remediation-fix.yml",
+  "service": "remediation-fixer",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9086:9086"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.core.yml",
+  "service": "hub",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${AIMARKET_HUB_HOST_PORT:-9083}:9083"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.core.yml",
+  "service": "mesh-api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${MESH_HOST_PORT:-8090}:8090"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.core.yml",
+  "service": "alien-monitor",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${ALIEN_PORT:-9100}:9100"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.host-gateway.yml",
+  "service": "app",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.yml",
+  "service": "data-init",
+  "privileged": false,
+  "network": "none",
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.yml",
+  "service": "data-keep",
+  "privileged": false,
+  "network": "none",
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.yml",
+  "service": "app",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:${AICOM_PORT_FRONTEND:-9080}:8080",
+   "127.0.0.1:${AICOM_PORT_API:-9081}:8081"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.yml",
+  "service": "prometheus",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:${AICOM_PORT_PROMETHEUS:-9090}:9090"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.yml",
+  "service": "grafana",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:${AICOM_PORT_GRAFANA:-9082}:3000"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.prod.yml",
+  "service": "app",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:${AICOM_PORT_API:-9081}:8081"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.prod.yml",
+  "service": "frontend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:${AICOM_PORT_FRONTEND:-9080}:8080"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.prod.yml",
+  "service": "pipeline-worker",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.prod.yml",
+  "service": "director-worker",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.prod.yml",
+  "service": "postgres",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.prod.yml",
+  "service": "redis",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:${REDIS_PORT:-6379}:6379"
+  ]
+ },
+ {
+  "file": "aicom/docker-compose.dind-rootless.yml",
+  "service": "docker-dind",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.dind-rootless.yml",
+  "service": "app",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.dind.yml",
+  "service": "docker-dind",
+  "privileged": true,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.dind.yml",
+  "service": "app",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docker-compose.host-docker.yml",
+  "service": "app",
+  "privileged": false,
+  "network": null,
+  "docker_socket": true,
+  "ports": []
+ },
+ {
+  "file": "aicom/packaging/templates/full_stack_fastapi/docker-compose.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${WEB_HOST_PORT:-9088}:8000"
+  ]
+ },
+ {
+  "file": "aicom/packaging/templates/full_stack_react_express/docker-compose.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${WEB_HOST_PORT:-3000}:3000"
+  ]
+ },
+ {
+  "file": "aicom/docs/ecosystem/docker-compose.cognition.yml",
+  "service": "dioscuri",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docs/ecosystem/docker-compose.cognition.yml",
+  "service": "helios",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docs/ecosystem/docker-compose.cognition.yml",
+  "service": "helios-worker",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docs/ecosystem/docker-compose.cognition.bind.yml",
+  "service": "dioscuri",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docs/ecosystem/docker-compose.cognition.bind.yml",
+  "service": "helios",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/docs/ecosystem/docker-compose.cognition.bind.yml",
+  "service": "helios-worker",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/multica/security/egress/compose.egress.yaml",
+  "service": "daemon",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/multica/security/egress/compose.egress.yaml",
+  "service": "backend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom/multica/security/egress/compose.egress.yaml",
+  "service": "egress",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "aicom-landing/docker-compose.yml",
+  "service": "aicom-landing",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:3847:3847"
+  ]
+ },
+ {
+  "file": "aicom-products/products/prod-e1a3b0abf16a/docker-compose.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${API_HOST_PORT:-8000}:8000"
+  ]
+ },
+ {
+  "file": "aicom-products/products/prod-e1a3b0abf16a/docker-compose.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${WEB_HOST_PORT:-5173}:5173"
+  ]
+ },
+ {
+  "file": "aicom-products/products/prod-e1a3b0abf16a/docker-compose.yml",
+  "service": "redis",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${REDIS_HOST_PORT:-6379}:6379"
+  ]
+ },
+ {
+  "file": "aicom-products/products/prod-bdb1634806de/docker-compose.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${API_HOST_PORT:-8000}:8000"
+  ]
+ },
+ {
+  "file": "aicom-products/products/prod-bdb1634806de/docker-compose.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${WEB_HOST_PORT:-3000}:3000"
+  ]
+ },
+ {
+  "file": "aicom-products/products/prod-bdb1634806de/docker-compose.yml",
+  "service": "postgres",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${POSTGRES_HOST_PORT:-5432}:5432"
+  ]
+ },
+ {
+  "file": "aicom-products/products/prod-bdb1634806de/docker-compose.yml",
+  "service": "redis",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${REDIS_HOST_PORT:-6379}:6379"
+  ]
+ },
+ {
+  "file": "aimarket-hub/docker-compose.yml",
+  "service": "hub",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9083:9083"
+  ]
+ },
+ {
+  "file": "aimarket-mcp/docker-compose.yml",
+  "service": "aimarket-mcp",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9090:9090"
+  ]
+ },
+ {
+  "file": "aimarket-playground/docker-compose.yml",
+  "service": "playground",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8075:8075"
+  ]
+ },
+ {
+  "file": "alien-monitor/docker-compose.prod.yml",
+  "service": "alien-monitor",
+  "privileged": false,
+  "network": "host",
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "alien-monitor/docker-compose.prod.yml",
+  "service": "pulse-terminal",
+  "privileged": false,
+  "network": "host",
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "alien-monitor/infrastructure/docker-compose.test.yml",
+  "service": "ganache",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "8545:8545"
+  ]
+ },
+ {
+  "file": "alien-monitor/infrastructure/docker-compose.test.yml",
+  "service": "solana",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "8899:8899",
+   "8900:8900"
+  ]
+ },
+ {
+  "file": "alien-monitor/infrastructure/docker-compose.test.yml",
+  "service": "seed",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "argus/docker-compose.yml",
+  "service": "argus",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8787:8787"
+  ]
+ },
+ {
+  "file": "argus/docker-compose.yml",
+  "service": "argus-uni",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8788:8787"
+  ]
+ },
+ {
+  "file": "argus/deploy/checkout-browser/compose.yaml",
+  "service": "browser",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "atlas/docker-compose.local.yml",
+  "service": "atlas",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9330:9330"
+  ]
+ },
+ {
+  "file": "atlas/docker-compose.yml",
+  "service": "atlas",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9330:9330"
+  ]
+ },
+ {
+  "file": "attested-memory/docker-compose.yml",
+  "service": "postgres",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "attested-memory/docker-compose.yml",
+  "service": "hub",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:${AIMARKET_HUB_PORT:-9084}:9083"
+  ]
+ },
+ {
+  "file": "attested-memory/docker-compose.yml",
+  "service": "federation-bootstrap",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "attested-memory/docker-compose.yml",
+  "service": "memory-market",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:${MEMORY_MARKET_PORT:-8810}:8810"
+  ]
+ },
+ {
+  "file": "attested-memory/docker-compose.yml",
+  "service": "truth-layer",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:${TRUTH_LAYER_PORT:-8811}:8811"
+  ]
+ },
+ {
+  "file": "attested-memory/docker-compose.yml",
+  "service": "provenance-ledger",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:${PROVENANCE_LEDGER_PORT:-8812}:8812"
+  ]
+ },
+ {
+  "file": "basanos/docker-compose.yml",
+  "service": "basanos",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9470:9470"
+  ]
+ },
+ {
+  "file": "cite-desks/smokeproof/docker-compose.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/smokeproof/docker-compose.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/smokeproof/docker-compose.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8095:80"
+  ]
+ },
+ {
+  "file": "cite-desks/smokeproof/docker-compose.prod.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/smokeproof/docker-compose.prod.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/smokeproof/docker-compose.prod.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8095:80"
+  ]
+ },
+ {
+  "file": "cite-desks/smokeproof/docker-compose.metis.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/smokeproof/docker-compose.metis.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/smokeproof/docker-compose.metis.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8095:80"
+  ]
+ },
+ {
+  "file": "cite-desks/tideline/docker-compose.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/tideline/docker-compose.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/tideline/docker-compose.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8091:80"
+  ]
+ },
+ {
+  "file": "cite-desks/tideline/docker-compose.prod.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/tideline/docker-compose.prod.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/tideline/docker-compose.prod.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8091:80"
+  ]
+ },
+ {
+  "file": "cite-desks/tideline/docker-compose.metis.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/tideline/docker-compose.metis.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/tideline/docker-compose.metis.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8091:80"
+  ]
+ },
+ {
+  "file": "cite-desks/emberline/docker-compose.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/emberline/docker-compose.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/emberline/docker-compose.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8080:80"
+  ]
+ },
+ {
+  "file": "cite-desks/emberline/docker-compose.prod.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/emberline/docker-compose.prod.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/emberline/docker-compose.prod.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8088:80"
+  ]
+ },
+ {
+  "file": "cite-desks/emberline/docker-compose.metis.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/emberline/docker-compose.metis.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/emberline/docker-compose.metis.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8090:80"
+  ]
+ },
+ {
+  "file": "cite-desks/emberline/docker-compose.debug.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:5432:5432"
+  ]
+ },
+ {
+  "file": "cite-desks/emberline/docker-compose.debug.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8000:8000"
+  ]
+ },
+ {
+  "file": "cite-desks/seamark/docker-compose.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/seamark/docker-compose.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/seamark/docker-compose.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8093:80"
+  ]
+ },
+ {
+  "file": "cite-desks/seamark/docker-compose.prod.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/seamark/docker-compose.prod.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/seamark/docker-compose.prod.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8093:80"
+  ]
+ },
+ {
+  "file": "cite-desks/seamark/docker-compose.metis.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/seamark/docker-compose.metis.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/seamark/docker-compose.metis.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8093:80"
+  ]
+ },
+ {
+  "file": "cite-desks/plinth/docker-compose.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/plinth/docker-compose.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/plinth/docker-compose.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8094:80"
+  ]
+ },
+ {
+  "file": "cite-desks/plinth/docker-compose.prod.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/plinth/docker-compose.prod.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/plinth/docker-compose.prod.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8094:80"
+  ]
+ },
+ {
+  "file": "cite-desks/plinth/docker-compose.metis.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/plinth/docker-compose.metis.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/plinth/docker-compose.metis.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8094:80"
+  ]
+ },
+ {
+  "file": "cite-desks/solrecord/docker-compose.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/solrecord/docker-compose.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/solrecord/docker-compose.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8092:80"
+  ]
+ },
+ {
+  "file": "cite-desks/solrecord/docker-compose.prod.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/solrecord/docker-compose.prod.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/solrecord/docker-compose.prod.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8092:80"
+  ]
+ },
+ {
+  "file": "cite-desks/solrecord/docker-compose.metis.yml",
+  "service": "db",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/solrecord/docker-compose.metis.yml",
+  "service": "api",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "cite-desks/solrecord/docker-compose.metis.yml",
+  "service": "web",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8092:80"
+  ]
+ },
+ {
+  "file": "cite-desks/emberline/mail/docker-compose.yml",
+  "service": "mail",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "25:25",
+   "465:465",
+   "587:587",
+   "993:993"
+  ]
+ },
+ {
+  "file": "dioscuri/docker-compose.shared-data.yml",
+  "service": "dioscuri",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "dioscuri/docker-compose.yml",
+  "service": "dioscuri",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8790:8790"
+  ]
+ },
+ {
+  "file": "domain-operator-kit/compose.yaml",
+  "service": "domains",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9495:9495"
+  ]
+ },
+ {
+  "file": "escrow-signer/docker-compose.yml",
+  "service": "escrow-signer",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9500:9500"
+  ]
+ },
+ {
+  "file": "esim-operator-kit/docker-compose.yml",
+  "service": "store",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "esim-operator-kit/docker-compose.yml",
+  "service": "rails",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "esim-operator-kit/docker-compose.yml",
+  "service": "node",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "esim-operator-kit/docker-compose.yml",
+  "service": "hub",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "esim-operator-kit/docker-compose.yml",
+  "service": "caddy",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "80:80",
+   "443:443"
+  ]
+ },
+ {
+  "file": "esim-operator-kit/docker-compose.try.yml",
+  "service": "store",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9495:9495"
+  ]
+ },
+ {
+  "file": "esim-operator-kit/docker-compose.try.yml",
+  "service": "rails",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9490:9490"
+  ]
+ },
+ {
+  "file": "gaia/docker-compose.om-node.yml",
+  "service": "open-meteo",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "gaia/docker-compose.om-node.yml",
+  "service": "open-meteo-sync",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "gaia/docker-compose.yml",
+  "service": "gaia-backend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9320:9320"
+  ]
+ },
+ {
+  "file": "gaia/docker-compose.yml",
+  "service": "gaia-frontend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:5185:80"
+  ]
+ },
+ {
+  "file": "gaia/docker-compose.om-selfhost.yml",
+  "service": "gaia-backend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "helios/docker-compose.isolated.yml",
+  "service": "helios",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "helios/docker-compose.isolated.yml",
+  "service": "helios-worker",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "helios/docker-compose.yml",
+  "service": "helios",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8791:8791"
+  ]
+ },
+ {
+  "file": "hestia/docker-compose.postgres.yml",
+  "service": "hestia-postgres",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "hestia/docker-compose.postgres.yml",
+  "service": "hestia",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "hestia/docker-compose.yml",
+  "service": "hestia",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9480:9480"
+  ]
+ },
+ {
+  "file": "hestia/docker-compose.yml",
+  "service": "hestia-runner",
+  "privileged": false,
+  "network": "none",
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "histor/docker-compose.postgres.yml",
+  "service": "histor-postgres",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "histor/docker-compose.postgres.yml",
+  "service": "histor",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "histor/docker-compose.yml",
+  "service": "histor",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9490:9490"
+  ]
+ },
+ {
+  "file": "logos/docker-compose.yml",
+  "service": "logos",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:5199:5199"
+  ]
+ },
+ {
+  "file": "logos/docker-compose.yml",
+  "service": "logos-postgres",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "lottery/docker-compose.uni.yml",
+  "service": "relayer",
+  "privileged": false,
+  "network": "host",
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "lottery/docker-compose.override.yml",
+  "service": "relayer",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8390:8090"
+  ]
+ },
+ {
+  "file": "lottery/docker-compose.live.yml",
+  "service": "relayer",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "lottery/docker-compose.live.yml",
+  "service": "agent",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "lottery/docker-compose.yml",
+  "service": "chain",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "lottery/docker-compose.yml",
+  "service": "deploy",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "lottery/docker-compose.yml",
+  "service": "relayer",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8090:8090"
+  ]
+ },
+ {
+  "file": "lottery/docker-compose.yml",
+  "service": "agent",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "lottery/docker-compose.yml",
+  "service": "showcase",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:5182:5182"
+  ]
+ },
+ {
+  "file": "mcp-registry/agents/security-reviewer/compose.yml",
+  "service": "reviewer",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "mcp-registry/agents/security-reviewer/compose.yml",
+  "service": "proxy",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "metis/docker-compose.yml",
+  "service": "coordinator",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "${METIS_COORDINATOR_PORT:-8080}:8080"
+  ]
+ },
+ {
+  "file": "metis/docker-compose.yml",
+  "service": "node-a",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "metis/docker-compose.yml",
+  "service": "node-b",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "metis/docker-compose.yml",
+  "service": "ollama",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "metis/docker-compose.yml",
+  "service": "redis",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "metis/docker-compose.prod.yml",
+  "service": "coordinator",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "metis/docker-compose.prod.yml",
+  "service": "node-a",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "metis/docker-compose.prod.yml",
+  "service": "node-b",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "metis/docker-compose.prod.yml",
+  "service": "ollama",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "metis/docker-compose.prod.yml",
+  "service": "redis",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "metis/deploy/skopos-test/docker-compose.yml",
+  "service": "postgres",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "metis/deploy/skopos-test/docker-compose.yml",
+  "service": "skopos",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8501:8501",
+   "127.0.0.1:8502:8502"
+  ]
+ },
+ {
+  "file": "momus/docker-compose.yml",
+  "service": "momus-backend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9400:9400"
+  ]
+ },
+ {
+  "file": "momus/docker-compose.yml",
+  "service": "momus-treasury",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9401:9401"
+  ]
+ },
+ {
+  "file": "momus/docker-compose.yml",
+  "service": "momus-frontend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:5186:80"
+  ]
+ },
+ {
+  "file": "oracles/docker-compose.yml",
+  "service": "oracles-landing",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:5180:80"
+  ]
+ },
+ {
+  "file": "oracles/docker-compose.yml",
+  "service": "chronos",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9300:9300"
+  ]
+ },
+ {
+  "file": "oracles/docker-compose.yml",
+  "service": "oracle-family",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9400:9400"
+  ]
+ },
+ {
+  "file": "oracles/oracles/platon/docker-compose.yml",
+  "service": "platon-backend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "oracles/oracles/platon/docker-compose.yml",
+  "service": "platon-frontend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8080:80"
+  ]
+ },
+ {
+  "file": "platon/docker-compose.yml",
+  "service": "platon-backend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "platon/docker-compose.yml",
+  "service": "platon-frontend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8080:80"
+  ]
+ },
+ {
+  "file": "signal-hunt/docker-compose.build-hub.yml",
+  "service": "hub",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "signal-hunt/docker-compose.build-hub.yml",
+  "service": "bootstrap",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "signal-hunt/docker-compose.nginx-edge.yml",
+  "service": "caddy",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "signal-hunt/docker-compose.nginx-edge.yml",
+  "service": "hub",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9084:9083"
+  ]
+ },
+ {
+  "file": "signal-hunt/docker-compose.nginx-edge.yml",
+  "service": "game",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8060:8060"
+  ]
+ },
+ {
+  "file": "signal-hunt/docker-compose.nginx-edge.yml",
+  "service": "postgres",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "signal-hunt/docker-compose.yml",
+  "service": "postgres",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "signal-hunt/docker-compose.yml",
+  "service": "hub",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "signal-hunt/docker-compose.yml",
+  "service": "game",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "signal-hunt/docker-compose.yml",
+  "service": "bootstrap",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "signal-hunt/docker-compose.yml",
+  "service": "caddy",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "80:80",
+   "443:443",
+   "443:443/udp"
+  ]
+ },
+ {
+  "file": "skopos/docker-compose.postgres.yml",
+  "service": "postgres",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "skopos/docker-compose.postgres.yml",
+  "service": "skopos",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "skopos/docker-compose.yml",
+  "service": "skopos",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:8501:8501",
+   "127.0.0.1:8502:8502"
+  ]
+ },
+ {
+  "file": "skopos/vendor/momus/docker-compose.yml",
+  "service": "momus-backend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9400:9400"
+  ]
+ },
+ {
+  "file": "skopos/vendor/momus/docker-compose.yml",
+  "service": "momus-treasury",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9401:9401"
+  ]
+ },
+ {
+  "file": "skopos/vendor/momus/docker-compose.yml",
+  "service": "momus-frontend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:5186:80"
+  ]
+ },
+ {
+  "file": "symmartys/docker-compose.yml",
+  "service": "symmartys",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9351:9351"
+  ]
+ },
+ {
+  "file": "treasury/docker-compose.yml",
+  "service": "momus-treasury",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9401:9401"
+  ]
+ },
+ {
+  "file": "treasury/vendor/momus/docker-compose.yml",
+  "service": "momus-backend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9400:9400"
+  ]
+ },
+ {
+  "file": "treasury/vendor/momus/docker-compose.yml",
+  "service": "momus-treasury",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:9401:9401"
+  ]
+ },
+ {
+  "file": "treasury/vendor/momus/docker-compose.yml",
+  "service": "momus-frontend",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:5186:80"
+  ]
+ },
+ {
+  "file": "warden/examples/openwebui/docker-compose.yml",
+  "service": "fixtures",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:${FIXTURES_PORT:-19101}:9104"
+  ]
+ },
+ {
+  "file": "warden/examples/openwebui/docker-compose.yml",
+  "service": "fakes",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "warden/examples/openwebui/docker-compose.yml",
+  "service": "warden-gateway",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": []
+ },
+ {
+  "file": "warden/examples/openwebui/docker-compose.yml",
+  "service": "open-webui",
+  "privileged": false,
+  "network": null,
+  "docker_socket": false,
+  "ports": [
+   "127.0.0.1:${OWUI_PORT:-3000}:8080"
+  ]
+ }
+]

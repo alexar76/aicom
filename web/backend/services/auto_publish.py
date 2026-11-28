@@ -408,6 +408,13 @@ def _publish_fullstack_to_vercel(product_id: str, general: dict[str, Any]) -> di
     env["XDG_CONFIG_HOME"] = str(data / ".local")
     env["XDG_DATA_HOME"] = str(data / ".local" / "share")
     cmd = [vercel_bin, str(bundle_dir), "--prod", "--yes"]   # token from env VERCEL_TOKEN, never argv
+    from web.backend.services.vercel_bundle.env import demo_auth_env, jwt_secret_env, mesh_env
+
+    runtime = {**demo_auth_env(product_id), **mesh_env(product_id=product_id), **jwt_secret_env(product_id)}
+    for name, value in runtime.items():
+        if not name.startswith("VITE_"):
+            env[name] = value
+            cmd.extend(["--env", name])
     if env.get("VERCEL_ORG_ID"):
         cmd.extend(["--scope", env["VERCEL_ORG_ID"]])
     timeout = int(os.environ.get("AIFACTORY_AUTO_PUBLISH_TIMEOUT_SEC", "900"))

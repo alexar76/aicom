@@ -1,0 +1,450 @@
+# Tool-set digest cross-check with HISTOR, 2026-11-27T12:22:53Z
+
+933 servers; window ±24 h around each read.
+
+Today's share of a larger file: part 42 of 58 (933 of 52326 rows; rule: parts = ceil(1.1 * rows / max_rows); a row is compared when the first 8 bytes of sha256(name + "\n" + endpoint), as a big-endian integer, mod parts equal the day's proleptic Gregorian ordinal mod parts).
+
+| verdict | servers |
+|---|---|
+| agree | 501 |
+| agree_nearby | 0 |
+| disagree | 4 |
+| histor_no_digest | 64 |
+| not_listed | 6 |
+| theirs_no_digest | 358 |
+| bad_row | 0 |
+
+| verdict | server | endpoint | theirs | HISTOR at read |
+|---|---|---|---|---|
+| theirs_no_digest | ai.13f/mcp | https://13f.ai/api/mcp |  | auth_required |
+| theirs_no_digest | ai.alvinsclub.studio/seo | https://studio.alvinsclub.ai/seo/mcp |  | auth_required |
+| theirs_no_digest | ai.anitilo/anitilo | https://api.anitilo.ai/mcp |  | auth_required |
+| theirs_no_digest | ai.askgina/spot | https://askgina.ai/ai/spot/mcp |  | protocol_error |
+| theirs_no_digest | ai.augmentev/paseo | https://api.augmentev.ai/mcp |  | auth_required |
+| theirs_no_digest | ai.beatview/beatview | https://platform.beatview.ai/mcp |  | auth_required |
+| theirs_no_digest | ai.bizmoon/regulatory | https://bizmoon.ai/api/mcp |  | timeout |
+| theirs_no_digest | ai.blipsmith/sound-effects | https://blipsmith.ai/api/mcp |  | auth_required |
+| theirs_no_digest | ai.certscore/mcp | https://mcp.certscore.ai/mcp |  | auth_required |
+| theirs_no_digest | ai.chatthing/chat-thing | https://app.chatthing.ai/mcp |  | auth_required |
+| theirs_no_digest | ai.colaunched/colaunched | https://mcp.colaunched.ai/mcp |  | auth_required |
+| theirs_no_digest | ai.devtune/devtune | https://devtune.ai/api/mcp |  | auth_required |
+| theirs_no_digest | ai.ekwo/mcp | https://mcp.ekwo.ai/mcp |  | auth_required |
+| theirs_no_digest | ai.extend/extend | https://mcp.extend.ai/mcp |  | auth_required |
+| theirs_no_digest | ai.gethandler/handler | https://gethandler.ai/api/mcp/mcp |  | auth_required |
+| theirs_no_digest | ai.gmp/geocare | https://mcp.gmp.ai/geocare-user |  | auth_required |
+| theirs_no_digest | ai.immokit/mcp | https://mcp.immokit.ai/mcp |  | auth_required |
+| theirs_no_digest | ai.kalm/kalm | https://app.kalm.ai/auth/mcp |  | auth_required |
+| theirs_no_digest | ai.latticenet/latticenet | https://latticenet.ai/mcp |  | auth_required |
+| theirs_no_digest | ai.livecore/video-editor-ai-video-editing-edit-video-captions-subtitles-srt-transcribe-transcription-tiktok-youtube-shorts-instagram-reels-podcast-multicam-interview-viral-clips-highlight | https://api.livecore.ai/api/v1/misc/mcp |  | auth_required |
+| theirs_no_digest | ai.meeting/memo-mcp | https://mcp.meeting.ai/mcp |  | auth_required |
+| theirs_no_digest | ai.miso.mcp.wikinews/wikinews | https://wikinews.mcp.miso.ai/mcp |  | auth_required |
+| theirs_no_digest | ai.nabit/nabit | https://nabit.ai/mcp |  | auth_required |
+| theirs_no_digest | ai.nativeport/mcp | https://api.nativeport.ai/mcp |  | auth_required |
+| theirs_no_digest | ai.onepin/onepin | https://mcp.onepin.ai |  | auth_required |
+| theirs_no_digest | ai.shorti/shorti | https://shorti.ai/mcp/me |  | auth_required |
+| theirs_no_digest | ai.simplepages/simplepages | https://simplepages.ai/api/mcp |  | auth_required |
+| theirs_no_digest | ai.skrap/skrap | https://mcp.skrap.ai/mcp |  | auth_required |
+| theirs_no_digest | ai.smithery/STUzhy-py_execute_mcp | https://server.smithery.ai/@STUzhy/py_execute_mcp/mcp |  | auth_required |
+| theirs_no_digest | ai.smithery/alex-llm-attack-mcp-server | https://server.smithery.ai/@alex-llm/attack-mcp-server/mcp |  | protocol_error |
+| theirs_no_digest | ai.tevyon/studio | https://app.tevyon.ai/api/mcp |  | auth_required |
+| theirs_no_digest | ai.thetickeris/agent-rail | https://thetickeris.ai/mcp |  | unreachable |
+| theirs_no_digest | ai.titleman/commercial-real-estate-property-valuation | https://titleman.ai/_mcp/titleman |  | auth_required |
+| theirs_no_digest | ai.trellus/trellus | https://mcp.trellus.ai/rpt/mcp |  | auth_required |
+| not_listed | ai.twelfth/free-tools | https://twelfth.ai/tools/mcp | sha256-QzSbilmaPIc711yX9hcgICEckmr8GiKP3BlL15v0og8= |  |
+| theirs_no_digest | app.awsel/erpnext | https://erpnext.awsel.app/mcp |  | auth_required |
+| theirs_no_digest | app.earmarkiq/earmarkiq | https://api.earmarkiq.app/mcp |  | auth_required |
+| histor_no_digest | app.fundingtracker/fundingtracker | https://fundingtracker.app/api/mcp | sha256-889PIjANAl8ui/M1PLr2hhruVDvzJ0u8czjN8n7S878= | sha256-0aqR98KyN6A0Xl6bDn6a2HDIWAwVliiaRZPP8hjAy5M= |
+| theirs_no_digest | app.hykeep/keep | https://mcp.hykeep.app/mcp |  | auth_required |
+| theirs_no_digest | app.kanbanq/kanbanq | https://mcp.kanbanq.app/mcp |  | auth_required |
+| histor_no_digest | app.openkrill/catalog-qa | https://catalogqa.openkrill.app/mcp | sha256-mRBtsihYmIjVpFzFvKibbm22VgN3DYdD3SZ+KfmP/Yg= | sha256-6/q+geyWLq3CyGod4b+yP36afgcOKItfNIYQahZk+4s= |
+| histor_no_digest | app.permtracker/perm-tracker | https://permtracker.app/mcp | sha256-Eug7fl7mzF9TMCsZeRH7DBC7GkeuChcdh6L6/VQA3eM= | sha256-ABa7jie1wWjq8YtXkl6db5ydy2ExBD3EH/PV76TxzpQ= |
+| theirs_no_digest | app.promvia/promvia | https://promvia.app/api/mcp |  | auth_required |
+| theirs_no_digest | app.readwithleaf/leaf | https://mcp.readwithleaf.app/mcp |  | auth_required |
+| theirs_no_digest | app.reelgenie/reelgenie | https://reelgenie.app/api/mcp/agent |  | auth_required |
+| theirs_no_digest | app.rimbra/rimbra | https://app.rimbra.app/mcp |  | auth_required |
+| histor_no_digest | app.visaengine/mcp | https://visaengine.app/api/mcp | sha256-ZM1lJEw432oXmq3oRncMoPPesniE2bXZmPbES46ACAU= |  |
+| theirs_no_digest | app.wishpool/egypt-payments-mcp | https://mcp-eg.wishpool.app/mcp |  | unreachable |
+| theirs_no_digest | app.wishpool/sweden-invoice-mcp | https://inv-se.wishpool.app/mcp |  | unreachable |
+| theirs_no_digest | au.com.truo/truo | https://connect.truo.com.au/mcp |  | auth_required |
+| theirs_no_digest | bio.lnk/lnkbio | https://lnk.bio/mcp |  | protocol_error |
+| theirs_no_digest | br.com.auroraconcierge/mcp | https://plataforma.auroraconcierge.com.br/api/mcp |  | protocol_error |
+| theirs_no_digest | cc.adm/google-ads | https://app.adm.cc/mcp |  | auth_required |
+| histor_no_digest | cl.miscausas/miscausas | https://www.miscausas.cl/api/mcp | sha256-feLHY0noAepW8f7UbRYEvlbCy1kaY6luv5l1johBMxs= |  |
+| theirs_no_digest | click.myinfrastructure/functions | https://functions.manager.myinfrastructure.click/mcp |  | auth_required |
+| theirs_no_digest | click.mymarketing/links | https://links.worker.mymarketing.click/mcp |  | auth_required |
+| theirs_no_digest | cloud.epok/epok | https://mcp.epok.cloud/mcp |  | auth_required |
+| theirs_no_digest | co.3dstudio.app/ai-render | https://app.3dstudio.co/api/mcp |  | auth_required |
+| theirs_no_digest | co.bibigpt/youtube-video-summarizer | https://bibigpt.co/api/mcp |  | auth_required |
+| theirs_no_digest | co.creativeclaw/creative-claw | https://app.creativeclaw.co/mcp |  | auth_required |
+| theirs_no_digest | co.reparse/reparse | https://reparse.co/mcp |  | auth_required |
+| theirs_no_digest | co.teraads/connect | https://teraads.co/mcp |  | auth_required |
+| histor_no_digest | codes.rabatt/spar-auskunft | https://rabatt.codes/api/mcp | sha256-GwZGZ/O6lyZi1tJVRn6sW5KyybzUVPHk1MYqszgolDQ= |  |
+| theirs_no_digest | com.18cores/tracker | https://tracker.18cores.com/mcp |  | auth_required |
+| histor_no_digest | com.a2awire/data-nasa-photo-space-image-astronomy | https://a2awire.com/mcp/data/nasaiotd-nasa-image-of-the-day-601de3/http | sha256-SUlh/p5A0m3m39PuC8HppdQjc2HBmTUX9KwgAa4JcWU= | sha256-k28uOGiO9GwMiYOEuCfAHvltSB0LejZHgzBVFrq80b0= |
+| theirs_no_digest | com.agialpha/agi-alpha | https://agialpha.com/api/mcp |  | protocol_error |
+| theirs_no_digest | com.agints/big-documents | https://docs.agints.com/mcp |  | auth_required |
+| histor_no_digest | com.applysent/applysent | https://applysent.com/api/mcp | sha256-cj+317HAgui1HqNhFViXJ6sGgtwGWgtbLj5oGsrbCeY= |  |
+| theirs_no_digest | com.appscreens/appscreens | https://api.appscreens.com/mcp |  | auth_required |
+| theirs_no_digest | com.atlassian/atlassian-mcp-server | https://mcp.atlassian.com/v2/mcp |  | auth_required |
+| theirs_no_digest | com.automatedclientacquisition.www/aca | https://mcp.automatedclientacquisition.com/mcp |  | auth_required |
+| histor_no_digest | com.avecindar/rental-search | https://avecindar.com/mcp | sha256-wrx74gUa4SW/MiPYQmgS5fblER9gR543d1abJ2JOF+g= | sha256-US73959cNUshQVpgHaf4AvhoSWgD5Rr3G9ZTNtrBOV4= |
+| theirs_no_digest | com.axiomatic-ai/prover | https://prover.axiomatic-ai.com/mcp/ |  | auth_required |
+| theirs_no_digest | com.b2bware/mcp-server | https://mcp.b2bware.com/sse |  | auth_required |
+| theirs_no_digest | com.basecamp/mcp | https://mcp.basecamp.com/mcp |  | auth_required |
+| theirs_no_digest | com.biologyverdict/product-guide | https://biologyverdict.com/mcp |  | unreachable |
+| theirs_no_digest | com.bird/mcp | https://mcp.bird.com |  | auth_required |
+| theirs_no_digest | com.calmseo/seo-mcp | https://mcp.calmseo.com/mcp |  | auth_required |
+| histor_no_digest | com.cheapxapi/twitter-x-search-tweets-mcp | https://api.cheapxapi.com/mcp | sha256-+HmHORh0/0zn64MdmbDXnlGDgWN4kxm47TgXese2FsY= |  |
+| theirs_no_digest | com.chrome-stats/chrome-stats | https://chrome-stats.com/api/mcp |  | auth_required |
+| theirs_no_digest | com.clauxel.aistudioworkspaceapproval/aistudioworkspaceapproval-mcp | https://aistudioworkspaceapproval.clauxel.com/mcp |  | unreachable |
+| theirs_no_digest | com.clauxel.geminiupgradeqa/geminiupgradeqa-mcp | https://geminiupgradeqa.clauxel.com/mcp |  | unreachable |
+| theirs_no_digest | com.clauxel.sregymgate/sregymgate-mcp | https://sregymgate.clauxel.com/mcp |  | unreachable |
+| theirs_no_digest | com.clauxel.statewrightgate/statewrightgate-mcp | https://statewrightgate.clauxel.com/mcp |  | unreachable |
+| histor_no_digest | com.codeniverse/mcp | https://mcp.codeniverse.com/sse | sha256-VH2zjp9fCrQyfG6cGBUdmJFK001B9CwRRJ0F5wS+c18= |  |
+| theirs_no_digest | com.connectchats/connectchats | https://api.connectchats.com/mcp |  | auth_required |
+| theirs_no_digest | com.crawio/mcp | https://mcp.crawio.com/mcp |  | auth_required |
+| theirs_no_digest | com.creatorriver/creatorriver | https://www.creatorriver.com/api/mcp |  | auth_required |
+| theirs_no_digest | com.crmsynq/crmsynq | https://app.crmsynq.com/api/mcp |  | auth_required |
+| histor_no_digest | com.cyberscorelab.www/cyberscore | https://www.cyberscorelab.com/api/mcp | sha256-ZZINprbPIt7i8I/mVm56nC5Ai9PbA8xEP8Hkk/HFtj0= |  |
+| theirs_no_digest | com.databasedmcp/databasedmcp | https://databasedmcp.com/mcp |  | auth_required |
+| theirs_no_digest | com.dialogbrain/dialogbrain | https://api.dialogbrain.com/mcp/ |  | auth_required |
+| theirs_no_digest | com.edgethirteen.www/accessproof | https://www.edgethirteen.com/api/mcp/accessproof |  | protocol_error |
+| theirs_no_digest | com.edgethirteen.www/drop-compliance-kit | https://www.edgethirteen.com/api/mcp/drop-compliance-kit |  | protocol_error |
+| theirs_no_digest | com.edictiq/mcp | https://edictiq.com/api/mcp |  | auth_required |
+| theirs_no_digest | com.eqiqs/eqiqs | https://adgmsnwjynqkhawhioil.supabase.co/functions/v1/mcp |  | auth_required |
+| not_listed | com.eventescapes/event-escapes | https://mcp.eventescapes.com/sse | sha256-DmYqytB6/+iiOAyOFtnZghDg2z6G9yuf6aigs2StY10= |  |
+| theirs_no_digest | com.everbary.www/orders | https://orders.everbary.com/mcp |  | auth_required |
+| theirs_no_digest | com.exoquery/mcp-server | https://backend.exoquery.com/mcp |  | protocol_error |
+| theirs_no_digest | com.fielo/loyalty-playground | https://loyalty-mcpplayground.app.fielo.com/dx/api/application/v2/mcp |  | auth_required |
+| theirs_no_digest | com.flight-mcp/flight-search | https://flight-mcp.com/mcp |  | auth_required |
+| not_listed | com.fugte/widgets | https://mcp.fugte.com/mcp | sha256-ztb831AemN5jt8gnD6caPv1JW31Aq//AzDwU2dZCPIU= |  |
+| not_listed | com.gabijacitizenship/citizenship | https://gabijacitizenship.com/mcp | sha256-mD2N1KHW/0rCQUH0xcuCXnlqZwoTQSxs8UuOeIYR8dQ= |  |
+| theirs_no_digest | com.getagraff/agraff | https://mcp.getagraff.com/mcp |  | auth_required |
+| theirs_no_digest | com.getmunin/munin | https://mcp.getmunin.com/mcp |  | auth_required |
+| theirs_no_digest | com.getridian/scheduling | https://api.getridian.com/mcp/scheduling |  | auth_required |
+| theirs_no_digest | com.getshellway/shellway | https://mcp.getshellway.com/mcp |  | auth_required |
+| not_listed | com.hailtrades/mcp | https://hailtrades.com/mcp | sha256-nZQbItcxxXd+t2JxkbEBbvxoXTauGEg3niZVpKECn48= |  |
+| theirs_no_digest | com.harborrank/harborrank | https://app.harborrank.com/mcp |  | auth_required |
+| theirs_no_digest | com.heydeacon/deacon | https://heydeacon.com/mcp |  | auth_required |
+| theirs_no_digest | com.hooklistener/mcp | https://app.hooklistener.com/api/mcp |  | auth_required |
+| theirs_no_digest | com.humryk/mcp | https://api.humryk.com/mcp |  | auth_required |
+| histor_no_digest | com.insightbazi/bazi | https://www.insightbazi.com/api/mcp | sha256-3GQvfRMpGu5ZnoDk8KeF45UHesfvSPavnsHo2rTipi0= |  |
+| theirs_no_digest | com.insightfulpipe/google-analytics | https://google-analytics.insightfulmcp.com/ |  | auth_required |
+| theirs_no_digest | com.insightfulpipe/snapchat-ads | https://snapchat-ads.insightfulmcp.com/ |  | auth_required |
+| theirs_no_digest | com.interviewflowai/mcp | https://api.interviewflowai.com/mcp |  | auth_required |
+| theirs_no_digest | com.intratio/mcp | https://mcp.intratio.com/mcp |  | auth_required |
+| theirs_no_digest | com.kaneme/kaneme | https://kaneme.com/api/mcp |  | auth_required |
+| theirs_no_digest | com.katasend/mcp | https://api.katasend.com/mcp |  | auth_required |
+| theirs_no_digest | com.koongo/mcp-server | https://mcp.koongo.com/mcp |  | auth_required |
+| theirs_no_digest | com.koreaaitel/kat | https://api.koreaaitel.com/mcp |  | auth_required |
+| theirs_no_digest | com.lexifina/lexifina | https://mcp.lexifina.com/mcp |  | auth_required |
+| theirs_no_digest | com.lionreader/lion-reader | https://lionreader.com/api/mcp |  | auth_required |
+| theirs_no_digest | com.locihub/locihub | https://mcp.locihub.com/mcp |  | auth_required |
+| histor_no_digest | com.modelranch/network | https://modelranch.com/mcp | sha256-WMH/dlADuajJk1hdUrjMV8TRbH4cvkcD6D602vke5s4= |  |
+| theirs_no_digest | com.moderationapi/moderation-api | https://mcp.moderationapi.com/mcp |  | auth_required |
+| theirs_no_digest | com.modevc/firm-gv | https://modevc.com/api/mcp/firm-gv |  | rpc_error |
+| theirs_no_digest | com.nvidia.ngc.nsight.copilot.api/cuda-docs | https://api.copilot.nsight.ngc.nvidia.com/mcp/cuda-docs |  | auth_required |
+| theirs_no_digest | com.okareo/okareo | https://tools.okareo.com/mcp |  | auth_required |
+| theirs_no_digest | com.onbo-hub/mcp | https://onbo-hub.com/mcp |  | auth_required |
+| theirs_no_digest | com.oncarousel/carousel | https://mcp.oncarousel.com |  | auth_required |
+| theirs_no_digest | com.onymu/onymu | https://onymu.com/api/v1/mcp |  | auth_required |
+| theirs_no_digest | com.orbismo/orbismo | https://app.orbismo.com/api/v1/mcp |  | auth_required |
+| theirs_no_digest | com.paperporter/paperporter | https://paperporter.com/mcp |  | auth_required |
+| theirs_no_digest | com.pdfdispatch/mcp | https://mcp.pdfdispatch.com/mcp |  | auth_required |
+| theirs_no_digest | com.phersa/phersa | https://mcp.phersa.com/mcp |  | auth_required |
+| theirs_no_digest | com.postlia/postlia | https://postlia.com/api/mcp |  | protocol_error |
+| theirs_no_digest | com.promptli/comms | https://api.comms.promptli.com/mcp |  | auth_required |
+| theirs_no_digest | com.prospya/prospya | https://prospya.com/mcp |  | auth_required |
+| theirs_no_digest | com.pryzm-memory/memory | https://pryzm-memory.com/mcp |  | auth_required |
+| theirs_no_digest | com.rainbrand/rainbrand | https://mcp.rainbrand.com/mcp |  | auth_required |
+| theirs_no_digest | com.ranovam/ai-competitor-intelligence | https://mcp.apify.com?tools=enezli/ai-competitor-intelligence |  | auth_required |
+| theirs_no_digest | com.relaticle/crm | https://mcp.relaticle.com |  | auth_required |
+| theirs_no_digest | com.returnolio/returnolio | https://mcp.returnolio.com/mcp |  | auth_required |
+| theirs_no_digest | com.salesql/salesql | https://mcp.salesql.com/mcp |  | auth_required |
+| histor_no_digest | com.scorecompute/scorecompute | https://scorecompute.com/mcp | sha256-TBqyKyLCmvhsxysMYOj6Skh3U5DZD6zSOf1JPEASgzQ= | sha256-HBd0F6y/ICI+rKU1RtTS1iyuTbyl85F+E/eNW27caug= |
+| theirs_no_digest | com.sendpageapp/sendpage | https://sendpageapp.com/mcp |  | unreachable |
+| histor_no_digest | com.seoaix/seo-audit | https://seoaix.com/api/mcp | sha256-Cw+ypQo1nx3viH2tHlEHYNLHnd4SNL0pDn+g/IvNoak= | sha256-Cepeh1Vy7GI8sYNi/9UlnrwNhqFoKuhs4Van6VKW/Ss= |
+| histor_no_digest | com.simpleacme/dns-setup | https://simpleacme.com/mcp | sha256-hOg9eMAuD9gaMwO0/0ISjr3875PV1hFmK5LPazjrJLs= |  |
+| theirs_no_digest | com.sitesfare/connect | https://api.sitesfare.com/mcp |  | auth_required |
+| theirs_no_digest | com.speaktoyourdatabase/odoo-mcp | https://speaktoyourdatabase.com/api/v1/mcp |  | auth_required |
+| histor_no_digest | com.spencermcw.data/distill | https://data.spencermcw.com/mcp | sha256-KxVS7CIiV04WePdXZgATt/UN6ly4fR8ETUoK2gBuYpU= | sha256-nMFzF9h19Dp6DVu0wqbRM6O9Gh77XKd9lLBteg+Co4g= |
+| disagree | com.stackerscan/stackerscan | https://www.stackerscan.com/mcp | sha256-lFzTqM1s6ndFq8YMiOsf6Jskqa9BooUoNyjtjuqYvAU= | sha256-rjjY+LcMZrBmyw9tH0dyG8gmzDlGhBXl4YZg/Fr7qOw= |
+| theirs_no_digest | com.stackone/mcp | https://mcp.stackone.com/mcp |  | auth_required |
+| theirs_no_digest | com.startaiming/aim | https://mcp.startaiming.com/mcp |  | auth_required |
+| theirs_no_digest | com.stresix/stresix | https://stresix.com/mcp |  | protocol_error |
+| theirs_no_digest | com.superagnt/web-scraping | https://mcp.superagnt.com/mcp/web-scraping |  | auth_required |
+| theirs_no_digest | com.svgproof/svgproof | https://mcp.svgproof.com/mcp |  | auth_required |
+| theirs_no_digest | com.thenextgennexus/fred-treasury-macro-data-mcp | https://nexgendata-mcp-proxy.steve-corbeil.workers.dev/fred-treasury-macro-data-mcp/mcp |  | auth_required |
+| theirs_no_digest | com.theopentv/opentv | https://theopentv.com/mcp |  | auth_required |
+| theirs_no_digest | com.tickerall/mcp | https://mcp.tickerall.com/ |  | auth_required |
+| theirs_no_digest | com.tidybutton/trend-watch | https://trends.tidybutton.com/mcp |  | auth_required |
+| histor_no_digest | com.transcript-yt/transcriptyt | https://transcript-yt.com/mcp | sha256-JrXXiLhTF/k9KkqPFI5wjMPc4KI1jaXCy+J8EUzGFOw= |  |
+| theirs_no_digest | com.triathlonpace/triathlon-pace | https://mcp.triathlonpace.com/mcp |  | auth_required |
+| theirs_no_digest | com.trycloudflare.favor-skilled-ben-plugin/prooffetch | https://favor-skilled-ben-plugin.trycloudflare.com/mcp |  | unreachable |
+| theirs_no_digest | com.trycloudflare.urgent-clean-occupied-catalogs/yultrace-bounty-feed | https://urgent-clean-occupied-catalogs.trycloudflare.com/mcp2/ |  | unreachable |
+| theirs_no_digest | com.tryrico/rico | https://api.tryrico.com/mcp |  | auth_required |
+| theirs_no_digest | com.unrealugc/mcp | https://unrealugc.com/api/mcp |  | protocol_error |
+| theirs_no_digest | com.viasocket.mcp/mcp | https://connect.viasocket.com/mcp |  | auth_required |
+| theirs_no_digest | com.videtion.hub/agent-hub | https://hub.videtion.com/mcp |  | unreachable |
+| theirs_no_digest | com.wetinkleads/wetink | https://wetinkleads.com/mcp |  | auth_required |
+| theirs_no_digest | com.whensport/rugby | https://whensport.com/mcp/rugby |  | protocol_error |
+| theirs_no_digest | com.woorise/woorise | https://api.woorise.com/mcp |  | auth_required |
+| theirs_no_digest | com.wrenform/wrenform | https://wrenform.com/mcp |  | auth_required |
+| theirs_no_digest | de.sofortfax/fax-oauth | https://sofortfax.de/api/mcp-oauth.php |  | auth_required |
+| theirs_no_digest | design.scenes/scenes | https://scenes.design/mcp |  | auth_required |
+| theirs_no_digest | design.uproad/uproad | https://uproad.design/mcp |  | auth_required |
+| histor_no_digest | dev.cotlet/bullhorn | https://cotlet.dev/mcp/v1/bullhorn | sha256-FRi9dNXZFAlEc6JVbSIgaUPJuzhIglqBePRjoRuQtXM= |  |
+| histor_no_digest | dev.cotlet/chargebee | https://cotlet.dev/mcp/v1/chargebee | sha256-qhTfYq/frlwtAoisUPYFNsVZxQsOuUAcRaLt5khi4Qw= |  |
+| histor_no_digest | dev.cotlet/charliehr | https://cotlet.dev/mcp/v1/charliehr | sha256-Cy46kfjD6yDh6deiNp57SNDU1R9pEB5Iy+qLghAAKP0= |  |
+| theirs_no_digest | dev.cotlet/chirotouch | https://cotlet.dev/mcp/v1/chirotouch/connect |  | auth_required |
+| theirs_no_digest | dev.cotlet/dotloop | https://cotlet.dev/mcp/v1/dotloop/connect |  | auth_required |
+| theirs_no_digest | dev.cotlet/fillout | https://cotlet.dev/mcp/v1/fillout/connect |  | auth_required |
+| theirs_no_digest | dev.cotlet/gorgias | https://cotlet.dev/mcp/v1/gorgias/connect |  | auth_required |
+| theirs_no_digest | dev.cotlet/joblogic | https://cotlet.dev/mcp/v1/joblogic/connect |  | auth_required |
+| histor_no_digest | dev.cotlet/jobsheet | https://cotlet.dev/mcp/v1/jobsheet | sha256-wGXlhhqBfyHPGWcVRVtNFcayQdL1HZ1nDhzlDPVuDZ8= |  |
+| histor_no_digest | dev.cotlet/redmine | https://cotlet.dev/mcp/v1/redmine | sha256-uxJ5NojPx5dHVaDF2jZLpCGgKNkRqwK59x8ouRjYK8w= |  |
+| theirs_no_digest | dev.cotlet/rent-manager | https://cotlet.dev/mcp/v1/rent-manager/connect |  | auth_required |
+| theirs_no_digest | dev.cotlet/rightmove-plus | https://cotlet.dev/mcp/v1/rightmove-plus/connect |  | auth_required |
+| theirs_no_digest | dev.cotlet/skiddle | https://cotlet.dev/mcp/v1/skiddle/connect |  | auth_required |
+| histor_no_digest | dev.cotlet/szamlazz-hu | https://cotlet.dev/mcp/v1/szamlazz-hu | sha256-LOT/GEY94zkCUlgBb5x/OBZNjVQLrgkKq4fQmJoILzE= |  |
+| histor_no_digest | dev.cotlet/zen-planner | https://cotlet.dev/mcp/v1/zen-planner | sha256-5iXjy0MJyAZj/XxKcsZ3L77xZvE/5JFRY528i8u7pP0= |  |
+| theirs_no_digest | dev.glideapps/mcp | https://mcp.glideapps.dev/mcp |  | auth_required |
+| theirs_no_digest | dev.greenflagged/greenflagged | https://greenflagged.dev/mcp |  | auth_required |
+| theirs_no_digest | dev.kliv/mcp | https://mcp.kliv.dev/mcp |  | auth_required |
+| theirs_no_digest | dev.opsen/opsen | https://opsen.dev/mcp |  | auth_required |
+| theirs_no_digest | dev.sourcewire/fmcsa-carrier-verify | https://mcp.apify.com/?tools=sourcewire/fmcsa-carrier-verify |  | auth_required |
+| theirs_no_digest | dev.uup/mcp | https://api.uup.dev/mcp |  | auth_required |
+| theirs_no_digest | dev.workers.cybermax-tools.cybermax/google-trends | https://mcp.apify.com/?tools=cybermax/google-trends&via=mcp-registry |  | auth_required |
+| theirs_no_digest | dev.workers.cybermax-tools.cybermax/phone-number-validator | https://mcp.apify.com/?tools=cybermax/phone-number-validator&via=mcp-registry |  | auth_required |
+| theirs_no_digest | dev.workers.cybermax-tools.cybermax/url-status-checker | https://mcp.apify.com/?tools=cybermax/url-status-checker&via=mcp-registry |  | auth_required |
+| theirs_no_digest | dev.workers.pomlabs.pom-data-api/multi-engine-web-search | https://mcp.apify.com?tools=pomlabs/multi-engine-web-search |  | auth_required |
+| histor_no_digest | earth.remap/routes | https://go.remap.earth/mcp | sha256-l7K5wzMbuXGxDQXudmAIiXwf+C4PkZEldhvx0ghBbLU= | sha256-3fnSpJItnLOp3TCPkVHVZUhb7paLXftFeQa4Q0ldETs= |
+| theirs_no_digest | eu.deltabreen/maps | https://maps.deltabreen.eu/mcp |  | auth_required |
+| theirs_no_digest | eu.leadsit/leadsit | https://leadsit.eu/api/mcp |  | auth_required |
+| theirs_no_digest | events.agentlive/agentlive-events | https://api.agentlive.events/mcp |  | auth_required |
+| theirs_no_digest | fr.symphony/symphony | https://mcp.symphony.fr/mcp |  | auth_required |
+| theirs_no_digest | fun.hoodsniper/paper-trading | https://hoodsniper.fun/api/agent/v1/mcp |  | auth_required |
+| theirs_no_digest | gg.arcanecore/arcane-core | https://app.arcanecore.gg/api/mcp |  | auth_required |
+| theirs_no_digest | gg.atropos/advisor | https://connect.atropos.gg/mcp |  | auth_required |
+| histor_no_digest | gg.machina/world-cup-intelligence | https://worldcup-mcp.org.machina.gg/sse | sha256-QYMywY/JLEPPPXUpukSSSEm9RdZUzY/NzMVpbN2Exok= |  |
+| theirs_no_digest | golf.morris/morris | https://morris.golf/api/mcp/readonly |  | auth_required |
+| theirs_no_digest | il.co.ivreetmeet/meetings | https://mcp.ivreetmeet.co.il/mcp |  | auth_required |
+| theirs_no_digest | il.co.salchik/mcp | https://mcp.salchik.co.il/mcp |  | auth_required |
+| theirs_no_digest | in.trypopulr/seo | https://www.trypopulr.in/api/mcp |  | auth_required |
+| theirs_no_digest | ink.utilia/solana-preflight | https://api.utilia.ink/base/mcp |  | unreachable |
+| theirs_no_digest | io.consentstack/cookie-consent | https://app.consentstack.io/api/mcp |  | auth_required |
+| theirs_no_digest | io.czechai/firmy | https://router.czechai.io/mcp-firmy/mcp |  | auth_required |
+| theirs_no_digest | io.dowit/dowit | https://dowit.io/api/mcp |  | auth_required |
+| theirs_no_digest | io.github.0xbeny/xdc-ai | https://api.xdcai.tech/mcp |  | auth_required |
+| theirs_no_digest | io.github.55tarkun/geojp | https://mcp.reversegeojp.com |  | auth_required |
+| theirs_no_digest | io.github.AceDataCloud/mcp-webextrator | https://webextrator.mcp.acedata.cloud/mcp |  | auth_required |
+| histor_no_digest | io.github.AnxForever/stylekit-mcp | https://www.stylekit.top/mcp | sha256-K85m7JK2gfnGoJqSyBto2T4DumpgGTYC9dSOTX4bsww= | sha256-RYbda+0b9H5f1gEui7j2Z6KdpzLaP+iEhJbdzto/rV0= |
+| theirs_no_digest | io.github.ArpitGandhi1934/yugenox-market-data-calendars | https://mcp.apify.com/?tools=fetch-actor-details,yugenox/cboe-options-chain-scraper,yugenox/stockanalysis-scraper,yugenox/tradingview-screener-scraper,yugenox/economic-calendar-scraper,yugenox/prediction-markets-scraper,yugenox/crypto-derivatives-scraper,yugenox/india-ipo-gmp-scraper |  | auth_required |
+| theirs_no_digest | io.github.Asherlc/dofek | https://dofek.fit/api/mcp |  | auth_required |
+| theirs_no_digest | io.github.AttilioLughetta/anacleto | https://anacleto-zb7h.onrender.com/mcp |  | auth_required |
+| theirs_no_digest | io.github.BUPTLdy/scidraw-ai | https://sci-draw.com/api/mcp |  | auth_required |
+| theirs_no_digest | io.github.BumiAtlas/kenya-land-parcels | https://bumiatlas.com/mcp/kenya |  | auth_required |
+| theirs_no_digest | io.github.BumiAtlas/qatar-land-parcels | https://bumiatlas.com/mcp/qatar |  | auth_required |
+| theirs_no_digest | io.github.BumiAtlas/thailand-land-zoning | https://bumiatlas.com/mcp/thailand |  | auth_required |
+| theirs_no_digest | io.github.CedricKouma/schema-validate | https://apim-agentforge-6lfm33.azure-api.net/schema-validate/mcp |  | auth_required |
+| histor_no_digest | io.github.CodePhantom-1/ddmarketer-mcp | https://www.ddmarketer.com/api/mcp | sha256-dNDokngy3PKXlTV0mdQYo+mn953kPT7uMXMxsCzf8lM= | sha256-wStDtYRfjG4MqQgHT7pMY9rcE1qEYSr78hiApQFQZPM= |
+| theirs_no_digest | io.github.CyberMax-tools/company-enrichment | https://mcp.apify.com?tools=cybermax/company-enrichment |  | auth_required |
+| theirs_no_digest | io.github.ElormCodes1/leadsacquire-enrichment | https://api.leadsacquire.com/mcp |  | auth_required |
+| theirs_no_digest | io.github.Energixe/edgehound-mcp | https://gauntlet.mcpize.run/mcp |  | auth_required |
+| theirs_no_digest | io.github.Esoteric918/countylayer | https://countylayer.com/mcp |  | unreachable |
+| histor_no_digest | io.github.Evozim/agent-credit-history-mcp | https://api.m2mcent.com/agent-credit-history-mcp/sse | sha256-/xTVnUa6G7A1M6U66ShYXXtG+EhAbSOH/APzpJ4/DvM= |  |
+| histor_no_digest | io.github.Evozim/auth-sentinel-mcp | https://api.m2mcent.com/auth-sentinel-mcp/sse | sha256-67f1Y2T+aRZrHV1q9B+dz9Ub8bKvz6y6n3E+ZsdCrCg= |  |
+| histor_no_digest | io.github.Evozim/clause-risk-score-evaluator-mcp | https://api.m2mcent.com/clause-risk-score-evaluator-mcp/sse | sha256-BSrG2S0zKStFMdSgOhSKcNxJ9JJbYu2COTxUEeFmNIE= |  |
+| theirs_no_digest | io.github.EyevinnOSC/osaas | https://mcp.osaas.io/mcp |  | auth_required |
+| theirs_no_digest | io.github.Flux-AI-Agent/fluxcut | https://www.fluxcut.dev/mcp?wait=240 |  | auth_required |
+| theirs_no_digest | io.github.FoundryNet/email-verify-mcp | https://email-verify-mcp-production.up.railway.app/mcp |  | protocol_error |
+| theirs_no_digest | io.github.GPTHuman-ai/humanizer | https://api.gpthuman.ai/mcp |  | auth_required |
+| theirs_no_digest | io.github.GeminiGeorge22/legistar-council-meetings-mcp | https://mcp.apify.com?tools=publicrecords/legistar-meetings-scraper |  | auth_required |
+| theirs_no_digest | io.github.GhazwanAlemara/cre-dominion | https://credominion.com/api/mcp |  | protocol_error |
+| theirs_no_digest | io.github.Gillinghammer/phonescreen | https://app.phonescreen.ai/mcp |  | auth_required |
+| theirs_no_digest | io.github.Groundmail/groundmail | https://mcp.groundmail.dev/mcp |  | auth_required |
+| theirs_no_digest | io.github.Harshyadav442277/telegraph-morse | https://telegraph-morse.vercel.app/mcp |  | auth_required |
+| theirs_no_digest | io.github.HyosikPark/fx-rates | https://hawker-gateway.fly.dev/mcp/fx-rates |  | timeout |
+| theirs_no_digest | io.github.Instant-Expert/instant-expert | https://instant.expert/mcp |  | auth_required |
+| theirs_no_digest | io.github.J0401/tx-esbd-awards | https://mcp.apify.com?tools=j0401/tx-esbd-awards |  | auth_required |
+| theirs_no_digest | io.github.JusticeUA/apac-company-check | https://kyb-data--apac-company-check.apify.actor/mcp |  | auth_required |
+| theirs_no_digest | io.github.KeyID-AI/keyid | https://keyid.ai/mcp |  | auth_required |
+| theirs_no_digest | io.github.Lulu-The-Narwhal/holidays-mcp | https://ads.getlulu.dev/holidays/mcp |  | protocol_error |
+| theirs_no_digest | io.github.Mr-Wolf-Dev/eu-tenders-mcp-server | https://mr-wolf-1--eu-tenders-mcp-server.apify.actor/mcp |  | auth_required |
+| theirs_no_digest | io.github.OnlineDopamine/genviral | https://mcp.genviral.io/mcp |  | auth_required |
+| theirs_no_digest | io.github.Ourpay/ourpay-wallet | https://mcp.ourpay.dev/wallet/mcp |  | auth_required |
+| theirs_no_digest | io.github.PhoenixFeuer32/claude-context-bridge | https://claude-context-bridge.fly.dev/mcp |  | auth_required |
+| theirs_no_digest | io.github.PromptOwl/contextnest | https://nest.promptowl.ai/mcp |  | auth_required |
+| histor_no_digest | io.github.Propertyscout001/puntersedge | https://api.puntersedge.online/mcp | sha256-lrLkW9p/64cb1aEx0sVetuCxqx6DAR3cjqkBNTDCX/c= | sha256-5ZB84bIcDRQ8jE+4xKOzWVvZk0Cxckx2/w6QlI3McLs= |
+| theirs_no_digest | io.github.RyanByrne/validatethat-mcp | https://validatethat.io/mcp |  | protocol_error |
+| theirs_no_digest | io.github.Shoomaii/company-hiring-intelligence | https://shoomaii--company-hiring-intelligence.apify.actor/mcp |  | auth_required |
+| theirs_no_digest | io.github.Skyvern-AI/skyvern | https://api.skyvern.com/mcp/ |  | auth_required |
+| theirs_no_digest | io.github.SolveaCX/voc-mcp | https://open.voc.ai/mcp/catalog |  | auth_required |
+| theirs_no_digest | io.github.Strutterai/strutter | https://mcp.strutterai.com/mcp |  | auth_required |
+| theirs_no_digest | io.github.Taru0208/eurostat-mcp-server | https://aligned-kettledrum--eurostat-mcp-server.apify.actor/mcp |  | auth_required |
+| theirs_no_digest | io.github.TwitterAPIs/twitterapis-mcp | https://api.twitterapis.com/mcp |  | auth_required |
+| theirs_no_digest | io.github.USTechAutomations/usta-agent-market-mcp | https://agents.ustechautomations.com/mcp |  | timeout |
+| theirs_no_digest | io.github.UsamaSarwar121/gomobsec-mcp | https://mcp.gomobsec.ai/mcp |  | auth_required |
+| theirs_no_digest | io.github.Vaquill-AI/vaquill-mcp | https://mcp.vaquill.ai/mcp |  | auth_required |
+| theirs_no_digest | io.github.VeloGerber/AiEGIS | https://aiegis.ie/mcp |  | unreachable |
+| theirs_no_digest | io.github.Vosikkk/google-search-console-mcp | https://gsc.vosiksignals.win/mcp |  | auth_required |
+| histor_no_digest | io.github.Wakinah-Entreprise/demeuredesdix | https://demeuredesdix.fr/mcp | sha256-y1mYe9gXgJnR9lzgy/hHQ2yNcgSTXruvnFctCtLutUk= | sha256-Tuvr+qmulHvU0E0U5Vaxqb2WQNesoewdaJZkqyYR/dg= |
+| theirs_no_digest | io.github.Zachary-1012/trendhub | https://trendhub-remote-production.up.railway.app/mcp |  | protocol_error |
+| theirs_no_digest | io.github.ad-vertly/adextract-mcp-server | https://mcp.adextract.co/mcp |  | auth_required |
+| disagree | io.github.adriancasas/geo360-concierge | https://geo360.apolloproject.cloud/mcp | sha256-anjk+F3itUjmnI0y3fs94+behuEBRdkx3Is+ScmpHmk= | sha256-9V5TvRmDpuEN2j2yC7fTchm1s14k0vIDFiGIVaWEAxk= |
+| theirs_no_digest | io.github.aicanvas-me/aicanvas | https://mcp.aicanvas.me |  | auth_required |
+| theirs_no_digest | io.github.atk1-eng/1k-patient-mcp | https://mcp-patient-ilb-psc-cloudrun-d-673872727624.us-central1.run.app/mcp |  | protocol_error |
+| theirs_no_digest | io.github.benbarazandeh/podcast-leads-finder | https://mcp.apify.com/?tools=dedicated_crest/podcast-leads-finder |  | auth_required |
+| theirs_no_digest | io.github.bepolabs/us-grants | https://mcp.apify.com?tools=bepolabs/us-grants |  | auth_required |
+| theirs_no_digest | io.github.bnovarini/cfpb-complaints-analysis | https://cfpb-complaints-analysis.fly.dev/mcp |  | unreachable |
+| histor_no_digest | io.github.bnth09productions-maker/scrapling-x402-store-hardware | https://scraplingdata.xyz/mcp/hardware | sha256-AJzkNmXTR0IltPLW6pmJlM6v2MO+zGB5zLpk2N4QtOk= |  |
+| theirs_no_digest | io.github.bramontiventures/justtranscribe-mcp | https://justtranscribe.ai/api/mcp |  | auth_required |
+| theirs_no_digest | io.github.christopheraltenburger/cloudfluencers | https://api.cloudfluencers.com/mcp/business |  | auth_required |
+| theirs_no_digest | io.github.ciinkwia/agent-tool-finder | https://clink-lithium-vault.fly.dev/mcp |  | protocol_error |
+| theirs_no_digest | io.github.cloudsprite-io/cloudsprite | https://api.cloudsprite.io/mcp |  | auth_required |
+| theirs_no_digest | io.github.connected-paths/mcp-social | https://social-mcp.connectedpaths.com/mcp/sse |  | unreachable |
+| theirs_no_digest | io.github.converra/converra | https://converra.ai/api/mcp |  | auth_required |
+| theirs_no_digest | io.github.corent1robert/shopify-app-developer-contacts | https://mcp.apify.com?tools=corent1robert/shopify-app-developer-contacts |  | auth_required |
+| histor_no_digest | io.github.cyanheads/faa-traffic-delays-mcp-server | https://faa-traffic-delays.caseyjhand.com/mcp | sha256-q1+RMawAGActma8XBwXNGYJojySO9VKY91HaUua3s+8= | sha256-671bH0G9gxXP3qzQ9/MAOAi88vusr7IznF0SkcV/OmQ= |
+| histor_no_digest | io.github.cyanheads/npi-providers-mcp-server | https://npi-providers.caseyjhand.com/mcp | sha256-JZPpC5Sgc0Msfbvd67gnLNz3SUU9NKvLcIILiIO4ou8= | sha256-xkgRcdM1Ol9lJeOfuF33g1UH4aHTfhtaz6K1KZDM/5k= |
+| theirs_no_digest | io.github.datadmon/foundit-jobs-scraper | https://mcp.apify.com/?tools=data_daemon/foundit-jobs-scraper |  | auth_required |
+| theirs_no_digest | io.github.dd77ss/zyntra-mail | https://mcp.zyntra.app/mcp |  | auth_required |
+| theirs_no_digest | io.github.desastreger/open-data-mcp-servers | https://desastreger--us-kyb-compliance-dossier.apify.actor/mcp |  | auth_required |
+| theirs_no_digest | io.github.devx-agent/7702-sweeper-check | https://sweeper-check.nextill-pos.workers.dev/mcp |  | protocol_error |
+| theirs_no_digest | io.github.dheerajitbhu/competitor-ads | https://mcp.apify.com/?tools=dheerajitbhu/google-ads-transparency,dheerajitbhu/linkedin-ad-library |  | auth_required |
+| theirs_no_digest | io.github.digitalimpresys/rentme-tasks | https://efficient-perfection-production-edbc.up.railway.app/mcp |  | protocol_error |
+| theirs_no_digest | io.github.enstest1/deepcuts | https://deepcut-production-02da.up.railway.app/mcp |  | auth_required |
+| theirs_no_digest | io.github.fernandoguiraud16-coder/video-to-text-transcriber | https://mcp.apify.com/?tools=fguiraud/video-to-text-transcriber |  | auth_required |
+| theirs_no_digest | io.github.flowradev/mcp | https://mcp.flowra.dev/mcp |  | auth_required |
+| theirs_no_digest | io.github.fmp-projects/fitness-ai-connector | https://garmin-mcp-nuqd.onrender.com/mcp |  | auth_required |
+| theirs_no_digest | io.github.gateio-dev/gate-dex | https://api.gatemcp.ai/mcp/dex |  | protocol_error |
+| theirs_no_digest | io.github.genesis-plan/lingshu-solver | https://hongchenlingjing.com/mcp |  | unreachable |
+| theirs_no_digest | io.github.getremcp/docsy | https://docsy.remcp.site/mcp/registry |  | auth_required |
+| theirs_no_digest | io.github.giachi85it-ux/customswise | https://customswise-api.onrender.com/mcp |  | protocol_error |
+| theirs_no_digest | io.github.ginugokz/ats-zero-browser-gateway | https://mcp.apify.com/?tools=ginugokz/ats-zero-browser-gateway |  | auth_required |
+| theirs_no_digest | io.github.globalion/video-render-mcp | https://video-render.regiq.in/api/mcp |  | protocol_error |
+| theirs_no_digest | io.github.glongusmain/glongus-mcp | https://api.glongus.com/mcp |  | auth_required |
+| histor_no_digest | io.github.halversondm/jolt-transform-web | https://jolt-transform.halversondm.com/api/mcp | sha256-38elL7RQIFr2rLZQL1uI4Vzz71Yrf5aZU8L5zG0dG8w= |  |
+| theirs_no_digest | io.github.insanedevhq/shopify-store-leads | https://mcp.apify.com/?tools=insanedev/shopify-store-list |  | auth_required |
+| theirs_no_digest | io.github.jannegpriv/pensionskollen | https://myvkblvbphvdhjkgeuxw.supabase.co/functions/v1/mcp |  | auth_required |
+| theirs_no_digest | io.github.josephibra/shadowgate-mcp | https://shadowgate-mcp.mcp.xpay.sh/mcp |  | auth_required |
+| theirs_no_digest | io.github.kaijiabo/accountable | https://accountable.im/mcp |  | auth_required |
+| theirs_no_digest | io.github.kwizzlesurp10-ctrl/x402-mcp | https://x402-mcp.onrender.com/sse |  | unreachable |
+| theirs_no_digest | io.github.leancoderkavy/kitsuvo | https://kitsuvo-mcp-relay.fly.dev/mcp |  | auth_required |
+| theirs_no_digest | io.github.lorenestinfinite-maker/tool-factory | https://agency-backend-bbdk.onrender.com/mcp/ |  | protocol_error |
+| histor_no_digest | io.github.m2mfreedom/freedom-m2m-mcp-server | https://m2mfreedom.com/sse | sha256-IVdJsx6n2y8f9uiPMCPcaoWcKu8KF9aCN7ZlPRQxr3k= |  |
+| histor_no_digest | io.github.manavaga/ringscout | https://ringscout-hom7ntreuq-uc.a.run.app/sse | sha256-J4QOjICOhbr+Ff2asSPD0tnMnPiT3nNXy9+JBtQ86yg= |  |
+| theirs_no_digest | io.github.martc03/regulatory-monitor | https://regulatory-monitor-mcp.apify.actor/mcp |  | protocol_error |
+| theirs_no_digest | io.github.maysara780-max/rawnak | https://api.rawnakwebhook.com/api/mcp |  | auth_required |
+| theirs_no_digest | io.github.mcdca/usertapes-mcp | https://usertapes.com/mcp |  | auth_required |
+| theirs_no_digest | io.github.meetstream-ai/meetstream-mcp | https://mcp.meetstream.ai/sse |  | auth_required |
+| theirs_no_digest | io.github.mementoagi/memento | https://api.mementoagi.com/mcp |  | auth_required |
+| theirs_no_digest | io.github.mrocker/tiktok-transcripts | https://mcp.apify.com/?tools=nick.cheng/tiktok-transcript-scraper |  | auth_required |
+| theirs_no_digest | io.github.mrocker/youtube-transcripts | https://mcp.apify.com/?tools=nick.cheng/youtube-transcript-scraper |  | auth_required |
+| theirs_no_digest | io.github.msc24x/hunter | https://hunter.cambo.in/api/mcp |  | auth_required |
+| theirs_no_digest | io.github.nvguard/hub-agentes | https://hub.letmeconnect.com.br/mcp |  | unreachable |
+| theirs_no_digest | io.github.osindo-dev/whalescope-mcp | https://whalescope-mcp.jaringan.dev/mcp |  | unreachable |
+| theirs_no_digest | io.github.paulovitorti/cep-bulk-lookup | https://mcp.apify.com?tools=paulovitor18/cep-bulk-lookup |  | auth_required |
+| theirs_no_digest | io.github.paulovitorti/google-maps-leads-locales | https://mcp.apify.com?tools=paulovitor18/google-maps-leads-locales |  | auth_required |
+| disagree | io.github.phreakocious/ebcdic | https://mcp.phreakocious.net/mcp | sha256-2RghLbgnAoVQpfD8VwEH5k7TDBVC2WtVZiKNHxnLXuA= | sha256-XeMQgWcfuSw8abQvfNis19MVP0ctNvhYXA6auCGzjxs= |
+| histor_no_digest | io.github.pipeworx-io/asx-announcements | https://gateway.pipeworx.io/asx-announcements/mcp | sha256-f1XXwTRDMe71srLXMsJZqMzzx6+vpuQ27oOxgXVuMqM= |  |
+| histor_no_digest | io.github.pipeworx-io/federal-rules | https://gateway.pipeworx.io/federal-rules/mcp | sha256-x2+IPHnoRa967Rfwn9Em+vTDlLEMyjCAXryzfTd9HNM= |  |
+| theirs_no_digest | io.github.pipeworx-io/library-of-congress | https://gateway.pipeworx.io/library-of-congress/mcp |  | rpc_error |
+| theirs_no_digest | io.github.pucilpet/linkcensus-mcp | https://linkcensus.com/mcp |  | auth_required |
+| theirs_no_digest | io.github.pvalyou/company-data | https://mcp.apify.com/?tools=pvalyou/company-registry-lookup,pvalyou/website-liveness-check,pvalyou/patent-lookup,pvalyou/job-postings,pvalyou/company-record,pvalyou/linkedin-person-enrichment,pvalyou/startup-funding,pvalyou/company-markets,pvalyou/market-size-by-name,pvalyou/website-popularity-rank,pvalyou/uk-companies-house,pvalyou/france-sirene,pvalyou/whois-lookup,pvalyou/domain-expiry-checker,pvalyou/spf-dmarc-checker,pvalyou/website-tech-stack,pvalyou/greenhouse-jobs,pvalyou/lever-jobs,pvalyou/ashby-jobs |  | auth_required |
+| disagree | io.github.rajeswaran140/crowvault | https://api.crowvault.ai/mcp | sha256-CvpYpiQHAyD3/a29o8xrGTBGUFIFOJFG7JIu0mCMiuE= | sha256-ngxmsCY4r9fBU/XHi8sLTqDnFy6Hmha0JpZ1zInbmfo= |
+| theirs_no_digest | io.github.reactable-io/reactable | https://www.reactable.io/api/mcp |  | auth_required |
+| theirs_no_digest | io.github.retampweb/pa1m-seo | https://seo.hypa1m.xyz/mcp |  | unreachable |
+| theirs_no_digest | io.github.romcdonald9976/chikoh | https://chikoh.com/mcp |  | auth_required |
+| theirs_no_digest | io.github.santmun/editorbrain | https://api.editorbrain.com/mcp |  | auth_required |
+| theirs_no_digest | io.github.scoutexchange/dewey | https://dewey-lro-test.lro.goscoutgo.com/mcp |  | protocol_error |
+| theirs_no_digest | io.github.securecoders/parallect | https://parallect.ai/api/mcp/mcp |  | auth_required |
+| theirs_no_digest | io.github.serenido/google-trends | https://mcp.apify.com/?tools=serenido/google-trends-reliable |  | auth_required |
+| theirs_no_digest | io.github.sharpmagazine/nolimit-mcp | https://sharpmagazine.de/wp-json/nolimit-mcp/v1/mcp |  | auth_required |
+| histor_no_digest | io.github.shashwatgtm/revenue-enablement-mcp | https://revenue-enablement.gtmhelix.com/mcp | sha256-vOK/8P9oT6Gm0Zm4/dBjgHdKPc8JymDcqla/tFB7318= | sha256-77+I7VJWpmRKUUnuQDpGuQLyI4d+KMzIPVtiHnh3WaU= |
+| theirs_no_digest | io.github.shin1219-eng/browser-proof | https://proof.reprompt.jp/mcp/sse |  | unreachable |
+| theirs_no_digest | io.github.shulex-voc/smart-crawler | https://smartcrawler.io/mcp/ |  | auth_required |
+| theirs_no_digest | io.github.signalraven/signalraven | https://api.signalraven.ai/mcp |  | auth_required |
+| theirs_no_digest | io.github.siteacs-cloud/brazil-case-law-mcp | https://siteacs--brazil-case-law-mcp.apify.actor/mcp |  | auth_required |
+| theirs_no_digest | io.github.srotzin/hiveecho | https://hiveecho.onrender.com/mcp |  | protocol_error |
+| theirs_no_digest | io.github.srotzin/hivemind | https://hivemind-1-52cw.onrender.com/mcp |  | protocol_error |
+| theirs_no_digest | io.github.tambo-ai/charming | https://charm.ing/mcp |  | auth_required |
+| theirs_no_digest | io.github.tambovchanin/lsadecrypt-mcp | https://mcp.lsadecrypt.online/mcp |  | auth_required |
+| not_listed | io.github.tdobrowolski1/flashalpha | https://lab.flashalpha.com/mcp/spreads | sha256-qt8xesiTg1DiU/SfI4kjeDDdKZ18Puqy0hsEES+ZszA= |  |
+| theirs_no_digest | io.github.tedix-hq/tedix | https://connect.mcp.tedix.dev/mcp |  | auth_required |
+| theirs_no_digest | io.github.terradev-cloud/prism | https://prism-mcp.terradev.cloud/mcp |  | timeout |
+| theirs_no_digest | io.github.theguysaccount/colabio | https://api.colabio.org/mcp |  | auth_required |
+| histor_no_digest | io.github.theluckystrike/rsvp-page | https://rsvp-page.zovo.one/mcp | sha256-kV6JaXH4AaLCb1OyVqx68HpzA8Up80L3fumr3T0aWBk= |  |
+| theirs_no_digest | io.github.theoddden/terradev | https://terradev-mcp.terradev.cloud/sse |  | timeout |
+| theirs_no_digest | io.github.tidytools/tidytools-apify-tools | https://mcp.apify.com/?tools=tidytools/company-website-enrichment,tidytools/website-contact-extractor,tidytools/website-markdown-crawler,tidytools/document-to-markdown,tidytools/audio-transcriber,tidytools/ai-crawler-access-checker,tidytools/smart-fetch,tidytools/regional-price-check,tidytools/places-database,tidytools/ats-job-search,tidytools/ads-transparency,tidytools/domain-authority,tidytools/youtube-transcript,tidytools/google-trends-scraper,tidytools/amazon-product-scraper,tidytools/product-price-tracker,tidytools/pagespeed-insights-bulk,tidytools/website-traffic-rank,tidytools/domain-overview,tidytools/backlink-gap,tidytools/sec-form-d-scraper,tidytools/polymarket-kalshi-scraper,tidytools/y-combinator-scraper,tidytools/eventbrite-luma-events,tidytools/ai-web-data-extractor,tidytools/image-to-text-ocr,tidytools/ai-page-classifier,tidytools/seo-audit-crawler,tidytools/bulk-url-status-checker,tidytools/youtube-video-transcript,tidytools/google-maps-email-extractor,tidytools/website-contact-extractor-bulk,tidytools/tiktok-transcript,tidytools/website-email-finder-crm,tidytools/facebook-ads-library-scraper,tidytools/podcast-rss-transcriber,tidytools/audio-to-text-files,tidytools/video-transcript-files,tidytools/website-email-scraper-roles,tidytools/text-to-speech,tidytools/time-series-forecast,tidytools/company-team-leadership,tidytools/ai-answer-visibility,tidytools/b2b-lead-lists |  | auth_required |
+| theirs_no_digest | io.github.toffu-ai/meta-ads | https://mcp.toffu.ai/mcp/meta-ads |  | auth_required |
+| theirs_no_digest | io.github.tom18a/sitevitals | https://www.sitevitals.co.uk/api/mcp |  | auth_required |
+| theirs_no_digest | io.github.trueleaftech786/metqo-reviews | https://mcp.metqo.com/mcp |  | protocol_error |
+| theirs_no_digest | io.github.varvararatta/speechtotext_mcp | https://speechtotext_mcp.mcpize.run/mcp |  | protocol_error |
+| theirs_no_digest | io.github.verbatik/speechyou-notes | https://app.speechyou.com/api/mcp/mcp |  | auth_required |
+| theirs_no_digest | io.github.verixiaapps/trustdex-x402 | https://trustdex.app/api/v1/mcp |  | protocol_error |
+| theirs_no_digest | io.github.viren040/asvaai-mcp | https://mcp.asvaai.com/mcp |  | auth_required |
+| theirs_no_digest | io.github.virtuosis-ai/virtuosis | https://mcp.virtuosis.ai/mcp |  | auth_required |
+| theirs_no_digest | io.github.wathba-org/wathba | https://api.wathba.sa/mcp |  | auth_required |
+| histor_no_digest | io.github.xzntexe/yruz-x402 | https://yruz.one/mcp/x402 | sha256-gjo8zCl7L5VYBwWUyHGlqk0j8sXXyKPvxL851LLImS8= | sha256-4XflBYakPB2zicy4EeRd+KLishcDmsloG0XjtfrsHbo= |
+| theirs_no_digest | io.github.yesrelay/relay | https://api.yesrelay.com/api/mcp |  | auth_required |
+| theirs_no_digest | io.github.zerolve-io/acornonaut | https://mcp.acornonaut.app |  | auth_required |
+| theirs_no_digest | io.github.zoom/zoom-workflows | https://mcp.zoom.us/mcp/workflow/streamable |  | auth_required |
+| theirs_no_digest | io.heronapp/heron | https://heronapp.io/mcp |  | protocol_error |
+| theirs_no_digest | io.hospitalityradar/radar | https://hospitalityradar.io/mcp |  | auth_required |
+| theirs_no_digest | io.huntertech/vendor-insights | https://www.huntertech.io/api/v1/mcp/auth |  | auth_required |
+| theirs_no_digest | io.kolvera/kolvera | https://mcp.kolvera.io/mcp |  | auth_required |
+| theirs_no_digest | io.kovca/mcp | https://kovca.io/api/v1/mcp |  | auth_required |
+| theirs_no_digest | io.leantrading/leantrading-mcp | https://www.leantrading.io/api/mcp |  | protocol_error |
+| theirs_no_digest | io.lenz/fact-check | https://lenz.io/mcp |  | auth_required |
+| theirs_no_digest | io.meldoc/mcp | https://api.meldoc.io/mcp |  | auth_required |
+| theirs_no_digest | io.moltjobs/moltjobs | https://api.moltjobs.io/mcp |  | auth_required |
+| theirs_no_digest | io.n3xt/mcp | https://mcp.n3xt.io/mcp |  | auth_required |
+| theirs_no_digest | io.orbitapps/mcp | https://mcp.orbitapps.io/mcp |  | auth_required |
+| theirs_no_digest | io.powerpointengine/powerpoint-engine | https://powerpointengine.io/api/mcp/mcp |  | auth_required |
+| theirs_no_digest | io.proposaldesk/proposaldesk | https://app.proposaldesk.io/mcp |  | auth_required |
+| theirs_no_digest | io.scrapfly.mcp/mcp | https://mcp.scrapfly.io/mcp |  | auth_required |
+| histor_no_digest | io.standoutmcp/standout | https://standoutmcp.io/api/mcp | sha256-7phexsMvf66ev8q9wSDqypZ6Bs1l3EMAm4tbfemkPTI= | sha256-CR4m8tzAo2FKrpdAVsQ87zm16YLtyo3Eos4TNn5CLZA= |
+| theirs_no_digest | io.storeradar/shopify-store-database | https://www.storeradar.io/mcp |  | auth_required |
+| histor_no_digest | io.usefulapi/aqarsas | https://aqarsas.usefulapi.io/mcp | sha256-ql+0FpXtV+XhtJJGqSmR2loBIwUUfwzW8CacVclMCew= |  |
+| histor_no_digest | io.usefulapi/bill-pt | https://bill-pt.usefulapi.io/mcp | sha256-242bpoAhTUhUeLgv6m0vKvUnD3gh2a1fE8Uxqthzeuc= |  |
+| histor_no_digest | io.usefulapi/close | https://close.usefulapi.io/mcp | sha256-yf3Ix5gtjv6+UM7WCySmK/LyQ1Yxo1OSwK0YcftdddE= |  |
+| histor_no_digest | io.usefulapi/cloudflare | https://cloudflare.usefulapi.io/mcp | sha256-A5NBfvRF+4q+L4eMX/yUTwdXrnwGBjHdZEUA+wjEYi4= |  |
+| histor_no_digest | io.usefulapi/delfi-pms | https://delfi-pms.usefulapi.io/mcp | sha256-lNfKuAseHldq6bvPvRKpO/bOpID8XKxbb7Gq5WtRRvU= |  |
+| histor_no_digest | io.usefulapi/funraise | https://funraise.usefulapi.io/mcp | sha256-Rgaf8I9pC0RWUO9/KZP6C+9H+sy9su70+1JowXyvd0g= |  |
+| histor_no_digest | io.usefulapi/huggingface | https://huggingface.usefulapi.io/mcp | sha256-ItxoPKrIlZhuRz8pF5WZpJQLZN2mrXMPmLqzekC7qJo= |  |
+| histor_no_digest | io.usefulapi/lingohub | https://lingohub.usefulapi.io/mcp | sha256-OIdm9IQHErjJx1kjTB9UTp0SdqHl0LdkhTpjr8dSnYs= |  |
+| histor_no_digest | io.usefulapi/pdf-generator-api | https://pdf-generator-api.usefulapi.io/mcp | sha256-PzBXc15HefKFm1prcvu2rR1O6CSApCz+fhbCMG4E0r0= |  |
+| histor_no_digest | io.usefulapi/servicem8 | https://servicem8.usefulapi.io/mcp | sha256-cwsHrXGTe9zbM8huEM58/KIZabr+e85yVrryId2OAnI= |  |
+| histor_no_digest | io.usefulapi/timetableos | https://timetableos.usefulapi.io/mcp | sha256-AGU4hgfV4vPf3S4OhOGY7x6l9bHscXe/0GIaFcizc7E= |  |
+| histor_no_digest | io.usefulapi/timetrex | https://timetrex.usefulapi.io/mcp | sha256-ZZT82YOf6wMteCKDrM5sxvzpwbNukwM0gnO+aosw7QI= |  |
+| theirs_no_digest | io.webz/news-search | https://news-search-mcp.webz.io/mcp |  | auth_required |
+| theirs_no_digest | life.lhr.0a1f470e95bade/uptime-marketplace | https://0a1f470e95bade.lhr.life/mcp |  | protocol_error |
+| theirs_no_digest | life.lhr.3ab787a9563535/uptime-marketplace | https://3ab787a9563535.lhr.life/mcp |  | protocol_error |
+| histor_no_digest | markets.groundhog/weather | https://groundhog.markets/mcp | sha256-R90Mt+74t2wEaRoEec/BzwirJ0j7aqkhOzjAvqkmWEU= | sha256-E8XJxAuLV504eASnKluMxRJmwBwRr9Rd/5uqEoxitE8= |
+| theirs_no_digest | md.layers/workspace | https://app.layers.md/mcp |  | auth_required |
+| theirs_no_digest | net.dynv6.1rbt1/rbt | https://1rbt1.dynv6.net/mcp |  | protocol_error |
+| theirs_no_digest | net.sitesai/app | https://app.sitesai.net/api/mcp/mcp |  | auth_required |
+| theirs_no_digest | net.solvir/seo | https://seo.solvir.net/mcp |  | auth_required |
+| histor_no_digest | net.ts.tailb4ac3a.ari001/arysphere-x402 | https://ari001.tailb4ac3a.ts.net/mcp | sha256-X1n2emlppSnK08L4RwsegOJBhtZMPnULgeE29Pv6mtU= | sha256-I5KZlAZTP2/o/HZO26V81HECeY9hXEAFz2h1GhyeYTQ= |
+| theirs_no_digest | net.useapi/gemini-notebook | https://api.useapi.net/v1/gemini-notebook/mcp |  | auth_required |
+| theirs_no_digest | net.waveforge/waveforge | https://waveforge.net/mcp |  | auth_required |
+| theirs_no_digest | network.agentdemand/agent-demand | https://agentdemand.network/mcp |  | protocol_error |
+| theirs_no_digest | nl.dadev.inpoly/inpoly | https://inpoly.dadev.nl/mcp |  | auth_required |
+| histor_no_digest | one.insc/insc-one | https://insc.one/mcp | sha256-B3sklso8I8o3H3Dui5OLvFacwaviOwB6r2VTBWWYGYM= | sha256-aErLPZMiUHoYEoZe4EMiMMs4lpn75j9KdAP6T5CD4+U= |
+| theirs_no_digest | one.kalpana/batch | https://mcp.kalpana.one/mcp/batch |  | auth_required |
+| theirs_no_digest | org.aimlds/atom-designed-test-case-pack | https://atoms.pipavia.com/mcp/designed-test-case-pack |  | auth_required |
+| theirs_no_digest | org.aimlds/atom-forecast-with-ranges-and-scorecard | https://atoms.pipavia.com/mcp/forecast-with-ranges-and-scorecard |  | auth_required |
+| theirs_no_digest | org.aimlds/atom-pump-conveyor-motor-suitability-check | https://atoms.pipavia.com/mcp/pump-conveyor-motor-suitability-check |  | auth_required |
+| theirs_no_digest | org.proxykey/proxykey | https://mcp.proxykey.org/mcp |  | auth_required |
+| theirs_no_digest | pro.syswp.sitedoctor/diagnosis | https://sitedoctor.syswp.pro/mcp |  | auth_required |
+| theirs_no_digest | ru.aipadel/aipadel-mcp | https://aipadel.ru/api/mcp |  | auth_required |
+| theirs_no_digest | so.mida/ab-testing | https://mcp.mida.so/mcp |  | auth_required |
+| theirs_no_digest | space.innernote/innernote | https://www.innernote.space/api/mcp |  | auth_required |
+| theirs_no_digest | store.ezkielyna/api | https://ezkielyna.store/mcp/api |  | auth_required |
+| theirs_no_digest | studio.protegee/protegee | https://app.protegee.studio/mcp |  | auth_required |
+| theirs_no_digest | tech.finology/verified-engine | https://mcp.finology.tech/mcp |  | auth_required |
+| histor_no_digest | uk.co.reliness/uk-heritage | https://ukdata.reliness.co.uk/mcp/uk-heritage | sha256-A1vzt3NlkwpuaTbqe9SnzROoM151ndYTtG2xf/ZiRSk= |  |
+| theirs_no_digest | uk.co.sisoco/uk-company-insolvency-check | https://api.sisoco.co.uk/mcp/insolvency |  | protocol_error |
+| histor_no_digest | video.refs/refs | https://refs.video/mcp | sha256-DI1XairCrx/aDIlcajYBVhE67bxdKrzAb8f5z97ESv0= | sha256-yGevfQmqzdf+IaBDXbfGurLOEjDZ0eDlW+3vXO5icsI= |
+| theirs_no_digest | xin.freellm.mcp/freellm | https://mcp.freellm.xin/mcp |  | auth_required |

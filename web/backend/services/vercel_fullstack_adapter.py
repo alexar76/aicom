@@ -112,7 +112,6 @@ from .vercel_bundle.demo_auth import (  # noqa: F401 - re-exported
     _AUTH_LOGIN_DEF_RE,
     _AUTH_LOGIN_SEED_MARKER,
     _AUTH_ONE_SHOT_SEED_RE,
-    _frontend_demo_auth_stale,
     _ORPHAN_SEED_IMPORT_RE,
     _seeding_py_exists,
     _STALE_DEMO_PASSWORD_MARKERS,
@@ -173,16 +172,15 @@ def build_vercel_bundle(
         report["error"] = "code_dir_missing"
         return report
 
+    from web.backend.services.product_release_security import product_release_issues
+    issues = product_release_issues(code_dir)
+    if issues:
+        return {**report, "error": "product_security_rejected", "issues": issues}
+
     demo = demo_auth_env()
 
     dist = find_frontend_dist(code_dir)
-    if build_frontend and _frontend_demo_auth_stale(code_dir, demo):
-        vite_env = {k: v for k, v in demo.items() if k.startswith("VITE_")}
-        built = _try_build_frontend(code_dir, extra_env=vite_env)
-        report["frontend_build"] = built
-        report["frontend_demo_auth_refreshed"] = True
-        dist = find_frontend_dist(code_dir)
-    elif dist is None and build_frontend:
+    if dist is None and build_frontend:
         vite_env = {k: v for k, v in demo.items() if k.startswith("VITE_")}
         built = _try_build_frontend(code_dir, extra_env=vite_env)
         report["frontend_build"] = built
@@ -216,19 +214,9 @@ def build_vercel_bundle(
 
     shutil.copytree(dist, out_dir / "public", ignore=copytree_ignore)
 
-    login_patches = patch_operator_login_prefill(
-        out_dir / "public",
-        demo_email=demo["SANDBOX_DEMO_EMAIL"],
-        demo_password=demo["SANDBOX_DEMO_PASSWORD"],
+    patch_operator_login_prefill(
+        out_dir / "public", demo_email=demo["SANDBOX_DEMO_EMAIL"], demo_password=demo["SANDBOX_DEMO_PASSWORD"]
     )
-    if login_patches:
-        report["operator_login_prefill"] = login_patches
-        logger.info(
-            "vercel bundle %s: rewrote reserved demo login emails in %s",
-            code_dir.name,
-            ", ".join(login_patches[:6]),
-        )
-
     # Vendor the backend package(s) into the function directory.
     #
     # Packaging manifests are deliberately left behind. The platform's resolver reads
@@ -430,25 +418,11 @@ def build_vercel_bundle(
             ", ".join(gather_rewrites[:6]),
         )
 
-    jwt_env = jwt_secret_env(product_id=code_dir.name)
-    deploy_env = {**_sqlite_env(), **wallet_env(), **demo, **mesh, **jwt_env}
-    # Demo auth + mesh + sqlite + JWT must *force*-assign: setdefault loses to empty
-    # platform DATABASE_URL / SECRET_KEY and the function then cannot seed or
-    # verify sessions (login 200 then operator 401 Invalid token).
-    _force_keys = (
-        set(demo.keys())
-        | set(mesh.keys())
-        | set(_sqlite_env().keys())
-        | set(jwt_env.keys())
+    # Only non-sensitive defaults may travel in a downloadable bundle.
+    deploy_env = {**_sqlite_env(), **wallet_env(), "ATLAS_BASE_URL": mesh["ATLAS_BASE_URL"]}
+    env_defaults = "\n".join(
+        f"os.environ.setdefault({json.dumps(k)}, {json.dumps(v)})" for k, v in deploy_env.items()
     )
-    env_lines: list[str] = []
-    for k, v in deploy_env.items():
-        ks, vs = json.dumps(k), json.dumps(v)
-        if k in _force_keys:
-            env_lines.append(f"os.environ[{ks}] = {vs}")
-        else:
-            env_lines.append(f"os.environ.setdefault({ks}, {vs})")
-    env_defaults = "\n".join(env_lines)
     extra_sys_path = ""
     if module_path.startswith("backend.") and module_path != "backend":
         extra_sys_path = 'sys.path.insert(0, str(_HERE / "backend"))\n'
@@ -523,8 +497,6 @@ def build_vercel_bundle(
     entry_text = (out_dir / "api" / "index.py").read_text(encoding="utf-8")
     cfg_env = vercel_config.get("env") or {}
     required = (
-        "SANDBOX_DEMO_EMAIL",
-        "SANDBOX_DEMO_PASSWORD",
         "ATLAS_BASE_URL",
     )
     missing = [
@@ -551,8 +523,11 @@ def build_vercel_bundle(
             atlas_url,
         )
         return report
-    report["demo_auth_injected"] = True
+    report["demo_auth_runtime_only"] = True
     report["mesh_env_injected"] = True
     report["atlas_base_url"] = atlas_url
+    issues = product_release_issues(out_dir / "api")
+    if issues:
+        return {**report, "error": "bundle_security_rejected", "issues": issues}
     report["ok"] = True
     return report
