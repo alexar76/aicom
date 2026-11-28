@@ -604,13 +604,12 @@ class DeveloperAgent(BaseAgent):
                     "- If both **api** and **web** services exist, **do not** collapse everything into one static HTML file.\n"
                     "- Ship **docker-compose.yml** (unless marketing-only landing) so `docker compose up -d --build` starts "
                     "API, frontend, and every **data_plane** store that is not file-only SQLite. "
-                    "Publish host ports via env vars **API_HOST_PORT**, **WEB_HOST_PORT** (and **POSTGRES_HOST_PORT** if DB port is exposed).\n"
+                    "Only API and web publish host ports. Databases and caches use the internal Compose network.\n"
                     "- README must list install + run + test commands from **verification_commands** (adapt if stack differs slightly).\n"
                     "- **testing_contract**: run the **test pyramid** in order — (1) component/unit, (2) functional/integration "
                     "(API + DB, no browser), (3) UI e2e last. Do not skip straight to Playwright.\n"
-                    "- If **sandbox_demo_credentials** is present: seed that user in migrations/compose startup; expose "
-                    "`SANDBOX_DEMO_EMAIL` / `SANDBOX_DEMO_PASSWORD` (and Vite `VITE_*` mirrors); **prefill login/password inputs** "
-                    "from env when set so sandbox reviewers see populated forms.\n"
+                    "- For an optional operator seed, read SANDBOX_DEMO_EMAIL and SANDBOX_DEMO_PASSWORD in the backend. "
+                    "Keep passwords out of frontend assets, form defaults, prompts and documentation.\n"
                 )
         return dprof, mode, stack_rules, fs_appendix, polyglot_block
 

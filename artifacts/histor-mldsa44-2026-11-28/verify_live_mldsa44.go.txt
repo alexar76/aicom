@@ -1,0 +1,79 @@
+// Verify the ML-DSA-44 line of a saved checkpoint with Go's crypto/mldsa. Args: checkpoint file, witnesses.json.
+package main
+
+import (
+	"bytes"
+	"crypto/mldsa"
+	"crypto/sha256"
+	"encoding/base64"
+	"encoding/binary"
+	"encoding/json"
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+	"time"
+)
+
+func main() {
+	note, _ := os.ReadFile(os.Args[1])
+	var ws []struct {
+		Vkeys []string `json:"vkeys"`
+	}
+	raw, _ := os.ReadFile(os.Args[2])
+	if err := json.Unmarshal(raw, &ws); err != nil {
+		panic(err)
+	}
+	text, sigs, _ := strings.Cut(string(note), "\n\n")
+	lines := strings.Split(text, "\n")
+	size, _ := strconv.ParseUint(lines[1], 10, 64)
+	root, _ := base64.StdEncoding.DecodeString(lines[2])
+	found := 0
+	for _, w := range ws {
+		for _, vkey := range w.Vkeys {
+			parts := strings.SplitN(vkey, "+", 3)
+			keyRaw, err := base64.StdEncoding.DecodeString(parts[2])
+			if err != nil || keyRaw[0] != 0x06 || len(keyRaw) != 1313 {
+				continue
+			}
+			sum := sha256.Sum256(append(append([]byte(parts[0]), '\n'), keyRaw...))
+			for _, line := range strings.Split(strings.TrimSpace(sigs), "\n") {
+				rest := strings.TrimPrefix(line, "— ")
+				name, b64, _ := strings.Cut(rest, " ")
+				sig, err := base64.StdEncoding.DecodeString(b64)
+				if err != nil || name != parts[0] || !bytes.Equal(sig[:4], sum[:4]) {
+					continue
+				}
+				found++
+				ts := binary.BigEndian.Uint64(sig[4:12])
+				var b bytes.Buffer
+				b.WriteString("subtree/v1\n\x00")
+				b.WriteByte(byte(len(name)))
+				b.WriteString(name)
+				binary.Write(&b, binary.BigEndian, ts)
+				b.WriteByte(byte(len(lines[0])))
+				b.WriteString(lines[0])
+				binary.Write(&b, binary.BigEndian, uint64(0))
+				binary.Write(&b, binary.BigEndian, size)
+				b.Write(root)
+				pk, err := mldsa.NewPublicKey(mldsa.MLDSA44(), keyRaw[1:])
+				if err != nil {
+					panic(err)
+				}
+				err = mldsa.Verify(pk, b.Bytes(), sig[12:], nil)
+				fmt.Printf("%s size %d: ML-DSA-44 cosignature by %s (key id %x, time %s, %d signature bytes): ",
+					lines[0], size, name, sum[:4], time.Unix(int64(ts), 0).UTC().Format(time.RFC3339), len(sig)-12)
+				if err == nil {
+					fmt.Println("verified by Go crypto/mldsa")
+				} else {
+					fmt.Println("INVALID:", err)
+					os.Exit(1)
+				}
+			}
+		}
+	}
+	if found == 0 {
+		fmt.Println("no ML-DSA-44 line under a listed key")
+		os.Exit(1)
+	}
+}

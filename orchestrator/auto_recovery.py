@@ -34,20 +34,20 @@ def _eligible_for_auto_recovery(product: dict[str, Any], *, repair_round: int) -
     return repair_round >= auto_recovery_min_repair_round()
 
 
-def _probe_live_demo_login(url: str) -> int | None:
+def _probe_live_demo_login(url: str, product_id: str | None = None) -> int | None:
     """POST factory demo credentials at the live origin. None if the probe itself failed."""
     import json
     import urllib.error
     import urllib.request
 
     from core.demo_identity import sandbox_demo_email
-    from web.backend.services.demo_credentials import effective_sandbox_demo_password_for_compose
+    from web.backend.services.vercel_bundle.env import demo_auth_env
 
     login_url = url.rstrip("/") + "/api/auth/login"
     payload = json.dumps(
         {
             "email": sandbox_demo_email(),
-            "password": effective_sandbox_demo_password_for_compose(),
+            "password": demo_auth_env(product_id)["SANDBOX_DEMO_PASSWORD"],
         }
     ).encode("utf-8")
     req = urllib.request.Request(
@@ -172,7 +172,7 @@ def try_auto_recovery_after_qa_failure(
             logger.debug("Auto-recovery live mesh probe failed for %s: %s", pid, exc)
 
         if url:
-            login_status = _probe_live_demo_login(url)
+            login_status = _probe_live_demo_login(url, pid)
             if login_status in (401, 403):
                 logger.info(
                     "Auto-recovery skip %s (repair %s): live demo login HTTP %s",

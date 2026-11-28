@@ -137,10 +137,8 @@ def _ensure_docker_compose_contract_fields(
         docker_compose["services_outline"] = outline
     prev_db = bool(docker_compose.get("database_in_compose"))
     docker_compose["database_in_compose"] = prev_db or bool(needs_db_container)
-    docker_compose.setdefault(
-        "host_ports_env_contract",
-        "Map host ports with env vars (e.g. API_HOST_PORT, WEB_HOST_PORT, POSTGRES_HOST_PORT when exposing DB) "
-        "so `docker compose up` works under parallel factory sandboxes.",
+    docker_compose["host_ports_env_contract"] = (
+        "Map API_HOST_PORT and WEB_HOST_PORT for independent sandboxes. Keep databases and caches internal."
     )
 
     ic["docker_compose"] = docker_compose
@@ -211,23 +209,10 @@ def _ensure_testing_contract_fields(
         from core.demo_identity import sandbox_demo_email
 
         demo.setdefault("seed_email", sandbox_demo_email())
-        # Share compose/browser credential selection instead of a public legacy fallback.
-        if "seed_password" not in demo:
-            from web.backend.services.demo_credentials import effective_sandbox_demo_password_for_compose
-
-            demo["seed_password"] = effective_sandbox_demo_password_for_compose()
-        demo.setdefault(
-            "env_var_names",
-            "SANDBOX_DEMO_EMAIL, SANDBOX_DEMO_PASSWORD; frontend mirrors VITE_SANDBOX_DEMO_EMAIL, VITE_SANDBOX_DEMO_PASSWORD when using Vite.",
-        )
-        demo.setdefault(
-            "seed_mechanism",
-            "Alembic/Flyway/sql seed or startup hook creates this user when compose boots; document in README.",
-        )
-        demo.setdefault(
-            "ui_prefill",
-            "Login (and similar) forms must initialize email/password fields from env when SANDBOX_DEMO_* is set — reviewers must not hunt passwords in sandbox.",
-        )
+        demo.pop("seed_password", None)
+        demo["env_var_names"] = "Read SANDBOX_DEMO_EMAIL and SANDBOX_DEMO_PASSWORD in backend runtime only."
+        demo["seed_mechanism"] = "Enable optional seed only when both server-side variables are set."
+        demo["ui_prefill"] = "Leave password fields empty. Test runners supply credentials privately."
         tc["sandbox_demo_credentials"] = demo
 
     ic["testing_contract"] = tc
@@ -250,7 +235,7 @@ def _ensure_testing_contract_fields(
         fs = []
     for e in (
         "Skipping the test pyramid — UI/e2e before green component/unit and functional/integration suites.",
-        "Login-capable app with PostgreSQL/MySQL/MongoDB but no seeded sandbox demo user + env-driven prefilled credentials on forms.",
+        "Login-capable app with PostgreSQL/MySQL/MongoDB but no seeded sandbox demo user + private credentials in the test runner.",
     ):
         if e not in fs:
             fs.append(e)
@@ -405,7 +390,7 @@ def _ensure_implementation_contract(
             "services_outline": sorted(set(dc_services)),
             "database_in_compose": ("postgres" in db or "postgresql" in db or "redis" in db or "mysql" in db),
             "host_ports_env_contract": (
-                "Use API_HOST_PORT and WEB_HOST_PORT (and POSTGRES_HOST_PORT if DB port is published) for host bindings."
+                "Bind API and web ports only. Keep database and cache traffic on the Compose network."
             ),
         },
         "integration_surface": (

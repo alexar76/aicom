@@ -1,0 +1,5116 @@
+{
+ "peer": "ScraperWatch",
+ "days": [
+  "2026-11-06"
+ ],
+ "panel": 2995,
+ "panelInHistor": 2981,
+ "forward": {
+  "records": 44,
+  "verdicts": {
+   "same change in HISTOR": 36,
+   "server instructions only (HISTOR does not record them)": 3,
+   "partly in HISTOR": 3,
+   "not seen as a change in HISTOR": 1,
+   "HISTOR has no definitions in the window": 1
+  },
+  "items": 3330,
+  "itemsSeenByHistor": 2855,
+  "rows": [
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://905trades.ca/mcp",
+    "server": "ca.905trades/business-card",
+    "historReads": 6,
+    "items": 4,
+    "itemsSeenByHistor": 4,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://aifree.dev/mcp",
+    "server": "io.github.minhtc/aifree",
+    "historReads": 31,
+    "items": 1,
+    "itemsSeenByHistor": 1,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://api.duvo.ai/v1/mcp",
+    "server": "io.github.duvoai/duvo",
+    "historReads": 73,
+    "items": 28,
+    "itemsSeenByHistor": 28,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://api.femtos.xyz/mcp",
+    "server": "xyz.femtos/mcp",
+    "historReads": 75,
+    "items": 0,
+    "itemsSeenByHistor": 0,
+    "verdict": "server instructions only (HISTOR does not record them)"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://api.ibanforge.com/mcp",
+    "server": "io.github.cammac-creator/ibanforge",
+    "historReads": 4,
+    "items": 1,
+    "itemsSeenByHistor": 0,
+    "verdict": "not seen as a change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://api.mangrovedeveloper.ai/mcp/",
+    "server": "io.github.MangroveTechnologies/mangroveai",
+    "historReads": 75,
+    "items": 88,
+    "itemsSeenByHistor": 88,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://api.webintel-api.workers.dev/mcp?ref=registry",
+    "server": "io.github.bck-stack/sitecheck-web-intel",
+    "historReads": 75,
+    "items": 205,
+    "itemsSeenByHistor": 205,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://astranl.com/mcp/sse",
+    "server": "com.astranl/mcp",
+    "historReads": 0,
+    "verdict": "HISTOR has no definitions in the window"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://buyukesim.com/mcp",
+    "server": "com.buyukesim/mcp",
+    "historReads": 7,
+    "items": 2,
+    "itemsSeenByHistor": 2,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://callforme.tel/mcp",
+    "server": "tel.callforme/callforme",
+    "historReads": 75,
+    "items": 1,
+    "itemsSeenByHistor": 1,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://carathunter.com/mcp",
+    "server": "com.carathunter/diamond-prices",
+    "historReads": 7,
+    "items": 0,
+    "itemsSeenByHistor": 0,
+    "verdict": "server instructions only (HISTOR does not record them)"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://citedindex.com/mcp",
+    "server": "com.citedindex/mcp",
+    "historReads": 74,
+    "items": 1,
+    "itemsSeenByHistor": 1,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://criora.com/mcp",
+    "server": "com.criora/criora",
+    "historReads": 75,
+    "items": 2253,
+    "itemsSeenByHistor": 1781,
+    "verdict": "partly in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://dchub.cloud/mcp/claude",
+    "server": "cloud.dchub/mcp-server",
+    "historReads": 42,
+    "items": 1,
+    "itemsSeenByHistor": 1,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://exchangerebel.com/mcp",
+    "server": "com.exchangerebel/exchangerebel",
+    "historReads": 74,
+    "items": 1,
+    "itemsSeenByHistor": 1,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://freehire.me/api/v1/mcp",
+    "server": "me.freehire/freehire",
+    "historReads": 53,
+    "items": 27,
+    "itemsSeenByHistor": 27,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://fundbiz.co.uk/mcp",
+    "server": "uk.co.fundbiz/lender-index",
+    "historReads": 7,
+    "items": 2,
+    "itemsSeenByHistor": 2,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gluecron.com/mcp",
+    "server": "com.gluecron/gluecron",
+    "historReads": 74,
+    "items": 250,
+    "itemsSeenByHistor": 250,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://govgazette.com/api/v1/mcp",
+    "server": "com.govgazette/govgazette",
+    "historReads": 6,
+    "items": 34,
+    "itemsSeenByHistor": 33,
+    "verdict": "partly in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://knos.onrender.com/mcp",
+    "server": "io.github.drexthealpha/knos",
+    "historReads": 10,
+    "items": 10,
+    "itemsSeenByHistor": 10,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://librepass.co/mcp/",
+    "server": "io.github.mariusbolik/librepass",
+    "historReads": 6,
+    "items": 2,
+    "itemsSeenByHistor": 2,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://mcp.brek.com/mcp",
+    "server": "io.github.leo9/brek",
+    "historReads": 25,
+    "items": 16,
+    "itemsSeenByHistor": 16,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://mcp.nanoodle.com/mcp",
+    "server": "io.github.nanoodlecom/nanoodle-mcp",
+    "historReads": 75,
+    "items": 1,
+    "itemsSeenByHistor": 1,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://mcp.opedd.com/mcp",
+    "server": "com.opedd/opedd-mcp",
+    "historReads": 74,
+    "items": 6,
+    "itemsSeenByHistor": 6,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://mcp.qrvote.org/mcp",
+    "server": "org.qrvote/qrvote",
+    "historReads": 7,
+    "items": 37,
+    "itemsSeenByHistor": 37,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://mcp.quanttogo.com/v2",
+    "server": "com.quanttogo/quanttogo-mcp",
+    "historReads": 6,
+    "items": 8,
+    "itemsSeenByHistor": 8,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://mcp.quotewise.io/",
+    "server": "io.github.quotewise/mcp",
+    "historReads": 22,
+    "items": 5,
+    "itemsSeenByHistor": 4,
+    "verdict": "partly in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://mcp.signal8.ai/mcp",
+    "server": "ai.signal8/mcp",
+    "historReads": 75,
+    "items": 140,
+    "itemsSeenByHistor": 140,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://mcp.thecrowdspace.com/mcp",
+    "server": "com.thecrowdspace/crowdspace",
+    "historReads": 33,
+    "items": 18,
+    "itemsSeenByHistor": 18,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://money-reactor.makar52nn2016.workers.dev/mcp2",
+    "server": "dev.workers.makar52nn2016.money-reactor/x402-money-reactor",
+    "historReads": 54,
+    "items": 1,
+    "itemsSeenByHistor": 1,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://nightwatch-v1-api.onrender.com/mcp",
+    "server": "io.github.jamboree777/nightwatch",
+    "historReads": 75,
+    "items": 4,
+    "itemsSeenByHistor": 4,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://pixelgust.com/mcp",
+    "server": "com.pixelgust/mcp",
+    "historReads": 31,
+    "items": 1,
+    "itemsSeenByHistor": 1,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://proceres.es/api/mcp",
+    "server": "es.proceres/proceres",
+    "historReads": 74,
+    "items": 94,
+    "itemsSeenByHistor": 94,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://sapiensolutions.com/mcp",
+    "server": "com.sapiensolutions/site",
+    "historReads": 75,
+    "items": 5,
+    "itemsSeenByHistor": 5,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://sense2.com.au/api/mcp",
+    "server": "io.github.24seagull-beep/sense2-catalogue",
+    "historReads": 6,
+    "items": 19,
+    "itemsSeenByHistor": 19,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://softoteca.com.br/mcp",
+    "server": "br.com.softoteca/catalogo",
+    "historReads": 7,
+    "items": 2,
+    "itemsSeenByHistor": 2,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://theartillerist.com/mcp",
+    "server": "com.theartillerist/artist-intelligence",
+    "historReads": 6,
+    "items": 2,
+    "itemsSeenByHistor": 2,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://trygoppa.com/mcp/account",
+    "server": "com.trygoppa/goppa",
+    "historReads": 7,
+    "items": 2,
+    "itemsSeenByHistor": 2,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://trytoolscout.org/mcp",
+    "server": "io.github.pcaiano/toolscout",
+    "historReads": 6,
+    "items": 4,
+    "itemsSeenByHistor": 4,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://tulsafoampros.com/mcp",
+    "server": "com.tulsafoampros/booking",
+    "historReads": 6,
+    "items": 1,
+    "itemsSeenByHistor": 1,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://veilpoint.ca/mcp",
+    "server": "ca.veilpoint/opportunity-exchange",
+    "historReads": 6,
+    "items": 0,
+    "itemsSeenByHistor": 0,
+    "verdict": "server instructions only (HISTOR does not record them)"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://www.apier.no/api/mcp",
+    "server": "no.apier/mcp",
+    "historReads": 74,
+    "items": 1,
+    "itemsSeenByHistor": 1,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://www.postel.app/api/mcp",
+    "server": "app.postel/postel",
+    "historReads": 74,
+    "items": 4,
+    "itemsSeenByHistor": 4,
+    "verdict": "same change in HISTOR"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://www.slidphilabs.com/mcp",
+    "server": "io.github.ceedot-rock/slid-phi-labs",
+    "historReads": 75,
+    "items": 48,
+    "itemsSeenByHistor": 48,
+    "verdict": "same change in HISTOR"
+   }
+  ]
+ },
+ "reverse": {
+  "endpointDaysWithHistorChange": 104,
+  "alsoInPeerLog": 41,
+  "notInPeerLog": 63,
+  "why": {
+   "only members the peer does not hash changed": 52,
+   "back to the same definitions by the second read": 9,
+   "only dates, version strings, numbers or whitespace changed": 1,
+   "listed by the peer the day before": 1
+  },
+  "membersNotHashed": {
+   "version": 49,
+   "_meta": 2
+  },
+  "likelyMisses": [],
+  "rows": [
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/caniuse/mcp",
+    "server": "io.github.pipeworx-io/caniuse",
+    "histor": [
+     {
+      "at": "2026-11-05T10:16:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:55:34Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:56:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:27:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:58:12Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:32:56Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:06:42Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:12:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:44:33Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:46:37Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:17:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:48:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:22:18Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:52:47Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:24:10Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:56:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:26:54Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/unesco-uis/mcp",
+    "server": "io.github.pipeworx-io/unesco-uis",
+    "histor": [
+     {
+      "at": "2026-11-05T10:14:15Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:22:43Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:54:04Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:24:23Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:54:42Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:26:22Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:56:40Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:27:15Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:57:26Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:31:11Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:44:55Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:05:05Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:37:19Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:10:57Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:42:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:15:37Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:46:30Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:16:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:46:50Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:17:35Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:48:58Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/gnews/mcp",
+    "server": "io.github.pipeworx-io/gnews",
+    "histor": [
+     {
+      "at": "2026-11-05T10:14:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:22:56Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:54:20Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:56:57Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:27:38Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:31:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:05:26Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:45:21Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:43:12Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:15:54Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "back to the same definitions by the second read"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/openaq/mcp",
+    "server": "io.github.pipeworx-io/openaq",
+    "histor": [
+     {
+      "at": "2026-11-05T10:16:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:25:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:56:05Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:26:26Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:56:49Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:28:26Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:58:43Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:29:35Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:00:30Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:33:49Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:07:29Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:39:41Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:13:26Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:45:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:17:56Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:48:48Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:58:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:29:13Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/wmata/mcp",
+    "server": "io.github.pipeworx-io/wmata",
+    "histor": [
+     {
+      "at": "2026-11-05T03:25:30Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:56:22Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:00:44Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:34:03Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "back to the same definitions by the second read"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/spaceflight-news/mcp",
+    "server": "io.github.pipeworx-io/spaceflight-news",
+    "histor": [
+     {
+      "at": "2026-11-05T10:17:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:25:38Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:56:30Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:26:44Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:57:06Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:28:44Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:59:01Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:00:51Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:34:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:07:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:40:06Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:13:48Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:46:06Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:47:44Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:18:18Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:49:14Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:23:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:53:41Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:25:36Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:59:23Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:29:32Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/quickgo/mcp",
+    "server": "io.github.pipeworx-io/quickgo",
+    "histor": [
+     {
+      "at": "2026-11-05T03:26:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:59:07Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:29:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:00:56Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:34:33Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://www.afbudsrejser.dk/mcp",
+    "server": "dk.afbudsrejser/travel-search",
+    "histor": [
+     {
+      "at": "2026-11-05T03:26:09Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T03:56:09Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T04:26:09Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T04:56:10Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T05:26:10Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T05:56:10Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T06:26:10Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T06:56:10Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T07:26:11Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T07:56:13Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T08:26:14Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T08:56:15Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T09:26:15Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T09:56:17Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T10:26:18Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T10:56:18Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T11:26:20Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T11:56:57Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T12:27:10Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T12:57:43Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T13:28:32Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T13:59:23Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T14:30:56Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T15:01:58Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T15:32:53Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T16:04:19Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T16:34:33Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T17:05:59Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T17:37:13Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T18:08:36Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T18:39:25Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T19:11:08Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T19:41:27Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T20:12:46Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T20:42:52Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T21:14:02Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T21:44:11Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T22:14:57Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T22:45:53Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T23:16:59Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-05T23:48:17Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-06T00:19:18Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-06T00:49:57Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-06T01:21:12Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-06T01:52:10Z",
+      "kind": "tools"
+     },
+     {
+      "at": "2026-11-06T02:22:57Z",
+      "kind": "tools"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": []
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/boe-uk/mcp",
+    "server": "io.github.pipeworx-io/boe-uk",
+    "histor": [
+     {
+      "at": "2026-11-05T10:27:57Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:00:47Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:32:22Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:03:47Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:34:21Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:04:25Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:34:38Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:41:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:45:19Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:23:47Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:57:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:57:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:29:06Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:59:21Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:26:31Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:35:27Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://www.onecoworking.com/api/mcp",
+    "server": "com.onecoworking.www/mcp",
+    "histor": [
+     {
+      "at": "2026-11-05T19:13:50Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2026-07-28"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "_meta"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/radio/mcp",
+    "server": "io.github.pipeworx-io/radio",
+    "histor": [
+     {
+      "at": "2026-11-05T10:23:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:30:24Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:54:36Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:01:44Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:31:55Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:02:20Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:32:47Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:02:51Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:32:58Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:03:02Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:39:45Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:10:00Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:53:42Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:26:26Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:25:03Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:55:46Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:27:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:02:13Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:32:40Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://book.enhancedint.com/enhanced-intelligence/mcp",
+    "server": "com.enhancedint/enhanced-intelligence",
+    "histor": [
+     {
+      "at": "2026-11-05T08:18:41Z",
+      "kind": "tools"
+     }
+    ],
+    "protocol": [
+     "2026-07-28"
+    ],
+    "detail": {
+     "added": [],
+     "removed": [],
+     "changedFields": {
+      "inputSchema": 2
+     }
+    },
+    "why": "only dates, version strings, numbers or whitespace changed"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/usajobs/mcp",
+    "server": "io.github.pipeworx-io/usajobs",
+    "histor": [
+     {
+      "at": "2026-11-05T10:25:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:31:14Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:02:07Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:32:15Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:02:41Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:33:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:03:14Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:33:24Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:03:36Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:40:10Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:10:30Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:42:58Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:21:29Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:55:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:56:06Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:27:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:58:10Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:25:27Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:56:08Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:27:56Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:02:34Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:33:18Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/tarot/mcp",
+    "server": "io.github.pipeworx-io/tarot",
+    "histor": [
+     {
+      "at": "2026-11-05T10:34:18Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:10:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:41:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:14:05Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:45:05Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:47:31Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:19:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:53:23Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:23:34Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:55:18Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:04:45Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:35:41Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:05:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:01:44Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:34:27Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:39:43Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/arcgis-tigard/mcp",
+    "server": "io.github.pipeworx-io/arcgis-tigard",
+    "histor": [
+     {
+      "at": "2026-11-05T10:32:31Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:07:08Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:09:22Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:40:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:11:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:42:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:13:30Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:44:23Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:15:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:46:34Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:18:01Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:53:21Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:25:33Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:02:04Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:02:46Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:34:21Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:04:25Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:29:40Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:00:24Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:31:33Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:05:30Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/data-maryland/mcp",
+    "server": "io.github.pipeworx-io/data-maryland",
+    "histor": [
+     {
+      "at": "2026-11-05T10:34:27Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:11:01Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:42:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:12:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:14:13Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:45:15Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:16:31Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:47:46Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:19:37Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:53:30Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:23:43Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:27:12Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:03:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:04:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:35:49Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:06:00Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:31:03Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:01:51Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:34:46Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:07:01Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:39:49Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/coinpaprika/mcp",
+    "server": "io.github.pipeworx-io/coinpaprika",
+    "histor": [
+     {
+      "at": "2026-11-05T10:33:06Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:07:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:38:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:10:06Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:41:34Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:12:21Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:43:20Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:14:40Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:45:32Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:16:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:47:43Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:19:14Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:54:03Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:25:49Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:02:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:03:32Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:34:32Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:04:36Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:29:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:31:56Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:38:34Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/wikimedia-rest/mcp",
+    "server": "io.github.pipeworx-io/wikimedia-rest",
+    "histor": [
+     {
+      "at": "2026-11-05T10:34:50Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:14:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:45:30Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:56:08Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:27:33Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:04:14Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:36:07Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:06:19Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:02:10Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:07:16Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "back to the same definitions by the second read"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/swisstransport/mcp",
+    "server": "io.github.pipeworx-io/swisstransport",
+    "histor": [
+     {
+      "at": "2026-11-05T10:34:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:11:19Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:14:30Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:45:32Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:16:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:53:50Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:24:02Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:56:12Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:27:35Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:04:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:05:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:06:22Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:31:22Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/openf1/mcp",
+    "server": "io.github.pipeworx-io/openf1",
+    "histor": [
+     {
+      "at": "2026-11-05T10:06:25Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:37:03Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:13:15Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:21:47Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:57:45Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:07:32Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:08:57Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/opensky/mcp",
+    "server": "io.github.pipeworx-io/opensky",
+    "histor": [
+     {
+      "at": "2026-11-05T10:09:12Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:39:38Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:18:15Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:48:24Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:18:53Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:49:46Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:35:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:10:22Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:41:02Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:36:22Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:07:34Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:41:02Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:11:14Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:43:53Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "back to the same definitions by the second read"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/frankfurter/mcp",
+    "server": "io.github.pipeworx-io/frankfurter",
+    "histor": [
+     {
+      "at": "2026-11-05T03:49:37Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:19:51Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:20:40Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:50:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:21:49Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:53:02Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:25:23Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:01:14Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:11:04Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:41:51Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:12:59Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "back to the same definitions by the second read"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/arcgis-coquitlam/mcp",
+    "server": "io.github.pipeworx-io/arcgis-coquitlam",
+    "histor": [
+     {
+      "at": "2026-11-05T10:33:36Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:09:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:40:40Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:10:49Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:42:41Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:13:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:44:32Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:15:41Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:18:32Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:50:14Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:21:22Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:54:37Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:26:22Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:03:01Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:35:05Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:05:11Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:30:19Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:33:18Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:06:02Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:39:12Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/trove/mcp",
+    "server": "io.github.pipeworx-io/trove",
+    "histor": [
+     {
+      "at": "2026-11-05T10:09:55Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:18:38Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:49:41Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:21:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:53:06Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:25:31Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:01:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:33:27Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:04:43Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:35:48Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:11:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:41:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:13:02Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:13:33Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:14:01Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:44:28Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/cdc/mcp",
+    "server": "io.github.pipeworx-io/cdc",
+    "histor": [
+     {
+      "at": "2026-11-05T10:25:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:55:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:31:08Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:02:00Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:32:08Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:02:34Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:33:03Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:03:04Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:33:13Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:03:21Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:40:02Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:10:19Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:42:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:20:56Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:27:48Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:58:01Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:25:23Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:56:04Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:27:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:02:32Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:33:15Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/adsb/mcp",
+    "server": "io.github.pipeworx-io/adsb",
+    "histor": [
+     {
+      "at": "2026-11-05T11:05:37Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:36:30Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "back to the same definitions by the second read"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/data-fulton/mcp",
+    "server": "io.github.pipeworx-io/data-fulton",
+    "histor": [
+     {
+      "at": "2026-11-05T10:26:41Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:00:13Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:31:50Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:02:36Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:32:46Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:03:12Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:03:49Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:40:49Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:11:10Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:43:44Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:23:06Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:56:46Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:28:31Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:58:48Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:26:02Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:56:40Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:28:29Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:03:10Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:34:18Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/launches/mcp",
+    "server": "io.github.pipeworx-io/launches",
+    "histor": [
+     {
+      "at": "2026-11-05T04:02:49Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:33:01Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:03:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:34:00Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:04:04Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:04:27Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:41:10Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:11:29Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:44:22Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:23:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:59:05Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:56:55Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:03:25Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:34:48Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "back to the same definitions by the second read"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/datos-gob-es/mcp",
+    "server": "io.github.pipeworx-io/datos-gob-es",
+    "histor": [
+     {
+      "at": "2026-11-05T10:28:03Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:00:46Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:03:08Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:33:24Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:34:22Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:04:26Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:04:50Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:41:31Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:11:51Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:45:23Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:23:51Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:57:45Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:58:06Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:29:11Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:59:27Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:26:37Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:57:13Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:29:10Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:03:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:35:32Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/data-ny/mcp",
+    "server": "io.github.pipeworx-io/data-ny",
+    "histor": [
+     {
+      "at": "2026-11-05T10:32:20Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:06:05Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:37:00Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:08:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:39:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:10:30Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:41:27Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:12:21Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:43:33Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:14:32Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:45:44Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:17:03Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:52:20Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:25:20Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:01:53Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:02:36Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:34:11Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:04:14Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:29:07Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:31:14Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:05:20Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:38:16Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/alienvault-otx/mcp",
+    "server": "io.github.pipeworx-io/alienvault-otx",
+    "histor": [
+     {
+      "at": "2026-11-05T11:28:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:26:07Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:03:15Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:34:23Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "back to the same definitions by the second read"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/datos-co/mcp",
+    "server": "io.github.pipeworx-io/datos-co",
+    "histor": [
+     {
+      "at": "2026-11-05T03:06:25Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:37:22Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:08:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:40:11Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:10:51Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:41:47Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:43:55Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:14:58Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:46:04Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:17:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:52:36Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:25:24Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:01:57Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:02:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:34:14Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:04:18Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:29:18Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:59:27Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:31:19Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:05:23Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:38:19Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/pypi/mcp",
+    "server": "io.github.pipeworx-io/pypi",
+    "histor": [
+     {
+      "at": "2026-11-05T03:07:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:38:35Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:41:22Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:12:07Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:43:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:14:27Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:45:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:16:22Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:18:58Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:53:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:25:46Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:02:14Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:34:29Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:04:33Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:29:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:38:33Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/arcgis-tucson/mcp",
+    "server": "io.github.pipeworx-io/arcgis-tucson",
+    "histor": [
+     {
+      "at": "2026-11-05T10:28:23Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:01:10Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:32:50Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:03:33Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:33:42Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:04:07Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:34:40Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:04:44Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:35:08Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:05:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:41:47Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:12:08Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:45:44Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:24:07Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:58:20Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:58:24Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:29:27Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:59:46Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:27:11Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:57:32Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:29:23Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:04:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:36:08Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://www.menloinsurance.com/mcp",
+    "server": "com.menloinsurance/mcp",
+    "histor": [
+     {
+      "at": "2026-11-05T03:01:34Z",
+      "kind": "tools"
+     }
+    ],
+    "protocol": [
+     "2026-07-28"
+    ],
+    "detail": {
+     "added": [],
+     "removed": [],
+     "changedFields": {
+      "outputSchema": 3
+     }
+    },
+    "robotsAllowsPeer": true,
+    "why": "listed by the peer the day before"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/ucdp/mcp",
+    "server": "io.github.pipeworx-io/ucdp",
+    "histor": [
+     {
+      "at": "2026-11-05T03:56:37Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:26:51Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:00:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:34:36Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:18:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:49:25Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:23:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:53:48Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:29:40Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/geoapify/mcp",
+    "server": "io.github.pipeworx-io/geoapify",
+    "histor": [
+     {
+      "at": "2026-11-05T10:33:21Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:08:48Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:40:04Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:10:35Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:42:31Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:13:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:44:21Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:15:30Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:46:37Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:49:19Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:20:46Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:54:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:26:10Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:02:43Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:03:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:34:53Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:04:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:30:07Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:32:20Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:05:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:38:59Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/arcgis-lincolncountync/mcp",
+    "server": "io.github.pipeworx-io/arcgis-lincolncountync",
+    "histor": [
+     {
+      "at": "2026-11-05T10:13:44Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:22:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:53:35Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:23:57Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:25:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:56:06Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:26:47Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:56:50Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:30:45Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:04:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:44:20Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:36:49Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:08:33Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:41:38Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:14:55Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:46:00Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:16:02Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:46:25Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:19:00Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:49:55Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/pulse-verity/mcp",
+    "server": "io.github.pipeworx-io/pulse-verity",
+    "histor": [
+     {
+      "at": "2026-11-05T05:23:57Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:54:27Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:35:12Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:38:03Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:47:36Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/arcgis-sarpycounty/mcp",
+    "server": "io.github.pipeworx-io/arcgis-sarpycounty",
+    "histor": [
+     {
+      "at": "2026-11-05T10:35:50Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:43:29Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:13:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:44:31Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:15:14Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:46:19Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:17:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:48:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:55:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:25:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:58:26Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:30:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:06:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:37:06Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:07:21Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:32:10Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:03:01Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:35:49Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:08:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:40:51Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/discogs/mcp",
+    "server": "io.github.pipeworx-io/discogs",
+    "histor": [
+     {
+      "at": "2026-11-05T10:12:20Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:20:31Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:52:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:22:50Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:53:03Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:24:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:54:46Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:24:56Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:55:03Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:28:47Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:42:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:03:14Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:35:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:06:58Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:38:22Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:13:30Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:44:20Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:14:49Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:45:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:15:55Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:47:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:48:01Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/data-cityofnewyork/mcp",
+    "server": "io.github.pipeworx-io/data-cityofnewyork",
+    "histor": [
+     {
+      "at": "2026-11-05T10:12:21Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:52:29Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:22:51Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:53:04Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:24:21Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:54:47Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:24:58Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:42:55Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:55:06Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:28:53Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:03:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:35:29Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:06:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:38:23Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:13:31Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:44:21Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:14:50Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:45:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:15:58Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:47:18Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:17:27Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:48:03Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/data-va/mcp",
+    "server": "io.github.pipeworx-io/data-va",
+    "histor": [
+     {
+      "at": "2026-11-05T10:12:37Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:20:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:52:42Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:23:03Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:53:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:24:38Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:55:02Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:25:30Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:55:31Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:43:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:29:46Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:03:40Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:35:43Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:07:15Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:38:44Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:13:49Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:44:43Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:15:10Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:45:30Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:16:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:47:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:48:27Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/gamedeals/mcp",
+    "server": "io.github.pipeworx-io/gamedeals",
+    "histor": [
+     {
+      "at": "2026-11-05T10:12:40Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:20:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:24:40Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:55:04Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:55:34Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:29:48Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:03:42Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:35:45Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:07:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:38:47Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:13:51Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:44:46Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/bonanza/mcp",
+    "server": "io.github.pipeworx-io/bonanza",
+    "histor": [
+     {
+      "at": "2026-11-05T04:56:07Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:27:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:28:49Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:59:38Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:56:33Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://us-central1-swervie-prod.cloudfunctions.net/mcp",
+    "server": "io.github.Swervie/swervie",
+    "histor": [
+     {
+      "at": "2026-11-05T11:31:27Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "_meta"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/europeana/mcp",
+    "server": "io.github.pipeworx-io/europeana",
+    "histor": [
+     {
+      "at": "2026-11-05T10:13:08Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:21:24Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:53:01Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:23:21Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:53:36Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:25:01Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:55:26Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:25:58Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:56:07Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:43:41Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:30:06Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:04:00Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:36:07Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:07:35Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:39:31Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:14:14Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:45:14Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:15:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:45:48Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:16:37Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:47:58Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:18:29Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:49:05Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/openverse/mcp",
+    "server": "io.github.pipeworx-io/openverse",
+    "histor": [
+     {
+      "at": "2026-11-05T04:53:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:25:20Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:55:44Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:26:11Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:56:25Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:30:23Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:04:13Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:43:55Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:36:20Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:07:49Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:14:30Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:15:42Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:48:11Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:18:41Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/futuur/mcp",
+    "server": "io.github.pipeworx-io/futuur",
+    "histor": [
+     {
+      "at": "2026-11-05T03:22:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:53:29Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:25:49Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:55:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:26:41Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:30:38Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:04:33Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:41:08Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:14:49Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:45:53Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:15:55Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/dexscreener/mcp",
+    "server": "io.github.pipeworx-io/dexscreener",
+    "histor": [
+     {
+      "at": "2026-11-05T04:24:02Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:54:21Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:26:00Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:56:12Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:26:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:56:57Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:30:51Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:46:07Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:16:18Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "back to the same definitions by the second read"
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/finnhub/mcp",
+    "server": "io.github.pipeworx-io/finnhub",
+    "histor": [
+     {
+      "at": "2026-11-05T04:54:24Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:56:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:26:55Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:56:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:30:53Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:04:47Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:46:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:16:22Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:19:07Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/sgd/mcp",
+    "server": "io.github.pipeworx-io/sgd",
+    "histor": [
+     {
+      "at": "2026-11-05T10:14:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:22:42Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:57:26Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:05:07Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:44:57Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:11:01Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:42:55Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/solscan/mcp",
+    "server": "io.github.pipeworx-io/solscan",
+    "histor": [
+     {
+      "at": "2026-11-05T05:00:11Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:30:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:02:24Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:38:19Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:09:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:31:32Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/19hz/mcp",
+    "server": "io.github.pipeworx-io/19hz",
+    "histor": [
+     {
+      "at": "2026-11-05T10:27:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:32:02Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:02:48Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:33:00Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:03:27Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:33:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:34:05Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:04:24Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:41:07Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:23:24Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:56:57Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:57:35Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:28:47Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:59:02Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:26:13Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:03:23Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/thegamesdb/mcp",
+    "server": "io.github.pipeworx-io/thegamesdb",
+    "histor": [
+     {
+      "at": "2026-11-05T10:05:07Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:35:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:13:40Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:44:19Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:15:03Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:46:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:58:14Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:05:56Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:07:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:32:00Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:02:53Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:35:41Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:07:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:40:43Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/the-guardian/mcp",
+    "server": "io.github.pipeworx-io/the-guardian",
+    "histor": [
+     {
+      "at": "2026-11-05T10:06:10Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:36:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:13:01Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:44:11Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:14:29Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:45:11Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:15:58Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:47:05Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:18:47Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:21:33Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:57:24Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:27:49Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:00:19Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:32:08Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:07:12Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:37:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:08:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:32:58Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:03:42Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:37:26Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:08:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:41:28Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/chucknorris/mcp",
+    "server": "io.github.pipeworx-io/chucknorris",
+    "histor": [
+     {
+      "at": "2026-11-05T03:55:37Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:56:14Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:27:58Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:58:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:59:45Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:06:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:39:07Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:12:58Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:44:42Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:46:44Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:17:24Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:48:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:22:24Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:24:19Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:56:56Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:27:29Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/healthdata/mcp",
+    "server": "io.github.pipeworx-io/healthdata",
+    "histor": [
+     {
+      "at": "2026-11-05T10:06:31Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:13:18Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:37:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:44:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:45:27Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:16:15Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:47:24Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:19:06Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:49:58Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:21:51Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:57:50Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:28:31Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:32:30Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:38:13Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:09:04Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:33:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:04:10Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:38:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:09:11Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:41:47Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/climate-feeds/mcp",
+    "server": "io.github.pipeworx-io/climate-feeds",
+    "histor": [
+     {
+      "at": "2026-11-05T10:16:19Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:24:15Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:55:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:25:57Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:56:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:28:01Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:58:18Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:28:58Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:59:50Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:33:05Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:07:02Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:39:11Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:13:01Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:46:48Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:44:46Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:48:20Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:24:22Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:57:36Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/digitalnz/mcp",
+    "server": "io.github.pipeworx-io/digitalnz",
+    "histor": [
+     {
+      "at": "2026-11-05T10:06:38Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:37:16Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:13:25Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:44:36Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:14:52Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:45:35Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:16:23Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:47:36Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:50:06Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:21:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:57:58Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:28:44Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:32:40Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:07:47Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:38:19Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:09:11Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:33:23Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:04:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:38:23Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:09:17Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:41:53Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/data-aixmarseille/mcp",
+    "server": "io.github.pipeworx-io/data-aixmarseille",
+    "histor": [
+     {
+      "at": "2026-11-05T10:07:11Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:37:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:13:45Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:44:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:15:12Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:45:57Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:16:50Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:47:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:19:35Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:50:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:22:28Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:58:21Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:30:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:01:23Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:33:10Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:08:13Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:38:51Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:09:40Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T00:34:04Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:04:41Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:38:46Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:09:39Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:42:15Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/zenquotes/mcp",
+    "server": "io.github.pipeworx-io/zenquotes",
+    "histor": [
+     {
+      "at": "2026-11-05T10:37:50Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:13:56Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:45:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:15:23Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:46:06Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:17:00Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:50:41Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:22:40Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:01:36Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:33:20Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:08:24Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:04:50Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:38:55Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   },
+   {
+    "day": "2026-11-06",
+    "endpoint": "https://gateway.pipeworx.io/statbel-be/mcp",
+    "server": "io.github.pipeworx-io/statbel-be",
+    "histor": [
+     {
+      "at": "2026-11-05T10:07:40Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:14:11Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T10:38:06Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T03:45:22Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:15:36Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T04:46:21Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:17:15Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T05:48:27Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:19:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T06:50:54Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T07:58:50Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T08:31:12Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:01:55Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T09:33:38Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T11:08:46Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-05T12:10:13Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T01:39:09Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:09:59Z",
+      "kind": "extras"
+     },
+     {
+      "at": "2026-11-06T02:42:36Z",
+      "kind": "extras"
+     }
+    ],
+    "protocol": [
+     "2025-06-18"
+    ],
+    "why": "only members the peer does not hash changed",
+    "members": [
+     "version"
+    ]
+   }
+  ]
+ },
+ "robotsRead": {
+  "www.menloinsurance.com": "b3f4d405ebb822c45860ad0f405f35a96a882d541dac060402d613cc8e2e9215"
+ },
+ "generatedAt": "2026-11-09T12:08:03Z"
+}

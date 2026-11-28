@@ -262,13 +262,13 @@ ensure_readme_live_url() {
   case "$url" in
     https://*) ;;
     *)
-      echo "  skip live URL (not https): $url" >&2
+      echo "  skip live URL (not https)" >&2
       return 0
       ;;
   esac
   case "$url" in
     *localhost*|*127.0.0.1*|*0.0.0.0*|*.local/*|*.local)
-      echo "  skip live URL (local host): $url" >&2
+      echo "  skip live URL (local host)" >&2
       return 0
       ;;
   esac
@@ -279,6 +279,12 @@ from pathlib import Path
 
 dest = Path(sys.argv[1])
 url = sys.argv[2].strip()
+from urllib.parse import urlsplit
+parts = urlsplit(url)
+if parts.query or parts.fragment or parts.username or parts.password:
+    if not re.fullmatch(r"prod-[a-zA-Z0-9-]+", dest.name):
+        raise SystemExit("Refusing credential-bearing catalog URL")
+    url = f"https://magic-ai-factory.com/product/{dest.name}"
 block = (
     "<!-- aicom-live-url -->\n"
     f"**Live:** [{url}]({url})\n"

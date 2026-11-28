@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.agentavow/agentavow-trust",
+  "description": "Signed, offline-verifiable safety scores for the MCP servers, packages & tools an agent connects to",
+  "title": "AgentAvow Trust",
+  "version": "0.6.5",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "agentavow-trust",
+      "version": "0.6.5",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agentavow.com/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "dev.modelmarket.histor/tool-sets": {
+        "mtl": "1",
+        "sets": [
+          {
+            "digest": "sha256-+XdlxF09pI8mpSpnhc7Ob2V2CwDdFNgBXJVyGrlbG/g=",
+            "count": 8,
+            "when": "the remote at https://agentavow.com/mcp"
+          },
+          {
+            "digest": "sha256-7zIVW8wdLOtmFsNxHYPoH7c+0bNrliKpMH+YCV7waM8=",
+            "count": 8,
+            "when": "the PyPI package agentavow-trust 0.6.6 over stdio"
+          }
+        ]
+      }
+    }
+  }
+}

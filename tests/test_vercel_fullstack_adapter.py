@@ -146,23 +146,16 @@ def test_bundle_layout_and_routing(tmp_path):
     assert routes[0] == {"src": "/api/(.*)", "dest": "api/index.py"}
     assert routes[-1] == {"src": "/(.*)", "dest": "/public/index.html"}
     assert cfg["env"]["DATABASE_URL"].startswith("sqlite:////tmp")
-    assert cfg["env"]["SANDBOX_DEMO_EMAIL"]
-    assert cfg["env"]["SANDBOX_DEMO_PASSWORD"]
-    assert "SANDBOX_DEMO_EMAIL" in entry
-    assert "SANDBOX_DEMO_PASSWORD" in entry
-    assert 'os.environ["SANDBOX_DEMO_EMAIL"]' in entry or "os.environ['SANDBOX_DEMO_EMAIL']" in entry
-    assert report.get("demo_auth_injected") is True
+    for private in ("SANDBOX_DEMO_PASSWORD", "SECRET_KEY", "SESSION_SECRET", "AIMARKET_WALLET_KEY"):
+        assert private not in cfg["env"]
+        assert private not in entry
+    assert report["demo_auth_runtime_only"]
     assert report.get("mesh_env_injected") is True
     assert cfg["env"]["ATLAS_BASE_URL"].startswith("https://")
     assert "localhost" not in cfg["env"]["ATLAS_BASE_URL"]
     assert "ATLAS_BASE_URL" in entry
-    # SQLite must force-assign: setdefault loses to an empty platform DATABASE_URL
-    # and the function then cannot seed the demo user (live login 401).
-    assert 'os.environ["DATABASE_URL"]' in entry or "os.environ['DATABASE_URL']" in entry
-    assert 'os.environ["SECRET_KEY"]' in entry or "os.environ['SECRET_KEY']" in entry
-    assert cfg["env"]["SECRET_KEY"]
-    # Wallet / optional keys may still use setdefault.
-    assert "setdefault" in entry
+    assert 'os.environ.setdefault("DATABASE_URL"' in entry
+
 
 
 def test_bundle_rewrites_legacy_aimarket_invoke_path(tmp_path):
@@ -265,7 +258,7 @@ def test_patch_operator_login_prefill_rewrites_stale_password(tmp_path, monkeypa
     )
     assert notes == ["assets/index-stale.js"]
     assert "SentinelDemo123!" not in js.read_text(encoding="utf-8")
-    assert "factory-live-password-xyz" in js.read_text(encoding="utf-8")
+    assert "factory-live-password-xyz" not in js.read_text(encoding="utf-8")
 
 
 def test_ensure_aimarket_participant_client_fixes_private_invoke(tmp_path: Path):
@@ -520,7 +513,7 @@ def test_the_default_chain_is_base_when_only_an_address_is_set(tmp_path, monkeyp
     assert cfg["env"]["WALLET_CHAIN"] == "base"
 
 
-def test_bundle_patches_relay_spa_auth_routes(tmp_path):
+def test_bundle_rejects_legacy_relay_auth(tmp_path):
     """Relay login posts to /api/auth/login then GET /api/auth/csrf — both must exist."""
     root = tmp_path / "code" / "prod-relay"
     (root / "frontend" / "dist" / "assets").mkdir(parents=True)
@@ -575,26 +568,9 @@ def verify_access_token(token, db):
 
     out = tmp_path / "bundle"
     report = build_vercel_bundle(root, out, build_frontend=False)
-    assert report["ok"] is True, report
-    assert report.get("relay_spa_auth_patches")
-
-    shim = (out / "api" / "app" / "routers" / "_aicom_spa_auth_shim.py").read_text(encoding="utf-8")
-    assert "/api/auth/csrf" in shim
-    assert "/api/auth/me" in shim
-
-    auth = (out / "api" / "app" / "routers" / "auth.py").read_text(encoding="utf-8")
-    assert "create_session_token" in auth
-    assert "relay-access-token" not in auth
-
-    main = (out / "api" / "app" / "main.py").read_text(encoding="utf-8")
-    assert "_aicom_spa_auth_shim" in main
-    assert "handoffs" in main.split("# aicom-factory-relay-spa-auth")[0]
-
-    handoffs = (out / "api" / "app" / "routers" / "handoffs.py").read_text(encoding="utf-8")
-    assert "session_secret" in handoffs
-    assert 'UUID(str(operator_id))' in handoffs
-    src_handoffs = (root / "backend" / "app" / "routers" / "handoffs.py").read_text(encoding="utf-8")
-    assert 'UUID(str(operator_id))' in src_handoffs
+    assert report["error"] == "product_security_rejected"
+    assert "backend/app/routers/handoffs.py: literal_signing_key" in report["issues"]
+    assert not out.exists()
 
 
 def test_bundle_patches_relay_public_export(tmp_path):

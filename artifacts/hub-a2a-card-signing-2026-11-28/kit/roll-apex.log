@@ -1,0 +1,8 @@
+modelmarket-hub:adsb-availability-20261128-r3
+payout run finished, seen 2026-11-28T19:13:50Z
+backup /root/hub-backups/modelmarket-hub-pre-cardsig-20261128T191350Z.db 6.7M
+previous image sha256:07b960a89d55046a5c1cb1b8a9eba95cbc897cb7492378c0e49f0ebf4add14f5
+{"container": "modelmarket-hub", "healthy": true, "image": "modelmarket-hub:adsb-availability-20261128-r3-cardsig-20261128", "previous_container": "modelmarket-hub-security-prev-1795893231861100318", "removed_env_names": [], "image_env_names": ["AIMARKET_CRAWL_INTERVAL_S", "AIMARKET_DB_PATH", "AIMARKET_OPERATOR_ACCOUNTS", "AIMARKET_PEER_REJECTIONS_FILE", "AIMARKET_SEED_LIST", "AIMARKET_SIGNING_KEY_PATH", "AIMARKET_ZK_BACKEND", "AIMARKET_ZK_NULLIFIER_DB", "AIMARKET_ZK_VERIFIER_SOL", "AIMARKET_ZK_VKEY_JSON", "AIMARKET_ZK_WASM", "AIMARKET_ZK_ZKEY", "GPG_KEY", "LANG", "PATH", "PYTHON_SHA256", "PYTHON_VERSION"], "set_env_names": ["AIMARKET_A2A_FEATURED_SKILLS"], "borrowers": {"themis": "themis-security-prev-1795893231861100318"}, "snapshot": "/root/security-rollbacks/modelmarket-hub-1795893231861100318/inspect.json"}
+themis	76bc0eb8ba31	Up 7 seconds (healthy)
+modelmarket-hub	modelmarket-hub:adsb-availability-20261128-r3-cardsig-20261128	Up 7 seconds (health: starting)
+modelmarket-hub-uni	modelmarket-hub-uni:3.22.0-20261121-mcp0728-20261126-capitaltext-20261127	Up 29 hours (healthy)

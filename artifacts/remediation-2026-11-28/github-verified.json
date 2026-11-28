@@ -1,0 +1,863 @@
+[
+  {
+    "repo": "acex",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "python",
+      "rust"
+    ],
+    "analysis_id": 2269041127,
+    "analysis_time": "2026-11-28T18:12:46Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "agent-skills-state-2026",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "python"
+    ],
+    "analysis_id": 2269041826,
+    "analysis_time": "2026-11-28T18:13:00Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "ai-service-mesh",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269042527,
+    "analysis_time": "2026-11-28T18:13:14Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "aicom",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [],
+    "analysis_id": 2269052274,
+    "analysis_time": "2026-11-28T18:16:51Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "aicom-landing",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269043004,
+    "analysis_time": "2026-11-28T18:13:24Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "aicom-products",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269044096,
+    "analysis_time": "2026-11-28T18:13:47Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "aimarket-agent",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "python"
+    ],
+    "analysis_id": 2269045134,
+    "analysis_time": "2026-11-28T18:14:08Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "aimarket-bridges",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "python"
+    ],
+    "analysis_id": 2269044066,
+    "analysis_time": "2026-11-28T18:13:46Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "aimarket-courses",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269048035,
+    "analysis_time": "2026-11-28T18:15:11Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "aimarket-desktop",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "c-cpp",
+      "java-kotlin",
+      "python"
+    ],
+    "analysis_id": 2269056116,
+    "analysis_time": "2026-11-28T18:18:22Z",
+    "analysis_error": true,
+    "analysis_read": true
+  },
+  {
+    "repo": "aimarket-hub",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269049587,
+    "analysis_time": "2026-11-28T18:15:45Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "aimarket-mcp",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "python"
+    ],
+    "analysis_id": 2269046789,
+    "analysis_time": "2026-11-28T18:14:43Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "aimarket-oracle-gateway",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [],
+    "analysis_id": 2269044917,
+    "analysis_time": "2026-11-28T18:14:04Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "aimarket-playground",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269047361,
+    "analysis_time": "2026-11-28T18:14:56Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "aimarket-plugins",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "python"
+    ],
+    "analysis_id": 2269047269,
+    "analysis_time": "2026-11-28T18:14:54Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "aimarket-protocol",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "python"
+    ],
+    "analysis_id": 2269045726,
+    "analysis_time": "2026-11-28T18:14:20Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "aimarket-school",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "python"
+    ],
+    "analysis_id": 2269053180,
+    "analysis_time": "2026-11-28T18:17:13Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "aimarket-sdks",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [],
+    "analysis_id": 2269059303,
+    "analysis_time": "2026-11-28T18:19:41Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "aimarket-widget",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269050998,
+    "analysis_time": "2026-11-28T18:16:18Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "alexar76",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [],
+    "analysis_id": null,
+    "analysis_time": null,
+    "analysis_error": false,
+    "analysis_read": false
+  },
+  {
+    "repo": "alexar76.github.io",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [],
+    "analysis_id": null,
+    "analysis_time": null,
+    "analysis_error": false,
+    "analysis_read": false
+  },
+  {
+    "repo": "alien-monitor",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269051043,
+    "analysis_time": "2026-11-28T18:16:19Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "argus",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269057215,
+    "analysis_time": "2026-11-28T18:18:49Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "atlas",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269052428,
+    "analysis_time": "2026-11-28T18:16:55Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "attested-memory",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269050963,
+    "analysis_time": "2026-11-28T18:16:18Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "awesome-erc8004",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [],
+    "analysis_id": null,
+    "analysis_time": null,
+    "analysis_error": false,
+    "analysis_read": false
+  },
+  {
+    "repo": "awesome-mcp-servers",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions"
+    ],
+    "analysis_id": 2269048137,
+    "analysis_time": "2026-11-28T18:15:13Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "basanos",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "python"
+    ],
+    "analysis_id": 2269055462,
+    "analysis_time": "2026-11-28T18:18:07Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "cite-desks",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269053729,
+    "analysis_time": "2026-11-28T18:17:25Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "create-aimarket-agent",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269052595,
+    "analysis_time": "2026-11-28T18:16:59Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "dioscuri",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [],
+    "analysis_id": 2269049169,
+    "analysis_time": "2026-11-28T18:15:35Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "dolos",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "python"
+    ],
+    "analysis_id": 2269049393,
+    "analysis_time": "2026-11-28T18:15:40Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "domain-operator-kit",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "typescript"
+    ],
+    "analysis_id": 2269051183,
+    "analysis_time": "2026-11-28T18:16:23Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "escrow-signer",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [],
+    "analysis_id": 2269060102,
+    "analysis_time": "2026-11-28T18:20:02Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "esim-operator-kit",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "typescript"
+    ],
+    "analysis_id": 2269052803,
+    "analysis_time": "2026-11-28T18:17:04Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "free-programming-books",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "python"
+    ],
+    "analysis_id": 2269058090,
+    "analysis_time": "2026-11-28T18:19:10Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "gaia",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269061834,
+    "analysis_time": "2026-11-28T18:20:47Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "helios",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "python"
+    ],
+    "analysis_id": 2269055952,
+    "analysis_time": "2026-11-28T18:18:19Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "hephaestus",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "typescript"
+    ],
+    "analysis_id": 2269056830,
+    "analysis_time": "2026-11-28T18:18:39Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "hestia",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [],
+    "analysis_id": null,
+    "analysis_time": null,
+    "analysis_error": false,
+    "analysis_read": false
+  },
+  {
+    "repo": "histor",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "go",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269055278,
+    "analysis_time": "2026-11-28T18:18:03Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "linked-in-profile-coach",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [],
+    "analysis_id": 2269061849,
+    "analysis_time": "2026-11-28T18:20:47Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "logos",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [],
+    "analysis_id": 2269061608,
+    "analysis_time": "2026-11-28T18:20:41Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "lottery",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269061810,
+    "analysis_time": "2026-11-28T18:20:46Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "mcp-registry",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "go"
+    ],
+    "analysis_id": 2269061070,
+    "analysis_time": "2026-11-28T18:20:26Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "mcp-token-cost",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269058590,
+    "analysis_time": "2026-11-28T18:19:21Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "mcp-tool-set-digest",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "go",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269056823,
+    "analysis_time": "2026-11-28T18:18:39Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "metis",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [],
+    "analysis_id": 2269057406,
+    "analysis_time": "2026-11-28T18:18:54Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "momus",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269059743,
+    "analysis_time": "2026-11-28T18:19:51Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "oracles",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [],
+    "analysis_id": null,
+    "analysis_time": null,
+    "analysis_error": false,
+    "analysis_read": false
+  },
+  {
+    "repo": "platon",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269058130,
+    "analysis_time": "2026-11-28T18:19:11Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "protocol-v2-federator-go",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "go"
+    ],
+    "analysis_id": 2269056087,
+    "analysis_time": "2026-11-28T18:18:22Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "protocol-v2-from-spec-rs",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [],
+    "analysis_id": 2269062138,
+    "analysis_time": "2026-11-28T18:20:56Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "protocol-v2-receipt-from-spec",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "javascript",
+      "javascript-typescript",
+      "typescript"
+    ],
+    "analysis_id": 2269059568,
+    "analysis_time": "2026-11-28T18:19:47Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "pulse-terminal",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269057184,
+    "analysis_time": "2026-11-28T18:18:49Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "saf-mcp",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "python"
+    ],
+    "analysis_id": 2269057613,
+    "analysis_time": "2026-11-28T18:18:59Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "signal-hunt",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [],
+    "analysis_id": 2269061700,
+    "analysis_time": "2026-11-28T18:20:43Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "skopos",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "python"
+    ],
+    "analysis_id": 2269061556,
+    "analysis_time": "2026-11-28T18:20:40Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "symmartys",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "python"
+    ],
+    "analysis_id": 2269061083,
+    "analysis_time": "2026-11-28T18:20:27Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "themis",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "python"
+    ],
+    "analysis_id": 2269059205,
+    "analysis_time": "2026-11-28T18:19:39Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "theoros",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions"
+    ],
+    "analysis_id": 2269060235,
+    "analysis_time": "2026-11-28T18:20:05Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "treasury",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [],
+    "analysis_id": null,
+    "analysis_time": null,
+    "analysis_error": false,
+    "analysis_read": false
+  },
+  {
+    "repo": "use-cases-portal",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [
+      "actions",
+      "javascript",
+      "javascript-typescript",
+      "python",
+      "typescript"
+    ],
+    "analysis_id": 2269061699,
+    "analysis_time": "2026-11-28T18:20:43Z",
+    "analysis_error": false,
+    "analysis_read": true
+  },
+  {
+    "repo": "warden",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [],
+    "analysis_id": null,
+    "analysis_time": null,
+    "analysis_error": false,
+    "analysis_read": false
+  },
+  {
+    "repo": "x402",
+    "alerts_enabled": true,
+    "state": "configured",
+    "languages": [],
+    "analysis_id": null,
+    "analysis_time": null,
+    "analysis_error": false,
+    "analysis_read": false
+  }
+]

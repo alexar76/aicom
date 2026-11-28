@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.kenneives/design-token-bridge-mcp",
+  "description": "Translate design tokens between Tailwind, Figma, CSS, Material 3, and SwiftUI",
+  "repository": {
+    "url": "https://github.com/kenneives/design-token-bridge-mcp",
+    "source": "github"
+  },
+  "version": "1.0.2",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "design-token-bridge-mcp",
+      "version": "1.0.2",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "dev.modelmarket.histor/tool-sets": {
+        "mtl": "1",
+        "sets": [
+          {
+            "digest": "sha256-dtXouGqcuex9SE8l2f/bEUF/GtCguKPFK0FxJUalRg0=",
+            "count": 9
+          }
+        ]
+      }
+    }
+  }
+}

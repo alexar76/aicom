@@ -1,0 +1,58 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.martinPisacreta/textokit-mcp",
+  "description": "17 pay-per-call x402 tools on Base: web reader, FX/crypto rates, Argentine data. Remote or npx.",
+  "repository": {
+    "url": "https://github.com/martinPisacreta/textokit-mcp",
+    "source": "github"
+  },
+  "version": "0.1.3",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "textokit-mcp",
+      "version": "0.1.2",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "description": "EVM private key holding USDC on Base; optional, without it only free tools work",
+          "format": "string",
+          "isSecret": true,
+          "name": "TEXTOKIT_PRIVATE_KEY"
+        },
+        {
+          "description": "Cap per call in US cents (default 1)",
+          "format": "number",
+          "name": "TEXTOKIT_MAX_CENTS"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://tienda.textokit.store/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "dev.modelmarket.histor/tool-sets": {
+        "mtl": "1",
+        "sets": [
+          {
+            "digest": "sha256-aZTCzBLkYaTIXnisM+7fWbBRwi8iHCif13h0TFoVU04=",
+            "count": 23,
+            "when": "the remote at https://tienda.textokit.store/mcp"
+          },
+          {
+            "digest": "sha256-2yYWqBmICdp0/+6i+hXMgWRAtZG4CsQBXzE7r/Tcpgg=",
+            "count": 2,
+            "when": "the npm package textokit-mcp 0.1.2 over stdio"
+          }
+        ]
+      }
+    }
+  }
+}

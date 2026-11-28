@@ -283,39 +283,13 @@ _STALE_DEMO_PASSWORD_MARKERS = (
 )
 
 
-def _frontend_demo_auth_stale(code_dir: Path, demo: dict[str, str]) -> bool:
-    """True when the built SPA does not carry the same demo password the API will seed."""
-    dist = find_frontend_dist(code_dir)
-    if dist is None:
-        return True
-    password = (demo.get("VITE_SANDBOX_DEMO_PASSWORD") or demo.get("SANDBOX_DEMO_PASSWORD") or "").strip()
-    if not password:
-        return False
-    blob_parts: list[str] = []
-    for path in list(dist.rglob("*.js"))[:24] + list(dist.rglob("*.mjs"))[:8]:
-        try:
-            blob_parts.append(path.read_text(encoding="utf-8", errors="replace")[:80_000])
-        except OSError:
-            continue
-    blob = "".join(blob_parts)
-    if password in blob:
-        return False
-    return any(marker in blob for marker in _STALE_DEMO_PASSWORD_MARKERS)
-
-
 def patch_operator_login_prefill(
     public_dir: Path,
     *,
     demo_email: str,
     demo_password: str = "",
 ) -> list[str]:
-    """Replace reserved demo auth baked into frontend bundles.
-
-    EmailStr rejects ``.local`` (422). Operator Login must prefill the same
-    ``SANDBOX_DEMO_*`` the API seeds — typically ``sandbox.demo@magic-ai-factory.com`` plus the
-    factory ``AIFACTORY_SANDBOX_DEMO_PASSWORD``. Vite bakes ``VITE_SANDBOX_DEMO_PASSWORD`` at build
-    time; when that diverges from ``vercel.json`` runtime env the UI gets permanent 401.
-    """
+    """Clear known embedded login passwords, including a previously injected credential."""
     notes: list[str] = []
     root = Path(public_dir)
     if not root.is_dir():
@@ -344,10 +318,9 @@ def patch_operator_login_prefill(
             for needle in email_needles:
                 if needle in new:
                     new = new.replace(needle, email)
-        if password:
-            for needle in password_needles:
-                if needle and needle != password and needle in new:
-                    new = new.replace(needle, password)
+        for needle in [*password_needles, password]:
+            if needle:
+                new = new.replace(needle, "")
         if (
             "aicom-factory-mesh-participant-runtime" not in new
             and re.search(r"get_participant\(\)\._invoke\s*\(", new)

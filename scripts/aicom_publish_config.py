@@ -271,6 +271,13 @@ FACTORY_LOCAL_EXCLUDES = [
     # factory; scanning them bloated verify_mirror_secrets and overlapping publishes
     # deleted the temp clone mid-walk (FileNotFoundError on pack.json, exit 143).
     "artifacts/npm-release-*",
+    # Addon-declaration signing workdir: raw 64-byte Ed25519 *signatures* (not key
+    # seeds). verify_mirror_secrets' raw-key-shape heuristic flags them. Keep the
+    # statements/inputs on Gitea; do not weaken the global 64-byte guard.
+    "artifacts/addon-declarations-*/work/*.sig",
+    # Server-cards-vs-served measurement pack embeds private host/IP in the
+    # reproduce SSH line (factory gate 2026-11-28). Gitea keeps the tree.
+    "artifacts/server-cards-vs-served-*",
     "**/release-venv",
     "**/release-venv/**",
     "docs/evidence/histor-migration-check-2026-11-11",

@@ -354,14 +354,13 @@ def build_fastapi_preview_env(
     # per-sandbox venv isolates packages; it never isolated privilege.
     env = scrub_child_env(base_env or os.environ)
     env["PYTHONUNBUFFERED"] = "1"
-    env.setdefault("SECRET_KEY", "sandbox-dev-secret")
+    from web.backend.services.product_secrets import product_runtime_keys
+    env.update(product_runtime_keys(code_dir.name))
     from core.demo_identity import sandbox_demo_email
 
     env["SANDBOX_DEMO_EMAIL"] = sandbox_demo_email()
-    from web.backend.services.demo_credentials import effective_sandbox_demo_password_for_compose
 
-    # Force — product .env / prior seed must not keep a stale demo password.
-    env["SANDBOX_DEMO_PASSWORD"] = effective_sandbox_demo_password_for_compose()
+
 
     py_path = str(cwd)
     if env.get("PYTHONPATH"):

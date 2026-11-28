@@ -1,0 +1,16 @@
+2026-11-28T11:31:37Z start
+2026-11-28T11:32:05Z health=healthy image=sha256:586f5504177a35ff73ed8462493a4e7744ec242117958295f6ddbe7acde261ec
+2026-11-28T11:32:26Z route / 200
+2026-11-28T11:32:26Z route /health 200
+2026-11-28T11:32:34Z route /api/v1/stats 200
+2026-11-28T11:32:34Z route /api/v1/changes?limit=2 200
+2026-11-28T11:32:34Z route /feed.xml 200
+2026-11-28T11:32:35Z route /assets/desk.js 200
+2026-11-28T11:32:35Z route /checkpoint 200
+2026-11-28T11:32:35Z route /api/v1/log/checkpoint/cosigned 200
+2026-11-28T11:32:35Z route /api/v1/issuer 200
+2026-11-28T11:32:36Z route /api/v1/check?endpoint=https://www.stackerscan.com/mcp 200
+2026-11-28T11:32:39Z migration 27; checkpoint and witness-submit 6 True True; vendored warden 0.39.0; signature lines on the cosigned checkpoint 7
+2026-11-28T11:32:39Z /opt/histor/histor updated (previous files in /root/histor-mldsa44-20261128/opt-prev)
+2026-11-28T11:32:40Z witness list installed (previous in /root/histor-mldsa44-20261128/witnesses.prev.json): 7 witnesses, 8 keys
+2026-11-28T11:32:40Z SWITCH-OK

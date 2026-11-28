@@ -37,6 +37,11 @@ def try_publish_working_app(product_id: str) -> dict[str, Any]:
     and return a public URL that reverse-proxies the live stack.
     """
     out_path = Path(data_root()) / "state" / product_id / "auto_publish.json"
+    from web.backend.services.product_release_security import product_release_issues
+
+    issues = product_release_issues(Path(data_root()) / "code" / product_id)
+    if issues:
+        return {"ok": False, "error": "product_security_rejected", "issues": issues}
     try:
         start = _sandbox_starter()
     except Exception as exc:

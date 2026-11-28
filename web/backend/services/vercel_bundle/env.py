@@ -41,7 +41,7 @@ def wallet_env() -> dict[str, str]:
     }
 
 
-def demo_auth_env() -> dict[str, str]:
+def demo_auth_env(product_id: str | None = None) -> dict[str, str]:
     """Same demo login the live gate and sandbox preview use.
 
     Without these on the Vercel function, products seed ``operator@…`` (or nothing)
@@ -52,12 +52,13 @@ def demo_auth_env() -> dict[str, str]:
     from web.backend.services.demo_credentials import effective_sandbox_demo_password_for_compose
 
     email = sandbox_demo_email()
-    password = effective_sandbox_demo_password_for_compose()
+    from web.backend.services.product_secrets import product_runtime_keys
+    password = (product_runtime_keys(product_id)["SANDBOX_DEMO_PASSWORD"] if product_id
+                else effective_sandbox_demo_password_for_compose())
     return {
         "SANDBOX_DEMO_EMAIL": email,
         "SANDBOX_DEMO_PASSWORD": password,
         "VITE_SANDBOX_DEMO_EMAIL": email,
-        "VITE_SANDBOX_DEMO_PASSWORD": password,
     }
 
 
@@ -116,12 +117,9 @@ def mesh_env(product_id: str | None = None) -> dict[str, str]:
         default=f"aicom-{product_id}" if product_id else "aicom-vercel-demo",
     )
     channel = pick("AIFACTORY_AIMARKET_PAYMENT_CHANNEL", "AIMARKET_PAYMENT_CHANNEL", "X_PAYMENT_CHANNEL")
-    channel_secret = pick(
-        "AIFACTORY_AIMARKET_PAYMENT_CHANNEL_SECRET",
-        "AIMARKET_PAYMENT_CHANNEL_SECRET",
-        "X_PAYMENT_CHANNEL_SECRET",
-    )
-    wallet_key = pick("AIFACTORY_PRODUCT_WALLET_KEY", "AIMARKET_WALLET_KEY", "SENTINEL_WALLET_KEY")
+    # Secret capabilities must be explicitly provisioned for this product.
+    channel_secret = overrides.get("AIMARKET_PAYMENT_CHANNEL_SECRET") or overrides.get("X_PAYMENT_CHANNEL_SECRET")
+    wallet_key = overrides.get("AIMARKET_WALLET_KEY")
     wallet_addr = pick("AIFACTORY_PRODUCT_WALLET_ADDRESS", "AIMARKET_WALLET_ADDRESS", "WALLET_ADDRESS")
     out = {
         "ATLAS_BASE_URL": atlas or DEFAULT_ATLAS_PUBLIC_URL,
@@ -156,18 +154,8 @@ _JWT_DEPS_MARKER = "# aicom-factory-jwt-identity"
 
 
 def jwt_secret_env(product_id: str | None = None) -> dict[str, str]:
-    """Stable JWT secret injected before the app imports Settings.
-
-    Sentinel login signed with ``os.environ.setdefault(SECRET_KEY, sentinel-dev-…)``
-    after ``get_settings()`` had already cached ``secret_key=dev-secret-key-change-me``.
-    ``get_current_user`` then jose-decoded with Settings and every operator route
-    answered ``Invalid token`` after a 200 login.
-    """
-    override = (os.environ.get("AIFACTORY_PRODUCT_JWT_SECRET") or "").strip()
-    secret = override or f"aicom-demo-jwt:{product_id or 'default'}"
-    return {
-        "SECRET_KEY": secret,
-        "JWT_SECRET": secret,
-        "JWT_ALGORITHM": "HS256",
-        "ALGORITHM": "HS256",
-    }
+    from web.backend.services.product_secrets import product_runtime_keys
+    keys = product_runtime_keys(product_id or "default")
+    keys.pop("POSTGRES_PASSWORD")
+    keys.pop("SANDBOX_DEMO_PASSWORD")
+    return {**keys, "JWT_ALGORITHM": "HS256", "ALGORITHM": "HS256"}

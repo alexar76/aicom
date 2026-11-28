@@ -1,0 +1,540 @@
+{
+ "copied_at": "2026-11-28T18:10Z",
+ "rule": "HISTOR's nearest successful read on either side counts as agree; otherwise a digest HISTOR saw within 24 h is agree_nearby; no successful read within 24 h is histor_no_digest; anything else is disagree",
+ "crawlcheck_feed": {
+  "reads": 5392,
+  "servers": 3252,
+  "full_history": {
+   "agree": 4269,
+   "histor_no_digest": 1092,
+   "disagree": 31
+  },
+  "both_have_a_digest": 4300,
+  "agree_share_pct": 99.28,
+  "disagree_servers": 25,
+  "no_histor_digest_why": {
+   "robots.txt disallows the endpoint": 986,
+   "HISTOR's reads failed": 79,
+   "no read in window": 14,
+   "first HISTOR read is later": 13
+  },
+  "published_last": {
+   "agree": 4086,
+   "histor_no_digest": 1267,
+   "disagree": 39
+  },
+  "published_last_to_full": {
+   "disagree -> agree": 11,
+   "histor_no_digest -> agree": 172,
+   "histor_no_digest -> disagree": 3
+  },
+  "days": [
+   "2026-11-07",
+   "2026-11-28",
+   22
+  ],
+  "by_first_day": {
+   "2026-11-07": {
+    "agree": 18,
+    "histor_no_digest": 2
+   },
+   "2026-11-08": {
+    "agree": 82,
+    "histor_no_digest": 22,
+    "disagree": 1
+   },
+   "2026-11-09": {
+    "agree": 117,
+    "histor_no_digest": 11
+   },
+   "2026-11-10": {
+    "agree": 189,
+    "histor_no_digest": 34,
+    "disagree": 2
+   },
+   "2026-11-11": {
+    "agree": 133,
+    "histor_no_digest": 25,
+    "disagree": 2
+   },
+   "2026-11-12": {
+    "agree": 112,
+    "histor_no_digest": 55
+   },
+   "2026-11-13": {
+    "agree": 135,
+    "histor_no_digest": 142,
+    "disagree": 3
+   },
+   "2026-11-14": {
+    "agree": 188,
+    "histor_no_digest": 32
+   },
+   "2026-11-15": {
+    "agree": 167,
+    "histor_no_digest": 37
+   },
+   "2026-11-16": {
+    "agree": 165,
+    "histor_no_digest": 19
+   },
+   "2026-11-17": {
+    "histor_no_digest": 34,
+    "agree": 219
+   },
+   "2026-11-18": {
+    "agree": 349,
+    "histor_no_digest": 37
+   },
+   "2026-11-19": {
+    "agree": 285,
+    "histor_no_digest": 32,
+    "disagree": 1
+   },
+   "2026-11-20": {
+    "agree": 268,
+    "histor_no_digest": 26,
+    "disagree": 2
+   },
+   "2026-11-21": {
+    "agree": 198,
+    "histor_no_digest": 26
+   },
+   "2026-11-22": {
+    "agree": 169,
+    "histor_no_digest": 44,
+    "disagree": 4
+   },
+   "2026-11-23": {
+    "agree": 178,
+    "histor_no_digest": 177
+   },
+   "2026-11-24": {
+    "histor_no_digest": 43,
+    "agree": 221,
+    "disagree": 1
+   },
+   "2026-11-25": {
+    "agree": 184,
+    "histor_no_digest": 50,
+    "disagree": 1
+   },
+   "2026-11-26": {
+    "agree": 240,
+    "histor_no_digest": 94,
+    "disagree": 2
+   },
+   "2026-11-27": {
+    "agree": 335,
+    "histor_no_digest": 85,
+    "disagree": 4
+   },
+   "2026-11-28": {
+    "agree": 317,
+    "disagree": 8,
+    "histor_no_digest": 65
+   }
+  },
+  "disagree_causes": {
+   "steady: HISTOR read the same list before and after": 13,
+   "list differs on every read": 5,
+   "changed between HISTOR's two reads": 9,
+   "no HISTOR read after it yet": 4
+  },
+  "disagree_rows": [
+   {
+    "server": "ai.ctxstore/ctxstore-mcp",
+    "read_at": "2026-11-11T00:36Z",
+    "cause": "changed between HISTOR's two reads",
+    "histor_digests_within_24h": 3
+   },
+   {
+    "server": "app.saber.mcp/saber",
+    "read_at": "2026-11-12T09:50Z",
+    "cause": "changed between HISTOR's two reads",
+    "histor_digests_within_24h": 2
+   },
+   {
+    "server": "com.allratestoday/mcp",
+    "read_at": "2026-11-23T14:06Z",
+    "cause": "changed between HISTOR's two reads",
+    "histor_digests_within_24h": 2
+   },
+   {
+    "server": "com.genppt/mcp",
+    "read_at": "2026-11-15T04:05Z",
+    "cause": "changed between HISTOR's two reads",
+    "histor_digests_within_24h": 3
+   },
+   {
+    "server": "com.noxgild/noxgild",
+    "read_at": "2026-11-27T22:51Z",
+    "cause": "changed between HISTOR's two reads",
+    "histor_digests_within_24h": 2
+   },
+   {
+    "server": "com.vidreno/mcp",
+    "read_at": "2026-11-18T20:05Z",
+    "cause": "changed between HISTOR's two reads",
+    "histor_digests_within_24h": 3
+   },
+   {
+    "server": "io.github.Clipform/mcp-server",
+    "read_at": "2026-11-26T23:50Z",
+    "cause": "changed between HISTOR's two reads",
+    "histor_digests_within_24h": 2
+   },
+   {
+    "server": "io.github.chrisryugj/korean-law-mcp",
+    "read_at": "2026-11-27T22:07Z",
+    "cause": "changed between HISTOR's two reads",
+    "histor_digests_within_24h": 2
+   },
+   {
+    "server": "io.github.frankbongo/thedisclist",
+    "read_at": "2026-11-27T14:04Z",
+    "cause": "changed between HISTOR's two reads",
+    "histor_digests_within_24h": 2
+   },
+   {
+    "server": "app.vercel.fork-for-agents/fork",
+    "read_at": "2026-11-12T12:23Z",
+    "cause": "list differs on every read",
+    "histor_digests_within_24h": 93
+   },
+   {
+    "server": "app.vercel.fork-for-agents/fork",
+    "read_at": "2026-11-22T05:49Z",
+    "cause": "list differs on every read",
+    "histor_digests_within_24h": 71
+   },
+   {
+    "server": "dk.afbudsrejser/travel-search",
+    "read_at": "2026-11-09T23:25Z",
+    "cause": "list differs on every read",
+    "histor_digests_within_24h": 93
+   },
+   {
+    "server": "fi.akkilahdot/travel-search",
+    "read_at": "2026-11-10T03:06Z",
+    "cause": "list differs on every read",
+    "histor_digests_within_24h": 94
+   },
+   {
+    "server": "fi.akkilahdot/travel-search",
+    "read_at": "2026-11-20T04:04Z",
+    "cause": "list differs on every read",
+    "histor_digests_within_24h": 94
+   },
+   {
+    "server": "com.aibuildermarketplace/software-pricing",
+    "read_at": "2026-11-28T11:49Z",
+    "cause": "no HISTOR read after it yet",
+    "histor_digests_within_24h": 1
+   },
+   {
+    "server": "com.sourcey/sourcey",
+    "read_at": "2026-11-28T11:05Z",
+    "cause": "no HISTOR read after it yet",
+    "histor_digests_within_24h": 1
+   },
+   {
+    "server": "uk.co.fileclerk/filing-tools",
+    "read_at": "2026-11-28T01:24Z",
+    "cause": "no HISTOR read after it yet",
+    "histor_digests_within_24h": 5
+   },
+   {
+    "server": "uk.co.fileclerk/filing-tools",
+    "read_at": "2026-11-28T11:05Z",
+    "cause": "no HISTOR read after it yet",
+    "histor_digests_within_24h": 2
+   },
+   {
+    "server": "app.saber.mcp/saber",
+    "read_at": "2026-11-22T02:05Z",
+    "cause": "steady: HISTOR read the same list before and after",
+    "histor_digests_within_24h": 1
+   },
+   {
+    "server": "au.com.dwelldelta/dwelldelta",
+    "read_at": "2026-11-12T15:49Z",
+    "cause": "steady: HISTOR read the same list before and after",
+    "histor_digests_within_24h": 2
+   },
+   {
+    "server": "au.com.dwelldelta/dwelldelta",
+    "read_at": "2026-11-22T10:51Z",
+    "cause": "steady: HISTOR read the same list before and after",
+    "histor_digests_within_24h": 2
+   },
+   {
+    "server": "biz.agentconcierge/agent-concierge",
+    "read_at": "2026-11-22T12:05Z",
+    "cause": "steady: HISTOR read the same list before and after",
+    "histor_digests_within_24h": 4
+   },
+   {
+    "server": "biz.agentconcierge/agent-concierge",
+    "read_at": "2026-11-27T00:06Z",
+    "cause": "steady: HISTOR read the same list before and after",
+    "histor_digests_within_24h": 1
+   },
+   {
+    "server": "ca.bakhour/profitcollector",
+    "read_at": "2026-11-12T18:49Z",
+    "cause": "steady: HISTOR read the same list before and after",
+    "histor_digests_within_24h": 1
+   },
+   {
+    "server": "com.evidentagents/reviews",
+    "read_at": "2026-11-14T21:05Z",
+    "cause": "steady: HISTOR read the same list before and after",
+    "histor_digests_within_24h": 1
+   },
+   {
+    "server": "com.kariaa/mcp",
+    "read_at": "2026-11-26T13:50Z",
+    "cause": "steady: HISTOR read the same list before and after",
+    "histor_digests_within_24h": 1
+   },
+   {
+    "server": "com.odilelabs/gate",
+    "read_at": "2026-11-16T18:37Z",
+    "cause": "steady: HISTOR read the same list before and after",
+    "histor_digests_within_24h": 1
+   },
+   {
+    "server": "com.stackerscan/stackerscan",
+    "read_at": "2026-11-08T05:24Z",
+    "cause": "steady: HISTOR read the same list before and after",
+    "histor_digests_within_24h": 1
+   },
+   {
+    "server": "fr.boncourant/boncourant",
+    "read_at": "2026-11-10T03:50Z",
+    "cause": "steady: HISTOR read the same list before and after",
+    "histor_digests_within_24h": 1
+   },
+   {
+    "server": "io.dropyour/dropyour",
+    "read_at": "2026-11-10T13:06Z",
+    "cause": "steady: HISTOR read the same list before and after",
+    "histor_digests_within_24h": 6
+   },
+   {
+    "server": "io.github.linxule/vellum",
+    "read_at": "2026-11-26T06:52Z",
+    "cause": "steady: HISTOR read the same list before and after",
+    "histor_digests_within_24h": 1
+   }
+  ],
+  "steady_explained": {
+   "their digest is HISTOR's reading under the other revision": 3,
+   "the server answers the two revisions differently; that day's lists are not kept": 3,
+   "open": 7
+  },
+  "steady_rows": [
+   {
+    "server": "au.com.dwelldelta/dwelldelta",
+    "kind": "open"
+   },
+   {
+    "server": "au.com.dwelldelta/dwelldelta",
+    "kind": "open"
+   },
+   {
+    "server": "ca.bakhour/profitcollector",
+    "kind": "open"
+   },
+   {
+    "server": "com.evidentagents/reviews",
+    "kind": "open"
+   },
+   {
+    "server": "com.odilelabs/gate",
+    "kind": "open"
+   },
+   {
+    "server": "fr.boncourant/boncourant",
+    "kind": "open"
+   },
+   {
+    "server": "io.github.linxule/vellum",
+    "kind": "open"
+   },
+   {
+    "server": "biz.agentconcierge/agent-concierge",
+    "kind": "the server answers the two revisions differently; that day's lists are not kept"
+   },
+   {
+    "server": "biz.agentconcierge/agent-concierge",
+    "kind": "the server answers the two revisions differently; that day's lists are not kept"
+   },
+   {
+    "server": "io.dropyour/dropyour",
+    "kind": "the server answers the two revisions differently; that day's lists are not kept"
+   },
+   {
+    "server": "app.saber.mcp/saber",
+    "kind": "their digest is HISTOR's reading under the other revision"
+   },
+   {
+    "server": "com.kariaa/mcp",
+    "kind": "their digest is HISTOR's reading under the other revision"
+   },
+   {
+    "server": "com.stackerscan/stackerscan",
+    "kind": "their digest is HISTOR's reading under the other revision"
+   }
+  ],
+  "steady_open_servers": 6
+ },
+ "crawlcheck_list": {
+  "reads": 120,
+  "servers": 30,
+  "full_history": {
+   "agree": 119,
+   "histor_no_digest": 1
+  },
+  "both_have_a_digest": 119,
+  "agree_share_pct": 100.0,
+  "disagree_servers": 0,
+  "no_histor_digest_why": {
+   "no read in window": 1
+  },
+  "published_last": {
+   "agree": 119,
+   "histor_no_digest": 1
+  },
+  "published_last_to_full": {}
+ },
+ "mcp_transparency_log_2026_11_27": {
+  "reads": 569,
+  "servers": 569,
+  "full_history": {
+   "agree": 501,
+   "histor_no_digest": 64,
+   "disagree": 4
+  },
+  "both_have_a_digest": 505,
+  "agree_share_pct": 99.21,
+  "disagree_servers": 4,
+  "no_histor_digest_why": {
+   "robots.txt disallows the endpoint": 52,
+   "no read in window": 9,
+   "HISTOR's reads failed": 3
+  },
+  "published_last": {
+   "agree": 501,
+   "histor_no_digest": 64,
+   "disagree": 4
+  },
+  "published_last_to_full": {}
+ },
+ "mcp_transparency_log_runs": {
+  "2026-11-27T12:22:53Z": {
+   "rows": 933,
+   "counts": {
+    "agree": 501,
+    "agree_nearby": 0,
+    "disagree": 4,
+    "histor_no_digest": 64,
+    "not_listed": 6,
+    "theirs_no_digest": 358,
+    "bad_row": 0
+   },
+   "part": 42,
+   "parts": 58,
+   "rows_in_source": 52326,
+   "disagree_on_gateway_pipeworx_io": 0
+  },
+  "2026-11-28T18:35:43Z": {
+   "rows": 915,
+   "counts": {
+    "agree": 434,
+    "agree_nearby": 0,
+    "disagree": 26,
+    "histor_no_digest": 77,
+    "not_listed": 3,
+    "theirs_no_digest": 375,
+    "bad_row": 0
+   },
+   "part": 30,
+   "parts": 59,
+   "rows_in_source": 52979,
+   "disagree_on_gateway_pipeworx_io": 25
+  }
+ },
+ "heldfast_runs": {
+  "2026-11-27T14:54:50Z": {
+   "rows": 897,
+   "counts": {
+    "agree": 427,
+    "disagree": 0,
+    "changed_after": 57,
+    "read_after": 37,
+    "histor_no_extras": 8,
+    "histor_no_toolset": 21,
+    "not_listed": 10,
+    "theirs_no_tools": 337,
+    "bad_row": 0
+   },
+   "part": 48,
+   "parts": 49,
+   "rows_in_source": 43790
+  },
+  "2026-11-28T19:14:27Z": {
+   "rows": 883,
+   "counts": {
+    "agree": 459,
+    "disagree": 0,
+    "changed_after": 5,
+    "read_after": 29,
+    "histor_no_extras": 21,
+    "histor_no_toolset": 30,
+    "not_listed": 10,
+    "theirs_no_tools": 329,
+    "bad_row": 0
+   },
+   "part": 49,
+   "parts": 49,
+   "rows_in_source": 43790
+  }
+ },
+ "scraperwatch": {
+  "days": [
+   "2026-11-01",
+   "2026-11-28",
+   15
+  ],
+  "records": 2303,
+  "items": 46496,
+  "items_seen": 40042,
+  "histor_endpoint_days": 2996,
+  "in_their_log": 2054,
+  "likely_misses_on_their_side": 16,
+  "their_log_against_histor": {
+   "same change in HISTOR": 1527,
+   "HISTOR has no definitions in the window": 90,
+   "HISTOR has no definitions before their read": 16,
+   "server instructions only (HISTOR does not record them)": 60,
+   "not seen as a change in HISTOR": 336,
+   "partly in HISTOR": 272,
+   "not in HISTOR": 2
+  },
+  "histor_against_their_panel_not_in_their_log": {
+   "only members the peer does not hash changed": 589,
+   "robots.txt disallows the endpoint": 54,
+   "back to the same definitions by the second read": 41,
+   "may predate the peer's first read (HISTOR's reads were hours apart)": 4,
+   "only dates, version strings, numbers or whitespace changed": 165,
+   "HISTOR has no successful read before one of the two peer reads": 63,
+   "a change in the fields the peer hashes, this day or the day before (HISTOR's reads were hours apart)": 8,
+   "a change in the fields the peer hashes": 8,
+   "listed by the peer the day before": 10
+  },
+  "not_seen_on_gateway_pipeworx_io": 273,
+  "not_seen_total": 336
+ }
+}

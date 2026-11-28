@@ -131,3 +131,21 @@ def test_isolation_failure_is_fail_closed(monkeypatch, tmp_path: Path) -> None:
     assert port is None
     assert status == "compose_isolation_failed"
     assert project is None
+
+
+@pytest.mark.parametrize("port", ['"6432:5432"', '{target: 5432, published: "6432"}', '5432'])
+def test_storage_ports_are_internal(tmp_path, port):
+    path = _write(tmp_path, f"services:\n  storage:\n    image: registry.example/db/postgres:16\n    ports: [{port}]\n")
+    assert any("database or cache port" in issue for issue in validate_generated_compose(path, tmp_path))
+
+
+def test_release_credentials_are_stable_and_scoped(monkeypatch, tmp_path):
+    from web.backend.services.product_secrets import product_runtime_keys
+
+    monkeypatch.setenv("AIFACTORY_DATA_ROOT", str(tmp_path))
+    monkeypatch.delenv("AIFACTORY_PRODUCT_JWT_SECRET", raising=False)
+    first = product_runtime_keys("one")
+    assert first == product_runtime_keys("one")
+    assert first["SECRET_KEY"] != first["SANDBOX_DEMO_PASSWORD"]
+    assert first["SECRET_KEY"] != product_runtime_keys("two")["SECRET_KEY"]
+    assert (tmp_path / "secrets/product-credential-root").stat().st_mode & 0o777 == 0o600

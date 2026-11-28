@@ -1,0 +1,10 @@
+seed gives the public key in the vkey (1312 bytes, 22 '+' in the base64 part)
+CosignedSubtree rebuilt from the checkpoint text: same 130 bytes
+cosignature verifies
+deterministic signature made here: same 2420 bytes
+same line verifies over the text with an extension line (not covered)
+refused: last-signature-bit-flipped
+refused: timestamp-changed-after-signing
+refused: signature-moved-to-another-cosigner-name
+refused: signature-moved-to-another-tree-size
+all checks agree with the file

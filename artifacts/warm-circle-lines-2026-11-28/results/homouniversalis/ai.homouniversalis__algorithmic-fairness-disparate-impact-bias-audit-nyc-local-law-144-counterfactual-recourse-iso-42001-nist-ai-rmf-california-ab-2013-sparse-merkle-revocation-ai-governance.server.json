@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.homouniversalis/algorithmic-fairness-disparate-impact-bias-audit-nyc-local-law-144-counterfactual-recourse-iso-42001-nist-ai-rmf-california-ab-2013-sparse-merkle-revocation-ai-governance",
+  "description": "Zero-auth Fairness (4/5 Rule, NYC LL144, Colorado SB205), Recourse, AB 2013, ISO 42001 & SMT VC.",
+  "title": "Homo Universalis — Universal Algorithmic Justice, Fairness Audit, Recourse, AB 2013 & ISO 42001",
+  "repository": {
+    "url": "https://github.com/David-Porto-Baraldes/Viveka_Web",
+    "source": "github",
+    "id": "1413071290"
+  },
+  "version": "1.13.0",
+  "websiteUrl": "https://homouniversalis.ai/oracle/justice",
+  "icons": [
+    {
+      "src": "https://homouniversalis.ai/icon-diamond-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://homouniversalis.ai/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://homouniversalis.ai/mcp/diamond?pillar=universal-justice"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "dev.modelmarket.histor/tool-sets": {
+        "mtl": "1",
+        "sets": [
+          {
+            "digest": "sha256-QVU4+ZAqkmF/fDsZ2/MsfjV5odxH7C7CvIOvJ8mZ8A8=",
+            "count": 12
+          }
+        ]
+      }
+    }
+  }
+}

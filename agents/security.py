@@ -71,6 +71,13 @@ class SecurityAgent(BaseAgent):
             from core.paths import code_dir as product_code_dir
             from web.backend.services.npm_dependency_check import run_npm_dependency_check
 
+            from web.backend.services.product_release_security import product_release_issues
+
+            for issue in product_release_issues(product_code_dir(product_id, data_root=self.data_root)):
+                filename, _, rule = issue.partition(": ")
+                static_findings.append({"id": f"release-{len(static_findings)}", "severity": "high",
+                                        "category": "release_security", "file": filename,
+                                        "description": rule, "source": "release_check"})
             npm_dependency_audit = await asyncio.to_thread(
                 run_npm_dependency_check,
                 product_code_dir(product_id, data_root=self.data_root),
@@ -190,44 +197,14 @@ class SecurityAgent(BaseAgent):
         """Discover all code files for the product."""
         from core.paths import code_dir as product_code_dir
 
-        code_dir = product_code_dir(product_id)
+        code_dir = product_code_dir(product_id, data_root=self.data_root)
         files = []
-
-        if not code_dir.exists():
-            return files
-
-        # Try loading code manifest first
-        manifest_path = code_dir / "code_manifest.json"
-        if manifest_path.exists():
-            try:
-                with open(manifest_path) as f:
-                    manifest = json.load(f)
-                raw_files = manifest.get("files", [])
-                # Handle case where manifest stores STRING paths instead of dicts
-                # (bug in dev.py saves file paths as strings, not dicts with content)
-                if raw_files and isinstance(raw_files[0], str):
-                    for filepath in raw_files:
-                        path = Path(filepath)
-                        if path.exists():
-                            try:
-                                content = path.read_text(encoding="utf-8", errors="ignore")[:5000]
-                                files.append({
-                                    "path": str(path.relative_to(code_dir)) if code_dir in path.parents else filepath,
-                                    "full_path": str(path),
-                                    "content": content,
-                                })
-                            except OSError as _suppressed_exc:
-                                log_suppressed(logger, "non-fatal (agents/security.py)", exc_info=_suppressed_exc)
-                    return files
-                return raw_files
-            except Exception as _suppressed_exc:
-                log_suppressed(logger, "non-fatal (agents/security.py)", exc_info=_suppressed_exc)
-
-        # Fallback: scan directory
         from core.code_discovery import iter_product_files
 
         for ext in [".py", ".js", ".ts", ".jsx", ".tsx", ".yaml", ".yml", ".json", ".env", ".cfg", ".ini", ".conf", ".sh"]:
             for fpath in iter_product_files(code_dir, f"*{ext}"):
+                if fpath.is_symlink():
+                    continue
                 try:
                     content = fpath.read_text(encoding="utf-8", errors="ignore")[:5000]
                     files.append({

@@ -493,7 +493,7 @@ def patch_relay_spa_auth_compat(api_dir: Path, public_dir: Path) -> list[str]:
         auth_text = auth_path.read_text(encoding="utf-8")
     except OSError:
         return notes
-    if "/api/auth/login" not in auth_text:
+    if "/api/auth/login" not in auth_text or '@router.get("/api/auth/csrf")' in auth_text:
         return notes
     shim_path = auth_path.parent / "_aicom_spa_auth_shim.py"
     if shim_path.is_file():

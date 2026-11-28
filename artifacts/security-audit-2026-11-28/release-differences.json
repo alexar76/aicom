@@ -1,0 +1,32 @@
+[
+ {
+  "repo": "aimarket-bridges",
+  "version": "0.2.1",
+  "file": "aimarket_bridges/crewai.py",
+  "same_python_ast": false,
+  "same_ast_without_docstrings": true,
+  "changed_function_names": [],
+  "wheel_sha256": "2cd8225856dc585d212ef27fada111bf28aa816acc73bbe8eb4c2f06ed9022b4",
+  "tag_sha256": "e5e459a3a00b88baa95652b9625e9c21acc338b072bbe3f61ff5a54d57f7f5e6"
+ },
+ {
+  "repo": "hestia",
+  "version": "0.2.0",
+  "file": "hestia/app.py",
+  "same_python_ast": false,
+  "same_ast_without_docstrings": false,
+  "changed_function_names": [],
+  "wheel_sha256": "b494456a12b354ef006624eff6a54e106e25cdea5bcea4c076aeaca06fa96cac",
+  "tag_sha256": "72fb9a8c3468be118e04720932b7094a3d721c63ce0a74d26a59ff74485fde8e"
+ },
+ {
+  "repo": "hestia",
+  "version": "0.2.0",
+  "file": "hestia/runtime/wasm.py",
+  "same_python_ast": true,
+  "same_ast_without_docstrings": true,
+  "changed_function_names": [],
+  "wheel_sha256": "9316eb0d32f0fe578783b5a7241a2132db4679551a6aeffb10692afd4d9e78c0",
+  "tag_sha256": "b72cb42a2b8c274db1e959d2578f41319b12956b39c2ebeafe8cee0142ca5bd3"
+ }
+]
