@@ -253,6 +253,11 @@ FACTORY_LOCAL_EXCLUDES = [
     # Historical PayPal MCP tools/list replay lockfile — evidence only; Dependabot
     # treated it as product. Keep on Gitea; factory mirror must not ship the lock.
     "docs/evidence/paypal-mcp-drift-2026-11-11",
+    # Kit overlays copied into artifacts/ for one-off HISTOR/A2A experiments — not
+    # product runtime. CodeQL rescans of these trees reopened factory CS alerts.
+    "artifacts/histor-mldsa44-own-*",
+    "artifacts/histor-xcheck-older-reads-*",
+    "artifacts/hub-a2a-card-signing-*",
     # Remove a previously copied policy file from existing factory clones too.
     "scripts/.mirror-forbidden-hosts*",
     # Fleet diagnostics and security rollout inventories are operator evidence,
