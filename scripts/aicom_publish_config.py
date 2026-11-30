@@ -257,6 +257,7 @@ FACTORY_LOCAL_EXCLUDES = [
     # product runtime. CodeQL rescans of these trees reopened factory CS alerts.
     "artifacts/histor-mldsa44-own-*",
     "artifacts/histor-xcheck-older-reads-*",
+    "artifacts/histor-seo-*",
     "artifacts/hub-a2a-card-signing-*",
     # Remove a previously copied policy file from existing factory clones too.
     "scripts/.mirror-forbidden-hosts*",
