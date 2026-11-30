@@ -35,9 +35,15 @@ def sync_provider_at_startup(*, reset_circuit: bool = True) -> dict[str, Any]:
 def main() -> int:
     result = sync_provider_at_startup()
     if not result.get("ok"):
-        logger.error("Provider sync failed: %s", result.get("error"))
+        # Log only a stable error code — never the full result (may carry provider keys).
+        err = result.get("error") or result.get("reason") or "sync_failed"
+        logger.error("Provider sync failed: %s", err if isinstance(err, str) else type(err).__name__)
         return 1
-    logger.info("Provider sync ok: %s", result)
+    logger.info(
+        "Provider sync ok: provider=%s profile=%s",
+        result.get("provider") or result.get("name") or "ok",
+        result.get("profile") or "default",
+    )
     return 0
 
 

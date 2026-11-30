@@ -1,0 +1,989 @@
+{
+  "checked_at_utc": "2026-11-29T17:40:44.210607+00:00",
+  "tests": {
+    "gaia_full": "1012 passed, 6 warnings in 308.88s (0:05:08)",
+    "atlas_full": "743 passed, 8 skipped, 73 warnings in 370.06s (0:06:10)",
+    "gaia_focused": "89 passed",
+    "atlas_followup_skips": {
+      "passed_with_workspace_oracle_dependencies": 7,
+      "conditional_skip": "no free capability published"
+    },
+    "frontend_packaged_assets_byte_identical": [
+      "index.html",
+      "embed.html",
+      "assets/atlas.js",
+      "assets/map-lib.js"
+    ],
+    "atlas_card_legends_assets_focused": "33 passed",
+    "gaia_focused_coverage_statement_and_branch_percent": {
+      "gaia/devices/live_gios_uba.py": 92,
+      "gaia/devices/live_nifc.py": 85,
+      "gaia/devices/live_usbr.py": 83,
+      "combined": 87
+    },
+    "legend_checks": {
+      "root_generator": "5/5",
+      "atlas_generator": "5/5"
+    },
+    "gaia_pip_check": "No broken requirements found",
+    "environment": "Project virtual environments. GAIA has its locked eth-account 0.14.0 installed and MQTT loopback access during full pytest."
+  },
+  "local_live_verification": {
+    "method": "Real feeds read by local capability handlers. Each successful reading was verified with its device-specific Ed25519 public key, passed through the ATLAS station reader and expanded into map objects.",
+    "by_source": {
+      "CBSA": {
+        "devices": 16,
+        "verified": 16,
+        "points": 16
+      },
+      "UBA": {
+        "devices": 20,
+        "verified": 20,
+        "points": 20
+      },
+      "NIFC": {
+        "devices": 1,
+        "verified": 1,
+        "points": 108
+      },
+      "GIOS": {
+        "devices": 18,
+        "verified": 18,
+        "points": 18
+      },
+      "USBR": {
+        "devices": 10,
+        "verified": 10,
+        "points": 10
+      }
+    },
+    "fixed_points": 64,
+    "unique_new_fixed_coordinates_vs_baseline": 59,
+    "fixed_coordinate_overlaps": {
+      "cbsa-wait-peace-bridge": [
+        "cbp-wait-090101"
+      ],
+      "cbsa-wait-ambassador": [
+        "cbp-wait-380001"
+      ],
+      "cbsa-wait-blue-water-bridge": [
+        "cbp-wait-380201"
+      ],
+      "cbsa-wait-pacific-highway": [
+        "cbp-wait-300401"
+      ],
+      "cbsa-wait-douglas": [
+        "cbp-wait-300402"
+      ]
+    },
+    "added_layers": [
+      "wildfire_incidents"
+    ],
+    "nifc_source_publication": "2026-11-29T17:31:05.876000+00:00",
+    "viewport_and_card_http_check": {
+      "checked_at": "2026-11-29T17:37:28.388403+00:00",
+      "world_viewport": 172,
+      "card_http_200_and_identity_match": 172,
+      "by_layer": {
+        "wildfire_incidents": 108,
+        "border_wait": 16,
+        "air": 38,
+        "reservoir": 10
+      }
+    },
+    "verified_point_locations": {
+      "cbsa-wait-abbotsford-huntingdon": {
+        "layer": "border_wait",
+        "lat": 49.0,
+        "lon": -122.26
+      },
+      "cbsa-wait-ambassador": {
+        "layer": "border_wait",
+        "lat": 42.31,
+        "lon": -83.07
+      },
+      "cbsa-wait-blue-water-bridge": {
+        "layer": "border_wait",
+        "lat": 43.0,
+        "lon": -82.42
+      },
+      "cbsa-wait-boundary-bay": {
+        "layer": "border_wait",
+        "lat": 49.0,
+        "lon": -123.01
+      },
+      "cbsa-wait-cornwall": {
+        "layer": "border_wait",
+        "lat": 45.01,
+        "lon": -74.72
+      },
+      "cbsa-wait-coutts": {
+        "layer": "border_wait",
+        "lat": 49.0,
+        "lon": -111.96
+      },
+      "cbsa-wait-douglas": {
+        "layer": "border_wait",
+        "lat": 49.0,
+        "lon": -122.76
+      },
+      "cbsa-wait-emerson": {
+        "layer": "border_wait",
+        "lat": 49.0,
+        "lon": -97.24
+      },
+      "cbsa-wait-gordie-howe": {
+        "layer": "border_wait",
+        "lat": 42.3,
+        "lon": -83.09
+      },
+      "cbsa-wait-pacific-highway": {
+        "layer": "border_wait",
+        "lat": 49.0,
+        "lon": -122.74
+      },
+      "cbsa-wait-peace-bridge": {
+        "layer": "border_wait",
+        "lat": 42.91,
+        "lon": -78.91
+      },
+      "cbsa-wait-queenston-lewiston": {
+        "layer": "border_wait",
+        "lat": 43.15,
+        "lon": -79.05
+      },
+      "cbsa-wait-rainbow-bridge": {
+        "layer": "border_wait",
+        "lat": 43.09,
+        "lon": -79.07
+      },
+      "cbsa-wait-sault-ste-marie": {
+        "layer": "border_wait",
+        "lat": 46.51,
+        "lon": -84.35
+      },
+      "cbsa-wait-thousand-islands": {
+        "layer": "border_wait",
+        "lat": 44.34,
+        "lon": -76.01
+      },
+      "cbsa-wait-windsor-tunnel": {
+        "layer": "border_wait",
+        "lat": 42.32,
+        "lon": -83.04
+      },
+      "de-aq-augsburg-01": {
+        "layer": "air",
+        "lat": 48.3766,
+        "lon": 10.8884
+      },
+      "de-aq-berlin-01": {
+        "layer": "air",
+        "lat": 52.543,
+        "lon": 13.3493
+      },
+      "de-aq-bonn-01": {
+        "layer": "air",
+        "lat": 50.7536,
+        "lon": 7.0826
+      },
+      "de-aq-bremen-01": {
+        "layer": "air",
+        "lat": 53.06,
+        "lon": 8.917
+      },
+      "de-aq-cologne-01": {
+        "layer": "air",
+        "lat": 51.0193,
+        "lon": 6.8846
+      },
+      "de-aq-dortmund-01": {
+        "layer": "air",
+        "lat": 51.5369,
+        "lon": 7.4574
+      },
+      "de-aq-dresden-01": {
+        "layer": "air",
+        "lat": 51.0361,
+        "lon": 13.7302
+      },
+      "de-aq-dusseldorf-01": {
+        "layer": "air",
+        "lat": 51.2492,
+        "lon": 6.7324
+      },
+      "de-aq-essen-01": {
+        "layer": "air",
+        "lat": 51.4965,
+        "lon": 6.981
+      },
+      "de-aq-frankfurt-01": {
+        "layer": "air",
+        "lat": 50.1253,
+        "lon": 8.7463
+      },
+      "de-aq-freiburg-01": {
+        "layer": "air",
+        "lat": 48.0015,
+        "lon": 7.8321
+      },
+      "de-aq-hamburg-01": {
+        "layer": "air",
+        "lat": 53.5641,
+        "lon": 9.9679
+      },
+      "de-aq-hannover-01": {
+        "layer": "air",
+        "lat": 52.3629,
+        "lon": 9.7061
+      },
+      "de-aq-karlsruhe-01": {
+        "layer": "air",
+        "lat": 49.0286,
+        "lon": 8.3556
+      },
+      "de-aq-leipzig-01": {
+        "layer": "air",
+        "lat": 51.3179,
+        "lon": 12.2974
+      },
+      "de-aq-mainz-01": {
+        "layer": "air",
+        "lat": 49.995,
+        "lon": 8.274
+      },
+      "de-aq-mannheim-01": {
+        "layer": "air",
+        "lat": 49.5441,
+        "lon": 8.4653
+      },
+      "de-aq-munich-01": {
+        "layer": "air",
+        "lat": 48.1545,
+        "lon": 11.5547
+      },
+      "de-aq-nuremberg-01": {
+        "layer": "air",
+        "lat": 49.4622,
+        "lon": 11.0248
+      },
+      "de-aq-stuttgart-01": {
+        "layer": "air",
+        "lat": 48.8088,
+        "lon": 9.2297
+      },
+      "nifc-fire-2026-ALALF-000537": {
+        "layer": "wildfire_incidents",
+        "lat": 33.8738,
+        "lon": -85.5639
+      },
+      "nifc-fire-2026-ARARS-400363": {
+        "layer": "wildfire_incidents",
+        "lat": 33.3864,
+        "lon": -92.9456
+      },
+      "nifc-fire-2026-CAANF-264802": {
+        "layer": "wildfire_incidents",
+        "lat": 34.2133,
+        "lon": -118.1617
+      },
+      "nifc-fire-2026-CAANF-264837": {
+        "layer": "wildfire_incidents",
+        "lat": 34.1778,
+        "lon": -117.7508
+      },
+      "nifc-fire-2026-CACDD-012420": {
+        "layer": "wildfire_incidents",
+        "lat": 34.5661,
+        "lon": -117.3184
+      },
+      "nifc-fire-2026-CACND-001396": {
+        "layer": "wildfire_incidents",
+        "lat": 35.0874,
+        "lon": -117.7637
+      },
+      "nifc-fire-2026-CAKRN-025007": {
+        "layer": "wildfire_incidents",
+        "lat": 35.4186,
+        "lon": -119.755
+      },
+      "nifc-fire-2026-CALAC-428064": {
+        "layer": "wildfire_incidents",
+        "lat": 34.7188,
+        "lon": -118.0949
+      },
+      "nifc-fire-2026-CALAC-428100": {
+        "layer": "wildfire_incidents",
+        "lat": 33.9454,
+        "lon": -118.3675
+      },
+      "nifc-fire-2026-CALAC-428124": {
+        "layer": "wildfire_incidents",
+        "lat": 34.6325,
+        "lon": -117.8562
+      },
+      "nifc-fire-2026-CALAC-428223": {
+        "layer": "wildfire_incidents",
+        "lat": 34.5725,
+        "lon": -118.1294
+      },
+      "nifc-fire-2026-CALAC-428920": {
+        "layer": "wildfire_incidents",
+        "lat": 34.6749,
+        "lon": -118.1612
+      },
+      "nifc-fire-2026-CALAC-429030": {
+        "layer": "wildfire_incidents",
+        "lat": 34.6821,
+        "lon": -118.1672
+      },
+      "nifc-fire-2026-CALAC-429037": {
+        "layer": "wildfire_incidents",
+        "lat": 33.9001,
+        "lon": -118.187
+      },
+      "nifc-fire-2026-CALAC-429189": {
+        "layer": "wildfire_incidents",
+        "lat": 33.9136,
+        "lon": -118.1062
+      },
+      "nifc-fire-2026-CALAC-429190": {
+        "layer": "wildfire_incidents",
+        "lat": 33.846,
+        "lon": -118.0942
+      },
+      "nifc-fire-2026-CALAC-429544": {
+        "layer": "wildfire_incidents",
+        "lat": 34.7188,
+        "lon": -118.1123
+      },
+      "nifc-fire-2026-CALAC-429578": {
+        "layer": "wildfire_incidents",
+        "lat": 34.7002,
+        "lon": -118.793
+      },
+      "nifc-fire-2026-CALAC-429824": {
+        "layer": "wildfire_incidents",
+        "lat": 34.7041,
+        "lon": -118.1067
+      },
+      "nifc-fire-2026-CALAC-429859": {
+        "layer": "wildfire_incidents",
+        "lat": 34.591,
+        "lon": -118.0583
+      },
+      "nifc-fire-2026-CALAC-430251": {
+        "layer": "wildfire_incidents",
+        "lat": 33.9315,
+        "lon": -118.3608
+      },
+      "nifc-fire-2026-CALAC-430495": {
+        "layer": "wildfire_incidents",
+        "lat": 34.6967,
+        "lon": -118.1305
+      },
+      "nifc-fire-2026-CALAC-430509": {
+        "layer": "wildfire_incidents",
+        "lat": 34.0746,
+        "lon": -117.7529
+      },
+      "nifc-fire-2026-CALAC-430679": {
+        "layer": "wildfire_incidents",
+        "lat": 33.931,
+        "lon": -118.3447
+      },
+      "nifc-fire-2026-CALAC-430764": {
+        "layer": "wildfire_incidents",
+        "lat": 34.1538,
+        "lon": -117.8388
+      },
+      "nifc-fire-2026-CALAC-430941": {
+        "layer": "wildfire_incidents",
+        "lat": 34.5693,
+        "lon": -118.6876
+      },
+      "nifc-fire-2026-CALAC-430972": {
+        "layer": "wildfire_incidents",
+        "lat": 34.8028,
+        "lon": -118.8776
+      },
+      "nifc-fire-2026-CALAC-431041": {
+        "layer": "wildfire_incidents",
+        "lat": 34.1039,
+        "lon": -118.7112
+      },
+      "nifc-fire-2026-CALAC-431185": {
+        "layer": "wildfire_incidents",
+        "lat": 34.5029,
+        "lon": -118.045
+      },
+      "nifc-fire-2026-CALAC-431409": {
+        "layer": "wildfire_incidents",
+        "lat": 34.072,
+        "lon": -117.7912
+      },
+      "nifc-fire-2026-CALPF-002271": {
+        "layer": "wildfire_incidents",
+        "lat": 36.2159,
+        "lon": -121.7175
+      },
+      "nifc-fire-2026-CAORC-171536": {
+        "layer": "wildfire_incidents",
+        "lat": 33.4444,
+        "lon": -117.6135
+      },
+      "nifc-fire-2026-CAVNC-104468": {
+        "layer": "wildfire_incidents",
+        "lat": 34.2664,
+        "lon": -118.6403
+      },
+      "nifc-fire-2026-CAYNP-000100": {
+        "layer": "wildfire_incidents",
+        "lat": 37.5662,
+        "lon": -119.6162
+      },
+      "nifc-fire-2026-COCUX-001160": {
+        "layer": "wildfire_incidents",
+        "lat": 38.0193,
+        "lon": -105.0713
+      },
+      "nifc-fire-2026-COPSF-001153": {
+        "layer": "wildfire_incidents",
+        "lat": 39.2336,
+        "lon": -106.4403
+      },
+      "nifc-fire-2026-COSJF-000536": {
+        "layer": "wildfire_incidents",
+        "lat": 37.6292,
+        "lon": -108.671
+      },
+      "nifc-fire-2026-FLFLS-260601105": {
+        "layer": "wildfire_incidents",
+        "lat": 30.4953,
+        "lon": -82.8578
+      },
+      "nifc-fire-2026-FLFNF-003115": {
+        "layer": "wildfire_incidents",
+        "lat": 30.217,
+        "lon": -84.9648
+      },
+      "nifc-fire-2026-IDIPF-000347": {
+        "layer": "wildfire_incidents",
+        "lat": 48.9275,
+        "lon": -116.6078
+      },
+      "nifc-fire-2026-IDIPF-000495": {
+        "layer": "wildfire_incidents",
+        "lat": 48.251,
+        "lon": -116.149
+      },
+      "nifc-fire-2026-IDIPF-000697": {
+        "layer": "wildfire_incidents",
+        "lat": 48.6289,
+        "lon": -116.6603
+      },
+      "nifc-fire-2026-IDIPF-000702": {
+        "layer": "wildfire_incidents",
+        "lat": 48.8701,
+        "lon": -116.6247
+      },
+      "nifc-fire-2026-IDIPF-000730": {
+        "layer": "wildfire_incidents",
+        "lat": 47.5394,
+        "lon": -115.9208
+      },
+      "nifc-fire-2026-IDNCF-000349": {
+        "layer": "wildfire_incidents",
+        "lat": 46.7749,
+        "lon": -115.2167
+      },
+      "nifc-fire-2026-IDNCF-000488": {
+        "layer": "wildfire_incidents",
+        "lat": 46.4095,
+        "lon": -114.6679
+      },
+      "nifc-fire-2026-ILILS-260766": {
+        "layer": "wildfire_incidents",
+        "lat": 37.848,
+        "lon": -89.5938
+      },
+      "nifc-fire-2026-MN1DS-002470": {
+        "layer": "wildfire_incidents",
+        "lat": 48.4641,
+        "lon": -96.443
+      },
+      "nifc-fire-2026-MSMNF-000672": {
+        "layer": "wildfire_incidents",
+        "lat": 31.099,
+        "lon": -89.161
+      },
+      "nifc-fire-2026-MSMNF-000723": {
+        "layer": "wildfire_incidents",
+        "lat": 31.0998,
+        "lon": -89.1593
+      },
+      "nifc-fire-2026-MSMNF-000751": {
+        "layer": "wildfire_incidents",
+        "lat": 34.4789,
+        "lon": -89.4053
+      },
+      "nifc-fire-2026-MSMSS-019894": {
+        "layer": "wildfire_incidents",
+        "lat": 32.525,
+        "lon": -89.9025
+      },
+      "nifc-fire-2026-MSMSS-019898": {
+        "layer": "wildfire_incidents",
+        "lat": 31.5467,
+        "lon": -89.8203
+      },
+      "nifc-fire-2026-MTBRF-000255": {
+        "layer": "wildfire_incidents",
+        "lat": 46.162,
+        "lon": -114.337
+      },
+      "nifc-fire-2026-MTBRF-000282": {
+        "layer": "wildfire_incidents",
+        "lat": 46.168,
+        "lon": -113.8895
+      },
+      "nifc-fire-2026-MTBRF-000340": {
+        "layer": "wildfire_incidents",
+        "lat": 46.1535,
+        "lon": -113.9244
+      },
+      "nifc-fire-2026-MTFNF-000280": {
+        "layer": "wildfire_incidents",
+        "lat": 47.8355,
+        "lon": -113.2735
+      },
+      "nifc-fire-2026-MTFNF-000393": {
+        "layer": "wildfire_incidents",
+        "lat": 47.4277,
+        "lon": -113.0994
+      },
+      "nifc-fire-2026-MTLG14-000775": {
+        "layer": "wildfire_incidents",
+        "lat": 46.4858,
+        "lon": -105.185
+      },
+      "nifc-fire-2026-MTMCD-000777": {
+        "layer": "wildfire_incidents",
+        "lat": 46.6507,
+        "lon": -104.8305
+      },
+      "nifc-fire-2026-MTNCA-000792": {
+        "layer": "wildfire_incidents",
+        "lat": 45.4658,
+        "lon": -106.512
+      },
+      "nifc-fire-2026-NCNCS-260074": {
+        "layer": "wildfire_incidents",
+        "lat": 35.9558,
+        "lon": -82.4175
+      },
+      "nifc-fire-2026-NDSRA-000176": {
+        "layer": "wildfire_incidents",
+        "lat": 46.0873,
+        "lon": -100.6296
+      },
+      "nifc-fire-2026-NHWMF-000182": {
+        "layer": "wildfire_incidents",
+        "lat": 44.3306,
+        "lon": -71.0313
+      },
+      "nifc-fire-2026-NMSNF-000285": {
+        "layer": "wildfire_incidents",
+        "lat": 36.0415,
+        "lon": -106.349
+      },
+      "nifc-fire-2026-OKOMA-003252": {
+        "layer": "wildfire_incidents",
+        "lat": 35.2386,
+        "lon": -96.0903
+      },
+      "nifc-fire-2026-OR732S-000400": {
+        "layer": "wildfire_incidents",
+        "lat": 42.8053,
+        "lon": -122.8035
+      },
+      "nifc-fire-2026-OR732S-000401": {
+        "layer": "wildfire_incidents",
+        "lat": 43.0146,
+        "lon": -123.0238
+      },
+      "nifc-fire-2026-OR732S-000403": {
+        "layer": "wildfire_incidents",
+        "lat": 42.8906,
+        "lon": -123.1521
+      },
+      "nifc-fire-2026-OR973S-000206": {
+        "layer": "wildfire_incidents",
+        "lat": 45.6831,
+        "lon": -118.4806
+      },
+      "nifc-fire-2026-ORDEF-000155": {
+        "layer": "wildfire_incidents",
+        "lat": 43.8103,
+        "lon": -120.9178
+      },
+      "nifc-fire-2026-ORFWF-260286": {
+        "layer": "wildfire_incidents",
+        "lat": 42.4695,
+        "lon": -121.7287
+      },
+      "nifc-fire-2026-ORMHF-000688": {
+        "layer": "wildfire_incidents",
+        "lat": 45.253,
+        "lon": -121.5101
+      },
+      "nifc-fire-2026-ORMHF-000863": {
+        "layer": "wildfire_incidents",
+        "lat": 45.0252,
+        "lon": -121.9449
+      },
+      "nifc-fire-2026-ORPRD-000432": {
+        "layer": "wildfire_incidents",
+        "lat": 45.0001,
+        "lon": -120.7592
+      },
+      "nifc-fire-2026-ORPRD-000446": {
+        "layer": "wildfire_incidents",
+        "lat": 44.7617,
+        "lon": -120.052
+      },
+      "nifc-fire-2026-ORPRD-000449": {
+        "layer": "wildfire_incidents",
+        "lat": 45.1889,
+        "lon": -120.3503
+      },
+      "nifc-fire-2026-ORPRD-000460": {
+        "layer": "wildfire_incidents",
+        "lat": 45.3363,
+        "lon": -120.243
+      },
+      "nifc-fire-2026-ORPRD-000476": {
+        "layer": "wildfire_incidents",
+        "lat": 45.5622,
+        "lon": -120.4051
+      },
+      "nifc-fire-2026-ORPRD-000485": {
+        "layer": "wildfire_incidents",
+        "lat": 44.8645,
+        "lon": -120.836
+      },
+      "nifc-fire-2026-ORPRD-000501": {
+        "layer": "wildfire_incidents",
+        "lat": 44.7253,
+        "lon": -120.3333
+      },
+      "nifc-fire-2026-ORPRD-000579": {
+        "layer": "wildfire_incidents",
+        "lat": 44.7965,
+        "lon": -121.0143
+      },
+      "nifc-fire-2026-ORPRD-000584": {
+        "layer": "wildfire_incidents",
+        "lat": 45.4534,
+        "lon": -120.4264
+      },
+      "nifc-fire-2026-ORUMA-000675": {
+        "layer": "wildfire_incidents",
+        "lat": 45.7786,
+        "lon": -118.4544
+      },
+      "nifc-fire-2026-ORUMF-000302": {
+        "layer": "wildfire_incidents",
+        "lat": 45.9981,
+        "lon": -117.9743
+      },
+      "nifc-fire-2026-ORUMF-000324": {
+        "layer": "wildfire_incidents",
+        "lat": 45.707,
+        "lon": -118.269
+      },
+      "nifc-fire-2026-ORWWF-000342": {
+        "layer": "wildfire_incidents",
+        "lat": 45.768,
+        "lon": -117.2532
+      },
+      "nifc-fire-2026-ORWWF-000531": {
+        "layer": "wildfire_incidents",
+        "lat": 44.8279,
+        "lon": -118.2808
+      },
+      "nifc-fire-2026-SCSCS-268443": {
+        "layer": "wildfire_incidents",
+        "lat": 33.6985,
+        "lon": -81.3572
+      },
+      "nifc-fire-2026-SDCRA-000118": {
+        "layer": "wildfire_incidents",
+        "lat": 45.1091,
+        "lon": -100.855
+      },
+      "nifc-fire-2026-SDCRA-000120": {
+        "layer": "wildfire_incidents",
+        "lat": 44.9416,
+        "lon": -100.5192
+      },
+      "nifc-fire-2026-SDRBA-000122": {
+        "layer": "wildfire_incidents",
+        "lat": 43.1189,
+        "lon": -101.0399
+      },
+      "nifc-fire-2026-TXTXS-2610185": {
+        "layer": "wildfire_incidents",
+        "lat": 33.042,
+        "lon": -94.2751
+      },
+      "nifc-fire-2026-TXTXS-2610186": {
+        "layer": "wildfire_incidents",
+        "lat": 32.4663,
+        "lon": -94.0943
+      },
+      "nifc-fire-2026-TXTXS-2610190": {
+        "layer": "wildfire_incidents",
+        "lat": 32.9021,
+        "lon": -94.69
+      },
+      "nifc-fire-2026-TXTXS-2610191": {
+        "layer": "wildfire_incidents",
+        "lat": 32.3601,
+        "lon": -94.0499
+      },
+      "nifc-fire-2026-TXTXS-2610192": {
+        "layer": "wildfire_incidents",
+        "lat": 33.2297,
+        "lon": -94.1197
+      },
+      "nifc-fire-2026-TXTXS-2610193": {
+        "layer": "wildfire_incidents",
+        "lat": 32.2588,
+        "lon": -94.4401
+      },
+      "nifc-fire-2026-UTMLF-005244": {
+        "layer": "wildfire_incidents",
+        "lat": 39.383,
+        "lon": -111.308
+      },
+      "nifc-fire-2026-UTUOA-100254": {
+        "layer": "wildfire_incidents",
+        "lat": 39.3868,
+        "lon": -109.9003
+      },
+      "nifc-fire-2026-VAVAF-260136": {
+        "layer": "wildfire_incidents",
+        "lat": 37.8422,
+        "lon": -79.8621
+      },
+      "nifc-fire-2026-VAVAF-260139": {
+        "layer": "wildfire_incidents",
+        "lat": 38.3136,
+        "lon": -79.7914
+      },
+      "nifc-fire-2026-VAVAS-26WR00763": {
+        "layer": "wildfire_incidents",
+        "lat": 37.1875,
+        "lon": -81.5525
+      },
+      "nifc-fire-2026-WIWIS-FIRE125603": {
+        "layer": "wildfire_incidents",
+        "lat": 43.7354,
+        "lon": -88.9443
+      },
+      "nifc-fire-2026-WIWIS-FIRE125633": {
+        "layer": "wildfire_incidents",
+        "lat": 44.6179,
+        "lon": -91.1249
+      },
+      "nifc-fire-2026-WIWIS-FIRE125640": {
+        "layer": "wildfire_incidents",
+        "lat": 45.1119,
+        "lon": -90.2185
+      },
+      "nifc-fire-2026-WVWVS-000457": {
+        "layer": "wildfire_incidents",
+        "lat": 39.5261,
+        "lon": -78.3147
+      },
+      "nifc-fire-2026-WVWVS-000473": {
+        "layer": "wildfire_incidents",
+        "lat": 38.0098,
+        "lon": -81.791
+      },
+      "pl-aq-bialystok-01": {
+        "layer": "air",
+        "lat": 53.144122,
+        "lon": 23.216322
+      },
+      "pl-aq-bielsko-01": {
+        "layer": "air",
+        "lat": 49.802075,
+        "lon": 19.04861
+      },
+      "pl-aq-bydgoszcz-01": {
+        "layer": "air",
+        "lat": 53.121764,
+        "lon": 17.987906
+      },
+      "pl-aq-czestochowa-01": {
+        "layer": "air",
+        "lat": 50.817217,
+        "lon": 19.118997
+      },
+      "pl-aq-gdansk-01": {
+        "layer": "air",
+        "lat": 54.353196,
+        "lon": 18.635267
+      },
+      "pl-aq-gdynia-01": {
+        "layer": "air",
+        "lat": 54.560836,
+        "lon": 18.493331
+      },
+      "pl-aq-katowice-01": {
+        "layer": "air",
+        "lat": 50.264611,
+        "lon": 18.975028
+      },
+      "pl-aq-kielce-01": {
+        "layer": "air",
+        "lat": 50.878998,
+        "lon": 20.633692
+      },
+      "pl-aq-krakow-01": {
+        "layer": "air",
+        "lat": 50.057678,
+        "lon": 19.926189
+      },
+      "pl-aq-lodz-01": {
+        "layer": "air",
+        "lat": 51.75805,
+        "lon": 19.529786
+      },
+      "pl-aq-lublin-01": {
+        "layer": "air",
+        "lat": 51.259431,
+        "lon": 22.569133
+      },
+      "pl-aq-poznan-01": {
+        "layer": "air",
+        "lat": 52.420319,
+        "lon": 16.877289
+      },
+      "pl-aq-radom-01": {
+        "layer": "air",
+        "lat": 51.399084,
+        "lon": 21.147474
+      },
+      "pl-aq-rzeszow-01": {
+        "layer": "air",
+        "lat": 50.040675,
+        "lon": 22.004656
+      },
+      "pl-aq-szczecin-01": {
+        "layer": "air",
+        "lat": 53.432169,
+        "lon": 14.5539
+      },
+      "pl-aq-torun-01": {
+        "layer": "air",
+        "lat": 53.017628,
+        "lon": 18.612808
+      },
+      "pl-aq-warsaw-01": {
+        "layer": "air",
+        "lat": 52.219298,
+        "lon": 21.004724
+      },
+      "pl-aq-wroclaw-01": {
+        "layer": "air",
+        "lat": 51.129378,
+        "lon": 17.02925
+      },
+      "usbr-blue-mesa-01": {
+        "layer": "reservoir",
+        "lat": 38.46421,
+        "lon": -107.22457
+      },
+      "usbr-elephant-butte-01": {
+        "layer": "reservoir",
+        "lat": 33.22488,
+        "lon": -107.17589
+      },
+      "usbr-flaming-gorge-01": {
+        "layer": "reservoir",
+        "lat": 40.97789,
+        "lon": -109.57304
+      },
+      "usbr-folsom-01": {
+        "layer": "reservoir",
+        "lat": 38.683,
+        "lon": -121.183
+      },
+      "usbr-mead-01": {
+        "layer": "reservoir",
+        "lat": 36.0163,
+        "lon": -114.7374
+      },
+      "usbr-navajo-01": {
+        "layer": "reservoir",
+        "lat": 36.85932,
+        "lon": -107.53047
+      },
+      "usbr-new-melones-01": {
+        "layer": "reservoir",
+        "lat": 37.9481,
+        "lon": -120.525
+      },
+      "usbr-powell-01": {
+        "layer": "reservoir",
+        "lat": 37.05778,
+        "lon": -111.30332
+      },
+      "usbr-shasta-01": {
+        "layer": "reservoir",
+        "lat": 40.718,
+        "lon": -122.42
+      },
+      "usbr-trinity-01": {
+        "layer": "reservoir",
+        "lat": 40.801,
+        "lon": -122.762
+      }
+    },
+    "chromium_click_using_captured_local_api_responses": {
+      "incident": "nifc-fire-2026-ALALF-000537",
+      "title": "Dugger",
+      "rendered": true,
+      "opened_by_map_click": true,
+      "coordinates": [
+        -85.5639,
+        33.8738
+      ]
+    },
+    "nifc_pagination_signed_live": {
+      "checked_at": "2026-11-29T17:37:32.699062+00:00",
+      "pages": 5,
+      "unique_incidents": 108,
+      "snapshot_id": "750123086af4ce8a45c68e9052202c0eb265b35e69cdd91dc9ebba3048ab1d87",
+      "published": "2026-11-29T17:31:05.876000+00:00"
+    }
+  },
+  "public_read_only_check": {
+    "snapshot_generated_at": "2026-11-29T17:37:41.663190+00:00",
+    "layers": 70,
+    "snapshot_url": "https://atlas.modelmarket.dev/api/v1/snapshot",
+    "market_url": "https://modelmarket.dev/ai-catalog/v1/capabilities.json",
+    "pack_station_ids": [],
+    "pack_card_ids_in_snapshot": [],
+    "wildfire_incidents_layer": false,
+    "market_skus_present": {
+      "gaia.air.read@v1": true,
+      "gaia.border.wait.read@v1": true,
+      "gaia.fire.incident.read@v1": false,
+      "gaia.reservoir.read@v1": true
+    }
+  }
+}

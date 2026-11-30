@@ -15,8 +15,14 @@ if [ ! -f "$SECRETS/caller_id_secret" ]; then
   umask 077; head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$SECRETS/caller_id_secret"
   chown 1000:1000 "$SECRETS/caller_id_secret"; chmod 400 "$SECRETS/caller_id_secret"
 fi
+# The Ed25519 seed that signs x402 offers and receipts: generated here once, never leaves the host.
+# Its public key is served in /.well-known/x402 (offerReceipt).
+if [ ! -f "$SECRETS/offer_receipt_key" ]; then
+  umask 077; head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$SECRETS/offer_receipt_key"
+  chown 1000:1000 "$SECRETS/offer_receipt_key"; chmod 400 "$SECRETS/offer_receipt_key"
+fi
 X402=""
-[ -f "$SECRETS/cdp_api_key.json" ] && X402="-e CDP_KEY_FILE=/run/secrets/okx/cdp_api_key.json -e X402_PAY_TO=$PAY_TO"
+[ -f "$SECRETS/cdp_api_key.json" ] && X402="-e CDP_KEY_FILE=/run/secrets/okx/cdp_api_key.json -e X402_PAY_TO=$PAY_TO -e OFFER_RECEIPT_KEY_FILE=/run/secrets/okx/offer_receipt_key"
 # The hub capability twins (src/hub.js) buy with this credit-account key; without it they are not listed.
 [ -f "$SECRETS/hub_api_key" ] && X402="$X402 -e HUB_API_KEY_FILE=/run/secrets/okx/hub_api_key"
 # Two HESTIA agents (src/hearth.js) are bought with this seller key on the hearth; without it they are not listed.

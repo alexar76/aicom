@@ -342,6 +342,13 @@ def probe_signer(base: str, timeout: float = 8.0) -> list[Check]:
     return checks
 
 
+def _tls_context() -> ssl.SSLContext:
+    """Default TLS client context with an explicit TLS 1.2+ floor (CodeQL / hardening)."""
+    ctx = ssl.create_default_context()
+    ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+    return ctx
+
+
 def _tls_failure(host: str, ip: str, timeout: float) -> str:
     """"" if this address serves a valid certificate for `host`, else why it does not."""
     family = socket.AF_INET6 if ":" in ip else socket.AF_INET
@@ -349,7 +356,7 @@ def _tls_failure(host: str, ip: str, timeout: float) -> str:
         with socket.socket(family, socket.SOCK_STREAM) as raw:
             raw.settimeout(timeout)
             raw.connect((ip, 443))
-            with ssl.create_default_context().wrap_socket(
+            with _tls_context().wrap_socket(
                     raw, server_hostname=host) as tls:
                 tls.getpeercert()
         return ""
@@ -2368,7 +2375,7 @@ def send_email(cfg: dict[str, Any], text: str, *, timeout: float = EMAIL_TIMEOUT
     msg["Date"] = email.utils.formatdate(usegmt=True)
     msg["Message-ID"] = email.utils.make_msgid(domain="aicom-alert.local")
     msg.set_content(text)
-    context = ssl.create_default_context()
+    context = _tls_context()
     server = None
     try:
         if int(cfg["port"]) == 465:
@@ -2551,7 +2558,7 @@ def probe_tls_expiry(names: list[str], timeout: float = 8.0,
     for host in names:
         try:
             with socket.create_connection((host, 443), timeout=timeout) as raw:
-                with ssl.create_default_context().wrap_socket(
+                with _tls_context().wrap_socket(
                         raw, server_hostname=host) as tls:
                     cert = tls.getpeercert() or {}
             not_after = str(cert.get("notAfter") or "")

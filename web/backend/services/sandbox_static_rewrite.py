@@ -180,10 +180,11 @@ def inject_preview_api_fetch_shim(
         "return XS.apply(this,arguments);};}"
         "})();</script>"
     )
-    m = re.search(r"<base\s[^>]*>", html, re.I)
+    # Bounded [^>]{0,500} avoids CodeQL polynomial-redos on unbounded [^>]* .
+    m = re.search(r"<base\s[^>]{0,500}>", html, re.I)
     if m:
         return html[: m.end()] + shim + html[m.end() :]
-    m2 = re.search(r"<head[^>]*>", html, re.I)
+    m2 = re.search(r"<head[^>]{0,200}>", html, re.I)
     if m2:
         return html[: m2.end()] + shim + html[m2.end() :]
     return shim + html
@@ -243,7 +244,7 @@ def inject_sandbox_storage_shim(html: str) -> str:
     """
     if 'id="aicom-sandbox-storage-shim"' in html:
         return html
-    m = re.search(r"<base\s[^>]*>", html, re.I) or re.search(r"<head[^>]*>", html, re.I)
+    m = re.search(r"<base\s[^>]{0,500}>", html, re.I) or re.search(r"<head[^>]{0,200}>", html, re.I)
     if m:
         return html[: m.end()] + _STORAGE_SHIM + html[m.end() :]
     return _STORAGE_SHIM + html
@@ -255,11 +256,11 @@ def inject_html_base_href(html: str, base_href: str) -> str:
     Also injects the fragment-link keeper: without it every ``href="#…"`` on the page
     navigates away to the base URL (see ``_FRAGMENT_LINK_KEEPER``).
     """
-    html = re.sub(r"<base\s[^>]*>", "", html, flags=re.I)
+    html = re.sub(r"<base\s[^>]{0,500}>", "", html, flags=re.I)
     tag = f'<base href="{base_href}">'
     if 'id="aicom-sandbox-fragment-links"' not in html:
         tag += _FRAGMENT_LINK_KEEPER
-    m = re.search(r"<head[^>]*>", html, re.I)
+    m = re.search(r"<head[^>]{0,200}>", html, re.I)
     if m:
         return html[: m.end()] + tag + html[m.end() :]
     return tag + html

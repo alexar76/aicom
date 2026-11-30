@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-11-29T19:10:09.695425+00:00",
+  "manifest_url": "https://atlas.modelmarket.dev/ai-market/v2/manifest",
+  "catalog_url": "https://modelmarket.dev/ai-catalog/v1/capabilities.json",
+  "skus": {
+    "atlas.border.wait.brief@v1": {
+      "card_url": "https://modelmarket.dev/ard/v1/capability?product_id=atlas.products&capability_id=atlas.border.wait.brief%40v1&source_hub=https%3A%2F%2Fatlas.modelmarket.dev",
+      "card_http": 200,
+      "access": "paid",
+      "product_id": "atlas.products",
+      "source": "https://atlas.modelmarket.dev",
+      "usd_per_call": "0.07",
+      "routed_price_usd": 0.0707,
+      "verified_descriptor_digest": "sha256:fd729426b93b35a0df23ccb66f010fc8a251d10534f575eaea218215c8d4a050",
+      "routing_fee_bps": 100
+    },
+    "atlas.fire.incident.near@v1": {
+      "card_url": "https://modelmarket.dev/ard/v1/capability?product_id=atlas.products&capability_id=atlas.fire.incident.near%40v1&source_hub=https%3A%2F%2Fatlas.modelmarket.dev",
+      "card_http": 200,
+      "access": "paid",
+      "product_id": "atlas.products",
+      "source": "https://atlas.modelmarket.dev",
+      "usd_per_call": "0.09",
+      "routed_price_usd": 0.0909,
+      "verified_descriptor_digest": "sha256:c3f99576b0ce7d902d91c1ab9266a3f99af76c6619ebe4beb58e55abe8ba4df4",
+      "routing_fee_bps": 100
+    }
+  },
+  "local_commit": "2a7fed1fb",
+  "gitea_main": "49e8a6ab8803440047664040c8595b8e570f807e",
+  "production_image": "aicom-security:atlas-skus-2a7fed1fb",
+  "image_id": "sha256:b45027e2477c18c6e15175824ec3b327392a6c33e1877e0fdcb54002274737f4",
+  "public_health": "ok",
+  "atlas_tests": "771 passed, 8 skipped, 75 warnings in 371.05s (0:06:11)"
+}

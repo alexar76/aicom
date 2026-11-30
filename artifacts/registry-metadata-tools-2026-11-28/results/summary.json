@@ -1,0 +1,98 @@
+{
+  "source": "HISTOR registry_entries + targets + blobs, read-only export (export.sql)",
+  "entries_with_tool_metadata": 576,
+  "publishers": 455,
+  "by_shape": {
+    "names": 465,
+    "count": 92,
+    "other": 18,
+    "histor block only": 1
+  },
+  "name_lists": {
+    "entries": 465,
+    "publishers": 359,
+    "remote": 409,
+    "package_only": 56,
+    "read_by_histor": 290,
+    "publishers_read": 200,
+    "by_class": {
+      "equal": 210,
+      "server serves more": 53,
+      "metadata lists more": 9,
+      "some added, some missing": 10,
+      "no name in common": 8
+    },
+    "equal_publishers": 137,
+    "differ_publishers": 70
+  },
+  "counts": {
+    "count equal": 34,
+    "count differs": 28
+  },
+  "count_only_entries": 92,
+  "with_histor_block": [
+    "com.rtlpdf/arabic-pdf"
+  ],
+  "top_publishers_name_lists": [
+    [
+      "com.scriptmasterlabs",
+      25
+    ],
+    [
+      "co.youraitools",
+      22
+    ],
+    [
+      "io.github.allooloo",
+      11
+    ],
+    [
+      "io.github.atul0016",
+      10
+    ],
+    [
+      "dev.workers.pathwren.www",
+      7
+    ],
+    [
+      "io.github.leo9",
+      7
+    ],
+    [
+      "io.github.ux-xd",
+      5
+    ],
+    [
+      "io.github.wrenfielddata",
+      4
+    ],
+    [
+      "store.apex-tat-va.www",
+      4
+    ],
+    [
+      "com.jithox",
+      3
+    ],
+    [
+      "io.github.devkindhq",
+      3
+    ],
+    [
+      "uk.minia2a",
+      3
+    ],
+    [
+      "ai.inite",
+      2
+    ],
+    [
+      "com.402rates",
+      2
+    ],
+    [
+      "com.compatsy",
+      2
+    ]
+  ]
+}

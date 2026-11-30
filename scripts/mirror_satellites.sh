@@ -2630,6 +2630,11 @@ else:
       extra_excludes="$(_python_map exclude-paths metis)"
       export_simple "$sat_id" "metis" "metis" "mit" "$extra_excludes"
       ;;
+    argus-web)
+      local extra_excludes
+      extra_excludes="$(_python_map exclude-paths argus-web)"
+      export_simple "$sat_id" "argus-web" "argus-web" "mit" "$extra_excludes"
+      ;;
     skopos)
       local extra_excludes
       extra_excludes="$(_python_map exclude-paths skopos)"

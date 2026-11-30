@@ -15,6 +15,7 @@ The optional **Docker DinD** ``python -m http.server`` container serves **static
 from __future__ import annotations
 
 import asyncio
+import html as html_escape_lib
 import json
 import logging
 import os
@@ -395,6 +396,8 @@ async def view_sandbox(request: Request, sandbox_id: str):
     await require_sandbox_view_access(sandbox_id, request, sandbox=sandbox)
 
     product_id = sandbox.get("product_id", "unknown")
+    product_id_html = html_escape_lib.escape(str(product_id), quote=True)
+    sandbox_id_html = html_escape_lib.escape(str(sandbox_id), quote=True)
     preview_token = (sandbox.get("preview_token") or "").strip()
     from web.backend.services.sandbox_remediation_badge import (
         remediation_badge_markup,
@@ -456,8 +459,8 @@ async def view_sandbox(request: Request, sandbox_id: str):
 
         file_list_html = "\n".join(
             (
-                f'<li><a href="{sandbox_public_url(request, "/api/sandbox/file/" + sandbox_id + "/" + rel_path)}" '
-                f'target="demo-frame" style="color:#6366f1;text-decoration:none">{rel_path}</a></li>'
+                f'<li><a href="{html_escape_lib.escape(sandbox_public_url(request, "/api/sandbox/file/" + sandbox_id + "/" + rel_path), quote=True)}" '
+                f'target="demo-frame" style="color:#6366f1;text-decoration:none">{html_escape_lib.escape(rel_path)}</a></li>'
             )
             for rel_path in files[:100]
         )
@@ -471,7 +474,7 @@ async def view_sandbox(request: Request, sandbox_id: str):
         if compose_ok:
             compose_hint = (
                 '<span style="margin-left:1rem;color:#22c55e;font-size:0.7rem">'
-                f"Docker Compose — proxied: <code>/api/sandbox/compose/{sandbox_id}/…</code>"
+                f"Docker Compose — proxied: <code>/api/sandbox/compose/{sandbox_id_html}/…</code>"
                 "</span>"
             )
 
@@ -479,7 +482,7 @@ async def view_sandbox(request: Request, sandbox_id: str):
         if sb_state.get("backend_preview_port"):
             backend_hint = (
                 '<span style="margin-left:1rem;color:#22c55e;font-size:0.7rem">'
-                f"Live API (proxied): <code>/api/sandbox/backend/{sandbox_id}/…</code> · "
+                f"Live API (proxied): <code>/api/sandbox/backend/{sandbox_id_html}/…</code> · "
                 "<span style=\"color:#8888aa\">fetch('/api/…') is rewritten in-page.</span>"
                 "</span>"
             )
@@ -509,13 +512,15 @@ async def view_sandbox(request: Request, sandbox_id: str):
 
         lang_sep = "&" if "?" in iframe_src else "?"
         iframe_src = f"{iframe_src}{lang_sep}lang={badge_locale}"
+        iframe_src_html = html_escape_lib.escape(iframe_src, quote=True)
+        preview_label_html = html_escape_lib.escape(str(preview_label))
 
         if static_preview_rel or compose_ok or backend_preview_port:
             # Show the demo in an iframe with a file browser panel
             html = f"""<!DOCTYPE html>
 <html>
 <head>
-    <title>🔬 Sandbox Demo: {product_id}</title>
+    <title>🔬 Sandbox Demo: {product_id_html}</title>
     <style>
         * {{ margin: 0; padding: 0; box-sizing: border-box; }}
         body {{ font-family: 'Inter', system-ui, sans-serif; background: #0a0a1a; color: #e0e0ff; }}
@@ -563,8 +568,8 @@ async def view_sandbox(request: Request, sandbox_id: str):
 <body>
     <div class="header">
         <h1>🔬 Sandbox Demo</h1>
-        <span class="status">{product_id}</span>
-        <span style="font-size:0.75rem;color:#666688;margin-left:auto">Sandbox: {sandbox_id[:12]}…</span>
+        <span class="status">{product_id_html}</span>
+        <span style="font-size:0.75rem;color:#666688;margin-left:auto">Sandbox: {html_escape_lib.escape(str(sandbox_id)[:12])}…</span>
     </div>
     <div class="layout">
         <div class="sidebar">
@@ -573,9 +578,9 @@ async def view_sandbox(request: Request, sandbox_id: str):
         </div>
         <div class="main">
             <div class="toolbar">
-                <span>🌐 Live Preview — <span style="color:#6366f1">{preview_label}</span></span>{degraded_hint}{compose_hint}{backend_hint}
+                <span>🌐 Live Preview — <span style="color:#6366f1">{preview_label_html}</span></span>{degraded_hint}{compose_hint}{backend_hint}
             </div>
-            <iframe name="demo-frame" src="{iframe_src}" title="Demo Preview"
+            <iframe name="demo-frame" src="{iframe_src_html}" title="Demo Preview"
                 sandbox="{sandbox_iframe_sandbox_attr()}" referrerpolicy="no-referrer"></iframe>
         </div>
     </div>
@@ -587,7 +592,7 @@ async def view_sandbox(request: Request, sandbox_id: str):
             html = f"""<!DOCTYPE html>
 <html>
 <head>
-    <title>🔬 Sandbox: {product_id}</title>
+    <title>🔬 Sandbox: {product_id_html}</title>
     <style>
         * {{ margin: 0; padding: 0; box-sizing: border-box; }}
         body {{ font-family: 'Inter', system-ui, sans-serif; background: #0a0a1a; color: #e0e0ff; padding: 2rem; }}
@@ -600,7 +605,7 @@ async def view_sandbox(request: Request, sandbox_id: str):
     </style>
 </head>
 <body>
-    <h1>🔬 Sandbox: {product_id}</h1>
+    <h1>🔬 Sandbox: {product_id_html}</h1>
     <p class="note">No index.html found. Select a file to preview:</p>
     <ul>{file_list_html}</ul>
     {rework_badge_html}
@@ -608,12 +613,12 @@ async def view_sandbox(request: Request, sandbox_id: str):
 </html>"""
     else:
         html = f"""<!DOCTYPE html>
-<html><head><title>Sandbox: {product_id}</title>
+<html><head><title>Sandbox: {product_id_html}</title>
 <style>body{{font-family:monospace;background:#111;color:#eee;padding:2em;text-align:center}}
 h1{{color:#6366f1}} .note{{color:#666;margin-top:2em}}
 </style></head>
 <body>
-<h1>🔬 Sandbox: {product_id}</h1>
+<h1>🔬 Sandbox: {product_id_html}</h1>
 <p class="note">No code directory found for this product.</p>
 <p class="note">Run the pipeline first to generate code, then start a sandbox.</p>
 </body></html>"""

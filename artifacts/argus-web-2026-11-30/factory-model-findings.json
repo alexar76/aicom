@@ -1,0 +1,27 @@
+{
+  "SchemaVersion": 2,
+  "CreatedAt": "2026-11-30T20:26:43.614385382Z",
+  "ArtifactName": "ghcr.io/ggml-org/llama.cpp@sha256:6c74f112381fbee304b5745b2ee0893bacd1a3dfe8cbda66e68bffebe810f0c7",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "OS": {
+      "Family": "ubuntu",
+      "Name": "26.04"
+    },
+    "ImageID": "sha256:32510d15f6ea6be8310584e02a580946ac0eae98720026c018c3185fe2727298"
+  },
+  "Results": [
+    {
+      "Target": "ghcr.io/ggml-org/llama.cpp@sha256:6c74f112381fbee304b5745b2ee0893bacd1a3dfe8cbda66e68bffebe810f0c7 (ubuntu 26.04)",
+      "Class": "os-pkgs",
+      "Type": "ubuntu",
+      "Vulnerabilities": []
+    },
+    {
+      "Target": "usr/bin/pebble",
+      "Class": "lang-pkgs",
+      "Type": "gobinary",
+      "Vulnerabilities": []
+    }
+  ]
+}

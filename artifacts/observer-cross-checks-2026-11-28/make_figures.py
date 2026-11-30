@@ -135,28 +135,30 @@ save(fig, "days")
 # ---- 3. The disagreements by cause --------------------------------------------------------------------------------
 causes = CC["disagree_causes"]
 steady = CC["steady_explained"]
+invented = CC["published_last_to_full"]["disagree -> agree"] + R["same_read_under_two_addresses"]["dropped_published_last"].get("disagree", 0)
 rows = [
     ("HISTOR read a different list just before\nand just after: the server was changing", causes["changed between HISTOR's two reads"], ORANGE),
     ("The list differs on every read\n(71 to 94 different digests in 48 hours)", causes["list differs on every read"], ORANGE),
     ("Read on 28 November; HISTOR had not\nread the server again yet", causes["no HISTOR read after it yet"], ORANGE),
-    ("Steady: their digest is what HISTOR reads\nunder the other protocol revision", steady["their digest is HISTOR's reading under the other revision"], ORANGE),
+    ("Steady: their digest is what the server lists\nunder the other protocol revision", steady["their digest is what the server lists under the other protocol revision"], ORANGE),
     ("Steady: the server answers the two revisions\ndifferently; that day's lists are not kept", steady["the server answers the two revisions differently; that day's lists are not kept"], ORANGE),
+    ("Steady: their digest is a list HISTOR\nrecorded 12 to 23 days earlier", steady["their digest is a list HISTOR recorded 12 to 23 days earlier"], ORANGE),
     ("Steady: no cause found", steady["open"], ORANGE),
-    ("Published as different by our daily run,\nthough HISTOR had read the same list", CC["published_last_to_full"]["disagree -> agree"], GREY),
+    ("Published as different by our daily run,\nthough HISTOR had read the same list", invented, GREY),
 ]
-fig = plt.figure(figsize=(9.6, 6.0))
+fig = plt.figure(figsize=(9.6, 6.6))
 fig.text(0.05, 0.95, f"The {FULL['disagree']} reads where CrawlCheck and HISTOR have different digests", fontsize=13.5, weight="bold", va="top")
 fig.text(0.05, 0.905, f"{CC['disagree_servers']} servers, 7 to 28 November 2026. Below the line: {rows[-1][1]} more that the comparison itself got wrong.",
          fontsize=9.4, color=INK2, va="top")
 ax = fig.add_axes([0.47, 0.08, 0.48, 0.76])
-ys = [6.6, 5.6, 4.6, 3.6, 2.6, 1.6, 0.2]
+ys = [7.6, 6.6, 5.6, 4.6, 3.6, 2.6, 1.6, 0.2]
 for (label, v, colour), yy in zip(rows, ys):
     ax.barh(yy, v, height=0.62, color=colour, ec="none")
     ax.text(v + 0.25, yy, str(v), va="center", fontsize=10.5, weight="bold")
     ax.text(-0.4, yy, label, va="center", ha="right", fontsize=8.9, color=INK, linespacing=1.3)
 ax.axhline(0.92, color=RULE, lw=1.0, xmin=-0.95, clip_on=False)
-ax.set_xlim(0, 14.5)
-ax.set_ylim(-0.4, 7.15)
+ax.set_xlim(0, 16.5)
+ax.set_ylim(-0.4, 8.15)
 ax.axis("off")
 save(fig, "causes")
 
@@ -177,7 +179,8 @@ ax.axis("off")
 fig.text(0.63, 0.80, n(both), fontsize=30, weight="bold", va="center")
 fig.text(0.63, 0.645, "times two observers read the same\nMCP server and both hashed its tool list", fontsize=9.6, color=INK2, va="center", linespacing=1.35)
 fig.text(0.63, 0.40, str(FULL["disagree"]), fontsize=30, weight="bold", va="center", color=ORANGE)
-fig.text(0.63, 0.245, f"times the two digests differed.\n{CC['steady_explained']['open']} of those have no explanation yet.", fontsize=9.6, color=INK2, va="center", linespacing=1.35)
+n_open = CC["steady_explained"]["open"]
+fig.text(0.63, 0.245, "times the two digests differed.\n" + ("One of those has" if n_open == 1 else f"{n_open} of those have") + " no explanation yet.", fontsize=9.6, color=INK2, va="center", linespacing=1.35)
 fig.text(0.63, 0.075, "HISTOR and CrawlCheck, 7 to 28 November 2026", fontsize=7.8, color=INK2, va="center")
 fig.savefig(A / "cover.png", dpi=200, facecolor=SURF)
 plt.close(fig)

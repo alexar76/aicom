@@ -1,0 +1,22 @@
+---
+description: In other people's repositories write only where asked or already in the conversation; one message a day for the whole alexar76 account; nothing in modelcontextprotocol repositories.
+alwaysApply: true
+---
+
+# Posting in other people's repositories
+
+User rule of 2026-11-29. On 2026-11-28 the `modelcontextprotocol` organization blocked `alexar76` (a comment there had
+been marked as spam) and GitHub hid the whole account the same evening. Full rule: `AGENTS.md`, section "Posting in
+other people's repositories".
+
+- In a repository that is not ours, write only where someone asked us, or in a conversation we already take part in.
+  No cold issues, comments or pull requests, "awesome" list lines included.
+- At most one such message a day for the whole `alexar76` account, across all repositories and all agents. Check the
+  day's results in `docs/distribution/colleague-tasks.md` first. Never post several in a row.
+- Nothing under `alexar76` in `modelcontextprotocol` repositories: the organization blocks the account.
+- Everything else goes by mail or to our own places (blog, DEV.to, our own repositories).
+- One attempt per message. Before posting, and before any retry, search the whole conversation for the same text
+  under `alexar76`, replies included (in a GitHub Discussion, each comment's `replies`; `comments` alone misses them).
+  If an earlier attempt's result is unknown, look first; never post again blind. Post a reply with `replyToId` and
+  record in the receipt where it actually landed.
+- If a task asks for a post that breaks this rule, do not post; tell the owner.

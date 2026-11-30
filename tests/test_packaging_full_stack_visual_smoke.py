@@ -29,7 +29,7 @@ def full_stack_app():
 
 def _inline_scripts(html: str) -> str:
     parts = []
-    for m in re.finditer(r"<script([^>]*)>([\s\S]*?)</script>", html, re.I):
+    for m in re.finditer(r"<script([^>]*)>([\s\S]*?)</script\s*>", html, re.I):
         attrs = m.group(1) or ""
         if re.search(r"\bsrc\s*=", attrs, re.I):
             continue

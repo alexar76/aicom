@@ -144,6 +144,9 @@ def test_factory_rsync_omits_internal_evidence_and_keeps_public_content(tmp_path
     source = tmp_path / "source"
     target = tmp_path / "export"
     reports = (
+        "docs/growth/publication-2026-10-25/launchgate/article.published.md",
+        "artifacts/external-signals-2026-11-09/audience/youtube-public-shorts-summary.json",
+        "artifacts/youtube-reshoot-audit-future/frames/preview.jpg",
         "artifacts/quality-audit-2026-10-23/factory-tests.xml",
         "artifacts/quality-audit-2026-10-23/followup/factory-tests.xml",
         "artifacts/quality-audit-2026-10-24/factory-tests.xml",
@@ -170,7 +173,7 @@ def test_factory_rsync_omits_internal_evidence_and_keeps_public_content(tmp_path
     # (publish stall / secret-scan walk); only keep clearly public fixtures here.
     public = {
         "artifacts/kaggle-histor/public-example.txt": "public example\n",
-        "docs/growth/publication-2026-10-25/launchgate/article.published.md": "# Published article\n",
+        "docs/product-example.md": "# Product documentation\n",
     }
     for rel, content in public.items():
         path = source / rel
@@ -192,6 +195,9 @@ def test_factory_rsync_omits_internal_evidence_and_keeps_public_content(tmp_path
 
 def test_reused_factory_tree_removes_old_internal_glob_matches(tmp_path):
     internal = (
+        "docs/growth/publication-2026-10-25/launchgate/article.published.md",
+        "artifacts/external-signals-2026-11-09/audience/youtube-public-shorts-summary.json",
+        "artifacts/youtube-reshoot-audit-future/frames/preview.jpg",
         "artifacts/security-rollout-2026-10-30/inventory.txt",
         "docs/evidence/fleet-cleanup-2026-10-29/snapshot.json",
         "docs/evidence/external-signals-2026-10-30/social/raw/page.html",

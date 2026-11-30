@@ -174,7 +174,60 @@ DEFAULT_RSYNC_EXCLUDES = [
 # Never rsync to public factory remote (alexar76/aicom). Monorepo .gitignore covers
 # local git only — publish_aicom_factory.sh uses rsync, not git add.
 # Keep aligned with .dockerignore (IDE/CI) and mirror_satellites.sh hygiene.
+# Campaign work remains tracked in the private monorepo. The public snapshot
+# uses a separate index populated by the factory exporter.
+FACTORY_PROMO_EXCLUDES = [
+    "artifacts/external-signals-*",
+    "artifacts/youtube-reshoot-audit-*",
+    "artifacts/external-social-*",
+    "artifacts/social-regions-followup-*",
+    "artifacts/external-mentions-*",
+    "artifacts/external-backlinks-*",
+    "artifacts/external-links-*",
+    "artifacts/growth-opportunities-*",
+    "artifacts/ecosystem-global-*/russian-social",
+    "artifacts/ecosystem-follow-*/backlinks",
+    "artifacts/*/publication/public-assets-verification.json",
+    "docs/evidence/hub-operator-recruiting-*",
+    "artifacts/glama-draft-check-*",
+    "artifacts/glama-figures-*",
+    "artifacts/glama-illustrations-*",
+    "artifacts/glama-simple-charts-*",
+    "artifacts/article-quality-*",
+    "artifacts/devto-*-20*",
+    "artifacts/histor-revision-devto-*",
+    "artifacts/histor-subregistry-article-*",
+    "artifacts/warm-circle-lines-*",
+    "artifacts/*/publication/devto-*.json",
+    "artifacts/*/promo-publication.json",
+    "artifacts/git-all-review-*/blog-static*",
+    "docs/growth",
+    "docs/awesome-list-submissions.md",
+    "docs/awesome-submissions",
+    "docs/launch-kit.md",
+    "docs/evidence/devto-*",
+    "docs/evidence/pingblip-hook-test-*",
+    "docs/evidence/external-social-*",
+    "docs/evidence/external-mentions-*",
+    "docs/evidence/external-growth-*",
+    "docs/evidence/external-deep*-20*",
+    "docs/evidence/external-expanded-*",
+    "docs/evidence/ecosystem-growth-audit-*",
+    "docs/evidence/histor-growth-*",
+    "docs/evidence/histor-warden-console-hn-*",
+    "docs/evidence/reply-queue-*",
+    "docs/evidence/unanswered-comments-*",
+    "docs/evidence/promo-materials-move-*",
+    "awr/adoption/outreach",
+    "data/blog",
+]
+
 FACTORY_LOCAL_EXCLUDES = [
+    *FACTORY_PROMO_EXCLUDES,
+    # Local Dependabot / code-scanning / secret-scanning dumps (never ship).
+    "dep_errors",
+    "dep_errors_*",
+    "artifacts/github-promo-audit-*",
     # Untracked leftovers in the owner's working tree that rsync shipped to alexar76/aicom:
     # 2026-09 PyPI build outputs (hub 3.7.0 wheels beside a 3.15 hub), an old fix scratch
     # directory and two one-off UI probes. Exact names also document known leftovers.
@@ -197,6 +250,9 @@ FACTORY_LOCAL_EXCLUDES = [
     # Recovery notes record the private sandbox host on every row. They stay on
     # Gitea; the public factory must not receive that host.
     "docs/evidence/mcp-sdk-recovery-2026-10-24",
+    # Historical PayPal MCP tools/list replay lockfile — evidence only; Dependabot
+    # treated it as product. Keep on Gitea; factory mirror must not ship the lock.
+    "docs/evidence/paypal-mcp-drift-2026-11-11",
     # Remove a previously copied policy file from existing factory clones too.
     "scripts/.mirror-forbidden-hosts*",
     # Fleet diagnostics and security rollout inventories are operator evidence,
@@ -209,7 +265,6 @@ FACTORY_LOCAL_EXCLUDES = [
     "docs/evidence/**/social/raw",
     # External scrape dumps (API tokens / session literals in raw bodies).
     # Summaries stay in the factory; Gitea keeps the full monorepo copies.
-    "artifacts/external-signals-2026-11-09/audience/raw",
     "artifacts/external-links-deeper-2026-11-10/code/bodies",
     # Regional social scrape: root search JSON embeds S3 pre-signed X-Amz-Credential
     # (temporary ASIA… key IDs). GitHub secret scanning #1 on alexar76/aicom 2026-11-12.
@@ -259,7 +314,6 @@ FACTORY_LOCAL_EXCLUDES = [
     # Hub 3.22.0 rollout kit embeds private host literals (factory gate 2026-11-21).
     "artifacts/hub-3.22.0-rollout-2026-11-21",
     "artifacts/nginx-container-rollout-2026-11-20",
-    "artifacts/external-mentions-2026-11-21",
     # PingBlip stays off GitHub; series/redeploy packs hold absolute local ffconcat
     # paths and large media that tripped verify_mirror_secrets (FileNotFoundError on
     # PB71.ffconcat) during the atlas Pages fix publish. Gitea only.
@@ -452,8 +506,6 @@ FACTORY_LOCAL_EXCLUDES = [
     "docs/evidence/histor-full-observations-2026-10-27/hub/recheck-wire.json",
     "docs/evidence/histor-release-0.4.2-2026-10-27/release.json",
     "docs/evidence/histor-release-0.4.2-2026-10-27/sandboxes.json",
-    # One-off publication helper has the private deploy host; articles stay.
-    "docs/growth/publication-2026-10-25/launchgate/prepare_blog.py",
     # Page snapshots left uncommitted. They are not factory docs.
     "docs/evidence/external-presence-2026-10-24",
     "scripts/delivery-survey/buy.jsonl",

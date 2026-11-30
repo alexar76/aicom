@@ -39,7 +39,8 @@ def configure(root: Path) -> bool:
     updates = data.setdefault('updates', [])
     npm_entries = [entry for entry in updates if entry.get('package-ecosystem') == 'npm']
     # Do not silently discard bespoke registries/branches/ignore rules.
-    special = {'registries', 'target-branch', 'ignore', 'allow', 'exclude-paths'}
+    # exclude-paths is managed below (evidence/artifact lockfiles).
+    special = {'registries', 'target-branch', 'ignore', 'allow'}
     if any(special.intersection(entry) for entry in npm_entries):
         raise ValueError(f'{config}: review custom npm restrictions before expanding coverage')
     entry = dict(npm_entries[0]) if npm_entries else {'package-ecosystem': 'npm'}
@@ -54,6 +55,9 @@ def configure(root: Path) -> bool:
         'directories': ['/', '/**/*'],
         'schedule': {'interval': 'weekly', 'day': 'monday'},
         'open-pull-requests-limit': ROUTINE_PR_LIMIT,
+        # Evidence / artifact lockfiles are not product runtime — do not open
+        # Dependabot alerts against historical replay trees.
+        'exclude-paths': ['docs/evidence/**', 'artifacts/**'],
         'groups': {
             'npm-security': {'applies-to': 'security-updates', 'patterns': ['*']},
             'npm-minor-patch': {'patterns': ['*'], 'update-types': ['minor', 'patch']},

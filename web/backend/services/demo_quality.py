@@ -306,7 +306,7 @@ def _read_app_js(code_dir: Path) -> str:
 
 def _inline_scripts_from_html(index_html: str) -> str:
     parts: list[str] = []
-    for m in re.finditer(r"<script([^>]*)>([\s\S]*?)</script>", index_html, re.I):
+    for m in re.finditer(r"<script([^>]*)>([\s\S]*?)</script\s*>", index_html, re.I):
         attrs = m.group(1) or ""
         if re.search(r"\bsrc\s*=", attrs, re.I):
             continue

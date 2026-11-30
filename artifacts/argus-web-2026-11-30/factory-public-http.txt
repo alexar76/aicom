@@ -1,0 +1,8 @@
+<html lang="en" data-mode="demo">
+      <a class="btn primary" href="/argus/chat/">Try ARGUS in your browser</a>
+chat.js: 200 text/javascript; charset=utf-8
+chat.css: 200 text/css; charset=utf-8
+no trailing slash: 308 https://magic-ai-factory.com/argus/chat/
+cross-origin POST: 403
+{"answer":"Публичное демо ARGUS отвечает на вопросы в чате, но не имеет инструментов, аккаунтов и сохранённой памяти.","meter":{"inputTokens":206,"outputTokens":33}}
+anonymous POST: 200; seconds=1.403867

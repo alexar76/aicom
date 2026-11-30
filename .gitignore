@@ -6,6 +6,16 @@
 argus/.env
 data/state/config.json
 
+# Local GitHub Dependabot / code-scanning / secret-scanning dumps (do not publish)
+/dep_errors
+/dep_errors_all
+/dep_errors_all.err
+/dep_errors_all.README
+/dep_errors_secrets
+/dep_errors_secrets.err
+/dep_errors_*
+
+
 # ── Lottery / Foundry / Solana (local UNI builds) ────────────────────────────
 # solana-test-validator ledger (e.g. from manual `solana-test-validator` runs)
 **/test-ledger/
@@ -411,3 +421,14 @@ output/histor-pr/
 /artifacts/hub-real-payments-2026-11-08/paid-ledger-selectors.json
 /artifacts/hub-real-payments-2026-11-08/review/refund-plan.json
 /artifacts/hub-real-payments-2026-11-08/FINAL-REPORT.json
+
+# Local audience measurements and PingBlip promotional video batches.
+/artifacts/external-signals-*/
+/docs/evidence/external-signals-*/
+/artifacts/pingblip-series-*/
+/artifacts/pingblip-shorts-*/
+/artifacts/pingblip-fresh-gameplay-*/
+/artifacts/youtube-reshoot-audit-*/
+
+# Private GitHub export audit, including its independent local index.
+/artifacts/github-promo-audit-*/

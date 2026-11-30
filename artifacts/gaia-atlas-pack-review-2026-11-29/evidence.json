@@ -1,0 +1,1414 @@
+{
+  "reviewed_at_utc": "2026-11-29T17:21:04.288772+00:00",
+  "base_commit": "a8393a2aac1d41864c94bf3dacdc4ac97ac55694",
+  "production": {
+    "snapshot_generated_at": "2026-11-29T17:19:02.843479+00:00",
+    "snapshot_url": "https://atlas.modelmarket.dev/api/v1/snapshot",
+    "market_url": "https://modelmarket.dev/ai-catalog/v1/capabilities.json",
+    "layers": 70,
+    "stations": 1068,
+    "pack_station_ids": [],
+    "wildfire_incidents_layer": false,
+    "sku_present": {
+      "gaia.air.read@v1": true,
+      "gaia.border.wait.read@v1": true,
+      "gaia.fire.incident.read@v1": false,
+      "gaia.reservoir.read@v1": true
+    }
+  },
+  "local_catalog": {
+    "before": 1137,
+    "after": 1202,
+    "added_fixed_points": 64,
+    "unique_new_fixed_coordinates": 59,
+    "coincidences": {
+      "cbsa-wait-peace-bridge": [
+        "cbp-wait-090101"
+      ],
+      "cbsa-wait-ambassador": [
+        "cbp-wait-380001"
+      ],
+      "cbsa-wait-blue-water-bridge": [
+        "cbp-wait-380201"
+      ],
+      "cbsa-wait-pacific-highway": [
+        "cbp-wait-300401"
+      ],
+      "cbsa-wait-douglas": [
+        "cbp-wait-300402"
+      ]
+    },
+    "added_layers": [
+      "wildfire_incidents"
+    ]
+  },
+  "live_check": {
+    "finished_utc": "2026-11-29T17:12:54.586482+00:00",
+    "method": "Local capability handlers, real upstream feeds, per-device pinned Ed25519 key verification, ATLAS fetch_station_reading and expand_map_objects across each complete default reading. No paid production invocations. Offline devices excluded from map objects.",
+    "by_source": {
+      "CBSA": {
+        "registered": 16,
+        "signed_reads_verified": 10,
+        "expanded_map_objects": 10
+      },
+      "GIOS": {
+        "registered": 18,
+        "signed_reads_verified": 18,
+        "expanded_map_objects": 18
+      },
+      "NIFC": {
+        "registered": 1,
+        "signed_reads_verified": 1,
+        "expanded_map_objects": 108
+      },
+      "UBA": {
+        "registered": 20,
+        "signed_reads_verified": 20,
+        "expanded_map_objects": 20
+      },
+      "USBR": {
+        "registered": 10,
+        "signed_reads_verified": 10,
+        "expanded_map_objects": 10
+      }
+    },
+    "by_device": {
+      "cbsa-wait-abbotsford-huntingdon": {
+        "source": "CBSA",
+        "n": 1,
+        "positions": [
+          [
+            49.0,
+            -122.26
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "cbsa-wait-ambassador": {
+        "source": "CBSA",
+        "error": "DeviceOffline: cbsa-wait-ambassador: CBSA feed is not current"
+      },
+      "cbsa-wait-blue-water-bridge": {
+        "source": "CBSA",
+        "n": 1,
+        "positions": [
+          [
+            43.0,
+            -82.42
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "cbsa-wait-boundary-bay": {
+        "source": "CBSA",
+        "n": 1,
+        "positions": [
+          [
+            49.0,
+            -123.01
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "cbsa-wait-cornwall": {
+        "source": "CBSA",
+        "error": "DeviceOffline: cbsa-wait-cornwall: CBSA feed is not current"
+      },
+      "cbsa-wait-coutts": {
+        "source": "CBSA",
+        "error": "DeviceOffline: cbsa-wait-coutts: CBSA feed is not current"
+      },
+      "cbsa-wait-douglas": {
+        "source": "CBSA",
+        "n": 1,
+        "positions": [
+          [
+            49.0,
+            -122.76
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "cbsa-wait-emerson": {
+        "source": "CBSA",
+        "error": "DeviceOffline: cbsa-wait-emerson: CBSA feed is not current"
+      },
+      "cbsa-wait-gordie-howe": {
+        "source": "CBSA",
+        "n": 1,
+        "positions": [
+          [
+            42.3,
+            -83.09
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "cbsa-wait-pacific-highway": {
+        "source": "CBSA",
+        "n": 1,
+        "positions": [
+          [
+            49.0,
+            -122.74
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "cbsa-wait-peace-bridge": {
+        "source": "CBSA",
+        "n": 1,
+        "positions": [
+          [
+            42.91,
+            -78.91
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "cbsa-wait-queenston-lewiston": {
+        "source": "CBSA",
+        "n": 1,
+        "positions": [
+          [
+            43.15,
+            -79.05
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "cbsa-wait-rainbow-bridge": {
+        "source": "CBSA",
+        "n": 1,
+        "positions": [
+          [
+            43.09,
+            -79.07
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "cbsa-wait-sault-ste-marie": {
+        "source": "CBSA",
+        "error": "DeviceOffline: cbsa-wait-sault-ste-marie: CBSA feed is not current"
+      },
+      "cbsa-wait-thousand-islands": {
+        "source": "CBSA",
+        "n": 1,
+        "positions": [
+          [
+            44.34,
+            -76.01
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "cbsa-wait-windsor-tunnel": {
+        "source": "CBSA",
+        "error": "DeviceOffline: cbsa-wait-windsor-tunnel: CBSA feed is not current"
+      },
+      "de-aq-augsburg-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            48.3766,
+            10.8884
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-berlin-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            52.543,
+            13.3493
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-bonn-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            50.7536,
+            7.0826
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-bremen-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            53.06,
+            8.917
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-cologne-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            51.0193,
+            6.8846
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-dortmund-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            51.5369,
+            7.4574
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-dresden-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            51.0361,
+            13.7302
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-dusseldorf-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            51.2492,
+            6.7324
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-essen-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            51.4965,
+            6.981
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-frankfurt-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            50.1253,
+            8.7463
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-freiburg-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            48.0015,
+            7.8321
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-hamburg-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            53.5641,
+            9.9679
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-hannover-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            52.3629,
+            9.7061
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-karlsruhe-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            49.0286,
+            8.3556
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-leipzig-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            51.3179,
+            12.2974
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-mainz-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            49.995,
+            8.274
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-mannheim-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            49.5441,
+            8.4653
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-munich-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            48.1545,
+            11.5547
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-nuremberg-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            49.4622,
+            11.0248
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "de-aq-stuttgart-01": {
+        "source": "UBA",
+        "n": 1,
+        "positions": [
+          [
+            48.8088,
+            9.2297
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "nifc-wfigs-01": {
+        "source": "NIFC",
+        "n": 108,
+        "positions": [
+          [
+            33.8738,
+            -85.5639
+          ],
+          [
+            33.3864,
+            -92.9456
+          ],
+          [
+            34.2133,
+            -118.1617
+          ],
+          [
+            34.1778,
+            -117.7508
+          ],
+          [
+            34.5661,
+            -117.3184
+          ],
+          [
+            35.0874,
+            -117.7637
+          ],
+          [
+            35.4186,
+            -119.755
+          ],
+          [
+            34.7188,
+            -118.0949
+          ],
+          [
+            33.9454,
+            -118.3675
+          ],
+          [
+            34.6325,
+            -117.8562
+          ],
+          [
+            34.5725,
+            -118.1294
+          ],
+          [
+            34.6749,
+            -118.1612
+          ],
+          [
+            34.6821,
+            -118.1672
+          ],
+          [
+            33.9001,
+            -118.187
+          ],
+          [
+            33.9136,
+            -118.1062
+          ],
+          [
+            33.846,
+            -118.0942
+          ],
+          [
+            34.7188,
+            -118.1123
+          ],
+          [
+            34.7002,
+            -118.793
+          ],
+          [
+            34.7041,
+            -118.1067
+          ],
+          [
+            34.591,
+            -118.0583
+          ],
+          [
+            33.9315,
+            -118.3608
+          ],
+          [
+            34.6967,
+            -118.1305
+          ],
+          [
+            34.0746,
+            -117.7529
+          ],
+          [
+            33.931,
+            -118.3447
+          ],
+          [
+            34.1538,
+            -117.8388
+          ],
+          [
+            34.5693,
+            -118.6876
+          ],
+          [
+            34.8028,
+            -118.8776
+          ],
+          [
+            34.1039,
+            -118.7112
+          ],
+          [
+            34.5029,
+            -118.045
+          ],
+          [
+            34.072,
+            -117.7912
+          ],
+          [
+            36.2159,
+            -121.7175
+          ],
+          [
+            33.4444,
+            -117.6135
+          ],
+          [
+            34.2664,
+            -118.6403
+          ],
+          [
+            37.5662,
+            -119.6162
+          ],
+          [
+            38.0193,
+            -105.0713
+          ],
+          [
+            39.2336,
+            -106.4403
+          ],
+          [
+            37.6292,
+            -108.671
+          ],
+          [
+            30.4953,
+            -82.8578
+          ],
+          [
+            30.217,
+            -84.9648
+          ],
+          [
+            48.9275,
+            -116.6078
+          ],
+          [
+            48.251,
+            -116.149
+          ],
+          [
+            48.6289,
+            -116.6603
+          ],
+          [
+            48.8701,
+            -116.6247
+          ],
+          [
+            47.5394,
+            -115.9208
+          ],
+          [
+            46.7749,
+            -115.2167
+          ],
+          [
+            46.4095,
+            -114.6679
+          ],
+          [
+            37.848,
+            -89.5938
+          ],
+          [
+            48.4641,
+            -96.443
+          ],
+          [
+            31.099,
+            -89.161
+          ],
+          [
+            31.0998,
+            -89.1593
+          ],
+          [
+            34.4789,
+            -89.4053
+          ],
+          [
+            32.525,
+            -89.9025
+          ],
+          [
+            31.5467,
+            -89.8203
+          ],
+          [
+            46.162,
+            -114.337
+          ],
+          [
+            46.168,
+            -113.8895
+          ],
+          [
+            46.1535,
+            -113.9244
+          ],
+          [
+            47.8355,
+            -113.2735
+          ],
+          [
+            47.4277,
+            -113.0994
+          ],
+          [
+            46.4858,
+            -105.185
+          ],
+          [
+            46.6507,
+            -104.8305
+          ],
+          [
+            45.4658,
+            -106.512
+          ],
+          [
+            35.9558,
+            -82.4175
+          ],
+          [
+            46.0873,
+            -100.6296
+          ],
+          [
+            44.3306,
+            -71.0313
+          ],
+          [
+            36.0415,
+            -106.349
+          ],
+          [
+            35.2386,
+            -96.0903
+          ],
+          [
+            42.8053,
+            -122.8035
+          ],
+          [
+            43.0146,
+            -123.0238
+          ],
+          [
+            42.8906,
+            -123.1521
+          ],
+          [
+            45.6831,
+            -118.4806
+          ],
+          [
+            43.8103,
+            -120.9178
+          ],
+          [
+            42.4695,
+            -121.7287
+          ],
+          [
+            45.253,
+            -121.5101
+          ],
+          [
+            45.0252,
+            -121.9449
+          ],
+          [
+            45.0001,
+            -120.7592
+          ],
+          [
+            44.7617,
+            -120.052
+          ],
+          [
+            45.1889,
+            -120.3503
+          ],
+          [
+            45.3363,
+            -120.243
+          ],
+          [
+            45.5622,
+            -120.4051
+          ],
+          [
+            44.8645,
+            -120.836
+          ],
+          [
+            44.7253,
+            -120.3333
+          ],
+          [
+            44.7965,
+            -121.0143
+          ],
+          [
+            45.4534,
+            -120.4264
+          ],
+          [
+            45.7786,
+            -118.4544
+          ],
+          [
+            45.9981,
+            -117.9743
+          ],
+          [
+            45.707,
+            -118.269
+          ],
+          [
+            45.768,
+            -117.2532
+          ],
+          [
+            44.8279,
+            -118.2808
+          ],
+          [
+            33.6985,
+            -81.3572
+          ],
+          [
+            45.1091,
+            -100.855
+          ],
+          [
+            44.9416,
+            -100.5192
+          ],
+          [
+            43.1189,
+            -101.0399
+          ],
+          [
+            33.042,
+            -94.2751
+          ],
+          [
+            32.4723,
+            -94.0713
+          ],
+          [
+            32.9021,
+            -94.69
+          ],
+          [
+            32.3601,
+            -94.0499
+          ],
+          [
+            33.2297,
+            -94.1197
+          ],
+          [
+            32.2588,
+            -94.4401
+          ],
+          [
+            39.383,
+            -111.308
+          ],
+          [
+            39.3868,
+            -109.9003
+          ],
+          [
+            37.8422,
+            -79.8621
+          ],
+          [
+            38.3136,
+            -79.7914
+          ],
+          [
+            37.1875,
+            -81.5525
+          ],
+          [
+            43.7354,
+            -88.9443
+          ],
+          [
+            44.6179,
+            -91.1249
+          ],
+          [
+            45.1119,
+            -90.2185
+          ],
+          [
+            39.5261,
+            -78.3147
+          ],
+          [
+            38.0098,
+            -81.791
+          ]
+        ],
+        "published": "2026-11-29T17:06:01.955000+00:00",
+        "snapshot_total": 108
+      },
+      "pl-aq-bialystok-01": {
+        "source": "GIOS",
+        "n": 1,
+        "positions": [
+          [
+            53.144122,
+            23.216322
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "pl-aq-bielsko-01": {
+        "source": "GIOS",
+        "n": 1,
+        "positions": [
+          [
+            49.802075,
+            19.04861
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "pl-aq-bydgoszcz-01": {
+        "source": "GIOS",
+        "n": 1,
+        "positions": [
+          [
+            53.121764,
+            17.987906
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "pl-aq-czestochowa-01": {
+        "source": "GIOS",
+        "n": 1,
+        "positions": [
+          [
+            50.817217,
+            19.118997
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "pl-aq-gdansk-01": {
+        "source": "GIOS",
+        "n": 1,
+        "positions": [
+          [
+            54.353196,
+            18.635267
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "pl-aq-gdynia-01": {
+        "source": "GIOS",
+        "n": 1,
+        "positions": [
+          [
+            54.560836,
+            18.493331
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "pl-aq-katowice-01": {
+        "source": "GIOS",
+        "n": 1,
+        "positions": [
+          [
+            50.264611,
+            18.975028
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "pl-aq-kielce-01": {
+        "source": "GIOS",
+        "n": 1,
+        "positions": [
+          [
+            50.878998,
+            20.633692
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "pl-aq-krakow-01": {
+        "source": "GIOS",
+        "n": 1,
+        "positions": [
+          [
+            50.057678,
+            19.926189
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "pl-aq-lodz-01": {
+        "source": "GIOS",
+        "n": 1,
+        "positions": [
+          [
+            51.75805,
+            19.529786
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "pl-aq-lublin-01": {
+        "source": "GIOS",
+        "n": 1,
+        "positions": [
+          [
+            51.259431,
+            22.569133
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "pl-aq-poznan-01": {
+        "source": "GIOS",
+        "n": 1,
+        "positions": [
+          [
+            52.420319,
+            16.877289
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "pl-aq-radom-01": {
+        "source": "GIOS",
+        "n": 1,
+        "positions": [
+          [
+            51.399084,
+            21.147474
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "pl-aq-rzeszow-01": {
+        "source": "GIOS",
+        "n": 1,
+        "positions": [
+          [
+            50.040675,
+            22.004656
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "pl-aq-szczecin-01": {
+        "source": "GIOS",
+        "n": 1,
+        "positions": [
+          [
+            53.432169,
+            14.5539
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "pl-aq-torun-01": {
+        "source": "GIOS",
+        "n": 1,
+        "positions": [
+          [
+            53.017628,
+            18.612808
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "pl-aq-warsaw-01": {
+        "source": "GIOS",
+        "n": 1,
+        "positions": [
+          [
+            52.219298,
+            21.004724
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "pl-aq-wroclaw-01": {
+        "source": "GIOS",
+        "n": 1,
+        "positions": [
+          [
+            51.129378,
+            17.02925
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "usbr-blue-mesa-01": {
+        "source": "USBR",
+        "n": 1,
+        "positions": [
+          [
+            38.46421,
+            -107.22457
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "usbr-elephant-butte-01": {
+        "source": "USBR",
+        "n": 1,
+        "positions": [
+          [
+            33.22488,
+            -107.17589
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "usbr-flaming-gorge-01": {
+        "source": "USBR",
+        "n": 1,
+        "positions": [
+          [
+            40.97789,
+            -109.57304
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "usbr-folsom-01": {
+        "source": "USBR",
+        "n": 1,
+        "positions": [
+          [
+            38.683,
+            -121.183
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "usbr-mead-01": {
+        "source": "USBR",
+        "n": 1,
+        "positions": [
+          [
+            36.0163,
+            -114.7374
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "usbr-navajo-01": {
+        "source": "USBR",
+        "n": 1,
+        "positions": [
+          [
+            36.85932,
+            -107.53047
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "usbr-new-melones-01": {
+        "source": "USBR",
+        "n": 1,
+        "positions": [
+          [
+            37.9481,
+            -120.525
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "usbr-powell-01": {
+        "source": "USBR",
+        "n": 1,
+        "positions": [
+          [
+            37.05778,
+            -111.30332
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "usbr-shasta-01": {
+        "source": "USBR",
+        "n": 1,
+        "positions": [
+          [
+            40.718,
+            -122.42
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      },
+      "usbr-trinity-01": {
+        "source": "USBR",
+        "n": 1,
+        "positions": [
+          [
+            40.801,
+            -122.762
+          ]
+        ],
+        "published": null,
+        "snapshot_total": null
+      }
+    }
+  },
+  "tests": {
+    "focused_initial": 20,
+    "focused_final": {
+      "summary": "25 passed in 8.26s",
+      "failed": []
+    },
+    "focused_coverage": {
+      "gaia/devices/live_gios_uba.py": {
+        "from_line": 1,
+        "covered_statements": 159,
+        "missing_statements": 16,
+        "covered_branches": 54,
+        "missing_branches": 8
+      },
+      "gaia/devices/live_nifc.py": {
+        "from_line": 1,
+        "covered_statements": 60,
+        "missing_statements": 47,
+        "covered_branches": 8,
+        "missing_branches": 20
+      },
+      "gaia/devices/live_travel.py": {
+        "from_line": 390,
+        "covered_statements": 57,
+        "missing_statements": 12,
+        "covered_branches": 18,
+        "missing_branches": 8
+      },
+      "gaia/devices/live_usbr.py": {
+        "from_line": 1,
+        "covered_statements": 84,
+        "missing_statements": 18,
+        "covered_branches": 18,
+        "missing_branches": 6
+      }
+    },
+    "gaia": {
+      "summary": "22 failed, 979 passed, 2 skipped, 5 warnings in 576.92s (0:09:36)",
+      "failed": [
+        "tests/test_actuation_hub_e2e.py::test_a_measured_effect_is_paid_through_escrow",
+        "tests/test_actuation_hub_e2e.py::test_a_wrong_verify_token_charges_nothing",
+        "tests/test_actuation_hub_e2e.py::test_no_effect_costs_nothing",
+        "tests/test_actuation_hub_e2e.py::test_the_kill_switch_costs_nothing",
+        "tests/test_actuation_hub_e2e.py::test_without_escrow_the_effect_still_decides_the_charge",
+        "tests/test_actuation_hub_e2e.py::test_a_paid_on_is_leased_to_the_payer_and_only_the_payer_ends_it",
+        "tests/test_actuation_hub_e2e.py::test_an_x402_payer_holds_the_lease_too",
+        "tests/test_actuation_hub_e2e.py::test_a_demo_credit_buyer_stays_anonymous",
+        "tests/test_hub_e2e.py::test_honest_sensor_reading_is_paid_after_verification",
+        "tests/test_hub_e2e.py::test_complete_usgs_registry_is_buyable_and_public_ids_are_not_blocked_as_pii",
+        "tests/test_hub_e2e.py::test_lying_sensor_is_refunded_and_loses_reputation",
+        "tests/test_hub_e2e.py::test_the_hubs_own_bar_reaches_the_verifier_and_comes_back",
+        "tests/test_hub_e2e.py::test_a_bar_that_does_not_survive_the_envelope_grid_still_settles",
+        "tests/test_hub_e2e.py::test_a_verifier_judging_at_another_bar_is_never_captured",
+        "tests/test_hub_e2e.py::test_offline_sensor_costs_nothing",
+        "tests/test_hub_e2e.py::test_offline_sensor_costs_nothing_without_pay_on_verified",
+        "tests/test_hub_e2e.py::test_a_hub_gaia_does_not_trust_cannot_sell_it_and_the_buyer_pays_nothing",
+        "tests/test_hub_e2e.py::test_the_hubs_free_trial_still_reaches_gaia",
+        "tests/test_hub_trial_readers.py::test_the_course_reads_weather_through_the_hub_trial",
+        "tests/test_hub_trial_readers.py::test_the_course_says_when_the_hourly_trial_is_spent",
+        "tests/test_hub_trial_readers.py::test_a_wot_form_followed_as_written_returns_the_reading",
+        "tests/test_mqtt_feeder.py::test_mqtt_packet_to_hub_buyer"
+      ]
+    },
+    "gaia_environment": "GAIA Python 3.11 venv with oracles Python 3.11 site-packages appended for eth-account.",
+    "gaia_head_comparison_selected": {
+      "summary": "22 failed, 3 passed, 2 warnings in 85.82s (0:01:25)",
+      "failed": [
+        "tests/test_actuation_hub_e2e.py::test_a_measured_effect_is_paid_through_escrow",
+        "tests/test_actuation_hub_e2e.py::test_a_wrong_verify_token_charges_nothing",
+        "tests/test_actuation_hub_e2e.py::test_no_effect_costs_nothing",
+        "tests/test_actuation_hub_e2e.py::test_the_kill_switch_costs_nothing",
+        "tests/test_actuation_hub_e2e.py::test_without_escrow_the_effect_still_decides_the_charge",
+        "tests/test_actuation_hub_e2e.py::test_a_paid_on_is_leased_to_the_payer_and_only_the_payer_ends_it",
+        "tests/test_actuation_hub_e2e.py::test_an_x402_payer_holds_the_lease_too",
+        "tests/test_actuation_hub_e2e.py::test_a_demo_credit_buyer_stays_anonymous",
+        "tests/test_hub_e2e.py::test_honest_sensor_reading_is_paid_after_verification",
+        "tests/test_hub_e2e.py::test_complete_usgs_registry_is_buyable_and_public_ids_are_not_blocked_as_pii",
+        "tests/test_hub_e2e.py::test_lying_sensor_is_refunded_and_loses_reputation",
+        "tests/test_hub_e2e.py::test_the_hubs_own_bar_reaches_the_verifier_and_comes_back",
+        "tests/test_hub_e2e.py::test_a_bar_that_does_not_survive_the_envelope_grid_still_settles",
+        "tests/test_hub_e2e.py::test_a_verifier_judging_at_another_bar_is_never_captured",
+        "tests/test_hub_e2e.py::test_offline_sensor_costs_nothing",
+        "tests/test_hub_e2e.py::test_offline_sensor_costs_nothing_without_pay_on_verified",
+        "tests/test_hub_e2e.py::test_a_hub_gaia_does_not_trust_cannot_sell_it_and_the_buyer_pays_nothing",
+        "tests/test_hub_e2e.py::test_the_hubs_free_trial_still_reaches_gaia",
+        "tests/test_hub_trial_readers.py::test_the_course_reads_weather_through_the_hub_trial",
+        "tests/test_hub_trial_readers.py::test_the_course_says_when_the_hourly_trial_is_spent",
+        "tests/test_hub_trial_readers.py::test_a_wot_form_followed_as_written_returns_the_reading",
+        "tests/test_mqtt_feeder.py::test_mqtt_packet_to_hub_buyer"
+      ]
+    },
+    "atlas": {
+      "summary": "5 failed, 734 passed, 8 skipped, 72 warnings in 446.00s (0:07:25)",
+      "failed": [
+        "tests/test_documented_legend.py::test_localized_legend_is_generated_from_runtime_catalog[en]",
+        "tests/test_documented_legend.py::test_localized_legend_is_generated_from_runtime_catalog[ru]",
+        "tests/test_documented_legend.py::test_localized_legend_is_generated_from_runtime_catalog[es]",
+        "tests/test_documented_legend.py::test_localized_legend_is_generated_from_runtime_catalog[fr]",
+        "tests/test_documented_legend.py::test_localized_legend_is_generated_from_runtime_catalog[zh]"
+      ]
+    },
+    "atlas_head_legend_and_capability_awareness": {
+      "summary": "26 passed in 0.84s",
+      "failed": []
+    },
+    "owner_and_consumption_root_venv": {
+      "summary": "22 passed, 1 warning in 10.87s",
+      "failed": []
+    },
+    "mqtt_loopback_allowed_rerun": "1 passed",
+    "egress_guard_tests_passed": 5,
+    "gaia_failures_also_on_head": [
+      "tests/test_actuation_hub_e2e.py::test_a_demo_credit_buyer_stays_anonymous",
+      "tests/test_actuation_hub_e2e.py::test_a_measured_effect_is_paid_through_escrow",
+      "tests/test_actuation_hub_e2e.py::test_a_paid_on_is_leased_to_the_payer_and_only_the_payer_ends_it",
+      "tests/test_actuation_hub_e2e.py::test_a_wrong_verify_token_charges_nothing",
+      "tests/test_actuation_hub_e2e.py::test_an_x402_payer_holds_the_lease_too",
+      "tests/test_actuation_hub_e2e.py::test_no_effect_costs_nothing",
+      "tests/test_actuation_hub_e2e.py::test_the_kill_switch_costs_nothing",
+      "tests/test_actuation_hub_e2e.py::test_without_escrow_the_effect_still_decides_the_charge",
+      "tests/test_hub_e2e.py::test_a_bar_that_does_not_survive_the_envelope_grid_still_settles",
+      "tests/test_hub_e2e.py::test_a_hub_gaia_does_not_trust_cannot_sell_it_and_the_buyer_pays_nothing",
+      "tests/test_hub_e2e.py::test_a_verifier_judging_at_another_bar_is_never_captured",
+      "tests/test_hub_e2e.py::test_complete_usgs_registry_is_buyable_and_public_ids_are_not_blocked_as_pii",
+      "tests/test_hub_e2e.py::test_honest_sensor_reading_is_paid_after_verification",
+      "tests/test_hub_e2e.py::test_lying_sensor_is_refunded_and_loses_reputation",
+      "tests/test_hub_e2e.py::test_offline_sensor_costs_nothing",
+      "tests/test_hub_e2e.py::test_offline_sensor_costs_nothing_without_pay_on_verified",
+      "tests/test_hub_e2e.py::test_the_hubs_free_trial_still_reaches_gaia",
+      "tests/test_hub_e2e.py::test_the_hubs_own_bar_reaches_the_verifier_and_comes_back",
+      "tests/test_hub_trial_readers.py::test_a_wot_form_followed_as_written_returns_the_reading",
+      "tests/test_hub_trial_readers.py::test_the_course_reads_weather_through_the_hub_trial",
+      "tests/test_hub_trial_readers.py::test_the_course_says_when_the_hourly_trial_is_spent",
+      "tests/test_mqtt_feeder.py::test_mqtt_packet_to_hub_buyer"
+    ]
+  },
+  "observations": {
+    "nifc_detail_http": {
+      "source": "local ASGI application, seeded fresh incident map point",
+      "point_id": "nifc-fire-2026-ORDEF-000155",
+      "status": 404
+    },
+    "nifc_reads_with_same_publication": {
+      "source_published_unix": 1795971961.955,
+      "totals_in_order": [
+        107,
+        108
+      ]
+    },
+    "uba_july_check": {
+      "day": "2026-07-01",
+      "station": "DEBE010",
+      "direct_v4_and_proxy_data_equal": true,
+      "source": "https://www.umweltbundesamt.de/system/files/medien/358/dokumente/schnittstellenbeschreibung_luftdaten_api_v4.pdf",
+      "input": "12:00 MEZ",
+      "expected_utc": "11:00",
+      "actual_utc": "10:00"
+    },
+    "nifc_regional_viewport_bounds": [
+      -125,
+      24,
+      -66,
+      50
+    ],
+    "uba_cache": "Date-bearing UBA request URLs are retained indefinitely in both the response and lock dictionaries.",
+    "fetch_bounds": "The common JSON reader buffers the full body before parsing. The CBSA text reader tests its length after buffering. NIFC uses a capped streaming reader.",
+    "usbr_nonfinite_inputs_accepted": [
+      "NaN",
+      "Infinity"
+    ],
+    "atlas_source_expiry_missing_prefixes": [
+      "pl-aq-",
+      "de-aq-",
+      "usbr-"
+    ]
+  }
+}

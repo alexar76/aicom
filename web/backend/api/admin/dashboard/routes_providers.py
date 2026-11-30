@@ -346,11 +346,17 @@ async def test_provider(provider_name: str, request: Request):
         }
     except Exception as e:
         latency_ms = round((time.time() - start_time) * 1000)
+        logger.warning(
+            "dashboard: provider probe failed for %s: %s",
+            model_name,
+            _redact_provider_echo(str(e), api_key),
+        )
         return {
             "success": False,
             "latency_ms": latency_ms,
             "model": model_name,
-            "error": _redact_provider_echo(str(e), api_key),
+            # Never echo exception text to the client (CodeQL stack-trace-exposure).
+            "error": "provider_probe_failed",
         }
 
 
@@ -669,8 +675,8 @@ async def set_default_provider(provider_name: str, request: Request):
         
         return {"status": "ok", "default_provider": provider_name}
     except Exception as e:
-        logger.error(f"Failed to set default provider: {e}")
-        return {"status": "error", "message": str(e)}
+        logger.error("Failed to set default provider: %s", e, exc_info=True)
+        return {"status": "error", "message": "failed_to_set_default_provider"}
 
 
 @router.delete("/providers/{provider_name}")

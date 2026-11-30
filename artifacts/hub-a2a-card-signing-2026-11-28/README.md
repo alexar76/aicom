@@ -55,3 +55,19 @@ Other hubs: not rolled (the card change is on the apex only; hub.modelmarket.dev
 Agenstry domain claim (5 points): sign in at agenstry.com, open agenstry.com/agents/modelmarket.dev, "Verify
 ownership" / "claim this listing", add the DNS TXT record they generate for modelmarket.dev at the DNS host, then
 press verify there. Agenstry re-grades on its next probe (the card is probed several times a day).
+
+## Agenstry after the owner's claim and re-probe (2026-11-28 ~19:50Z)
+
+Owner added TXT `_agenstry-verify.modelmarket.dev` (seen on 1.1.1.1 and 8.8.8.8), Agenstry: "verified" 19:49:56,
+"Operator verified". After "Re-probe now" the public page reads **92/100, A-grade**: JWS signature 10/10 ("Agent card
+is JWS-signed and signature verifies"), skills 10/10 ("Declares 5 skills"). Left: Verified Identity 5/10 (wants a
+company registry id in `provider.legalEntity`) and Security 2/5 (PKCE/mTLS, not done by owner's decision). Their
+embeddable badge still showed 78 at that moment (cached image).
+
+## Catalog binding (2026-11-28 ~20:00Z)
+
+Agenstry's "Bind catalog" (a JSON catalog feed JWS-signed against `/.well-known/jwks.json`, for their verified-business
+badge) has no public format. The owner entered the existing AI Catalog door, `https://modelmarket.dev/.well-known/ai-catalog.json`
+(per-entry trust manifests signed by the hub key, kid `did:web:modelmarket.dev#hub-ed25519`), and Agenstry answered
+**CATALOG BOUND**. No new route was built. The public page shows no verified-business badge yet (it also mentions an
+LEI / KvK / Companies House registration); grade stays 92/100 A, "Domain control verified".

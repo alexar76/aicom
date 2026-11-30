@@ -1,0 +1,15 @@
+{
+ "paid_status": 200,
+ "transaction_sent": "0x7818f7ba64c3358beda18bc0d6e6c926aa78738328a7c6f445a71d7b052b5220",
+ "block": 64249106,
+ "transaction_in_payment_response": "0x7818f7ba64c3358beda18bc0d6e6c926aa78738328a7c6f445a71d7b052b5220",
+ "payer": "0x6e94c380d908531f9822035d6cc4c8d2b0186c9c",
+ "receipt_verifies_under_hub_key": true,
+ "receipt_payload": {
+  "issuedAt": 1796040628,
+  "network": "eip155:8453",
+  "payer": "0x6e94c380d908531f9822035d6cc4c8d2b0186c9c",
+  "resourceUrl": "https://modelmarket.dev/ai-market/v2/invoke",
+  "version": 1
+ }
+}

@@ -40,6 +40,14 @@ The middleware settles only answers below 400, and a paid call with missing para
 | `CDP_KEY_FILE` | path to the CDP secret API key JSON (`{id, privateKey}`, as the portal downloads it) | read into memory, so the key is never in the container's environment; mount it read-only |
 | `X402_PAY_TO` | the receiving address | must differ from any wallet you test-pay from: the facilitator refuses payer = payTo (`self_send_not_allowed`) |
 | `X402_PRICE` | `$0.001` | per call, for routes without a price of their own |
+| `OFFER_RECEIPT_KEY_FILE` | unset | a 32-byte Ed25519 seed in hex (`deploy/remote.sh` makes it once on the host); with it every 402 carries a signed offer and every paid answer a signed receipt |
+
+**Signed offer and receipt.** With `OFFER_RECEIPT_KEY_FILE` set, the paid routes use the x402 Offer and
+Receipt extension in its JWS form (EdDSA, payload in RFC 8785 form): `extensions["offer-receipt"].info.offers[]`
+in `PAYMENT-REQUIRED`, and `extensions["offer-receipt"].info.receipt` in `PAYMENT-RESPONSE`. The receipt names
+the payer, the resource, the network and the transaction. The JWS `kid` is the key's did:key URL; the same key is
+published in `/.well-known/x402` as `offerReceipt`, which ties it to this origin. It is the gateway's own key,
+not the hub's `signer_public_key`.
 
 ### The hub's capabilities, over x402
 

@@ -4,6 +4,7 @@
 // The facilitator authenticates with a CDP secret API key. It is read from a JSON file
 // ({id, privateKey}, as the CDP portal downloads it) and passed to the SDK in memory, so it never
 // appears in the container's environment or in `docker inspect`.
+import { createPrivateKey, createPublicKey, sign } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { HEARTH_TOOLS } from "./hearth.js";
 import { HUB_TOOLS } from "./hub.js";
@@ -274,7 +275,7 @@ export function openapiDocument({ publicUrl, payTo, serviceIds, network = BASE_M
 }
 
 /** The /.well-known/x402 manifest: this host is a resource server; its paid routes, all same-origin. */
-export function wellKnownManifest({ publicUrl, serviceIds }) {
+export function wellKnownManifest({ publicUrl, serviceIds, offerReceipt = null }) {
   const base = (publicUrl || "https://modelmarket.dev").replace(/\/$/, "");
   return {
     x402Version: 2,
@@ -285,6 +286,9 @@ export function wellKnownManifest({ publicUrl, serviceIds }) {
       url: `${base}/x402/${id}`, method: "POST", description: LISTING[id].description.split(". ")[0].replace(/\.$/, ""),
     })),
     attestation: { type: "none" },
+    // The key behind the signed offer on every 402 and the signed receipt on every paid answer
+    // (x402 Offer and Receipt extension): a reader checks the JWS `kid` against this entry.
+    ...(offerReceipt ? { offerReceipt: { format: "jws", algorithm: "EdDSA", kid: offerReceipt.kid, publicKey: offerReceipt.publicKey } } : {}),
     docs: `${base}/x402/openapi.json`,
   };
 }
@@ -294,17 +298,48 @@ export function priceOf(id, fallback = "$0.001") {
   return LISTING[id]?.price ?? fallback;
 }
 
+const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+function base58(bytes) {
+  let n = BigInt("0x" + Buffer.from(bytes).toString("hex")), out = "";
+  while (n > 0n) { out = B58[Number(n % 58n)] + out; n /= 58n; }
+  for (const b of bytes) { if (b !== 0) break; out = "1" + out; }
+  return out;
+}
+
+/**
+ * The key that signs x402 offers and receipts (Offer and Receipt extension, JWS form), or null
+ * when no key file is configured. The file holds a 32-byte Ed25519 seed in hex; deploy/remote.sh
+ * makes it once on the host. `kid` is the key's own did:key URL, and the same public key is
+ * published in /.well-known/x402 (`offerReceipt`), which is how a reader ties the key to this origin.
+ */
+export function offerReceiptSigner(keyFile) {
+  if (!keyFile) return null;
+  const seed = Buffer.from(readFileSync(keyFile, "utf8").trim(), "hex");
+  if (seed.length !== 32) throw new Error("the offer-receipt key file does not hold a 32-byte hex seed");
+  const key = createPrivateKey({ key: Buffer.concat([Buffer.from("302e020100300506032b657004220420", "hex"), seed]), format: "der", type: "pkcs8" });
+  const publicKey = createPublicKey(key).export({ format: "der", type: "spki" }).subarray(-32);
+  const did = "did:key:z" + base58(Buffer.concat([Buffer.from([0xed, 0x01]), publicKey]));
+  return {
+    kid: `${did}#${did.slice("did:key:".length)}`,
+    format: "jws",
+    algorithm: "EdDSA",
+    publicKey: publicKey.toString("base64"),
+    sign: async (bytes) => sign(null, Buffer.from(bytes), key).toString("base64url"),
+  };
+}
+
 /**
  * Build the payment middleware for POST /x402/<service>, or return null when x402 is not
  * configured (no key file or no receiving address) — the free routes are unaffected either way.
  */
-export async function buildPaywall({ keyFile, payTo, price = "$0.001", publicUrl, serviceIds }) {
+export async function buildPaywall({ keyFile, payTo, price = "$0.001", publicUrl, serviceIds, offerReceipt = null, facilitatorUrl }) {
   if (!keyFile || !payTo) return null;
   const key = JSON.parse(readFileSync(keyFile, "utf8"));
-  const [{ createX402Server }, { paymentMiddlewareFromHTTPServer }, { declareDiscoveryExtension }] = await Promise.all([
+  const [{ createX402Server }, { paymentMiddlewareFromHTTPServer }, { declareDiscoveryExtension }, signed] = await Promise.all([
     import("@aimarket/x402-cdp"),
     import("@x402/express"),
     import("@x402/extensions/bazaar"),
+    offerReceipt ? import("@x402/extensions/offer-receipt") : null,
   ]);
   const routes = {};
   for (const id of serviceIds) {
@@ -318,16 +353,29 @@ export async function buildPaywall({ keyFile, payTo, price = "$0.001", publicUrl
       serviceName: "AIMarket",
       tags: l.tags,
       iconUrl: l.icon,
-      extensions: { ...discoveryExtension(declareDiscoveryExtension, id) },
+      // The receipt names the transaction: it is public on Base and already in the same answer,
+      // and with it the signed record alone says which settlement it is about.
+      extensions: { ...discoveryExtension(declareDiscoveryExtension, id),
+        ...(signed ? signed.declareOfferReceiptExtension({ includeTxHash: true }) : {}) },
     };
   }
   const server = await createX402Server({
     apiKeyId: key.id,
     apiKeySecret: key.privateKey,
     environment: "production",
+    ...(facilitatorUrl ? { baseUrl: facilitatorUrl } : {}),   // tests point at a stand-in facilitator
     payToConfig: { type: "address", evm: payTo },
     routes,
   });
+  if (signed) {
+    const extension = signed.createOfferReceiptExtension(signed.createJWSOfferReceiptIssuer(offerReceipt.kid, offerReceipt));
+    // At settlement the library hands the hook the route's entry as the 402 enriched it (offers and
+    // schema), where `includeTxHash` is gone: the first paid call on 2026-11-30 got a receipt without
+    // the transaction. Every route here wants it, so it is set at the hook.
+    const enrich = extension.enrichSettlementResponse;
+    extension.enrichSettlementResponse = (declaration, context) => enrich({ ...(declaration ?? {}), includeTxHash: true }, context);
+    server.resourceServer.registerExtension(extension);
+  }
   return {
     middleware: paymentMiddlewareFromHTTPServer(server),
     payTo: server.payToEvmAddress ?? payTo,
@@ -372,7 +420,7 @@ export function resilientPaywall(config, { log = console, retryMs = [5_000, 15_0
   };
   const ready = attempt();
   return {
-    price, network: BASE_MAINNET, payTo: config.payTo, paths, state, ready,
+    price, network: BASE_MAINNET, payTo: config.payTo, paths, state, ready, offerReceipt: config.offerReceipt ?? null,
     middleware(req, res, next) {
       if (current) return current.middleware(req, res, next);
       // Express routes `/x402/id/`, `/X402/id` and `/x402/%69d` to the same handler, so the

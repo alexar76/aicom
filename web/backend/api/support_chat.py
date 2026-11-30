@@ -136,7 +136,13 @@ def _session_path(sid: str) -> Path:
     safe = re.sub(r"[^a-zA-Z0-9_-]", "", sid)
     if not safe.startswith("spt-"):
         raise HTTPException(status_code=400, detail="Invalid session")
-    return _SESSIONS_DIR / f"{safe}.json"
+    base = _SESSIONS_DIR.resolve()
+    candidate = (base / f"{safe}.json").resolve()
+    try:
+        candidate.relative_to(base)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="Invalid session") from exc
+    return candidate
 
 
 def _load_session(sid: str) -> dict[str, Any]:

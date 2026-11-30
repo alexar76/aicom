@@ -132,32 +132,16 @@ class SecurityManager:
         return pwd_context.hash(password)
 
     def verify_password(self, plain_password: str, hashed_password: str) -> bool:
-        """Verify a password against its hash.
-        Supports bcrypt (passlib) and SHA256+salt (fallback for init).
+        """Verify a password against its bcrypt hash only.
+
+        Legacy SHA256+salt admin hashes are refused: they are not a password KDF.
+        Re-run admin bootstrap / set a bcrypt hash if an old ``sha256_salted`` file remains.
         """
-        # Try bcrypt first
         try:
-            if pwd_context.verify(plain_password, hashed_password):
-                return True
+            return bool(pwd_context.verify(plain_password, hashed_password))
         except Exception as exc:
-            logger.debug("bcrypt verify failed, trying legacy hash", exc_info=exc)
-
-        # Try SHA256+salt fallback
-        try:
-            admin_file = legacy_admin_path()
-            if admin_file.exists():
-                import json
-                with open(admin_file) as f:
-                    cfg = json.load(f)
-                salt = cfg.get("hash_salt", "")
-                hash_type = cfg.get("hash_type", "")
-                if hash_type == "sha256_salted" and salt:
-                    expected = hashlib.sha256((plain_password + salt).encode()).hexdigest()
-                    return secrets.compare_digest(expected, hashed_password)
-        except Exception as exc:
-            logger.debug("legacy sha256 password verify failed", exc_info=exc)
-
-        return False
+            logger.debug("bcrypt verify failed", exc_info=exc)
+            return False
 
     def create_access_token(
         self,

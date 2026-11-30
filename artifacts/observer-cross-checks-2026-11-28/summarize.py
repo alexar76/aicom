@@ -37,8 +37,39 @@ def cause(x: dict) -> str:
     return "changed between HISTOR's two reads"
 
 
+# A read that the feed names twice, under two addresses of one listing (recompute/other_address.md): the row that
+# was compared first stays, the later one is dropped.
+by_read = collections.defaultdict(list)
+for key, x in rows.items():
+    if x["src"] == "cc-feed":
+        by_read[(x["name"], x["read_at"], x["digest"])].append((x["first_day"], int(key), key))
+dropped = {}
+for read, group in by_read.items():
+    if len({rows[k]["endpoint"] for _, _, k in group}) > 1:
+        for _, _, k in sorted(group)[1:]:
+            dropped[k] = rows[k]
+out["same_read_under_two_addresses"] = {
+    "reads": len({(x["name"], x["read_at"], x["digest"]) for x in dropped.values()}),
+    "rows_dropped": len(dropped),
+    "dropped_recomputed": dict(collections.Counter(x["full"] for x in dropped.values())),
+    "dropped_published_last": dict(collections.Counter(x["last"] for x in dropped.values())),
+    "dropped": sorted(({"server": x["name"], "read_at": x["read_at"][:16] + "Z", "address_on_the_later_event": x["endpoint"],
+                        "recomputed": x["full"]} for x in dropped.values()), key=lambda r: (r["server"], r["read_at"])),
+}
+# Causes checked by hand on 2026-11-28 for steady disagreements (recompute/live_reads_2026-11-28.json and the events
+# CrawlCheck published): (server, read time to the minute) -> kind.
+SHOWN = "their digest is what the server lists under the other protocol revision"
+LIKELY = "the server answers the two revisions differently; that day's lists are not kept"
+OLDER = "their digest is a list HISTOR recorded 12 to 23 days earlier"
+CHECKED = {
+    ("au.com.dwelldelta/dwelldelta", "2026-11-22T10:51"): SHOWN,   # live read: after initialize the digest is theirs
+    ("io.github.linxule/vellum", "2026-11-26T06:52"): SHOWN,       # live read: after initialize the digest is theirs
+    ("au.com.dwelldelta/dwelldelta", "2026-11-12T15:49"): LIKELY,  # the same server, an earlier version
+    ("fr.boncourant/boncourant", "2026-11-10T03:50"): OLDER,       # HISTOR read that digest 25 times, 18 to 29 October
+}
+
 for src, label in (("cc-feed", "crawlcheck_feed"), ("cc-list", "crawlcheck_list"), ("mtl", "mcp_transparency_log_2026_11_27")):
-    R = [x for x in rows.values() if x["src"] == src]
+    R = [x for k, x in rows.items() if x["src"] == src and k not in dropped]
     full = collections.Counter(x["full"] for x in R)
     both = full["agree"] + full["agree_nearby"] + full["disagree"]
     why = collections.Counter()
@@ -71,6 +102,7 @@ for src, label in (("cc-feed", "crawlcheck_feed"), ("cc-list", "crawlcheck_list"
               "histor_digests_within_24h": x["n_dist"]} for x in dis), key=lambda r: (r["cause"], r["server"], r["read_at"]))
         # the steady ones against HISTOR's reading under the other protocol revision (since 2026-11-27)
         steady = json.load(open(HERE / "recompute/steady.json"))
+        kept = {(x["id"], x["digest"]): x for x in dis}
         readings = {}
         seen_sep = False
         for line in open(HERE / "recompute/revision_readings.out"):
@@ -85,11 +117,16 @@ for src, label in (("cc-feed", "crawlcheck_feed"), ("cc-list", "crawlcheck_list"
         detail = []
         for key, name in steady.items():
             tid, theirs = key.split(" ")
+            if (tid, theirs) not in kept:
+                continue  # one of the rows dropped above
             r = readings.get(tid)
-            if r and r["toolset"] == theirs:
-                kind = "their digest is HISTOR's reading under the other revision"
+            checked = CHECKED.get((name, kept[tid, theirs]["read_at"][:16]))
+            if checked:
+                kind = checked
+            elif r and r["toolset"] == theirs:
+                kind = SHOWN
             elif r and r["toolset"] != r["beside"]:
-                kind = "the server answers the two revisions differently; that day's lists are not kept"
+                kind = LIKELY
             else:
                 kind = "open"
             kinds[kind] += 1

@@ -1,0 +1,7 @@
+{"version":"0.35.0","undeclared":"blocked","unchanged":"allowed","drift":"blocked"}
+{"answer":"Публичное демо ARGUS умеет отвечать на вопросы в чате — без инструментов, аккаунтов и сохранённой памяти.","meter":{"inputTokens":210,"outputTokens":34}}
+seconds=1.135074
+{"answer":"The command that checks an ARGUS setup is `argus doctor`.","meter":{"inputTokens":202,"outputTokens":15}}
+seconds=0.882813
+/argus-web-public-demo-1 oom=false restart=0 ports={}
+/argus-web-public-web-1 oom=false restart=0 ports={"8791/tcp":[{"HostIp":"127.0.0.1","HostPort":"8792"}]}
