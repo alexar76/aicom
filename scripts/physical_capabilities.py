@@ -58,6 +58,20 @@ _HONEST: dict[str, dict[str, str]] = {
         "fr": "feux actifs de BC Wildfire et périmètres officiels datés séparément",
         "zh": "BC Wildfire 活跃火情与独立标注观测日期的官方边界",
     },
+    "gaia.fire.incident.read@v1": {
+        "en": "NIFC WFIGS current U.S. wildfire incident points with reported size and containment; not FIRMS hotspots and not BC Wildfire perimeters",
+        "ru": "текущие точки инцидентов NIFC WFIGS в США с заявленной площадью и сдерживанием; не горячие точки FIRMS и не периметры BC Wildfire",
+        "es": "puntos de incidentes NIFC WFIGS actuales en EE. UU. con tamaño y contención declarados; no son focos FIRMS ni perímetros BC Wildfire",
+        "fr": "points d’incidents NIFC WFIGS actuels aux États-Unis avec superficie et confinement déclarés ; pas des hotspots FIRMS ni des périmètres BC Wildfire",
+        "zh": "NIFC WFIGS 当前美国野火事件点，含上报面积与控制进度；不是 FIRMS 热点，也不是 BC Wildfire 边界",
+    },
+    "gaia.reservoir.read@v1": {
+        "en": "USACE and USBR RISE reservoir pool elevation and storage; not a river stage gauge",
+        "ru": "уровень и объём водохранилищ USACE и USBR RISE; это не речной уровнемер",
+        "es": "cota y almacenamiento de embalses USACE y USBR RISE; no es un aforo fluvial",
+        "fr": "cote et stock des réservoirs USACE et USBR RISE ; ce n’est pas une station limnimétrique",
+        "zh": "USACE 与 USBR RISE 水库水位与库容；不是河道水位站",
+    },
     "gaia.pollen.read@v1": {
         "en": "hourly measured airborne pollen for seven taxa at MeteoSwiss automatic stations",
         "ru": "почасовые замеры семи типов пыльцы на автоматических станциях MeteoSwiss",
@@ -101,11 +115,11 @@ _HONEST: dict[str, dict[str, str]] = {
         "zh": "美国三十个主要机场当前生效的 FAA 地面停止与延误措施；全部为零表示没有措施；不是具体航班的延误",
     },
     "gaia.border.wait.read@v1": {
-        "en": "CBP estimated wait and open standard lanes at fourteen land crossings from Mexico and Canada into the United States; map positions are approximate",
-        "ru": "оценка ожидания CBP и открытые обычные полосы на четырнадцати сухопутных переходах из Мексики и Канады в США; положение на карте приблизительное",
-        "es": "espera estimada por CBP y carriles estándar abiertos en catorce pasos terrestres desde México y Canadá hacia EE. UU.; posiciones aproximadas en el mapa",
-        "fr": "attente estimée par le CBP et voies standard ouvertes à quatorze postes terrestres du Mexique et du Canada vers les États-Unis ; positions approximatives",
-        "zh": "十四个美墨、美加陆路口岸入境美国的 CBP 估算等候时间和普通通道开放数；地图位置为近似值",
+        "en": "CBP waits into the United States (lanes published) and CBSA Canada-bound waits only (no lane counts; U.S.-bound columns unused); map positions are approximate",
+        "ru": "ожидание CBP на въезд в США (с полосами) и ожидание CBSA только на въезд в Канаду (без числа полос; колонки в США не используются); положение на карте приблизительное",
+        "es": "esperas CBP hacia EE. UU. (con carriles) y esperas CBSA solo hacia Canadá (sin conteo de carriles; columnas hacia EE. UU. no usadas); posiciones aproximadas",
+        "fr": "attentes CBP vers les États-Unis (voies publiées) et attentes CBSA vers le Canada uniquement (sans décompte de voies ; colonnes vers les États-Unis non utilisées) ; positions approximatives",
+        "zh": "入境美国的 CBP 等候（含开放通道）与仅入境加拿大的 CBSA 等候（无通道数；不使用赴美列）；地图位置为近似值",
     },
     "gaia.avalanche.read@v1": {
         "en": "regional avalanche danger level 1 to 5 from NVE Varsom in Norway and the SLF bulletin in Switzerland; 0 means no rating published; a regional forecast, not a slope assessment",

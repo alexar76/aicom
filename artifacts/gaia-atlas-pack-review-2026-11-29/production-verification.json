@@ -1,0 +1,1568 @@
+{
+  "local_commit": "f7ec7cf262b9266f61a492caa61b60f9623bef59",
+  "gitea_repository": "ssh://git@gitea2/alexar76/aicom.git",
+  "gitea_main_verified": "f2c33d188d5e3627631f2bbe4a0f5be9a2f0477b",
+  "production_images": {
+    "gaia": {
+      "tag": "aicom-security:gaia-pack-f7ec7cf26",
+      "id": "sha256:67a9eba35106605f0418253efb4efbf8053e2a9a0ed49401b44646c7b93115cc",
+      "rollback": "aicom-security:gaia-adsb-availability-20261128-r3",
+      "public_health": {
+        "status": "ok",
+        "version": "0.2.0",
+        "devices": 1127
+      }
+    },
+    "atlas": {
+      "tag": "aicom-security:atlas-pack-f7ec7cf26",
+      "id": "sha256:bd61fe07cfa78ef49a07f34c4d035545a27049348a7382c752faa1ca31c10667",
+      "rollback": "aicom-security:atlas-travel-alpine-20261122",
+      "public_health": {
+        "status": "ok",
+        "version": "0.3.3"
+      }
+    }
+  },
+  "market": {
+    "checked_at": "2026-11-29T17:56:46.250032+00:00",
+    "catalog_http": 200,
+    "card_http": 200,
+    "entries": [
+      {
+        "description": "NIFC WFIGS current wildfire incident locations for the United States (U.S. public domain): published incident points with reported size and containment. Not FIRMS satellite hotspots and not BC Wildfire perimeters. Optional bounding box and pagination. Device nifc-wfigs-01. Ed25519-attested.",
+        "digest": "sha256:84e9156875c89ec034c56c0c676a4a44a0c3b78bd0d9d3e7e663527d71c20c59",
+        "displayName": "gaia.fire.incident.read",
+        "extensions": {
+          "dev.modelmarket.aimarket": {
+            "access_mode": "paid",
+            "capability_id": "gaia.fire.incident.read@v1",
+            "invoke_url": "https://modelmarket.dev/ai-market/v2/invoke",
+            "price_per_call_usd": "0.002",
+            "product_id": "gaia.gateway",
+            "protocol": "aimarket-v2",
+            "source_hub": "https://iot.modelmarket.dev"
+          }
+        },
+        "identifier": "https://modelmarket.dev/ai-catalog/v1/ids/d3a6b2b43098d9323220197a0e32fa70",
+        "publisher": {
+          "displayName": "iot.modelmarket.dev",
+          "identifier": "iot.modelmarket.dev",
+          "identityType": "dns"
+        },
+        "tags": [
+          "actuation",
+          "adsb",
+          "aimarket",
+          "air-quality",
+          "alerts",
+          "aviation",
+          "cyclone",
+          "drought",
+          "electricity-prices",
+          "energy",
+          "fire",
+          "flood",
+          "geocoding",
+          "geomagnetism",
+          "gnss",
+          "iot",
+          "lightning",
+          "ocean",
+          "physical-data",
+          "radiation",
+          "rail"
+        ],
+        "type": "application/vnd.aimarket.capability+json",
+        "url": "https://modelmarket.dev/ard/v1/capability?product_id=gaia.gateway&capability_id=gaia.fire.incident.read%40v1&source_hub=https%3A%2F%2Fiot.modelmarket.dev",
+        "version": "v1"
+      }
+    ]
+  },
+  "public_gaia_manifest": "https://iot.modelmarket.dev/ai-market/v2/manifest",
+  "public_atlas_viewport": "https://atlas.modelmarket.dev/api/v1/viewport",
+  "viewport_bbox": [
+    -179.99,
+    -89,
+    179.99,
+    89
+  ],
+  "baseline_snapshot_utc": "2026-11-29T17:46:13.364081+00:00",
+  "baseline_package_ids": [],
+  "after_viewport_checked_utc": "2026-11-29T18:03:07.712924+00:00",
+  "after_snapshot_utc": "2026-11-29T18:01:39.642403+00:00",
+  "layer_count_before": 70,
+  "layer_count_after": 71,
+  "new_marker_ids": 173,
+  "live_with_reading": 171,
+  "by_source": {
+    "GIOŚ": {
+      "markers": 18,
+      "live_with_reading": 18
+    },
+    "UBA": {
+      "markers": 20,
+      "live_with_reading": 20
+    },
+    "CBSA": {
+      "markers": 16,
+      "live_with_reading": 14
+    },
+    "USBR": {
+      "markers": 10,
+      "live_with_reading": 10
+    },
+    "NIFC": {
+      "markers": 109,
+      "live_with_reading": 109
+    }
+  },
+  "markers_without_current_reading": [
+    "cbsa-wait-thousand-islands",
+    "cbsa-wait-boundary-bay"
+  ],
+  "previously_unoccupied_coordinates": 161,
+  "coincident_previous_marker_ids": {
+    "nifc-fire-2026-CAYNP-000100": [
+      "eonet-ev-eo01-375662_-1196162"
+    ],
+    "nifc-fire-2026-FLFLS-260601105": [
+      "eonet-ev-eo01-304953_-828578"
+    ],
+    "nifc-fire-2026-MSMNF-000672": [
+      "eonet-ev-eo01-310990_-891610"
+    ],
+    "nifc-fire-2026-MSMNF-000723": [
+      "eonet-ev-eo01-310998_-891593"
+    ],
+    "nifc-fire-2026-NHWMF-000182": [
+      "eonet-ev-eo01-443306_-710313"
+    ],
+    "nifc-fire-2026-VAVAF-260136": [
+      "eonet-ev-eo01-378422_-798621"
+    ],
+    "nifc-fire-2026-VAVAF-260139": [
+      "eonet-ev-eo01-383136_-797914"
+    ],
+    "cbsa-wait-peace-bridge": [
+      "cbp-wait-090101"
+    ],
+    "cbsa-wait-ambassador": [
+      "cbp-wait-380001"
+    ],
+    "cbsa-wait-blue-water-bridge": [
+      "cbp-wait-380201"
+    ],
+    "cbsa-wait-pacific-highway": [
+      "cbp-wait-300401"
+    ],
+    "cbsa-wait-douglas": [
+      "cbp-wait-300402"
+    ]
+  },
+  "card_count_http200_identity_coordinates_layer_match": 173,
+  "cards_checked_utc": "2026-11-29T18:05:59.338230+00:00",
+  "browser": {
+    "incident": "nifc-fire-2026-ALALF-000537",
+    "title": "Dugger",
+    "rendered": true,
+    "opened_by_map_click": true,
+    "coordinates": [
+      -85.5639,
+      33.8738
+    ]
+  },
+  "points": [
+    {
+      "id": "cbsa-wait-abbotsford-huntingdon",
+      "lat": 49.0,
+      "lon": -122.26,
+      "layer": "border_wait",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "cbsa-wait-ambassador",
+      "lat": 42.31,
+      "lon": -83.07,
+      "layer": "border_wait",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "cbsa-wait-blue-water-bridge",
+      "lat": 43.0,
+      "lon": -82.42,
+      "layer": "border_wait",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "cbsa-wait-boundary-bay",
+      "lat": 49.0,
+      "lon": -123.01,
+      "layer": "border_wait",
+      "live_with_reading": false,
+      "card_status": 200
+    },
+    {
+      "id": "cbsa-wait-cornwall",
+      "lat": 45.01,
+      "lon": -74.72,
+      "layer": "border_wait",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "cbsa-wait-coutts",
+      "lat": 49.0,
+      "lon": -111.96,
+      "layer": "border_wait",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "cbsa-wait-douglas",
+      "lat": 49.0,
+      "lon": -122.76,
+      "layer": "border_wait",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "cbsa-wait-emerson",
+      "lat": 49.0,
+      "lon": -97.24,
+      "layer": "border_wait",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "cbsa-wait-gordie-howe",
+      "lat": 42.3,
+      "lon": -83.09,
+      "layer": "border_wait",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "cbsa-wait-pacific-highway",
+      "lat": 49.0,
+      "lon": -122.74,
+      "layer": "border_wait",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "cbsa-wait-peace-bridge",
+      "lat": 42.91,
+      "lon": -78.91,
+      "layer": "border_wait",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "cbsa-wait-queenston-lewiston",
+      "lat": 43.15,
+      "lon": -79.05,
+      "layer": "border_wait",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "cbsa-wait-rainbow-bridge",
+      "lat": 43.09,
+      "lon": -79.07,
+      "layer": "border_wait",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "cbsa-wait-sault-ste-marie",
+      "lat": 46.51,
+      "lon": -84.35,
+      "layer": "border_wait",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "cbsa-wait-thousand-islands",
+      "lat": 44.34,
+      "lon": -76.01,
+      "layer": "border_wait",
+      "live_with_reading": false,
+      "card_status": 200
+    },
+    {
+      "id": "cbsa-wait-windsor-tunnel",
+      "lat": 42.32,
+      "lon": -83.04,
+      "layer": "border_wait",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-augsburg-01",
+      "lat": 48.3766,
+      "lon": 10.8884,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-berlin-01",
+      "lat": 52.543,
+      "lon": 13.3493,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-bonn-01",
+      "lat": 50.7536,
+      "lon": 7.0826,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-bremen-01",
+      "lat": 53.06,
+      "lon": 8.917,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-cologne-01",
+      "lat": 51.0193,
+      "lon": 6.8846,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-dortmund-01",
+      "lat": 51.5369,
+      "lon": 7.4574,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-dresden-01",
+      "lat": 51.0361,
+      "lon": 13.7302,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-dusseldorf-01",
+      "lat": 51.2492,
+      "lon": 6.7324,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-essen-01",
+      "lat": 51.4965,
+      "lon": 6.981,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-frankfurt-01",
+      "lat": 50.1253,
+      "lon": 8.7463,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-freiburg-01",
+      "lat": 48.0015,
+      "lon": 7.8321,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-hamburg-01",
+      "lat": 53.5641,
+      "lon": 9.9679,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-hannover-01",
+      "lat": 52.3629,
+      "lon": 9.7061,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-karlsruhe-01",
+      "lat": 49.0286,
+      "lon": 8.3556,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-leipzig-01",
+      "lat": 51.3179,
+      "lon": 12.2974,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-mainz-01",
+      "lat": 49.995,
+      "lon": 8.274,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-mannheim-01",
+      "lat": 49.5441,
+      "lon": 8.4653,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-munich-01",
+      "lat": 48.1545,
+      "lon": 11.5547,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-nuremberg-01",
+      "lat": 49.4622,
+      "lon": 11.0248,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "de-aq-stuttgart-01",
+      "lat": 48.8088,
+      "lon": 9.2297,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ALALF-000537",
+      "lat": 33.8738,
+      "lon": -85.5639,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ARARS-400363",
+      "lat": 33.3864,
+      "lon": -92.9456,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ARARS-400364",
+      "lat": 33.2059,
+      "lon": -93.2188,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CAANF-264802",
+      "lat": 34.2133,
+      "lon": -118.1617,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CAANF-264837",
+      "lat": 34.1778,
+      "lon": -117.7508,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CACDD-012420",
+      "lat": 34.5661,
+      "lon": -117.3184,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CACND-001396",
+      "lat": 35.0874,
+      "lon": -117.7637,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CAKRN-025007",
+      "lat": 35.4186,
+      "lon": -119.755,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-428064",
+      "lat": 34.7188,
+      "lon": -118.0949,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-428100",
+      "lat": 33.9454,
+      "lon": -118.3675,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-428124",
+      "lat": 34.6325,
+      "lon": -117.8562,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-428223",
+      "lat": 34.5725,
+      "lon": -118.1294,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-428920",
+      "lat": 34.6749,
+      "lon": -118.1612,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-429030",
+      "lat": 34.6821,
+      "lon": -118.1672,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-429037",
+      "lat": 33.9001,
+      "lon": -118.187,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-429189",
+      "lat": 33.9136,
+      "lon": -118.1062,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-429190",
+      "lat": 33.846,
+      "lon": -118.0942,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-429544",
+      "lat": 34.7188,
+      "lon": -118.1123,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-429578",
+      "lat": 34.7002,
+      "lon": -118.793,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-429824",
+      "lat": 34.7041,
+      "lon": -118.1067,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-429859",
+      "lat": 34.591,
+      "lon": -118.0583,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-430251",
+      "lat": 33.9315,
+      "lon": -118.3608,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-430495",
+      "lat": 34.6967,
+      "lon": -118.1305,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-430509",
+      "lat": 34.0746,
+      "lon": -117.7529,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-430679",
+      "lat": 33.931,
+      "lon": -118.3447,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-430764",
+      "lat": 34.1538,
+      "lon": -117.8388,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-430941",
+      "lat": 34.5693,
+      "lon": -118.6876,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-430972",
+      "lat": 34.8028,
+      "lon": -118.8776,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-431041",
+      "lat": 34.1039,
+      "lon": -118.7112,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-431185",
+      "lat": 34.5029,
+      "lon": -118.045,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALAC-431409",
+      "lat": 34.072,
+      "lon": -117.7912,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CALPF-002271",
+      "lat": 36.2159,
+      "lon": -121.7175,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CAORC-171536",
+      "lat": 33.4444,
+      "lon": -117.6135,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CAVNC-104468",
+      "lat": 34.2664,
+      "lon": -118.6403,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-CAYNP-000100",
+      "lat": 37.5662,
+      "lon": -119.6162,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-COCUX-001160",
+      "lat": 38.0193,
+      "lon": -105.0713,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-COPSF-001153",
+      "lat": 39.2336,
+      "lon": -106.4403,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-COSJF-000536",
+      "lat": 37.6292,
+      "lon": -108.671,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-FLFLS-260601105",
+      "lat": 30.4953,
+      "lon": -82.8578,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-FLFNF-003115",
+      "lat": 30.217,
+      "lon": -84.9648,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-IDIPF-000347",
+      "lat": 48.9275,
+      "lon": -116.6078,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-IDIPF-000495",
+      "lat": 48.251,
+      "lon": -116.149,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-IDIPF-000697",
+      "lat": 48.6289,
+      "lon": -116.6603,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-IDIPF-000702",
+      "lat": 48.8701,
+      "lon": -116.6247,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-IDIPF-000730",
+      "lat": 47.5394,
+      "lon": -115.9208,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-IDNCF-000349",
+      "lat": 46.7749,
+      "lon": -115.2167,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-IDNCF-000488",
+      "lat": 46.4095,
+      "lon": -114.6679,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ILILS-260766",
+      "lat": 37.848,
+      "lon": -89.5938,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-MN1DS-002470",
+      "lat": 48.4641,
+      "lon": -96.443,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-MSMNF-000672",
+      "lat": 31.099,
+      "lon": -89.161,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-MSMNF-000723",
+      "lat": 31.0998,
+      "lon": -89.1593,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-MSMNF-000751",
+      "lat": 34.4789,
+      "lon": -89.4053,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-MSMSS-019894",
+      "lat": 32.525,
+      "lon": -89.9025,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-MSMSS-019898",
+      "lat": 31.5467,
+      "lon": -89.8203,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-MTBRF-000255",
+      "lat": 46.162,
+      "lon": -114.337,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-MTBRF-000282",
+      "lat": 46.168,
+      "lon": -113.8895,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-MTBRF-000340",
+      "lat": 46.1535,
+      "lon": -113.9244,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-MTFNF-000280",
+      "lat": 47.8355,
+      "lon": -113.2735,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-MTFNF-000393",
+      "lat": 47.4277,
+      "lon": -113.0994,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-MTLG14-000775",
+      "lat": 46.4858,
+      "lon": -105.185,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-MTMCD-000777",
+      "lat": 46.6507,
+      "lon": -104.8305,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-MTNCA-000792",
+      "lat": 45.4658,
+      "lon": -106.512,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-NCNCS-260074",
+      "lat": 35.9558,
+      "lon": -82.4175,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-NDSRA-000176",
+      "lat": 46.0873,
+      "lon": -100.6296,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-NHWMF-000182",
+      "lat": 44.3306,
+      "lon": -71.0313,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-NMSNF-000285",
+      "lat": 36.0415,
+      "lon": -106.349,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-OKOMA-003252",
+      "lat": 35.2386,
+      "lon": -96.0903,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-OR732S-000400",
+      "lat": 42.8053,
+      "lon": -122.8035,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-OR732S-000401",
+      "lat": 43.0146,
+      "lon": -123.0238,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-OR732S-000403",
+      "lat": 42.8906,
+      "lon": -123.1521,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-OR973S-000206",
+      "lat": 45.6831,
+      "lon": -118.4806,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ORDEF-000155",
+      "lat": 43.8103,
+      "lon": -120.9178,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ORFWF-260286",
+      "lat": 42.4695,
+      "lon": -121.7287,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ORMHF-000688",
+      "lat": 45.253,
+      "lon": -121.5101,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ORMHF-000863",
+      "lat": 45.0252,
+      "lon": -121.9449,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ORPRD-000432",
+      "lat": 45.0001,
+      "lon": -120.7592,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ORPRD-000446",
+      "lat": 44.7617,
+      "lon": -120.052,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ORPRD-000449",
+      "lat": 45.1889,
+      "lon": -120.3503,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ORPRD-000460",
+      "lat": 45.3363,
+      "lon": -120.243,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ORPRD-000476",
+      "lat": 45.5622,
+      "lon": -120.4051,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ORPRD-000485",
+      "lat": 44.8645,
+      "lon": -120.836,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ORPRD-000501",
+      "lat": 44.7253,
+      "lon": -120.3333,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ORPRD-000579",
+      "lat": 44.7965,
+      "lon": -121.0143,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ORPRD-000584",
+      "lat": 45.4534,
+      "lon": -120.4264,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ORUMA-000675",
+      "lat": 45.7786,
+      "lon": -118.4544,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ORUMF-000302",
+      "lat": 45.9981,
+      "lon": -117.9743,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ORUMF-000324",
+      "lat": 45.707,
+      "lon": -118.269,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ORWWF-000342",
+      "lat": 45.768,
+      "lon": -117.2532,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-ORWWF-000531",
+      "lat": 44.8279,
+      "lon": -118.2808,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-SCSCS-268443",
+      "lat": 33.6985,
+      "lon": -81.3572,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-SDCRA-000118",
+      "lat": 45.1091,
+      "lon": -100.855,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-SDCRA-000120",
+      "lat": 44.9416,
+      "lon": -100.5192,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-SDRBA-000122",
+      "lat": 43.1189,
+      "lon": -101.0399,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-TXTXS-2610185",
+      "lat": 33.042,
+      "lon": -94.2751,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-TXTXS-2610186",
+      "lat": 32.4663,
+      "lon": -94.0943,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-TXTXS-2610190",
+      "lat": 32.9021,
+      "lon": -94.69,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-TXTXS-2610191",
+      "lat": 32.3601,
+      "lon": -94.0499,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-TXTXS-2610192",
+      "lat": 33.2297,
+      "lon": -94.1197,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-TXTXS-2610193",
+      "lat": 32.2588,
+      "lon": -94.4401,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-UTMLF-005244",
+      "lat": 39.383,
+      "lon": -111.308,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-UTUOA-100254",
+      "lat": 39.3868,
+      "lon": -109.9003,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-VAVAF-260136",
+      "lat": 37.8422,
+      "lon": -79.8621,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-VAVAF-260139",
+      "lat": 38.3136,
+      "lon": -79.7914,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-VAVAS-26WR00763",
+      "lat": 37.1875,
+      "lon": -81.5525,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-WIWIS-FIRE125603",
+      "lat": 43.7354,
+      "lon": -88.9443,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-WIWIS-FIRE125633",
+      "lat": 44.6179,
+      "lon": -91.1249,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-WIWIS-FIRE125640",
+      "lat": 45.1119,
+      "lon": -90.2185,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-WVWVS-000457",
+      "lat": 39.5261,
+      "lon": -78.3147,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "nifc-fire-2026-WVWVS-000473",
+      "lat": 38.0098,
+      "lon": -81.791,
+      "layer": "wildfire_incidents",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "pl-aq-bialystok-01",
+      "lat": 53.144122,
+      "lon": 23.216322,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "pl-aq-bielsko-01",
+      "lat": 49.802075,
+      "lon": 19.04861,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "pl-aq-bydgoszcz-01",
+      "lat": 53.121764,
+      "lon": 17.987906,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "pl-aq-czestochowa-01",
+      "lat": 50.817217,
+      "lon": 19.118997,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "pl-aq-gdansk-01",
+      "lat": 54.353196,
+      "lon": 18.635267,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "pl-aq-gdynia-01",
+      "lat": 54.560836,
+      "lon": 18.493331,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "pl-aq-katowice-01",
+      "lat": 50.264611,
+      "lon": 18.975028,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "pl-aq-kielce-01",
+      "lat": 50.878998,
+      "lon": 20.633692,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "pl-aq-krakow-01",
+      "lat": 50.057678,
+      "lon": 19.926189,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "pl-aq-lodz-01",
+      "lat": 51.75805,
+      "lon": 19.529786,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "pl-aq-lublin-01",
+      "lat": 51.259431,
+      "lon": 22.569133,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "pl-aq-poznan-01",
+      "lat": 52.420319,
+      "lon": 16.877289,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "pl-aq-radom-01",
+      "lat": 51.399084,
+      "lon": 21.147474,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "pl-aq-rzeszow-01",
+      "lat": 50.040675,
+      "lon": 22.004656,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "pl-aq-szczecin-01",
+      "lat": 53.432169,
+      "lon": 14.5539,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "pl-aq-torun-01",
+      "lat": 53.017628,
+      "lon": 18.612808,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "pl-aq-warsaw-01",
+      "lat": 52.219298,
+      "lon": 21.004724,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "pl-aq-wroclaw-01",
+      "lat": 51.129378,
+      "lon": 17.02925,
+      "layer": "air",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "usbr-blue-mesa-01",
+      "lat": 38.46421,
+      "lon": -107.22457,
+      "layer": "reservoir",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "usbr-elephant-butte-01",
+      "lat": 33.22488,
+      "lon": -107.17589,
+      "layer": "reservoir",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "usbr-flaming-gorge-01",
+      "lat": 40.97789,
+      "lon": -109.57304,
+      "layer": "reservoir",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "usbr-folsom-01",
+      "lat": 38.683,
+      "lon": -121.183,
+      "layer": "reservoir",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "usbr-mead-01",
+      "lat": 36.0163,
+      "lon": -114.7374,
+      "layer": "reservoir",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "usbr-navajo-01",
+      "lat": 36.85932,
+      "lon": -107.53047,
+      "layer": "reservoir",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "usbr-new-melones-01",
+      "lat": 37.9481,
+      "lon": -120.525,
+      "layer": "reservoir",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "usbr-powell-01",
+      "lat": 37.05778,
+      "lon": -111.30332,
+      "layer": "reservoir",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "usbr-shasta-01",
+      "lat": 40.718,
+      "lon": -122.42,
+      "layer": "reservoir",
+      "live_with_reading": true,
+      "card_status": 200
+    },
+    {
+      "id": "usbr-trinity-01",
+      "lat": 40.801,
+      "lon": -122.762,
+      "layer": "reservoir",
+      "live_with_reading": true,
+      "card_status": 200
+    }
+  ],
+  "cbsa_feed": {
+    "url": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
+    "freshness_window_minutes": 90,
+    "last_updated_as_published": {
+      "Thousand Islands Bridge": "2026-11-29 11:15 EST",
+      "Boundary Bay": "2026-11-29 09:15 PDT"
+    }
+  }
+}

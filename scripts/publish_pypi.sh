@@ -51,6 +51,12 @@ resolve_package_dir() {
   # those are evidence/build inputs, never additional first-party source projects.
   # Match that tree against this ROOT exactly so an artifacts/ ancestor outside
   # the checkout cannot hide every package, either.
+  #
+  # `.tmp*/` is ignored by git and holds whatever a session put aside. On 2026-11-28 an audit
+  # unpacked every mirror under .tmp/audit-20261128/sources/, and the next
+  # `publish_pypi.sh aimarket-histor` stopped on "declared by 2 pyproject.toml files": the
+  # unpacked mirror copy and histor/. Refusing was right; such a copy is not a second source
+  # project, so it is pruned like the worktree copies.
   local f name dir
   local -a matches=()
   while IFS= read -r -d '' f; do
@@ -63,7 +69,8 @@ resolve_package_dir() {
     find "$ROOT" -mindepth 1 \
       \( -path "$ROOT/artifacts" -o -name .git -o -name .venv -o -name venv \
          -o -name node_modules -o -name .claude -o -name .upstreams -o -name site-packages \
-         -o -name .cache -o -name uv-cache -o -name build -o -name dist \) -prune -o \
+         -o -name .cache -o -name uv-cache -o -name build -o -name dist \
+         -o -name '.tmp*' \) -prune -o \
       -name pyproject.toml \
       -not -path '*/create-aimarket-agent/src/*' \
       -print0

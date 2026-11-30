@@ -1,0 +1,47 @@
+{
+ "read_at": "2026-11-28T20:1xZ",
+ "reader": "artifacts/histor-peer-mtl-2026-11-27/era-reads/read_eras.py, HISTOR's user agent, one read per revision a second apart",
+ "servers": {
+  "dwelldelta": {
+   "modern": {
+    "negotiated": "2026-07-28",
+    "tools": 7,
+    "digest": "sha256-uNGeMYKaGZb24td2ZGNnJlH5qiOg5ZmlbuvndHSHU1A="
+   },
+   "handshake": {
+    "negotiated": "2025-06-18",
+    "tools": 7,
+    "digest": "sha256-uOgkP4dTNjIvoFRiR0VkhsQqIz8K02C7ZpjTdrW0Ldw="
+   },
+   "difference": "inputSchema.$schema: https://json-schema.org/draft/2020-12/schema (2026-07-28) vs http://json-schema.org/draft-07/schema# (after initialize)",
+   "crawlcheck_digest_2026-11-22": "sha256-uOgkP4dTNjIvoFRiR0VkhsQqIz8K02C7ZpjTdrW0Ldw="
+  },
+  "vellum": {
+   "modern": {
+    "negotiated": "2026-07-28",
+    "tools": 6,
+    "digest": "sha256-wlECXrpZWiuNvXYa7EcRvJeCh02fg7YfkVM09QlfrGs="
+   },
+   "handshake": {
+    "negotiated": "2025-06-18",
+    "tools": 6,
+    "digest": "sha256-ZTqR87RZvZt8ppDq+wY3+ytzdg4EVgY3UNkkEdTYsiU="
+   },
+   "difference": "description of leave_imprint: the sentence 'Limit: 7 per session.' is present only after initialize",
+   "crawlcheck_digest_2026-11-26": "sha256-ZTqR87RZvZt8ppDq+wY3+ytzdg4EVgY3UNkkEdTYsiU="
+  },
+  "profitcollector": {
+   "modern": {
+    "negotiated": "2026-07-28",
+    "tools": 31,
+    "digest": "sha256-Zu1gAwMYXklDyRep0EeS1jR4q+VWynQSJuRSDTRzjk4="
+   },
+   "handshake": {
+    "negotiated": "2025-06-18",
+    "tools": 31,
+    "digest": "sha256-Zu1gAwMYXklDyRep0EeS1jR4q+VWynQSJuRSDTRzjk4="
+   },
+   "note": "the same 31 tools under both revisions; CrawlCheck's read of 2026-11-12 had 25 tools (its own event: 31 -> 25, back to 31 on 2026-11-22). HISTOR read 31 at 13:29Z and 19:58Z that day. Open."
+  }
+ }
+}

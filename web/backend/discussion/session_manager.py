@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import threading
 from pathlib import Path
 from typing import Optional
@@ -140,6 +141,32 @@ def get_available_agents() -> list[AvailableAgent]:
 
 # ── Helper Functions ─────────────────────────────────────────────────────────
 
+# Discussion ids are uuid4 strings from models.py; reject anything else before path join.
+_SAFE_ID_RE = re.compile(
+    r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+)
+
+
+def _safe_id(value: str) -> str | None:
+    """Return value if it is a path-safe uuid, else None."""
+    if not value or not _SAFE_ID_RE.fullmatch(value):
+        return None
+    return value
+
+
+def _entity_path(directory: str, entity_id: str) -> str | None:
+    """Join directory/id.json only when id cannot escape the directory."""
+    safe = _safe_id(entity_id)
+    if safe is None:
+        return None
+    base = Path(directory).resolve()
+    candidate = (base / f"{safe}.json").resolve()
+    try:
+        candidate.relative_to(base)
+    except ValueError:
+        return None
+    return str(candidate)
+
 
 def _ensure_dirs():
     """Create data directories if they do not exist."""
@@ -257,7 +284,10 @@ def create_session(request: CreateSessionRequest) -> Session:
         session.config = request.config
 
     # Persist
-    _write_json(f"{SESSIONS_DIR}/{session.session_id}.json", session.to_dict())
+    path = _entity_path(SESSIONS_DIR, session.session_id)
+    if path is None:
+        raise ValueError(f"Invalid session_id for path: {session.session_id!r}")
+    _write_json(path, session.to_dict())
     _update_summary_index(session)
 
     logger.info(
@@ -269,7 +299,10 @@ def create_session(request: CreateSessionRequest) -> Session:
 
 def get_session(session_id: str) -> Optional[Session]:
     """Load a session by ID. Returns None if not found."""
-    data = _read_json(f"{SESSIONS_DIR}/{session_id}.json")
+    path = _entity_path(SESSIONS_DIR, session_id)
+    if path is None:
+        return None
+    data = _read_json(path)
     if data is None:
         return None
     return Session.from_dict(data)
@@ -278,7 +311,10 @@ def get_session(session_id: str) -> Optional[Session]:
 def update_session(session: Session) -> Session:
     """Save updated session data back to disk."""
     session.updated_at = __import__("time").time()
-    _write_json(f"{SESSIONS_DIR}/{session.session_id}.json", session.to_dict())
+    path = _entity_path(SESSIONS_DIR, session.session_id)
+    if path is None:
+        raise ValueError(f"Invalid session_id for path: {session.session_id!r}")
+    _write_json(path, session.to_dict())
     _update_summary_index(session)
     return session
 
@@ -292,15 +328,21 @@ def delete_session(session_id: str) -> bool:
     # Delete all messages
     for round_obj in session.rounds:
         for msg_id in round_obj.message_ids:
-            _delete_file(f"{MESSAGES_DIR}/{msg_id}.json")
+            msg_path = _entity_path(MESSAGES_DIR, msg_id)
+            if msg_path:
+                _delete_file(msg_path)
 
     # Delete all ideas
     if session.results and session.results.ideas:
         for idea in session.results.ideas:
-            _delete_file(f"{IDEAS_DIR}/{idea.idea_id}.json")
+            idea_path = _entity_path(IDEAS_DIR, idea.idea_id)
+            if idea_path:
+                _delete_file(idea_path)
 
     # Delete session file
-    _delete_file(f"{SESSIONS_DIR}/{session_id}.json")
+    session_path = _entity_path(SESSIONS_DIR, session_id)
+    if session_path:
+        _delete_file(session_path)
     _remove_from_summary_index(session_id)
 
     logger.info(f"Deleted discussion session {session_id}")
@@ -372,13 +414,19 @@ def get_discussion_stats() -> DiscussionStats:
 def save_message(message: Message) -> Message:
     """Persist a single message."""
     _ensure_dirs()
-    _write_json(f"{MESSAGES_DIR}/{message.message_id}.json", message.to_dict())
+    path = _entity_path(MESSAGES_DIR, message.message_id)
+    if path is None:
+        raise ValueError(f"Invalid message_id for path: {message.message_id!r}")
+    _write_json(path, message.to_dict())
     return message
 
 
 def get_message(message_id: str) -> Optional[Message]:
     """Load a message by ID."""
-    data = _read_json(f"{MESSAGES_DIR}/{message_id}.json")
+    path = _entity_path(MESSAGES_DIR, message_id)
+    if path is None:
+        return None
+    data = _read_json(path)
     if data is None:
         return None
     return Message.from_dict(data)
@@ -431,7 +479,9 @@ def delete_message(session_id: str, message_id: str) -> bool:
         return False
 
     # Delete file
-    _delete_file(f"{MESSAGES_DIR}/{message_id}.json")
+    msg_path = _entity_path(MESSAGES_DIR, message_id)
+    if msg_path:
+        _delete_file(msg_path)
     update_session(session)
     return True
 
@@ -442,7 +492,10 @@ def delete_message(session_id: str, message_id: str) -> bool:
 def save_idea(idea: Idea) -> Idea:
     """Persist an idea."""
     _ensure_dirs()
-    _write_json(f"{IDEAS_DIR}/{idea.idea_id}.json", idea.to_dict())
+    path = _entity_path(IDEAS_DIR, idea.idea_id)
+    if path is None:
+        raise ValueError(f"Invalid idea_id for path: {idea.idea_id!r}")
+    _write_json(path, idea.to_dict())
     return idea
 
 
@@ -468,5 +521,8 @@ def update_idea(idea: Idea) -> Idea:
             break
 
     update_session(session)
-    _write_json(f"{IDEAS_DIR}/{idea.idea_id}.json", idea.to_dict())
+    path = _entity_path(IDEAS_DIR, idea.idea_id)
+    if path is None:
+        raise ValueError(f"Invalid idea_id for path: {idea.idea_id!r}")
+    _write_json(path, idea.to_dict())
     return idea

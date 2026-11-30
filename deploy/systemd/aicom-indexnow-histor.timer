@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily IndexNow portion for HISTOR server pages, 06:20 UTC
+
+[Timer]
+OnCalendar=*-*-* 06:20:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

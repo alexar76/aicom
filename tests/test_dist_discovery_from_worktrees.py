@@ -61,6 +61,10 @@ def _fake_monorepo(base: Path, location: str) -> Path:
     _pyproject(root / "artifacts" / "rollout" / "uv-cache" / "sdists-v9" / "src", "demo-alpha")
     _pyproject(root / "artifacts" / "rollout" / "release-source", "demo-beta")
     _pyproject(root / "artifacts" / "only-copy", "demo-only-in-artifacts")
+    # An audit of 2026-11-28 unpacked every mirror under .tmp/audit-<date>/sources/: the same
+    # project metadata as the live trees, in a folder git ignores.
+    _pyproject(root / ".tmp" / "audit-20261128" / "sources" / "alpha", "demo-alpha")
+    _pyproject(root / ".tmp-scratch" / "gone", "demo-only-in-tmp-copy")
     (root / ".gitignore").write_text("artifacts/**/uv-cache/\n", encoding="utf-8")
     for generated in ("venv", ".cache", "uv-cache", "build", "dist"):
         _pyproject(root / "alpha" / generated / "copied-source", "demo-alpha")
@@ -219,6 +223,10 @@ def test_publish_resolves_names_and_skips_nested_copies(tmp_path, location) -> N
     assert stale.stdout.strip() == "rc=1", (
         f"a name that only a nested .claude/worktrees copy declares resolved: {stale.stdout!r}. "
         f"That is the incident in publish_pypi.sh's comment — a stale worktree copy got built.")
+
+    unpacked = _resolve(root, "demo-only-in-tmp-copy")
+    assert unpacked.stdout.strip() == "rc=1", (
+        f"a copy unpacked under .tmp*/ resolved as a publishable project: {unpacked.stdout!r}")
 
     artifact = _resolve(root, "demo-only-in-artifacts")
     assert artifact.stdout.strip() == "rc=1", (

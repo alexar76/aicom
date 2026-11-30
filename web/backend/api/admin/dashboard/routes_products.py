@@ -277,7 +277,8 @@ async def get_director_analysis():
                     "modified": f.stat().st_mtime,
                 })
             except Exception as e:
-                reports.append({"filename": f.name, "error": str(e)})
+                log_suppressed("director report preview read failed", e)
+                reports.append({"filename": f.name, "error": "read_failed"})
 
     return {
         "reports": reports,

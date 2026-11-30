@@ -1,0 +1,20 @@
+{
+ "status": 200,
+ "headers": {
+  "Server": "nginx/1.24.0 (Ubuntu)",
+  "Date": "Mon, 30 Nov 2026 12:10:28 GMT",
+  "Content-Type": "application/json",
+  "Content-Length": "19987",
+  "Connection": "close",
+  "payment-response": "eyJzdWNjZXNzIjp0cnVlLCJ0cmFuc2FjdGlvbiI6IjB4NzgxOGY3YmE2NGMzMzU4YmVkYTE4YmMwZDZlNmM5MjZhYTc4NzM4MzI4YTdjNmY0NDVhNzFkN2IwNTJiNTIyMCIsIm5ldHdvcmsiOiJlaXAxNTU6ODQ1MyIsInBheWVyIjoiMHg2ZTk0YzM4MGQ5MDg1MzFmOTgyMjAzNWQ2Y2M0YzhkMmIwMTg2YzljIiwiZXh0ZW5zaW9ucyI6eyJvZmZlci1yZWNlaXB0Ijp7ImluZm8iOnsicmVjZWlwdCI6eyJmb3JtYXQiOiJqd3MiLCJzaWduYXR1cmUiOiJleUpoYkdjaU9pSkZaRVJUUVNJc0ltdHBaQ0k2SW1ScFpEcHJaWGs2ZWpaTmEzQldlbU14ZVdaNloyaFFjamRST1hOM2J6aEJkMHRRYzJOd2JWaFZhRXBEWjNaWk5tWTBlRGxtUzFJMkkzbzJUV3R3Vm5wak1YbG1lbWRvVUhJM1VUbHpkMjg0UVhkTFVITmpjRzFZVldoS1EyZDJXVFptTkhnNVprdFNOaUo5LmV5SnBjM04xWldSQmRDSTZNVGM1TmpBME1EWXlPQ3dpYm1WMGQyOXlheUk2SW1WcGNERTFOVG80TkRVeklpd2ljR0Y1WlhJaU9pSXdlRFpsT1RSak16Z3daRGt3T0RVek1XWTVPREl5TURNMVpEWmpZelJqT0dReVlqQXhPRFpqT1dNaUxDSnlaWE52ZFhKalpWVnliQ0k2SW1oMGRIQnpPaTh2Ylc5a1pXeHRZWEpyWlhRdVpHVjJMMkZwTFcxaGNtdGxkQzkyTWk5cGJuWnZhMlVpTENKMlpYSnphVzl1SWpveGZRLjJKNms5SUM2cFBNTXFnd1RMZTdzQ2VWUGtGVDJSd25KMkprZ01WQjBCVWJDYTVOODFpdzBZTW5FaV9ISkhwYmVRVV9FX3JyaE8tZmZJeGQ2bmFFMEFRIn19LCJzY2hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsicmVjZWlwdCI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJmb3JtYXQiOnsidHlwZSI6InN0cmluZyIsImNvbnN0IjoiandzIn0sInNpZ25hdHVyZSI6eyJ0eXBlIjoic3RyaW5nIiwiZGVzY3JpcHRpb24iOiJKV1MgY29tcGFjdCBzZXJpYWxpemF0aW9uIGNvbnRhaW5pbmcgdGhlIHJlY2VpcHQgcGF5bG9hZCJ9fSwicmVxdWlyZWQiOlsiZm9ybWF0Iiwic2lnbmF0dXJlIl19fSwicmVxdWlyZWQiOlsicmVjZWlwdCJdfX19fQ==",
+  "access-control-expose-headers": "PAYMENT-RESPONSE",
+  "vary": "Origin",
+  "cache-control": "no-store",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "x-frame-options": "DENY",
+  "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+  "strict-transport-security": "max-age=31536000",
+  "X-Robots-Tag": "noindex"
+ }
+}

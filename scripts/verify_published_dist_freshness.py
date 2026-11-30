@@ -78,6 +78,10 @@ def _first_party_pyprojects() -> list[Path]:
         # a clean bill of health for every distribution in the tree, none of them looked at.
         if any(part in SKIP_PARTS for part in Path(rel).parts):
             continue
+        # `.tmp*/` is where sessions unpack copies (an audit put every mirror under
+        # .tmp/audit-20261128/sources/). Git ignores it; a copy added by force is still a copy.
+        if any(part.startswith(".tmp") for part in Path(rel).parts[:-1]):
+            continue
         if (ROOT / rel).is_file():
             paths.append(ROOT / rel)
     return sorted(set(paths))

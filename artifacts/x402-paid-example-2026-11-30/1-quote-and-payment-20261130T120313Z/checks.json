@@ -1,0 +1,20 @@
+{
+ "offer_verifies_under_hub_key": true,
+ "offer_payload": {
+  "amount": "2000",
+  "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "network": "eip155:8453",
+  "payTo": "0x1218ff36C5d2e3B6A565CdB1A8B1AcCFc606Ad0a",
+  "resourceUrl": "https://modelmarket.dev/ai-market/v2/invoke",
+  "scheme": "exact",
+  "validUntil": 1796041094,
+  "version": 1
+ },
+ "paid_status": 502,
+ "transaction_sent": "0x7818f7ba64c3358beda18bc0d6e6c926aa78738328a7c6f445a71d7b052b5220",
+ "block": 64249106,
+ "transaction_in_payment_response": null,
+ "payer": null,
+ "receipt_verifies_under_hub_key": false,
+ "receipt_payload": null
+}

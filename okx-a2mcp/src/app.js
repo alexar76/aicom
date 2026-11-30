@@ -226,7 +226,7 @@ export function createApp({
     // The x402 capability manifest (draft-hawkins-x402-dns-discovery), served at
     // /.well-known/x402 by the origin's nginx.
     app.get(["/.well-known/x402", "/x402/well-known.json"], (_req, res) => {
-      res.set("Cache-Control", "public, max-age=3600").json(wellKnownManifest({ publicUrl, serviceIds: paidIds() }));
+      res.set("Cache-Control", "public, max-age=3600").json(wellKnownManifest({ publicUrl, serviceIds: paidIds(), offerReceipt: paywall.offerReceipt }));
     });
     // A paid route is POST-only, but an unpaid GET gets the same 402 a POST gets. Probes send a
     // GET: our 404 there read as down every day — agenteconomy.report rated us D at 0 % uptime,

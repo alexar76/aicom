@@ -1,0 +1,17 @@
+{
+ "status": 502,
+ "headers": {
+  "Server": "nginx/1.24.0 (Ubuntu)",
+  "Date": "Mon, 30 Nov 2026 12:03:17 GMT",
+  "Content-Type": "application/json",
+  "Content-Length": "317",
+  "Connection": "close",
+  "vary": "Origin",
+  "cache-control": "no-store",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "x-frame-options": "DENY",
+  "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+  "strict-transport-security": "max-age=31536000"
+ }
+}

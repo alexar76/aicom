@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { createApp } from "./app.js";
 import { createReviewStore } from "./web/review.js";
-import { resilientPaywall } from "./x402.js";
+import { offerReceiptSigner, resilientPaywall } from "./x402.js";
 
 const port = Number(process.env.PORT || 9480);
 const host = process.env.HOST || "127.0.0.1";
@@ -14,6 +14,8 @@ const paywall = resilientPaywall({
   payTo: process.env.X402_PAY_TO,
   price: process.env.X402_PRICE || "$0.001",
   publicUrl,
+  // Signed offers on the 402 and signed receipts on paid answers, when the host holds the key.
+  offerReceipt: offerReceiptSigner(process.env.OFFER_RECEIPT_KEY_FILE),
   // The hub capability twins are listed only when the gateway has a hub account to buy with.
   serviceIds: ["histor-check", "warden-scan",
     ...(process.env.HUB_API_KEY_FILE ? ["weather-now", "air-quality-now", "nearby-sensors", "fair-random"] : []),

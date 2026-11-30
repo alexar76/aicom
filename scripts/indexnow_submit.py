@@ -29,8 +29,9 @@ USER_AGENT = "modelmarket-indexnow/1.0"
 BATCH = 10_000  # the protocol's limit per request
 
 # Which sitemap lists each site's pages, pages no sitemap names yet, and the directory the key
-# file sits in. HISTOR's own pages only: sitemap-0.xml names ~39k per-server pages, which Bing can
-# crawl from the sitemap at its own pace; pushing them all at once would look like a flood.
+# file sits in. HISTOR's own pages only here: its ~62k per-server pages go out a day's portion at a
+# time from scripts/indexnow_histor_servers.py (timer aicom-indexnow-histor on the HISTOR host),
+# because five weeks of sitemap alone left Bing knowing 5 HISTOR pages (29 Nov 2026).
 # modelmarket.dev keeps its key in /blog/ (modelmarket-blog/build.py writes it), and IndexNow
 # then takes only URLs under /blog/.
 SITES = {

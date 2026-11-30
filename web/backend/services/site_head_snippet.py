@@ -31,10 +31,8 @@ _GA_LOADER = re.compile(
     r"[ \t]*<script\b[^>]*\bsrc=(['\"])https://www\.googletagmanager\.com/gtag/js\?id=G-[^'\"]+\1[^>]*>\s*</script>[ \t]*\n?",
     re.I,
 )
-_GA_INIT = re.compile(
-    r"[ \t]*<script\b[^>]*>[^<]*?\bdataLayer\b[^<]*?\bfunction\s+gtag\s*\([^<]*?gtag\s*\(\s*['\"]config['\"][^<]*?</script>[ \t]*\n?",
-    re.I | re.S,
-)
+# Linear scan (no nested *? over [^<]) — CodeQL py/polynomial-redos on the old pattern.
+_GA_INIT_SCRIPT = re.compile(r"<script\b[^>]*>[\s\S]*?</script\s*>", re.I)
 _GA_ANY = re.compile(
     r"googletagmanager\.com/gtag|google-analytics\.com|www\.googletagmanager\.com",
     re.I,
@@ -47,7 +45,17 @@ def strip_google_analytics_html(html: str) -> str:
         return html
     out = _GA_COMMENT.sub("", html)
     out = _GA_LOADER.sub("", out)
-    out = _GA_INIT.sub("", out)
+
+    def _drop_gtag_init(match: re.Match[str]) -> str:
+        body = match.group(0)
+        lower = body.lower()
+        if all(m.lower() in lower for m in ("datalayer", "function gtag", "gtag(")) and (
+            "'config'" in lower or '"config"' in lower
+        ):
+            return ""
+        return body
+
+    out = _GA_INIT_SCRIPT.sub(_drop_gtag_init, out)
     return out
 
 

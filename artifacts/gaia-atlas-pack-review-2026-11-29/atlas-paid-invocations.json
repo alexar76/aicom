@@ -1,0 +1,124 @@
+{
+  "utc": "2026-11-29T19:23:35.705326+00:00",
+  "purchases": [
+    {
+      "sku": "atlas.border.wait.brief@v1",
+      "paid_response_http": 200,
+      "request": {
+        "crossing_id": "cbsa-wait-thousand-islands"
+      },
+      "result": {
+        "ok": true,
+        "capability_id": "atlas.border.wait.brief@v1",
+        "sku": "atlas.border.wait.brief@v1",
+        "generated_at": "2026-11-29T19:21:52.185347+00:00",
+        "query": {
+          "crossing_id": "cbsa-wait-thousand-islands",
+          "direction": null,
+          "max_alt_km": 100.0
+        },
+        "limitations": [
+          "CBP waits are U.S.-bound only; CBSA waits are Canada-bound only — never merge them into one queue.",
+          "CBSA publishes no lane counts; a null lane field is honesty, not a closed lane.",
+          "Delays are agency estimates at approximate map positions; not a crossing order or ETA guarantee.",
+          "Verdict uses fixed passenger (else commercial) minute thresholds: go_now ≤20, consider_wait ≤45, else try_alt."
+        ],
+        "sources": [
+          "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv (Canada Border Services Agency Border Wait Times; Open Government Licence – Canada. Thousand Islands Bridge (Lansdowne, ON/Alexandria Bay, NY), traffic entering Canada only: the feed's U.S.-bound columns are not used. Delays are CBSA estimates; a traffic type without a published figure is left out, and the feed publishes no lane counts. Map position is approximate.)"
+        ],
+        "summary": "CBSA · Thousand Islands Bridge: canada_bound passenger_min=0.0, commercial_min=0.0, verdict=go_now.",
+        "crossing_id": "cbsa-wait-thousand-islands",
+        "direction": "canada_bound",
+        "passenger_min": 0.0,
+        "commercial_min": 0.0,
+        "lanes": null,
+        "port_open": null,
+        "age_sec": 4012.2,
+        "verdict": "go_now",
+        "distance_km": null,
+        "label": "CBSA · Thousand Islands Bridge",
+        "place": "Thousand Islands Bridge, Canada-bound border",
+        "alts": []
+      },
+      "receipt_url": "https://atlas.modelmarket.dev/api/v1/receipts/c380e9736c26014a59be0a2daa76ccd85b0d3c17343962e1b6a73b65b9c152a4",
+      "ed25519_verified": true,
+      "receipt_digest": "c380e9736c26014a59be0a2daa76ccd85b0d3c17343962e1b6a73b65b9c152a4",
+      "tx": "0x72bfce66f66410692d358bf892bb1d72171ea6e159d91c5520aced9142d3bdca",
+      "block": 63948635,
+      "usdc_debited": "0.07",
+      "eth_fee": "5.33240379185E-7",
+      "source_check": {
+        "cbsa_row": [
+          "Thousand Islands Bridge",
+          "Lansdowne, ON/Alexandria Bay, NY",
+          "2026-11-29 13:15 EST",
+          "No Delay",
+          "--",
+          "No Delay",
+          "--"
+        ]
+      }
+    },
+    {
+      "sku": "atlas.fire.incident.near@v1",
+      "paid_response_http": 200,
+      "request": {
+        "lat": 33.8738,
+        "lon": -85.5639,
+        "radius_km": 25
+      },
+      "result": {
+        "ok": true,
+        "capability_id": "atlas.fire.incident.near@v1",
+        "sku": "atlas.fire.incident.near@v1",
+        "generated_at": "2026-11-29T19:22:14.331784+00:00",
+        "query": {
+          "lat": 33.8738,
+          "lon": -85.5639,
+          "radius_km": 25.0,
+          "include_colocated": false,
+          "limit": 24
+        },
+        "limitations": [
+          "NIFC WFIGS current incidents are published dispatch points — not FIRMS hotspots, not EFFIS polygons, and not BC Wildfire perimeters.",
+          "Size and percent contained are the incident's own report; absent fields stay null.",
+          "risk_band uses distance only (active_close ≤ 25 km, nearby otherwise, none if empty) — not a forecast, perimeter, or evacuation order."
+        ],
+        "sources": [
+          "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Incident_Locations_Current/FeatureServer/0 (NIFC WFIGS current incident locations; U.S. Government public domain. Wildfire incidents (prescribed burns left out) that the interagency dispatch system lists as current: a published incident, not a satellite hotspot and not a perimeter. Size is converted from acres to hectares; percent contained is the incident's own report and is absent when none is published. A contained incident stays listed until the agency marks it out.)"
+        ],
+        "summary": "1 NIFC incident(s) within 25 km of 33.8738,-85.5639; risk_band=active_close.",
+        "risk_band": "active_close",
+        "incident_count": 1,
+        "incidents": [
+          {
+            "event_id": "2026-ALALF-000537",
+            "name": "Dugger",
+            "acres": 564.0,
+            "percent_contained": 50.0,
+            "distance_km": 0.0,
+            "lat": 33.8738,
+            "lon": -85.5639,
+            "state": "US-AL"
+          }
+        ]
+      },
+      "receipt_url": "https://atlas.modelmarket.dev/api/v1/receipts/05d2fa8c95c77dbbc092f6eb5b8d4ecf851e83fbba6cd8b18fcdb9ccfcf73311",
+      "ed25519_verified": true,
+      "receipt_digest": "05d2fa8c95c77dbbc092f6eb5b8d4ecf851e83fbba6cd8b18fcdb9ccfcf73311",
+      "tx": "0x596c186d3a59bc5b6ce4574dfa647e05f2c65e9884760bc4001d7f14d853f0dc",
+      "block": 63948767,
+      "usdc_debited": "0.09",
+      "eth_fee": "5.33261652034E-7",
+      "source_check": {
+        "nifc": {
+          "IncidentName": "Dugger",
+          "PercentContained": 50,
+          "IncidentSize": 564,
+          "FireOutDateTime": null,
+          "UniqueFireIdentifier": "2026-ALALF-000537"
+        }
+      }
+    }
+  ]
+}

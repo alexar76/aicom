@@ -919,6 +919,18 @@ satellites:
       - pypi:aimarket-mcp
       - github-releases
 
+  - id: argus-web
+    repo: argus-web
+    description: "Self-hosted browser chat for a personal ARGUS instance, with a separate public demo profile."
+    topics: [argus, self-hosted, docker, ai-chat]
+    license: mit
+    history: live
+    optional: true
+    paths: [argus-web]
+    export_layout:
+      root_from: argus-web
+    exclude_paths: [.env, .env.local, .env.production, node_modules, coverage]
+
   # charon-liquidator lives under independent/ — Gitea monorepo only, never GitHub.
   # pantheon/ (art portal, pantheon.modelmarket.dev) — Gitea monorepo only, never GitHub.
   - id: metis

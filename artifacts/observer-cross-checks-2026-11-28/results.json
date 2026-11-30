@@ -1,27 +1,97 @@
 {
  "copied_at": "2026-11-28T18:10Z",
  "rule": "HISTOR's nearest successful read on either side counts as agree; otherwise a digest HISTOR saw within 24 h is agree_nearby; no successful read within 24 h is histor_no_digest; anything else is disagree",
+ "same_read_under_two_addresses": {
+  "reads": 9,
+  "rows_dropped": 9,
+  "dropped_recomputed": {
+   "histor_no_digest": 6,
+   "disagree": 2,
+   "agree": 1
+  },
+  "dropped_published_last": {
+   "histor_no_digest": 6,
+   "disagree": 2,
+   "agree": 1
+  },
+  "dropped": [
+   {
+    "server": "ai.instabids/instabids",
+    "read_at": "2026-11-20T20:25Z",
+    "address_on_the_later_event": "https://instabids.ai/api/agent/public-mcp",
+    "recomputed": "histor_no_digest"
+   },
+   {
+    "server": "cloud.dchub/mcp-server",
+    "read_at": "2026-11-12T22:05Z",
+    "address_on_the_later_event": "https://dchub.cloud/mcp",
+    "recomputed": "histor_no_digest"
+   },
+   {
+    "server": "com.dataxapi/mcp",
+    "read_at": "2026-11-24T18:50Z",
+    "address_on_the_later_event": "https://api.dataxapi.com/mcp?ch=registry",
+    "recomputed": "histor_no_digest"
+   },
+   {
+    "server": "com.docs-md/markdown-share",
+    "read_at": "2026-11-14T14:48Z",
+    "address_on_the_later_event": "https://docs-md.com/mcp",
+    "recomputed": "agree"
+   },
+   {
+    "server": "com.evidentagents/reviews",
+    "read_at": "2026-11-14T21:05Z",
+    "address_on_the_later_event": "https://evidentagents.com/mcp/check",
+    "recomputed": "disagree"
+   },
+   {
+    "server": "com.getagentdepot/agent-provider-depot",
+    "read_at": "2026-11-15T04:50Z",
+    "address_on_the_later_event": "https://getagentdepot.com/mcp",
+    "recomputed": "histor_no_digest"
+   },
+   {
+    "server": "com.heystacks/heystack",
+    "read_at": "2026-11-15T12:49Z",
+    "address_on_the_later_event": "https://heystacks.com/mcp/read",
+    "recomputed": "histor_no_digest"
+   },
+   {
+    "server": "com.odilelabs/gate",
+    "read_at": "2026-11-16T18:37Z",
+    "address_on_the_later_event": "https://gate.odilelabs.com/mcp/setup",
+    "recomputed": "disagree"
+   },
+   {
+    "server": "com.sfxmint/sounds",
+    "read_at": "2026-11-17T17:06Z",
+    "address_on_the_later_event": "https://sfxmint.com/mcp?ref=registry",
+    "recomputed": "histor_no_digest"
+   }
+  ]
+ },
  "crawlcheck_feed": {
-  "reads": 5392,
+  "reads": 5383,
   "servers": 3252,
   "full_history": {
-   "agree": 4269,
-   "histor_no_digest": 1092,
-   "disagree": 31
+   "agree": 4268,
+   "histor_no_digest": 1086,
+   "disagree": 29
   },
-  "both_have_a_digest": 4300,
-  "agree_share_pct": 99.28,
-  "disagree_servers": 25,
+  "both_have_a_digest": 4297,
+  "agree_share_pct": 99.33,
+  "disagree_servers": 23,
   "no_histor_digest_why": {
    "robots.txt disallows the endpoint": 986,
    "HISTOR's reads failed": 79,
    "no read in window": 14,
-   "first HISTOR read is later": 13
+   "first HISTOR read is later": 7
   },
   "published_last": {
-   "agree": 4086,
-   "histor_no_digest": 1267,
-   "disagree": 39
+   "agree": 4085,
+   "histor_no_digest": 1261,
+   "disagree": 37
   },
   "published_last_to_full": {
    "disagree -> agree": 11,
@@ -107,7 +177,7 @@
    },
    "2026-11-23": {
     "agree": 178,
-    "histor_no_digest": 177
+    "histor_no_digest": 176
    },
    "2026-11-24": {
     "histor_no_digest": 43,
@@ -115,28 +185,27 @@
     "disagree": 1
    },
    "2026-11-25": {
-    "agree": 184,
-    "histor_no_digest": 50,
-    "disagree": 1
+    "agree": 183,
+    "histor_no_digest": 50
    },
    "2026-11-26": {
     "agree": 240,
-    "histor_no_digest": 94,
+    "histor_no_digest": 92,
     "disagree": 2
    },
    "2026-11-27": {
     "agree": 335,
-    "histor_no_digest": 85,
+    "histor_no_digest": 83,
     "disagree": 4
    },
    "2026-11-28": {
     "agree": 317,
-    "disagree": 8,
-    "histor_no_digest": 65
+    "disagree": 7,
+    "histor_no_digest": 64
    }
   },
   "disagree_causes": {
-   "steady: HISTOR read the same list before and after": 13,
+   "steady: HISTOR read the same list before and after": 11,
    "list differs on every read": 5,
    "changed between HISTOR's two reads": 9,
    "no HISTOR read after it yet": 4
@@ -287,20 +356,8 @@
     "histor_digests_within_24h": 1
    },
    {
-    "server": "com.evidentagents/reviews",
-    "read_at": "2026-11-14T21:05Z",
-    "cause": "steady: HISTOR read the same list before and after",
-    "histor_digests_within_24h": 1
-   },
-   {
     "server": "com.kariaa/mcp",
     "read_at": "2026-11-26T13:50Z",
-    "cause": "steady: HISTOR read the same list before and after",
-    "histor_digests_within_24h": 1
-   },
-   {
-    "server": "com.odilelabs/gate",
-    "read_at": "2026-11-16T18:37Z",
     "cause": "steady: HISTOR read the same list before and after",
     "histor_digests_within_24h": 1
    },
@@ -330,38 +387,19 @@
    }
   ],
   "steady_explained": {
-   "their digest is HISTOR's reading under the other revision": 3,
-   "the server answers the two revisions differently; that day's lists are not kept": 3,
-   "open": 7
+   "their digest is what the server lists under the other protocol revision": 5,
+   "the server answers the two revisions differently; that day's lists are not kept": 4,
+   "open": 1,
+   "their digest is a list HISTOR recorded 12 to 23 days earlier": 1
   },
   "steady_rows": [
-   {
-    "server": "au.com.dwelldelta/dwelldelta",
-    "kind": "open"
-   },
-   {
-    "server": "au.com.dwelldelta/dwelldelta",
-    "kind": "open"
-   },
    {
     "server": "ca.bakhour/profitcollector",
     "kind": "open"
    },
    {
-    "server": "com.evidentagents/reviews",
-    "kind": "open"
-   },
-   {
-    "server": "com.odilelabs/gate",
-    "kind": "open"
-   },
-   {
-    "server": "fr.boncourant/boncourant",
-    "kind": "open"
-   },
-   {
-    "server": "io.github.linxule/vellum",
-    "kind": "open"
+    "server": "au.com.dwelldelta/dwelldelta",
+    "kind": "the server answers the two revisions differently; that day's lists are not kept"
    },
    {
     "server": "biz.agentconcierge/agent-concierge",
@@ -376,19 +414,31 @@
     "kind": "the server answers the two revisions differently; that day's lists are not kept"
    },
    {
+    "server": "fr.boncourant/boncourant",
+    "kind": "their digest is a list HISTOR recorded 12 to 23 days earlier"
+   },
+   {
     "server": "app.saber.mcp/saber",
-    "kind": "their digest is HISTOR's reading under the other revision"
+    "kind": "their digest is what the server lists under the other protocol revision"
+   },
+   {
+    "server": "au.com.dwelldelta/dwelldelta",
+    "kind": "their digest is what the server lists under the other protocol revision"
    },
    {
     "server": "com.kariaa/mcp",
-    "kind": "their digest is HISTOR's reading under the other revision"
+    "kind": "their digest is what the server lists under the other protocol revision"
    },
    {
     "server": "com.stackerscan/stackerscan",
-    "kind": "their digest is HISTOR's reading under the other revision"
+    "kind": "their digest is what the server lists under the other protocol revision"
+   },
+   {
+    "server": "io.github.linxule/vellum",
+    "kind": "their digest is what the server lists under the other protocol revision"
    }
   ],
-  "steady_open_servers": 6
+  "steady_open_servers": 1
  },
  "crawlcheck_list": {
   "reads": 120,

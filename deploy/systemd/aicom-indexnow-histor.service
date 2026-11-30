@@ -1,0 +1,10 @@
+[Unit]
+Description=IndexNow: a day's portion of HISTOR's server pages (scripts/indexnow_histor_servers.py)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/aicom-indexnow/indexnow_histor_servers.py --state /var/lib/aicom-indexnow/histor.json --key-file /opt/aicom-indexnow/indexnow-key.conf
+StandardOutput=append:/var/log/aicom-indexnow.log
+StandardError=append:/var/log/aicom-indexnow.log

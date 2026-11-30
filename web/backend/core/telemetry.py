@@ -55,10 +55,7 @@ class TelemetryCollector:
         # Save to product telemetry file. The id reaches us from a PUBLIC route, so it is
         # confined here as well as validated at the schema: a caller must not be able to
         # place a directory or an appended JSONL line outside the telemetry root.
-        root = self.data_root.resolve()
-        product_dir = (root / product_id).resolve()
-        if product_dir != root and root not in product_dir.parents:
-            raise ValueError(f"product_id escapes the telemetry root: {product_id!r}")
+        product_dir = self._product_dir(product_id)
         product_dir.mkdir(parents=True, exist_ok=True)
 
         date_str = time.strftime("%Y-%m-%d")
@@ -67,6 +64,14 @@ class TelemetryCollector:
         with open(log_file, "a") as f:
             f.write(json.dumps(event) + "\n")
 
+    def _product_dir(self, product_id: str) -> Path:
+        """Resolve product telemetry dir; reject ids that escape the telemetry root."""
+        root = self.data_root.resolve()
+        product_dir = (root / product_id).resolve()
+        if product_dir != root and root not in product_dir.parents:
+            raise ValueError(f"product_id escapes the telemetry root: {product_id!r}")
+        return product_dir
+
     def get_product_telemetry(
         self,
         product_id: str,
@@ -74,7 +79,10 @@ class TelemetryCollector:
         event_type: Optional[str] = None,
     ) -> list[dict]:
         """Get telemetry data for a product."""
-        product_dir = self.data_root / product_id
+        try:
+            product_dir = self._product_dir(product_id)
+        except ValueError:
+            return []
         if not product_dir.exists():
             return []
 

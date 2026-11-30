@@ -7,6 +7,7 @@ not federated modelmarket.dev demo capabilities unless explicitly enabled.
 
 from __future__ import annotations
 
+import logging
 import os
 from typing import Any
 
@@ -20,6 +21,7 @@ from web.backend.services.ai_market_protocol.catalog import get_capability, list
 from web.backend.services.ai_market_protocol.config import base_public_url
 from web.backend.services.ai_market_protocol.rate_limits import enforce_invoke_limits
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/v2", tags=["ai-market-v2"])
 
 
@@ -266,9 +268,14 @@ async def invoke_v2(
                 )
                 return JSONResponse(status_code=r.status_code, content=r.json())
         except Exception as exc:
+            logger.warning("federation invoke failed: %s", exc)
             return JSONResponse(
                 status_code=502,
-                content={"success": False, "error": "federation_unreachable", "detail": str(exc)},
+                content={
+                    "success": False,
+                    "error": "federation_unreachable",
+                    "detail": "Upstream federation hub unreachable",
+                },
             )
 
     if not get_capability(body.product_id, body.capability_id):

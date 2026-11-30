@@ -29,6 +29,7 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException, Request
 
+from web.backend.core.http_errors import client_error_detail
 from web.backend.services.public_demo_guard import require_not_public_demo
 from web.backend.services.remediation_fix import (
     ENABLED_ENV,
@@ -129,8 +130,11 @@ async def remediation_fix(request: Request) -> dict[str, Any]:
         # A missing dependency or an exhausted budget is an OPERATOR's to clear. Returning
         # config_error=False for those made the conductor retry three times and then blame the patch
         # — a live ticket did exactly that on a ModuleNotFoundError.
-        return {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:500],
-                "config_error": _is_operator_fault(exc)}
+        # Prefer exception type for the conductor; scrub paths when the message is safe.
+        name = type(exc).__name__
+        scrubbed = client_error_detail(exc, fallback="", max_len=200)
+        err = f"{name}: {scrubbed}"[:500] if scrubbed else name
+        return {"ok": False, "error": err, "config_error": _is_operator_fault(exc)}
 
     logger.info("authored a patch for %s (%s): %s file(s), %d bytes of diff",
                 patch.finding_id, patch.component, len(patch.files), len(patch.diff))

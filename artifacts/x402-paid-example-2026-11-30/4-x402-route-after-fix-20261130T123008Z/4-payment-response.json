@@ -1,0 +1,70 @@
+{
+ "success": true,
+ "payer": "0x6E94c380d908531f9822035d6cc4c8D2B0186C9c",
+ "transaction": "0xa4e32ab705a9f8bd4c31af7cde40d606b6593221654d9e9bc3df0d1f71a6988b",
+ "network": "eip155:8453",
+ "extensions": {
+  "offer-receipt": {
+   "info": {
+    "receipt": {
+     "format": "jws",
+     "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRpZDprZXk6ejZNa3BBZUo4ZFpGd3YxMnR2ZWdXQ1BlZ3pVMTdkdlFyWkx0cnBQRXNlMTFhRnFWI3o2TWtwQWVKOGRaRnd2MTJ0dmVnV0NQZWd6VTE3ZHZRclpMdHJwUEVzZTExYUZxViJ9.eyJpc3N1ZWRBdCI6MTc5NjA0MTgxMiwibmV0d29yayI6ImVpcDE1NTo4NDUzIiwicGF5ZXIiOiIweDZFOTRjMzgwZDkwODUzMWY5ODIyMDM1ZDZjYzRjOEQyQjAxODZDOWMiLCJyZXNvdXJjZVVybCI6Imh0dHBzOi8vbW9kZWxtYXJrZXQuZGV2L3g0MDIvaGlzdG9yLWNoZWNrIiwidHJhbnNhY3Rpb24iOiIweGE0ZTMyYWI3MDVhOWY4YmQ0YzMxYWY3Y2RlNDBkNjA2YjY1OTMyMjE2NTRkOWU5YmMzZGYwZDFmNzFhNjk4OGIiLCJ2ZXJzaW9uIjoxfQ.R3mBdCQ1usQxDVNQ9dVrFvHlg1i00OGePC7Y8rMGPKqbFVFFWZ8wSV_eVLy9IPkIZSAYz00SHefgsQMHTnP_Cg"
+    }
+   },
+   "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "receipt": {
+      "type": "object",
+      "properties": {
+       "format": {
+        "type": "string"
+       },
+       "payload": {
+        "type": "object",
+        "properties": {
+         "version": {
+          "type": "integer"
+         },
+         "network": {
+          "type": "string"
+         },
+         "resourceUrl": {
+          "type": "string"
+         },
+         "payer": {
+          "type": "string"
+         },
+         "issuedAt": {
+          "type": "integer"
+         },
+         "transaction": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "version",
+         "network",
+         "resourceUrl",
+         "payer",
+         "issuedAt"
+        ]
+       },
+       "signature": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "format",
+       "signature"
+      ]
+     }
+    },
+    "required": [
+     "receipt"
+    ]
+   }
+  }
+ }
+}
