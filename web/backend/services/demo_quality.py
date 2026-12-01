@@ -305,12 +305,27 @@ def _read_app_js(code_dir: Path) -> str:
 
 
 def _inline_scripts_from_html(index_html: str) -> str:
+    """Collect inline ``<script>`` bodies via linear scan (CodeQL bad-tag-filter / ReDoS)."""
     parts: list[str] = []
-    for m in re.finditer(r"<script([^>]*)>([\s\S]*?)</script\s*>", index_html, re.I):
-        attrs = m.group(1) or ""
-        if re.search(r"\bsrc\s*=", attrs, re.I):
-            continue
-        parts.append(m.group(2) or "")
+    lower = index_html.lower()
+    pos = 0
+    while True:
+        start = lower.find("<script", pos)
+        if start < 0:
+            break
+        open_end = index_html.find(">", start)
+        if open_end < 0:
+            break
+        attrs = index_html[start + len("<script") : open_end]
+        close = lower.find("</script", open_end + 1)
+        if close < 0:
+            break
+        close_end = index_html.find(">", close)
+        if close_end < 0:
+            break
+        if "src=" not in attrs.lower():
+            parts.append(index_html[open_end + 1 : close])
+        pos = close_end + 1
     return "\n".join(parts)
 
 

@@ -160,10 +160,10 @@ def _entity_path(directory: str, entity_id: str) -> str | None:
     if safe is None:
         return None
     base = Path(directory).resolve()
-    candidate = (base / f"{safe}.json").resolve()
-    try:
-        candidate.relative_to(base)
-    except ValueError:
+    name = f"{safe}.json"
+    candidate = base / name
+    # No resolve() on the user-derived join — parent/name equality is the gate.
+    if candidate.parent != base or candidate.name != name:
         return None
     return str(candidate)
 
