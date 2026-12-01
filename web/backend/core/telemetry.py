@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import time
 from pathlib import Path
 from typing import Optional
@@ -17,6 +18,9 @@ from core.paths import data_root as factory_data_root
 from core.logging_utils import log_suppressed
 
 logger = logging.getLogger(__name__)
+
+# Single path segment only — never join raw product_id (CodeQL py/path-injection).
+_SAFE_PRODUCT_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
 
 
 class TelemetryCollector:
@@ -66,9 +70,14 @@ class TelemetryCollector:
 
     def _product_dir(self, product_id: str) -> Path:
         """Resolve product telemetry dir; reject ids that escape the telemetry root."""
+        match = _SAFE_PRODUCT_ID.fullmatch(product_id or "")
+        if match is None:
+            raise ValueError(f"product_id escapes the telemetry root: {product_id!r}")
+        safe = match.group(0)
         root = self.data_root.resolve()
-        product_dir = (root / product_id).resolve()
-        if product_dir != root and root not in product_dir.parents:
+        # Join only the regex-captured segment; parent must stay the telemetry root.
+        product_dir = root / safe
+        if product_dir.parent != root or product_dir.name != safe:
             raise ValueError(f"product_id escapes the telemetry root: {product_id!r}")
         return product_dir
 

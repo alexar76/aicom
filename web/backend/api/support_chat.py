@@ -132,16 +132,20 @@ def _rate_check(ip: str, bucket: str, max_hits: int) -> None:
     hits.append(now)
 
 
+_SAFE_SESSION_ID = re.compile(r"^spt-[a-zA-Z0-9_-]{1,128}$")
+
+
 def _session_path(sid: str) -> Path:
-    safe = re.sub(r"[^a-zA-Z0-9_-]", "", sid)
-    if not safe.startswith("spt-"):
+    # Allowlist fullmatch only — never join raw sid (CodeQL py/path-injection).
+    match = _SAFE_SESSION_ID.fullmatch(sid or "")
+    if match is None:
         raise HTTPException(status_code=400, detail="Invalid session")
+    safe = match.group(0)
     base = _SESSIONS_DIR.resolve()
-    candidate = (base / f"{safe}.json").resolve()
-    try:
-        candidate.relative_to(base)
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail="Invalid session") from exc
+    name = f"{safe}.json"
+    candidate = base / name
+    if candidate.parent != base or candidate.name != name:
+        raise HTTPException(status_code=400, detail="Invalid session")
     return candidate
 
 
