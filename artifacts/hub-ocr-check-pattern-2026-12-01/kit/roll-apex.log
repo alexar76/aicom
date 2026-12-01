@@ -1,0 +1,7 @@
+payout run finished, seen 2026-12-01T04:29:32Z
+backup /root/hub-backups/modelmarket-hub-pre-ocrcheck-20261201T042932Z.db 6.8M
+previous image sha256:b7433a512fc38b77a3ed85fb958e9b0ed82701a5768569bdba524ab4bf6f8415
+{"container": "modelmarket-hub", "healthy": true, "image": "modelmarket-hub:ocr-discovery-340208166-ocrcheck-20261201", "previous_container": "modelmarket-hub-security-prev-1796099373701605840", "removed_env_names": [], "image_env_names": ["AIMARKET_CRAWL_INTERVAL_S", "AIMARKET_DB_PATH", "AIMARKET_OPERATOR_ACCOUNTS", "AIMARKET_PEER_REJECTIONS_FILE", "AIMARKET_SEED_LIST", "AIMARKET_SIGNING_KEY_PATH", "AIMARKET_ZK_BACKEND", "AIMARKET_ZK_NULLIFIER_DB", "AIMARKET_ZK_VERIFIER_SOL", "AIMARKET_ZK_VKEY_JSON", "AIMARKET_ZK_WASM", "AIMARKET_ZK_ZKEY", "GPG_KEY", "LANG", "PATH", "PYTHON_SHA256", "PYTHON_VERSION"], "set_env_names": [], "borrowers": {"themis": "themis-security-prev-1796099373701605840"}, "snapshot": "/root/security-rollbacks/modelmarket-hub-1796099373701605840/inspect.json"}
+themis	76bc0eb8ba31	Up 7 seconds (healthy)
+modelmarket-hub	modelmarket-hub:ocr-discovery-340208166-ocrcheck-20261201	Up 7 seconds (health: starting)
+modelmarket-hub-uni	modelmarket-hub-uni:3.22.0-20261121-mcp0728-20261126-capitaltext-20261127	Up 3 days (healthy)

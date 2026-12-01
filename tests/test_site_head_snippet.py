@@ -127,3 +127,26 @@ def test_skips_google_analytics_snippet(tmp_path, monkeypatch):
     assert "googletagmanager" not in out
     assert "gtag(" not in out
     assert out == original
+
+
+def test_url_is_ga_uses_parsed_host_not_substring():
+    """CodeQL py/incomplete-url-substring-sanitization — host via urlparse, not ``in``."""
+    assert shs._url_is_ga("https://www.googletagmanager.com/gtag/js?id=G-1")
+    assert shs._url_is_ga("//google-analytics.com/analytics.js")
+    assert shs._url_is_ga("https://ssl.google-analytics.com/ga.js")
+    # Path/query embedding of a GA token must not count as a GA host.
+    assert not shs._url_is_ga("https://evil.example/googletagmanager.com/gtag/js")
+    assert not shs._url_is_ga("https://evil-googletagmanager.com/gtag/js")
+    assert not shs._url_is_ga("https://googletagmanager.com.evil.example/x")
+    assert not shs._url_is_ga("javascript:alert(1)")
+
+
+def test_strip_keeps_non_ga_script_that_mentions_ga_in_path():
+    html = (
+        '<script src="https://cdn.example/googletagmanager.com/gtag/js"></script>'
+        '<script src="https://www.googletagmanager.com/gtag/js?id=G-X"></script>'
+    )
+    out = shs.strip_google_analytics_html(html)
+    assert 'src="https://cdn.example/googletagmanager.com/gtag/js"' in out
+    assert "www.googletagmanager.com" not in out
+    assert out.count("<script") == 1
