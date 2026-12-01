@@ -11,6 +11,7 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 from typing import Any, Iterator
+from urllib.parse import urlparse
 
 from core.paths import config_path
 from core.config_merge import load_merged_config
@@ -22,16 +23,76 @@ MARKER_BEGIN = "aifactory-published-site-head begin"
 MARKER_END = "aifactory-published-site-head end"
 MAX_SNIPPET_CHARS = 100_000
 
-_GA_MARKERS = (
-    "googletagmanager.com/gtag",
-    "google-analytics.com",
-    "www.googletagmanager.com",
-)
+# Block GA/gtag loader hosts via parsed hostname (CodeQL py/incomplete-url-substring-sanitization).
+_GA_APEX_HOSTS = ("googletagmanager.com", "google-analytics.com")
+_GA_URL_SCHEMES = frozenset({"http", "https", ""})
 
 
-def _contains_ga_marker(text: str) -> bool:
-    lower = text.lower()
-    return any(m in lower for m in _GA_MARKERS)
+def _hostname_is_ga(host: str | None) -> bool:
+    if not host:
+        return False
+    h = host.lower().rstrip(".")
+    for apex in _GA_APEX_HOSTS:
+        if h == apex or h.endswith("." + apex):
+            return True
+    return False
+
+
+def _url_is_ga(url: str) -> bool:
+    """True when *url* targets a Google Analytics / Tag Manager host (parsed, not substring)."""
+    raw = (url or "").strip().strip("'\"")
+    if not raw:
+        return False
+    if raw.startswith("//"):
+        raw = "https:" + raw
+    parsed = urlparse(raw)
+    scheme = (parsed.scheme or "").lower()
+    if scheme not in _GA_URL_SCHEMES:
+        return False
+    host = parsed.hostname
+    if host is None and "://" not in raw:
+        host = urlparse("https://" + raw).hostname
+    return _hostname_is_ga(host)
+
+
+def _iter_attr_urls(attrs: str) -> Iterator[str]:
+    """Yield ``src=`` / ``href=`` values from a tag attribute string (no regex)."""
+    lower = attrs.lower()
+    for key in ("src", "href"):
+        start = 0
+        key_len = len(key)
+        while True:
+            idx = lower.find(key, start)
+            if idx < 0:
+                break
+            if idx > 0 and (attrs[idx - 1].isalnum() or attrs[idx - 1] in "_-:"):
+                start = idx + key_len
+                continue
+            j = idx + key_len
+            while j < len(attrs) and attrs[j] in " \t\r\n":
+                j += 1
+            if j >= len(attrs) or attrs[j] != "=":
+                start = idx + key_len
+                continue
+            j += 1
+            while j < len(attrs) and attrs[j] in " \t\r\n":
+                j += 1
+            if j >= len(attrs):
+                return
+            if attrs[j] in "'\"":
+                quote = attrs[j]
+                j += 1
+                end = attrs.find(quote, j)
+                if end < 0:
+                    return
+                yield attrs[j:end]
+                start = end + 1
+            else:
+                end = j
+                while end < len(attrs) and attrs[end] not in " \t\r\n>":
+                    end += 1
+                yield attrs[j:end]
+                start = end
 
 
 def _iter_script_spans(html: str) -> Iterator[tuple[int, int, str, str]]:
@@ -93,6 +154,38 @@ def _strip_ga_html_comments(html: str) -> str:
     return "".join(out)
 
 
+def _contains_ga_marker(text: str) -> bool:
+    """Refuse inject when a GA host URL or gtag init remains after stripping."""
+    for _, _, attrs, body in _iter_script_spans(text):
+        if any(_url_is_ga(u) for u in _iter_attr_urls(attrs)):
+            return True
+        body_l = body.lower()
+        if (
+            "datalayer" in body_l
+            and "function gtag" in body_l
+            and "gtag(" in body_l
+        ):
+            return True
+    # Non-script tags (link/img/iframe) — scan attribute URLs without substring host checks.
+    lower = text.lower()
+    pos = 0
+    while True:
+        lt = lower.find("<", pos)
+        if lt < 0:
+            break
+        gt = text.find(">", lt + 1)
+        if gt < 0:
+            break
+        if text[lt + 1 : lt + 2] != "/":
+            attrs_start = lt + 1
+            while attrs_start < gt and text[attrs_start] not in " \t\r\n/>":
+                attrs_start += 1
+            if any(_url_is_ga(u) for u in _iter_attr_urls(text[attrs_start:gt])):
+                return True
+        pos = gt + 1
+    return False
+
+
 def strip_google_analytics_html(html: str) -> str:
     """Remove gtag / GA4 loaders so a stored admin snippet cannot ship Google tags."""
     if not html:
@@ -103,10 +196,9 @@ def strip_google_analytics_html(html: str) -> str:
     cursor = 0
     for start, end, attrs, body in _iter_script_spans(out):
         pieces.append(out[cursor:start])
-        attrs_l = attrs.lower()
         body_l = body.lower()
         drop = False
-        if "googletagmanager.com/gtag/js" in attrs_l or "google-analytics.com" in attrs_l:
+        if any(_url_is_ga(u) for u in _iter_attr_urls(attrs)):
             drop = True
         elif (
             "datalayer" in body_l

@@ -33,3 +33,11 @@ The previous nginx snippet and landing HTML are backed up in `/opt/argus-web-pub
 The DeepSeek reply ceiling is now 512 tokens. Seven gateway tests passed, including forwarding the provider's length-limit signal and accepting the follow-up with the partial answer. The local Docker fixture verified the signal through the packaged ARGUS runner and a follow-up that kept the tail of a long reply.
 
 On the public site, the Ollama setup question completed in 196 output tokens. A browser test requested the numbers 1 through 500. The first response stopped at 256 after 512 output tokens and displayed the continuation button. Clicking it returned 257 through 500 in 487 output tokens and removed the button.
+
+### Interface refresh · 2026-12-01
+
+The browser checks used the actual HTTP gateway with synthetic model replies for both demo and personal modes. The chat was inspected at 1366, 390 and 320 CSS pixels. Checks covered suggestion insertion, Shift+Enter and Enter, lists and code blocks, copying a code block, literal HTML rendered as text, answer continuation, draft restoration after a failed request, animated waiting, resetting a pending conversation and rejection of an invalid personal key. The 320-pixel layout had no horizontal overflow after the header fix. All seven HTTP regression tests passed.
+
+The deployed web image is `argus-web-public:web-redesign-20261201`. The demo runner retained the same container ID across the web rollout. A live anonymous request returned `argus doctor`, and the public HTML, CSS and JavaScript delivered the redesigned interface.
+
+The landing was inspected at 1366, 390 and 320 viewport pixels. Browser checks covered language selection in English and Russian, right-to-left Arabic, scrolling to the install section, copying the install command and the public CTA from the Russian landing into the Russian demo. The public install script parsed with `bash -n`. The live browser then rendered `argus doctor` as a code block with the token counter. The public landing matched the uploaded SHA-256 `7c694892f554433d1856aad349a6fe559bac0f606dfec7eaf9fe58fa9c48ce93`.

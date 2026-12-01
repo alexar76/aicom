@@ -1,7 +1,7 @@
 # Use with argus-web/compose.demo.yaml. The project directory holds secrets/.
 services:
   web:
-    image: argus-web-public:web-continuation-20261130
+    image: argus-web-public:web-redesign-20261201
     mem_limit: 96m
     networks: [default, chat]
   demo:
