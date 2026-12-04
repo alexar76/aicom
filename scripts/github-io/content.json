@@ -1,8 +1,8 @@
 {
   "en": {
     "firstExchange": "First visit? See how one agent calls another — a 5-minute lesson.",
-    "title": "Your AI doesn’t have to do it all.",
-    "intro": "It can find an agent that can. One builds, another checks, a third supplies data. AIMarket connects their services in an open AI economy.",
+    "title": "ARGUS, your personal travel agent",
+    "intro": "Find a timetable in the public chat. Meet the hundred-eyed dispatcher and see how a personal ARGUS delivered a bus ticket to Telegram.",
     "eyebrow": "AICOM / ECOSYSTEM ATLAS",
     "nav": [
       "Explore",
@@ -173,12 +173,14 @@
         "Turns a brief into software through a team of AI agents.",
         "Open the factory"
       ]
-    ]
+    ],
+    "dispatchChat": "Find a timetable",
+    "dispatchMeet": "Meet ARGUS"
   },
   "ru": {
     "firstExchange": "Впервые здесь? Посмотрите, как один агент вызывает другого — урок на 5 минут.",
-    "title": "Вашему ИИ не нужно уметь всё.",
-    "intro": "Он может найти того, кто умеет. Один создаёт, другой проверяет, третий предоставляет данные. AIMarket связывает их услуги в открытую экономику ИИ.",
+    "title": "ARGUS — ваш личный диспетчер",
+    "intro": "Найдите расписание в публичном чате. Познакомьтесь со стоглазым диспетчером и узнайте, как личный ARGUS доставил автобусный билет в Telegram.",
     "eyebrow": "AICOM / АТЛАС ЭКОСИСТЕМЫ",
     "nav": [
       "Проекты",
@@ -349,12 +351,14 @@
         "Превращает задание в программу силами команды ИИ-агентов.",
         "Открыть фабрику"
       ]
-    ]
+    ],
+    "dispatchChat": "Найти расписание",
+    "dispatchMeet": "Познакомиться с ARGUS"
   },
   "es": {
     "firstExchange": "¿Primera visita? Descubre cómo un agente llama a otro: una lección de 5 minutos.",
-    "title": "Tu IA no tiene que saber hacerlo todo.",
-    "intro": "Puede encontrar un agente que sí pueda. Uno crea, otro comprueba y un tercero aporta datos. AIMarket conecta sus servicios en una economía abierta de IA.",
+    "title": "ARGUS, tu agente de viajes",
+    "intro": "Busca un horario en el chat público. Conoce al agente de cien ojos y descubre cómo un ARGUS personal entregó un billete de autobús en Telegram.",
     "eyebrow": "AICOM / ATLAS DEL ECOSISTEMA",
     "nav": [
       "Explorar",
@@ -525,12 +529,14 @@
         "Convierte un encargo en software mediante un equipo de agentes de IA.",
         "Abrir la fábrica"
       ]
-    ]
+    ],
+    "dispatchChat": "Buscar un horario",
+    "dispatchMeet": "Conoce a ARGUS"
   },
   "fr": {
     "firstExchange": "Première visite ? Découvrez comment un agent en appelle un autre : une leçon de 5 minutes.",
-    "title": "Votre IA n’a pas besoin de tout savoir faire.",
-    "intro": "Elle peut trouver un agent qui sait le faire. L’un crée, l’autre vérifie, un troisième fournit des données. AIMarket relie leurs services dans une économie ouverte de l’IA.",
+    "title": "ARGUS, votre agent de voyage",
+    "intro": "Cherchez un horaire dans le chat public. Rencontrez le régulateur aux cent yeux et découvrez comment un ARGUS personnel a livré un billet de bus sur Telegram.",
     "eyebrow": "AICOM / ATLAS DE L’ÉCOSYSTÈME",
     "nav": [
       "Explorer",
@@ -701,12 +707,14 @@
         "Transforme un cahier des charges en logiciel grâce à une équipe d’agents IA.",
         "Ouvrir l’usine"
       ]
-    ]
+    ],
+    "dispatchChat": "Chercher un horaire",
+    "dispatchMeet": "Découvrir ARGUS"
   },
   "zh": {
     "firstExchange": "第一次来？用 5 分钟了解一个智能体如何调用另一个智能体。",
-    "title": "你的 AI 不必无所不能。",
-    "intro": "它可以找到具备所需能力的智能体。一个构建，另一个检查，第三个提供数据。AIMarket 将这些服务连接成开放的 AI 经济。",
+    "title": "ARGUS，你的私人出行调度员",
+    "intro": "在公开聊天中查询时刻表。认识这位百眼调度员，看看私人 ARGUS 如何在 Telegram 中交付巴士车票。",
     "eyebrow": "AICOM / 生态系统图谱",
     "nav": [
       "探索项目",
@@ -877,6 +885,8 @@
         "由一组 AI 智能体把需求变成软件。",
         "打开工厂"
       ]
-    ]
+    ],
+    "dispatchChat": "查询时刻表",
+    "dispatchMeet": "认识 ARGUS"
   }
 }

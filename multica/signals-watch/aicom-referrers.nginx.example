@@ -1,0 +1,12 @@
+# /etc/nginx/snippets/aicom-referrers.conf — host-local (it names an address), installed by install_referrers.sh.
+# The site includes it with an optional mask, `include /etc/nginx/snippets/aicom-referrers.con[f];`, so a deploy
+# that overwrites the site file does not fail `nginx -t` where the snippet is absent.
+# Only the host of the outside-signals collector (Multica, attested) may read the summary.
+location = /.aicom/referrers.json {
+    allow 192.0.2.10;   # the collector's address
+    deny all;
+    default_type application/json;
+    add_header X-Robots-Tag "noindex" always;
+    add_header Cache-Control "no-store" always;
+    alias /var/www/aicom-referrers/referrers.json;
+}

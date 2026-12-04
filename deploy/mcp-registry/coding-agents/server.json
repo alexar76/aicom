@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.modelmarket/coding-agents",
+  "title": "Checks for coding agents — packages and MCP servers",
+  "description": "Before npm/pip install or connecting an MCP server: is the package real, which server fits. Free.",
+  "version": "1.0.1",
+  "websiteUrl": "https://modelmarket.dev/tools/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://modelmarket.dev/tools/mcp/dev"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "addonDeclaration": {
+        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/coding-agents/by-hash/a68ac82c7ea75b7b9e8d9ddd3aa2e038b01f78743927c69b00f57455368f6d98.json",
+        "hash": "sha256:a68ac82c7ea75b7b9e8d9ddd3aa2e038b01f78743927c69b00f57455368f6d98"
+      }
+    }
+  }
+}

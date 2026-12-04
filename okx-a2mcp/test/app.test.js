@@ -193,7 +193,7 @@ test("manifest lists the services; unknown paths and broken JSON get JSON errors
   const { call, close } = await serve({ publicUrl: "https://a2mcp.example" });
   try {
     const m = await (await call("/a2mcp")).json();
-    assert.deepEqual(m.services.map((s) => s.id).sort(), ["histor-check", "tool-list-cost", "warden-scan"]);
+    assert.deepEqual(m.services.map((s) => s.id).sort(), ["check-server", "find-server", "histor-check", "tool-list-cost", "warden-scan"]);
     assert.ok(m.services.every((s) => s.price === "free" && s.endpoint.startsWith("https://a2mcp.example/a2mcp/")));
     assert.equal((await call("/a2mcp/nope", { method: "POST" })).status, 404);
     const broken = await call("/a2mcp/warden-scan", { method: "POST", headers: { "content-type": "application/json" }, body: "{" });

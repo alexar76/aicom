@@ -8,7 +8,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 FACTORY_LANDING = 'https://modeldev.modelmarket.dev'
+# Link origin (assets, in-page URLs). On the GitHub Pages mirror this is
+# https://alexar76.github.io/aicom so CSS resolves under /aicom/.
 SITE_URL = os.environ.get('ATLAS_SITE_URL', 'https://ecosystem.modelmarket.dev').rstrip('/')
+# The atlas document's canonical host. The Pages mirror must not canonicalise itself.
+CANONICAL_ORIGIN = 'https://ecosystem.modelmarket.dev' if SITE_URL == 'https://alexar76.github.io/aicom' else SITE_URL
 # Project Pages base (e.g. /aicom). Empty on apex hosts. Set by build_ecosystem_atlas.
 BASE_PATH = os.environ.get('ATLAS_BASE_PATH', '').rstrip('/')
 # Asset folder under the site root ('' → assets next to index; '/ecosystem-atlas' for overlay builds).
@@ -55,7 +59,7 @@ def build_documentation(output):
     spec = importlib.util.spec_from_file_location('ecosystem_public_docs', ROOT / 'public_docs.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module.build_documents(output, SITE_URL, ASSET_PREFIX, BASE_PATH)
+    return module.build_documents(output, CANONICAL_ORIGIN, ASSET_PREFIX, BASE_PATH)
 
 
 def locale_path(locale):
@@ -70,11 +74,11 @@ def route(locale):
 
 
 def render(locale, c, extra_action=''):
-    url = SITE_URL + locale_path(locale)
+    url = CANONICAL_ORIGIN + locale_path(locale)
     docs_name = 'knowledge-base.html' if locale == 'en' else f'knowledge-base-{locale}.html'
     docs = f'{BASE_PATH}/docs/ecosystem/{docs_name}'
     whitepaper = f'{BASE_PATH}/docs/ecosystem/whitepaper/{locale}.html'
-    alternates = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE_URL}{locale_path(l)}">' for l in LANGUAGES)
+    alternates = ''.join(f'<link rel="alternate" hreflang="{l}" href="{CANONICAL_ORIGIN}{locale_path(l)}">' for l in LANGUAGES)
     lang_links = ''.join(f'<a href="{route(l)}" lang="{l}" hreflang="{l}" {"aria-current=page" if l == locale else ""}>{name}</a>' for l, name in LANGUAGES.items())
     factory_entry = PROJECTS[0][2] + f"?lang={locale}"
     onboarding_links = ''.join(
@@ -105,14 +109,15 @@ def render(locale, c, extra_action=''):
         f"var w=['ru','es','fr','zh','en'].indexOf(l)>=0?l:'en';"
         f"if(w!==c){{location.replace((base||'')+(w==='en'?'/':'/'+w+'/'));}}}})();"
     )
+    dispatch_lang = 'ru' if locale == 'ru' else 'en'
     social = f'{SITE_URL}{ASSET_DIR}/assets/social.png'
     return f'''<!doctype html>
 <html lang="{locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e8eee9"><script>{redirect}</script>
-<title>{e(c['title'])} — AICOM Ecosystem</title><meta name="description" content="{e(c['intro'])}"><link rel="canonical" href="{url}">{alternates}<link rel="alternate" hreflang="x-default" href="{SITE_URL}/">
+<title>{e(c['title'])} — AICOM Ecosystem</title><meta name="description" content="{e(c['intro'])}"><link rel="canonical" href="{url}">{alternates}<link rel="alternate" hreflang="x-default" href="{CANONICAL_ORIGIN}/">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(c['title'])}"><meta property="og:description" content="{e(c['intro'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{social}"><meta name="twitter:card" content="summary">
 <link rel="icon" href="{ASSET_PREFIX}/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{ASSET_PREFIX}/fonts/fonts.css"><link rel="stylesheet" href="{ASSET_PREFIX}/assets/site.css?v=20261113-doors"><script type="module" src="{ASSET_PREFIX}/assets/site.js?v=20261011-rotate"></script><script type="module" src="{ASSET_PREFIX}/assets/scene.js?v=20261011-rotate"></script></head>
 <body><a class="skip" href="#main">{e(c['skip'])}</a><header class="wrap"><a class="brand" href="{route(locale)}"><span class="brand-mark">✳</span><span>AICOM<span class="brand-sub">ECOSYSTEM</span></span></a><nav class="primary"><a href="#ways-in">{e(c['doorsNav'])}</a><a href="#explore">{e(c['nav'][0])}</a><a href="#exchange">{e(c['nav'][1])}</a><a href="https://github.com/alexar76">{e(c['nav'][2])} ↗</a></nav><nav class="languages" aria-label="Language">{lang_links}</nav></header>
-<main id="main"><section class="hero wrap"><div class="hero-copy"><p class="eyebrow">{e(c['eyebrow'])}</p><h1>{e(c['title'])}</h1><p class="intro">{e(c['intro'])}</p><nav class="onboarding-links" aria-label="{e(c['onboardingLabel'])}">{onboarding_links}</nav><div class="actions"><a class="button" href="#ways-in">{e(c['doorsTitle'])}<span>↓</span></a>{extra_action}<a class="text-link" href="#exchange">{e(c['cta'])} ↗</a><a class="text-link" href="{FACTORY_LANDING}{locale_path(locale)}">{e(c['factory'])} ↗</a></div></div>
+<main id="main"><section class="hero wrap"><div class="hero-copy"><p class="eyebrow">{e(c['eyebrow'])}</p><h1>{e(c['title'])}</h1><p class="intro">{e(c['intro'])}</p><div class="actions"><a class="button" href="https://magic-ai-factory.com/argus/chat/?lang={dispatch_lang}">{e(c['dispatchChat'])} ↗</a><a class="text-link" href="https://argus.modelmarket.dev/?lang={dispatch_lang}">{e(c['dispatchMeet'])} ↗</a></div><nav class="onboarding-links" aria-label="{e(c['onboardingLabel'])}">{onboarding_links}</nav><div class="actions"><a class="text-link" href="#ways-in">{e(c['doorsTitle'])}<span>↓</span></a>{extra_action}<a class="text-link" href="#exchange">{e(c['cta'])} ↗</a><a class="text-link" href="{FACTORY_LANDING}{locale_path(locale)}">{e(c['factory'])} ↗</a></div></div>
 <div class="atlas"><div class="atlas-top mono"><span>ATLAS / 01</span></div><machine-scene mode="atlas" tabindex="0" role="group" aria-label="{e(c['title'])}" aria-describedby="atlas-scene-hint"><div class="fallback" aria-hidden="true"><i></i><i></i><i></i><b>✳</b></div></machine-scene><span class="map-label label-1">AICOM <small>01</small></span><span class="map-label label-2">AIMarket <small>02</small></span><span class="map-label label-3">HESTIA <small>03</small></span><div class="atlas-caption" id="atlas-scene-hint"><span>+</span><p>{e(c['caption'])}</p><span>XYZ ↗</span></div></div></section>
 <section id="ways-in" class="doors wrap"><p class="eyebrow">{e(c['doorsLabel'])}</p><div class="section-heading"><h2>{e(c['doorsTitle'])}</h2><p>{e(c['doorsIntro'])}</p></div><div class="door-groups">{door_groups}</div></section>
 <section class="roles-section wrap"><div class="section-heading"><h2>{e(c['roleTitle'])}</h2><p>{e(c['roleIntro'])}</p></div><div class="roles">{roles}</div></section>
@@ -127,6 +132,6 @@ if __name__ == '__main__':
         destination.mkdir(exist_ok=True)
         (destination / 'index.html').write_text(render(locale, content))
     document_paths = build_documentation(ROOT)
-    (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE_URL}{locale_path(l)}</loc></url>' for l in LANGUAGES) + ''.join(f'<url><loc>{SITE_URL}{path}</loc></url>' for path in document_paths) + '</urlset>')
-    (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n')
+    (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{CANONICAL_ORIGIN}{locale_path(l)}</loc></url>' for l in LANGUAGES) + ''.join(f'<url><loc>{CANONICAL_ORIGIN}{path}</loc></url>' for path in document_paths) + '</urlset>')
+    (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {CANONICAL_ORIGIN}/sitemap.xml\n')
     print('Built five localized ecosystem pages.')

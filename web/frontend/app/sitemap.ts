@@ -21,16 +21,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: 'weekly' as const,
     priority: 0.6,
   }));
-  // Shareable build replays — best-effort; never block the sitemap on the API.
+  // `/build/prod-…` previews are replays, not articles. Other build ids, if any, stay listed.
   let builds: MetadataRoute.Sitemap = [];
   try {
     const recent = await listBuilds(50);
-    builds = recent.map((b) => ({
-      url: `${site}/build/${b.id}`,
-      lastModified: b.created_at ? new Date(b.created_at * 1000) : new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.5,
-    }));
+    builds = recent
+      .filter((b) => !b.id.startsWith('prod-'))
+      .map((b) => ({
+        url: `${site}/build/${b.id}`,
+        lastModified: b.created_at ? new Date(b.created_at * 1000) : new Date(),
+        changeFrequency: 'weekly' as const,
+        priority: 0.5,
+      }));
   } catch {
     builds = [];
   }

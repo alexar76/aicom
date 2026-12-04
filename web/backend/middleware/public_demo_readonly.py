@@ -44,6 +44,10 @@ DEMO_ADMIN_MUTATIONS_ALLOWED = frozenset({
 #: Reads that return personal data of other visitors or stored credentials.
 DEMO_ADMIN_READS_REFUSED = (
     "/api/admin/action-log",
+    "/api/admin/config",
+    "/api/admin/pipeline-database",
+    "/api/admin/telemetry/replay",
+    "/api/admin/users",
     "/api/admin/security",
     "/api/admin/funnel",
     "/api/admin/outreach",

@@ -115,7 +115,7 @@ def test_confirm_pending_then_license_once(pay_client):
         headers=auth,
         json={"tx_hash": tx},
     )
-    assert r3.status_code == 404
+    assert r3.status_code == 200 and r3.json()["license_key"] == license_key
 
     orders = client.get("/api/customer/orders", headers=auth)
     assert orders.status_code == 200

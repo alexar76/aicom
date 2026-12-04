@@ -119,8 +119,14 @@ def _is_placeholder_address(address: str) -> bool:
     return any(fragment in addr for fragment in _PLACEHOLDER_ADDRESS_FRAGMENTS)
 
 
+# Files the weak-password check could not read, and why the check itself failed. Filled by the two
+# functions below and turned into blocking issues: "could not check" used to pass as "nothing weak".
+_CHECK_FAILURES: list[str] = []
+
+
 def _load_password_hashes() -> list[str]:
     hashes: list[str] = []
+    _CHECK_FAILURES.clear()
     users_path = Path(os.environ.get("ADMIN_USERS_PATH", str(admin_users_path())))
     if users_path.is_file():
         try:
@@ -130,6 +136,7 @@ def _load_password_hashes() -> list[str]:
                     hashes.append(str(u["password_hash"]))
         except (OSError, json.JSONDecodeError, TypeError) as exc:
             log_suppressed(logger, "prod guard users.json", exc_info=exc)
+            _CHECK_FAILURES.append(f"the admin users file {users_path} could not be read ({type(exc).__name__})")
     legacy = legacy_admin_path()
     if legacy.is_file():
         try:
@@ -138,6 +145,7 @@ def _load_password_hashes() -> list[str]:
                 hashes.append(str(cfg["password_hash"]))
         except (OSError, json.JSONDecodeError, TypeError) as exc:
             log_suppressed(logger, "prod guard admin.json", exc_info=exc)
+            _CHECK_FAILURES.append(f"the admin file {legacy} could not be read ({type(exc).__name__})")
     return hashes
 
 
@@ -164,6 +172,7 @@ def _admin_uses_insecure_password() -> str | None:
                     matched = weak
     except Exception as exc:
         logger.warning("prod_startup_guard: could not verify admin password: %s", exc)
+        _CHECK_FAILURES.append(f"the admin password could not be checked ({type(exc).__name__})")
     return matched
 
 
@@ -253,6 +262,11 @@ def production_startup_issues() -> list[str]:
             )
 
     weak = _admin_uses_insecure_password()
+    for failure in _CHECK_FAILURES:
+        issues.append(
+            f"The weak-password check did not run to the end: {failure}. Production does not start "
+            "on an admin credential it could not check; fix the file or its permissions."
+        )
     if weak:
         issues.append(
             f"Admin account still uses a known weak password ({weak!r}). "

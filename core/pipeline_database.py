@@ -4,14 +4,13 @@ Pipeline database backend resolution (SQLite default, optional PostgreSQL).
 
 from __future__ import annotations
 
-import logging
 import os
 from typing import Any, Literal
+from urllib.parse import urlsplit, urlunsplit
 
-from core.logging_utils import log_suppressed
 from core.paths import pipeline_db_path
 
-logger = logging.getLogger(__name__)
+SECRET_MASK = "***"
 
 PipelineDbBackend = Literal["sqlite", "postgres", "json"]
 
@@ -138,14 +137,12 @@ def mask_database_url(url: str) -> str:
     if not url:
         return ""
     try:
-        from urllib.parse import urlparse, urlunparse
-
-        p = urlparse(url)
-        if p.password:
-            netloc = p.netloc.replace(f":{p.password}@", ":***@")
-            if "@" not in netloc and p.username:
-                netloc = f"{p.username}:***@{p.hostname or ''}" + (f":{p.port}" if p.port else "")
-            return urlunparse((p.scheme, netloc, p.path, p.params, p.query, p.fragment))
-    except Exception as _suppressed_exc:
-        log_suppressed(logger, "non-fatal (core/pipeline_database.py)", exc_info=_suppressed_exc)
-    return url[:8] + "…" if len(url) > 12 else "***"
+        parts = urlsplit(url)
+        if parts.scheme not in {"postgres", "postgresql"} or not parts.hostname:
+            return SECRET_MASK
+        # libpq also accepts credentials in query parameters and keyword DSNs.
+        host = parts.netloc.rsplit("@", 1)[-1]
+        authority = f"{parts.username}:{SECRET_MASK}@{host}" if parts.username else host
+        return urlunsplit((parts.scheme, authority, parts.path, "", ""))
+    except ValueError:
+        return SECRET_MASK

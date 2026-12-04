@@ -1,0 +1,6 @@
+2026-12-04T11:18:44Z smoke: smoke ok /opt/independentai/venvs/hub-compactsig-20261204/lib/python3.12/site-packages/aimarket_hub/signing.py
+2026-12-04T11:18:44Z old venv fails the smoke, as it must: AssertionError: ['signature is required']
+2026-12-04T11:22:32Z smoke: smoke ok /opt/independentai/venvs/hub-compactsig-20261204/lib/python3.12/site-packages/aimarket_hub/signing.py
+2026-12-04T11:22:32Z old venv fails the smoke, as it must: AssertionError: ['signature is required']
+2026-12-04T11:22:32Z restart
+2026-12-04T11:22:37Z SWITCH-OK pid=2760984 exe=/opt/independentai/venvs/hub-compactsig-20261204/bin/python -m aimarket_hub serve  health={"status":"ok","service":"aimarket-hub","version":"3.22.0","database_backend":"postgresql","payment_ready":true,"pqc_rea

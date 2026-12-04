@@ -86,6 +86,66 @@ export const HEARTH_TOOLS = {
 };
 
 /**
+ * Which registries a package_check input is about. The hearth's agent needs one; a caller often
+ * names none: two of the first three outside calls on 2026-12-03 sent a bare name and were
+ * refused. The spelling settles it when it can: `==` is pip's (npm names cannot hold "="), and
+ * `@` is npm's, as a scope or before a version (PyPI names cannot hold "@"). A plain name could
+ * be either, so both are asked.
+ */
+export function packageRegistries(input) {
+  const eco = typeof input.ecosystem === "string" ? input.ecosystem.trim().toLowerCase() : "";
+  if (eco === "npm" || eco === "pypi") return [eco];
+  if (eco === "pip") return ["pypi"];
+  if (eco) return [];   // a registry the agent does not read: the hearth says so
+  const spec = String(input.package || "").trim();
+  const prefix = /^(npm|pypi|pip):/i.exec(spec);
+  if (prefix) return [prefix[1].toLowerCase() === "npm" ? "npm" : "pypi"];
+  if (spec.includes("==")) return ["pypi"];
+  if (spec.includes("@")) return ["npm"];
+  return ["npm", "pypi"];
+}
+
+// HESTIA agents this gateway offers free and only free (their price on the hearth is 0): bought as a
+// trial, under the same shared budget as the free page. No x402 twin, no listing.
+export const FREE_HEARTH_TOOLS = {
+  "package-check": {
+    capability_id: "package.check@v1",
+    fields: [
+      { name: "package", type: "string", required: true,
+        description: "a package name: npm:<name> or pypi:<name>, <name>@<version> (npm), <name>==<version> (PyPI), or a bare name to check both registries" },
+      { name: "ecosystem", type: "string", required: false, description: "npm or pypi, when package has no prefix" },
+      { name: "version", type: "string", required: false, description: "one exact version; default the latest" },
+    ],
+    build(p) {
+      const out = {};
+      for (const key of ["package", "ecosystem", "version"]) {
+        if (typeof p[key] === "string" && p[key].trim() && p[key].length <= 300) out[key] = p[key].trim();
+      }
+      return out.package ? out : null;
+    },
+    registries: packageRegistries,
+    need: "send package: a package name such as left-pad, npm:left-pad or pypi:requests, and optionally version",
+  },
+};
+
+/** The hearth's reason for refusing a call. Its error answer may carry the agent's own JSON as text. */
+function hearthReason(body) {
+  const word = (v) => typeof v === "string" && /^[a-z][a-z0-9_]{0,39}$/.test(v);   // a code is a short word
+  let detail = typeof body?.detail === "string" ? body.detail : body?.error;
+  let code = word(body?.error) ? body.error : null;
+  if (typeof detail === "string" && detail.trim().startsWith("{")) {
+    try {
+      const inner = JSON.parse(detail);
+      if (inner && typeof inner === "object") {
+        detail = typeof inner.error === "string" ? inner.error : typeof inner.detail === "string" ? inner.detail : detail;
+        code = code ?? (inner.ok === false ? "refused_input" : null);
+      }
+    } catch { /* not JSON after all: shown as it came */ }
+  }
+  return { code: code ?? "hearth_error", detail: typeof detail === "string" ? detail : "" };
+}
+
+/**
  * One service per agent. ``handle`` refuses unpaid agent calls: the gateway sells these on the
  * hearth's terms, so a free A2MCP route would give the agents away. The one free door is the
  * people's page at /tools/ (``ctx.web``): a shared per-minute budget, bought from the hearth as a
@@ -100,14 +160,55 @@ export function hearthServices({
   // One budget for both agents and every web caller: the hearth runs each call in a sandbox, and
   // a crowd on the free page must not be able to keep it busy for the paying ones.
   let freeWindow = { start: 0, count: 0 };
-  const freeAllowed = () => {
+  const freeAllowed = (calls = 1) => {
     const t = now();
     if (t - freeWindow.start >= 60_000) freeWindow = { start: t, count: 0 };
-    if (freeWindow.count >= freePerMinute) return false;
-    freeWindow.count++;
+    if (freeWindow.count + calls > freePerMinute) return false;
+    freeWindow.count += calls;
     return true;
   };
-  return Object.entries(HEARTH_TOOLS).map(([id, tool]) => {
+  const free = Object.entries(FREE_HEARTH_TOOLS).map(([id, tool]) => {
+    const service = { id, methods: ["POST"], fields: tool.fields };
+    service.handle = async (params) => {
+      const input = tool.build(params || {});
+      if (!input) return [200, inputRequired(service, tool.need)];
+      const registries = tool.registries ? tool.registries(input) : [];
+      if (!freeAllowed(Math.max(1, registries.length))) {
+        return [429, failure(service, "free_capacity", "free checks are at capacity this minute; retry shortly")];
+      }
+      // An npm:/pypi: prefix already says it to the agent; only a spelling-inferred registry is added.
+      const prefixed = /^(npm|pypi|pip):/i.test(input.package);
+      if (registries.length === 1 && !input.ecosystem && !prefixed) return invoke(service, tool, { ...input, ecosystem: registries[0] }, "0");
+      if (registries.length < 2) return invoke(service, tool, input, "0");
+      return both(service, tool, input, registries);
+    };
+    return service;
+  });
+
+  /** A bare name: one call per registry, both answers in one reply, each with its own signature. */
+  async function both(service, tool, input, registries) {
+    const answers = await Promise.all(registries.map((eco) => invoke(service, tool, { ...input, ecosystem: eco }, "0")));
+    const out = {};
+    registries.forEach((eco, i) => {
+      const [status, body] = answers[i];
+      out[eco] = status === 200
+        ? { result: body.result, provider_pubkey: body.provider_pubkey, signature: body.signature }
+        : { error: body.error, message: body.message };
+    });
+    if (answers.every(([status]) => status !== 200)) {
+      const worst = answers.some(([status]) => status >= 500) ? 502 : 400;
+      return [worst, failure(service, answers[0][1].error,
+        registries.map((eco) => `${eco}: ${out[eco].message}`).join("; ").slice(0, 300))];
+    }
+    return [200, ok(service, {
+      capability_id: tool.capability_id,
+      package: input.package,
+      registries,
+      note: "No registry was named, so npm and PyPI were both asked. Read the answer for the registry your project installs from; a name that exists in only one of them is not_found in the other.",
+      answers: out,
+    })];
+  }
+  const paid = Object.entries(HEARTH_TOOLS).map(([id, tool]) => {
     const service = { id, methods: ["POST"], fields: tool.fields, paidOnly: true, price: tool.price };
     service.handle = async (params, ctx = {}) => {
       if (!ctx.paid && !ctx.web) {
@@ -119,40 +220,45 @@ export function hearthServices({
         return [429, failure(service, "free_capacity",
           `free checks are at capacity this minute; retry shortly, or pay ${tool.price} over x402 at POST /x402/${id}`)];
       }
-      let res;
-      try {
-        res = await fetchImpl(`${base}/ai-market/v2/invoke`, {
-          method: "POST",
-          redirect: "error",
-          headers: {
-            "content-type": "application/json",
-            "x-api-key": apiKey,
-            // What the buyer paid, so the hearth records a sale — or 0 for the free page: a trial.
-            "x-aimarket-hub-charged": ctx.paid ? tool.price.replace(/^\$/, "") : "0",
-            "user-agent": `okx-a2mcp/0.1 (+${sellerUrl || "https://modelmarket.dev"})`,
-          },
-          body: JSON.stringify({ capability_id: tool.capability_id, input }),
-          signal: AbortSignal.timeout(timeoutMs),
-        });
-      } catch {
-        return [502, failure(service, "hearth_unreachable", "the hearth did not answer; you were not charged")];
-      }
-      let body = null;
-      try { body = await res.json(); } catch { body = null; }
-      if (!res.ok || !body || body.ok === false) {
-        // >= 400 means the x402 middleware does not settle: a failed call costs the buyer nothing.
-        const status = res.status === 400 || res.status === 422 ? 400 : 502;
-        const detail = typeof body?.detail === "string" ? body.detail : body?.error;
-        return [status, failure(service, String(body?.error || "hearth_error"), String(detail || "the hearth refused the call; you were not charged").slice(0, 300))];
-      }
-      return [200, ok(service, {
-        capability_id: tool.capability_id,
-        result: body.result ?? body,
-        // The agent's own Ed25519 signature over its answer, checkable with signature.verify.
-        provider_pubkey: body.provider_pubkey ?? null,
-        signature: body.signature ?? null,
-      })];
+      // What the buyer paid, so the hearth records a sale — or 0 for the free page: a trial.
+      return invoke(service, tool, input, ctx.paid ? tool.price.replace(/^\$/, "") : "0");
     };
     return service;
   });
+  return [...paid, ...free];
+
+  async function invoke(service, tool, input, charged) {
+    let res;
+    try {
+      res = await fetchImpl(`${base}/ai-market/v2/invoke`, {
+        method: "POST",
+        redirect: "error",
+        headers: {
+          "content-type": "application/json",
+          "x-api-key": apiKey,
+          "x-aimarket-hub-charged": charged,
+          "user-agent": `okx-a2mcp/0.1 (+${sellerUrl || "https://modelmarket.dev"})`,
+        },
+        body: JSON.stringify({ capability_id: tool.capability_id, input }),
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+    } catch {
+      return [502, failure(service, "hearth_unreachable", "the hearth did not answer; you were not charged")];
+    }
+    let body = null;
+    try { body = await res.json(); } catch { body = null; }
+    if (!res.ok || !body || body.ok === false) {
+      // >= 400 means the x402 middleware does not settle: a failed call costs the buyer nothing.
+      const status = res.status === 400 || res.status === 422 ? 400 : 502;
+      const { code, detail } = hearthReason(body);
+      return [status, failure(service, code, String(detail || "the hearth refused the call; you were not charged").slice(0, 300))];
+    }
+    return [200, ok(service, {
+      capability_id: tool.capability_id,
+      result: body.result ?? body,
+      // The agent's own Ed25519 signature over its answer, checkable with signature.verify.
+      provider_pubkey: body.provider_pubkey ?? null,
+      signature: body.signature ?? null,
+    })];
+  }
 }

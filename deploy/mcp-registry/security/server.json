@@ -2,12 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.modelmarket/mcp-security",
   "title": "MCP security checks — WARDEN and HISTOR",
-  "description": "Scan MCP tool definitions for poisoning, look up server history, count tool-list tokens. Free.",
-  "repository": {
-    "url": "https://github.com/alexar76/warden",
-    "source": "github"
-  },
-  "version": "1.0.1",
+  "description": "Check an MCP server by its address, scan tool definitions, count tool-list tokens. Free.",
+  "version": "1.0.4",
   "websiteUrl": "https://modelmarket.dev/tools/",
   "remotes": [
     {
@@ -18,8 +14,8 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "addonDeclaration": {
-        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/mcp-security/by-hash/1d94542bdf498c3a56df6d1a02152f7ffda85fb54bc043e275eb22769a6b570a.json",
-        "hash": "sha256:1d94542bdf498c3a56df6d1a02152f7ffda85fb54bc043e275eb22769a6b570a"
+        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/mcp-security/by-hash/dbaf6b103fbf6fda26ce1c62685c0c514fd2511a172189c3a5ccc68dca0e80e2.json",
+        "hash": "sha256:dbaf6b103fbf6fda26ce1c62685c0c514fd2511a172189c3a5ccc68dca0e80e2"
       }
     }
   }

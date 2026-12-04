@@ -1,0 +1,4 @@
+backup /root/hub-backups/attested-memory-hub-hub-1-pre-compactsig-20261204T112146Z.dump 432K
+previous image sha256:da50b6cadd14d175356515ba28ecef9278ba656c34da763ea30af9e078204754
+{"container": "attested-memory-hub-hub-1", "healthy": true, "image": "compactsig-20261204:attested-memory-hub-hub-1", "previous_container": "attested-memory-hub-hub-1-security-prev-1796383308183687685", "removed_env_names": [], "image_env_names": ["AIMARKET_PEER_REJECTIONS_FILE", "GPG_KEY", "LANG", "PATH", "PIP_NO_CACHE_DIR", "PYTHONDONTWRITEBYTECODE", "PYTHONUNBUFFERED", "PYTHON_SHA256", "PYTHON_VERSION"], "set_env_names": [], "borrowers": {}, "previous_kept": {"attested-memory-hub-hub-1-security-prev-1796383308183687685": "kept without its 11 Compose label(s)"}, "snapshot": "/root/security-rollbacks/attested-memory-hub-hub-1-1796383308183687685/inspect.json"}
+attested-memory-hub-hub-1	compactsig-20261204:attested-memory-hub-hub-1	Up 10 seconds (health: starting)

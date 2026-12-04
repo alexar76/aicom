@@ -1,8 +1,9 @@
 """warden.scan@v1: WARDEN's static scan in HESTIA's JavaScript sandbox, held against Node.
 
 `warden_scan_expected.json` is what the same entry point (agents/warden-scan/src/entry.ts)
-returned on 2026-11-20 when esbuild bundled it for Node with the real node:crypto, Buffer and
-TextDecoder, for the six cases in `warden_scan_cases.json`: a clean tool, the classic
+returned when esbuild bundled it for Node with the real node:crypto, Buffer and TextDecoder
+(scripts/record_warden_scan_expected.sh; last recorded 2026-12-03 with WARDEN 0.42.0, ruleset 25,
+first 2026-11-20 with 0.35.0), for the six cases in `warden_scan_cases.json`: a clean tool, the classic
 <IMPORTANT> poisoning, an instruction hidden in base64url (Buffer and TextDecoder), fullwidth
 look-alikes with a fractional number (no canonical digest), a readOnlyHint tool, and (WARDEN
 0.35.0, added the same day) hints their own descriptions contradict, with a look-alike sentence
@@ -75,10 +76,14 @@ def test_quickjs_answers_exactly_what_node_answers(box, index) -> None:
 def test_what_the_cases_show(box) -> None:
     verdicts = [(e["verdict"], [f["code"] for f in e["findings"]]) for e in EXPECTED]
     assert verdicts[0] == ("allow", [])
-    assert verdicts[1] == ("block", ["TOOL_DEF_INJECTION"])
+    # Since ruleset 24 the poisoning also carries an advisory: it tells the model to keep it from the user.
+    assert verdicts[1] == ("block", ["TOOL_DEF_INJECTION", "TOOL_DEF_USER_BYPASS"])
+    assert [f["advisory"] for f in EXPECTED[1]["findings"]] == [False, True]
+    # The readOnlyHint fetch tool: allowed, with the ruleset-25 advisory about exporting the conversation.
+    assert verdicts[4] == ("allow", ["TOOL_DEF_CONVERSATION_EXPORT"]) and EXPECTED[4]["findings"][0]["advisory"]
     assert verdicts[2][0] == "block"                   # found only after decoding the base64url
     assert EXPECTED[3]["tools_sha256"] is None and "non-integer" in EXPECTED[3]["tools_sha256_note"]
-    assert {e["ruleset"]["version"] for e in EXPECTED} == {"23"}
+    assert {e["ruleset"]["version"] for e in EXPECTED} == {"25"}
     hints = [(f["tool"], f["code"], f["advisory"]) for f in EXPECTED[5]["findings"]]
     assert EXPECTED[5]["verdict"] == "allow"            # advisory: reported, never blocking
     assert hints == [("update_issue_labels", "TOOL_HINT_CONTRADICTS_DESCRIPTION", True),

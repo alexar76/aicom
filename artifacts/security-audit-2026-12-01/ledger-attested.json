@@ -1,0 +1,70 @@
+{
+  "utc": "2026-12-01T20:29:29+00:00",
+  "hub": {
+    "backend": "postgres",
+    "results": {
+      "active_credit_holds": [
+        {
+          "n": 0,
+          "millicredits": 0,
+          "oldest": null
+        }
+      ],
+      "credit_reserve_mismatches": [
+        {
+          "n": 0
+        }
+      ],
+      "payment_proofs": [
+        {
+          "network": "base",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "status": "settled",
+          "n": 2,
+          "without_receipt": 2,
+          "units_without_receipt": "31000"
+        }
+      ],
+      "consumed_invoices_without_payment_row": [
+        {
+          "n": 0
+        }
+      ],
+      "verified_settlements_in_flight": [],
+      "pipeline_refunds": [
+        {
+          "n": 0,
+          "busy": 0
+        }
+      ],
+      "card_topups": [],
+      "observed_deposits": [],
+      "topups_redeeming": [
+        {
+          "n": 0,
+          "oldest": null
+        }
+      ],
+      "publisher_withdrawals": []
+    }
+  },
+  "channels": {
+    "backend": "postgres",
+    "results": {
+      "channels_by_status": [],
+      "open_balance_mismatches": [
+        {
+          "n": 0
+        }
+      ],
+      "active_channel_holds": [
+        {
+          "n": 0,
+          "cents": 0,
+          "oldest": null
+        }
+      ],
+      "payout_obligations": []
+    }
+  }
+}

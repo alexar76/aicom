@@ -1,0 +1,27 @@
+2026-12-02T18:12:29Z tests: 11 passed, 8 skipped in 17.36s
+2026-12-02T18:14:07Z tests: 11 passed, 8 skipped in 19.40s
+2026-12-02T18:14:22Z start; revision-unsigned-digest events before: 0
+ Container histor-histor-1 Recreate 
+ Container histor-histor-1 Recreated 
+ Container histor-histor-1 Starting 
+ Container histor-histor-1 Started 
+2026-12-02T18:14:52Z health=healthy image=sha256:676a8f705a085cff2ffa49866b2ddbc919303ecadac2213497747e3c9decc4e9
+2026-12-02T18:15:08Z route / 200
+2026-12-02T18:15:09Z route /health 200
+2026-12-02T18:15:13Z route /api/v1/stats 200
+2026-12-02T18:15:13Z route /api/v1/changes?limit=2 200
+2026-12-02T18:15:14Z route /feed.xml 200
+2026-12-02T18:15:14Z route /checkpoint 200
+2026-12-02T18:15:14Z route /api/v1/log/checkpoint/cosigned 200
+2026-12-02T18:15:14Z route /api/v1/issuer 200
+2026-12-02T18:15:16Z route /api/v1/servers/d38ffb966992bc45 200
+2026-12-02T18:15:16Z route /s/d38ffb966992bc45 200
+2026-12-02T18:15:18Z route /sitemap.xml 200
+2026-12-02T18:15:18Z route /robots.txt 200
+2026-12-02T18:15:19Z route /v0.1/servers?limit=1 200
+2026-12-02T18:15:20Z route /api/v1/check?endpoint=https://homouniversalis.ai/mcp 200
+2026-12-02T18:15:21Z route /api/v1/security-events?limit=2 200
+2026-12-02T18:15:22Z check with a foreign list: signedRevision match=different alerts=['unsigned_digest']
+2026-12-02T18:15:43Z revision-unsigned-digest events after: 0
+2026-12-02T18:15:43Z ML-DSA key file (bytes mode owner) 32 600 65532
+2026-12-02T18:15:44Z SWITCH-OK latest=sha256:676a8f705a085cff2ffa49866b2ddbc919303ecadac2213497747e3c9decc4e9; /opt/histor/histor synced

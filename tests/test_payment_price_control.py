@@ -99,7 +99,7 @@ def test_confirm_payment_rejects_tampered_server_quote(pay_client, monkeypatch):
     assert create.json()["amount"] == 49.99
 
     pay_mod._pending_payments[payment_id]["amount"] = 0.01
-    pay_mod._persist_pending_payments()
+    pay_mod._persist_pending_payment(payment_id)
 
     tx = "0x" + "cd" * 32
     # `confirm_payment` takes `Depends(require_customer)`. Without the header this got

@@ -145,12 +145,23 @@ class TestTheListingIsRedacted:
         assert "rn_ok@v1" not in blob
         assert "receipt_nonce" not in blob
 
-    def test_a_row_says_where_its_signed_original_lives(self, tmp_path, monkeypatch):
+    def test_listed_run_id_cannot_lookup_the_signed_original(self, tmp_path, monkeypatch):
         _stub(monkeypatch, tmp_path)
         trace_id = _run(GOOD_NODES)["trace_id"]
         row = pl.list_traces()[0]
         assert row["signed"] is True
-        assert row["trace_path"] == f"/ai-market/pipelines/{trace_id}"
+        assert row["run_id"].startswith("run_")
+        assert trace_id not in json.dumps(row)
+        assert pl.get_trace(row["run_id"]) is None
+
+    def test_historical_stats_also_omit_private_lookup_ids(self, tmp_path, monkeypatch):
+        from web.backend.services.ai_market_protocol import stats
+
+        log = tmp_path / "events.jsonl"
+        monkeypatch.setattr(stats, "stats_path", lambda: log)
+        stats.append_stat({"type": "pipeline", "trace_id": "tr_old", "steps": 2})
+        assert stats.list_recent_stats()[0]["steps"] == 2
+        assert "tr_old" not in json.dumps(stats.list_recent_stats())
 
     def test_cost_and_hops_survive_the_redaction(self, tmp_path, monkeypatch):
         """Redacting must not gut the projection — cost per run is the point of it."""
@@ -191,11 +202,12 @@ class TestBlameSurvivesTheProjection:
 class TestListingOrderAndBounds:
     def test_newest_first(self, tmp_path, monkeypatch):
         _stub(monkeypatch, tmp_path)
-        first = _run(GOOD_NODES)["trace_id"]
-        second = _run(GOOD_NODES)["trace_id"]
+        _run(GOOD_NODES)
+        first = pl.list_traces()[0]["run_id"]
+        _run(GOOD_NODES)
 
-        ordered = [row["trace_id"] for row in pl.list_traces()]
-        assert ordered.index(second) < ordered.index(first)
+        ordered = [row["run_id"] for row in pl.list_traces()]
+        assert ordered[1] == first and ordered[0] != first
 
     def test_limit_is_clamped_not_trusted(self, tmp_path, monkeypatch):
         _stub(monkeypatch, tmp_path)

@@ -1,0 +1,81 @@
+{
+  "checked_at_utc": "2026-12-01T20:38:52+00:00",
+  "asset": "Base mainnet USDC (6 decimals)",
+  "scope": "Settled transfers without a current delivery receipt or linked refund in the two Hub ledgers",
+  "current_ledger_to_historical_exact_matches": {
+    "comparison_fields": [
+      "hub",
+      "settlement_transaction",
+      "authorization_nonce",
+      "amount_atomic"
+    ],
+    "apex": 10,
+    "attested": 2,
+    "count": 12,
+    "atomic_units": 42000
+  },
+  "evidence_classes": {
+    "historical_paid_http_502_without_delivery": {
+      "count": 1,
+      "atomic_units": 1000,
+      "public_sources": [
+        "docs/hestia-hub-market-rail.md"
+      ]
+    },
+    "historical_delivery_report_with_successful_invocation": {
+      "count": 3,
+      "atomic_units": 32000,
+      "public_sources": [
+        "docs/hestia-hub-market-rail.md",
+        "docs/onchain-journal.md"
+      ]
+    },
+    "signed_bill_binds_transfer_and_root_receipt_binds_returned_result": {
+      "count": 5,
+      "atomic_units": 6000,
+      "public_sources": [
+        "aimarket-hub/docs/evidence/codex-one-call-2026-09-30.json",
+        "aimarket-hub/docs/evidence/codex-subcontract-2026-09-29.json",
+        "aimarket-hub/docs/evidence/witness-prepaid-mainnet-2026-09-30.json"
+      ]
+    },
+    "invoke_signature_but_user_result_missing": {
+      "count": 1,
+      "atomic_units": 1000,
+      "public_sources": [
+        "docs/evidence/first-agent-call-live-paid-2026-10-31/original-paid-task-reverified.json"
+      ]
+    },
+    "invoke_signature_with_separately_recorded_result": {
+      "count": 2,
+      "atomic_units": 2000,
+      "public_sources": [
+        "docs/evidence/first-agent-call-live-paid-2026-10-31/a2a-fixed/paid-task.json",
+        "docs/evidence/first-agent-call-live-paid-2026-10-31/mcp-paid/paid-response.json"
+      ]
+    }
+  },
+  "historical_delivery_documented": {
+    "count": 10,
+    "atomic_units": 40000
+  },
+  "paid_delivery_failures_without_located_refund": {
+    "hub": "apex",
+    "count": 2,
+    "atomic_units": 2000
+  },
+  "signature_scope": {
+    "pipeline_root_receipts_verified_ed25519_and_ml_dsa_65": 3,
+    "pipeline_signed_bills_verified": 3,
+    "pipeline_steps_bound_to_payments": 5,
+    "historically_pinned_pipeline_ed25519_key_consistent_across_packages": true,
+    "independent_pq_identity_verification": false,
+    "v1_provider_ed25519_invoke_receipts_verified": 3,
+    "v1_receipts_binding_both_payment_and_result": 0
+  },
+  "limitations": [
+    "Matching signatures establish what the archived issuer signed. The evidence does not establish buyer acknowledgement.",
+    "The narrative success class relies on the project report and archived invocation records.",
+    "No linked refund was found for the two historical delivery failures within the examined Hub ledgers and project records."
+  ]
+}

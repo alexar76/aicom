@@ -1,0 +1,48 @@
+2026-12-03T12:55:56Z files that change: docs/landing/assets/desk.js docs/landing/index.html histor/__init__.py histor/__main__.py histor/app.py histor/declare_cli.py histor/digest_xcheck.py histor/pages.py histor/peers.py histor/store.py histor/watch_paid.py
+2026-12-03T12:56:46Z tests failed in the new image (tests.log); not switching
+2026-12-03T12:58:09Z files that change: docs/landing/assets/desk.js docs/landing/index.html histor/__init__.py histor/__main__.py histor/app.py histor/declare_cli.py histor/digest_xcheck.py histor/pages.py histor/peers.py histor/store.py histor/watch_paid.py
+2026-12-03T13:09:15Z tests failed in the new image (tests.log); not switching
+2026-12-03T13:10:13Z files that change: docs/landing/assets/desk.js docs/landing/index.html histor/__init__.py histor/__main__.py histor/app.py histor/declare_cli.py histor/digest_xcheck.py histor/pages.py histor/peers.py histor/store.py histor/watch_paid.py
+2026-12-03T13:21:34Z tests: 1497 passed, 372 skipped, 3 deselected in 665.83s (0:11:05)
+2026-12-03T13:22:22Z files that change: docs/landing/assets/desk.js docs/landing/index.html histor/__init__.py histor/__main__.py histor/app.py histor/declare_cli.py histor/digest_xcheck.py histor/pages.py histor/peers.py histor/store.py histor/watch_paid.py
+2026-12-03T13:22:22Z tests: 1497 passed, 372 skipped, 3 deselected in 665.83s (0:11:05)
+2026-12-03T13:22:22Z start
+ Container histor-histor-1 Recreate 
+ Container histor-histor-1 Recreated 
+ Container histor-histor-1 Starting 
+ Container histor-histor-1 Started 
+2026-12-03T13:22:53Z health=healthy image=sha256:1ad6ceb33a98aed42f6a9da6ba03faf1eb4dc6a8a2cca996697649e9a2430a4e
+2026-12-03T13:23:08Z route / 200 0.378690s
+2026-12-03T13:23:09Z route /health 200 0.743388s
+2026-12-03T13:23:13Z route /api/v1/stats 200 3.667050s
+2026-12-03T13:23:13Z route /api/v1/changes?limit=2 200 0.198009s
+2026-12-03T13:23:14Z route /feed.xml 200 0.230875s
+2026-12-03T13:23:14Z route /checkpoint 200 0.183190s
+2026-12-03T13:23:14Z route /api/v1/log/checkpoint/cosigned 200 0.513603s
+2026-12-03T13:23:15Z route /api/v1/issuer 200 0.182914s
+2026-12-03T13:23:16Z route /api/v1/servers/d38ffb966992bc45 200 1.552385s
+2026-12-03T13:23:17Z route /s/d38ffb966992bc45 200 0.380310s
+2026-12-03T13:23:18Z route /sitemap.xml 200 0.962327s
+2026-12-03T13:23:18Z route /sitemap-site.xml 200 0.188711s
+2026-12-03T13:23:20Z route /sitemap-publishers.xml 200 2.368950s
+2026-12-03T13:23:21Z route /robots.txt 200 0.197151s
+2026-12-03T13:23:21Z route /v0.1/servers?limit=1 200 0.199503s
+2026-12-03T13:23:21Z route /api/v1/check?endpoint=https://homouniversalis.ai/mcp 200 0.249969s
+2026-12-03T13:23:21Z route /api/v1/security-events?limit=2 200 0.159392s
+2026-12-03T13:23:21Z route /watch 200 0.137247s
+2026-12-03T13:23:22Z route /check 200 0.143386s
+2026-12-03T13:23:22Z route /servers 200 0.119406s
+2026-12-03T13:23:22Z route /declared 200 0.265696s
+2026-12-03T13:23:22Z route /api/v1/declared 200 0.176550s
+2026-12-03T13:23:23Z route /p/ai.homouniversalis 200 0.433211s
+2026-12-03T13:23:30Z route /weekly/2026-W48 200 6.708569s
+2026-12-03T13:23:30Z route /api/v1/weekly/2026-W48 200 0.129439s
+2026-12-03T13:23:30Z route /weekly 200 0.157813s
+2026-12-03T13:23:30Z route /weekly/feed.xml 200 0.204841s
+2026-12-03T13:23:31Z route /assets/desk.js 200 0.232484s
+2026-12-03T13:23:31Z route /p/nobody.at.all 404 (404 expected)
+2026-12-03T13:23:31Z route /weekly/2026-W38 404 (404 expected)
+2026-12-03T13:23:32Z check answer: target.toolCount=4 signature=True
+2026-12-03T13:23:39Z running app: histor 0.13.1 bleach 6.4.0
+2026-12-03T13:23:39Z ML-DSA key file (bytes mode owner) 32 600 65532
+2026-12-03T13:23:39Z SWITCH-OK latest=sha256:1ad6ceb33a98aed42f6a9da6ba03faf1eb4dc6a8a2cca996697649e9a2430a4e; /opt/histor synced

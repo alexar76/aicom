@@ -1,0 +1,16 @@
+{
+  "url": "https://verify.modelmarket.dev/settlement.json",
+  "utc": "2026-12-01T20:11:12+00:00",
+  "checked_at": "2026-12-01T20:07:53Z",
+  "mode": "submit",
+  "ok": true,
+  "pending_units_after": 0,
+  "failed": 0,
+  "submitted": 0,
+  "chain_totals": {
+    "channels_read": 20,
+    "expired_uncollected": 0,
+    "collectable_units": 0
+  },
+  "chain_read_errors": 0
+}

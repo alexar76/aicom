@@ -4,7 +4,7 @@
 import express from "express";
 import { hubInvoke } from "../hub.js";
 import { WARDEN_VERSION } from "../services.js";
-import { PROFILE_ALIASES, PROFILES } from "./profiles.js";
+import { PROFILE_ALIASES, PROFILES, withAliases } from "./profiles.js";
 import { renderMcpDocs, renderPrivacy } from "./pages.js";
 import { html } from "../web/routes.js";
 import { check, finish, isModern, META_CLIENT_INFO, MODERN_VERSIONS, Refusal } from "./modern.js";
@@ -61,6 +61,25 @@ const toolText = (value, isError = false) => ({
   isError,
 });
 
+// Why a tool call was refused, as a short code: counted per tool (tools/refused), never with the
+// caller's arguments. In six weeks to 2026-12-03 most tools of these servers had more failed calls
+// than answered ones (lei_lookup 4 and 74, histor_check 5 and 106) and the one counter, "error",
+// could not say why. A code comes from this gateway or from the hub; a provider's own text is not a
+// code and is counted by where it came from. A tool keeps at most MAX_REASONS distinct codes, so a
+// provider that invents codes cannot grow the table.
+const REASON_RE = /^[a-z][a-z0-9_]{0,39}$/;
+const MAX_REASONS = 16;
+
+/** The reason code of a refused call: `value` is the tool's answer, `status` the upstream's HTTP status if any. */
+export function reasonOf(value, status) {
+  if (value?.status === "input_required" || value?.error === "input_required") return "input_required";
+  const code = typeof value?.error === "string" ? value.error : "";
+  if (REASON_RE.test(code)) return code;
+  if (status === 400) return "provider_refused_input";
+  if (status >= 500) return "upstream_failed";
+  return "other";
+}
+
 /** Which kind of client sent a request, from its User-Agent: counted, never stored per caller. */
 export function clientFamily(ua) {
   const u = String(ua || "").toLowerCase();
@@ -74,7 +93,9 @@ export function clientFamily(ua) {
 export function mountMcp(app, { services, hub, origin, callerIdOf, perIpPerMinute = 120, ownIps = new Set(), now = () => Date.now() }) {
   // Requests by profile, method (tools/call per tool and outcome) and client family, since this
   // process started; scripts/demand_export.py keeps the running total across restarts. Our own
-  // addresses (AICOM_OWN_IPS) are not counted.
+  // addresses (AICOM_OWN_IPS) are not counted. Beside each failed call, tools/refused:<tool>:<reason>
+  // says why (reasonOf), tools/alias:<tool>:<outcome> counts calls an alias filled a field for, and
+  // tools/call:unknown_tool counts names no tool has.
   const started = new Date(now()).toISOString();
   const counters = {};
   const count = (ip, key, family) => {
@@ -104,34 +125,51 @@ export function mountMcp(app, { services, hub, origin, callerIdOf, perIpPerMinut
     }));
   }
 
+  const reasonsSeen = new Map();   // "<profile>:<tool>" -> the codes counted for it so far
+  const bounded = (key, reason) => {
+    const seen = reasonsSeen.get(key) ?? reasonsSeen.set(key, new Set()).get(key);
+    if (seen.has(reason)) return reason;
+    if (seen.size >= MAX_REASONS) return "other";
+    seen.add(reason);
+    return reason;
+  };
+
   async function callTool(name, profileId, profile, args, ip, family) {
     const tool = profile.tools.find((t) => t.name === name);
-    if (!tool) return null;
-    const out = await runTool(tool, profileId, profile, args, ip);
+    if (!tool) {
+      // The name a caller invented is the caller's text: counted, not kept.
+      count(ip, `${profileId}:tools/call:unknown_tool`, family);
+      return null;
+    }
+    const { out, reason, aliased } = await runTool(tool, profileId, profile, args, ip);
     const outcome = out.isError ? (out.structuredContent?.error === "free_capacity" ? "capacity" : "error") : "ok";
     count(ip, `${profileId}:tools/call:${name}:${outcome}`, family);
+    if (outcome === "error") count(ip, `${profileId}:tools/refused:${name}:${bounded(`${profileId}:${name}`, reason)}`, family);
+    if (aliased) count(ip, `${profileId}:tools/alias:${name}:${outcome}`, family);
     return out;
   }
 
   async function runTool(tool, profileId, profile, args, ip) {
-    const params = args && typeof args === "object" && !Array.isArray(args) ? args : {};
+    const sent = args && typeof args === "object" && !Array.isArray(args) ? args : {};
+    const [params, aliased] = withAliases(sent, tool.aliases);
+    const refused = (value, status) => ({ out: toolText(value, true), reason: reasonOf(value, status), aliased });
     const over = budgets[profileId]();
     if (over) {
       const pay = tool.x402 ? ` Agents with a wallet can pay per call over x402 at ${origin}${tool.x402}.` : "";
-      return toolText({ error: "free_capacity", message: `The free ${over === "day" ? "daily" : "per-minute"} capacity of this server is used up; try again ${over === "day" ? "tomorrow (UTC)" : "in a minute"}.${pay}` }, true);
+      return refused({ error: "free_capacity", message: `The free ${over === "day" ? "daily" : "per-minute"} capacity of this server is used up; try again ${over === "day" ? "tomorrow (UTC)" : "in a minute"}.${pay}` });
     }
     if (tool.kind === "hub") {
       const input = tool.build(params);
-      if (!input) return toolText({ error: "input_required", message: tool.need }, true);
+      if (!input) return refused({ error: "input_required", message: tool.need });
       const r = await hubInvoke(hub, tool.call, input);
-      if (r.status !== 200) return toolText({ error: r.error, message: r.message }, true);
-      return toolText({ capability_id: tool.call.capability_id, result: r.result, receipt: r.receipt });
+      if (r.status !== 200) return refused({ error: r.error, message: r.message }, r.status);
+      return { out: toolText({ capability_id: tool.call.capability_id, result: r.result, receipt: r.receipt }), aliased };
     }
     const service = services.get(tool.service);
     const [status, body] = await service.handle(params, { callerId: callerIdOf(ip), web: true });
     const clean = unquote(body);
-    if (status >= 400 || body?.status === "error" || body?.status === "input_required") return toolText(clean, true);
-    return toolText(clean);
+    if (status >= 400 || body?.status === "error" || body?.status === "input_required") return refused(clean, status);
+    return { out: toolText(clean), aliased };
   }
 
   const r = express.Router();

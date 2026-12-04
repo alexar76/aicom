@@ -1,0 +1,43 @@
+[
+  {
+    "language": "en",
+    "switchTo": "fr",
+    "fallback": true
+  },
+  {
+    "language": "ru",
+    "switchTo": "fr",
+    "fallback": true
+  },
+  {
+    "language": "es",
+    "switchTo": "fr",
+    "fallback": true
+  },
+  {
+    "language": "fr",
+    "switchTo": "zh",
+    "fallback": true
+  },
+  {
+    "language": "zh",
+    "switchTo": "fr",
+    "fallback": true
+  },
+  {
+    "language": "ru",
+    "gesture": "touch drag + pinch",
+    "angle": -0.7386,
+    "match": true,
+    "changed": true,
+    "replay": true
+  },
+  {
+    "language": "en",
+    "gesture": "mouse drag",
+    "angle": -0.9363,
+    "match": true,
+    "changed": true,
+    "replay": true
+  }
+]

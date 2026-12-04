@@ -1,7 +1,7 @@
 # MTL — MCP Trust Label
 
 **Profile of:** AWR/2 (`awr/SPEC.md`, version 2.0.0)
-**Version:** MTL/1 (1.2.0, 2026-11-06; see "Revision 1.2" and "Revision 1.1" below)
+**Version:** MTL/1 (1.3.0, 2026-12-04; see "Revision 1.3", "Revision 1.2" and "Revision 1.1" below)
 **Status:** Draft profile, seeking implementation experience
 **License:** MIT
 **Profile namespace:** `https://verify.modelmarket.dev/ns/awr/mtl/v1`
@@ -69,6 +69,36 @@ Appendix B, and — where the statement is behavioural — by executing it. Noth
 from documentation or comments. The checks were re-run on 2026-07-31 (18:19–18:30 UTC) while
 revising this document; every codebase named is under active development, so a reviewer should
 re-run them rather than trust the prose.
+
+### Revision 1.3 (2026-12-04)
+
+The MTL/1 digest covers a tool's `name`, `description`, `inputSchema` and `outputSchema`. Everything
+else a tool carries, `annotations` among it, is outside it, so a label could not show that a tool
+which said `readOnlyHint: false` now says `true`. A host that skips a confirmation because of that
+hint, and a verifier asked later what the tool claimed at that moment, had a witnessed record of the
+definitions and none of the hint (asked on the AAIF Security & Privacy list, 2026-12-04). In the
+record HISTOR keeps, 254 of the 321 tools that switched `readOnlyHint` from false to true between
+2026-10-23 and 2026-11-16 changed neither that tool's description nor its schemas.
+
+1.3 adds one label member and changes no digest and no verdict (§6.3):
+
+- `toolSet.extras`: the extras digest of the set read at `observedAt`, as
+  `{"profile": "mcp-tool-set-digest/1#8.1", "digestSRI": "sha256-…"}`, or
+  `{"profile": "mcp-tool-set-digest/1#8.1", "none": true}` when no tool carried a member beyond the
+  four. The digest is section 8 of mcp-tool-set-digest/1 in its bounded form (8.1): SHA-256 over the
+  RFC 8785 text of `{"tools": {<name>: <extras>}}`. On an observation and a continuity label; evidence
+  `{"kind": "mcp-tool-extras"}` carries the same digest. A continuity label also carries the prior
+  label's `toolSet.extras` as `priorExtras` when that label had one, and its `scope` says whether the
+  two are equal. The verdict is still about the subject digests alone: a hint that moves while the
+  definitions hold is a `pass` whose `priorExtras` and `toolSet.extras` differ.
+- An issuer **SHOULD** issue a continuity label at the observation that sees an annotation move
+  while the definitions hold, rather than at its next interval, so the switch is witnessed when it
+  was seen. HISTOR does so for `annotations`; other members (`_meta`, vendor fields), which some
+  servers change on every read, wait for the interval.
+
+A 1.2 verifier ignores the new members (§6.3, unknown members), so 1.3 labels verify unchanged. An
+issuer that does not compute the bounded extras digest omits `toolSet.extras`; its absence says
+nothing about the extras.
 
 ### Revision 1.2 (2026-11-06)
 
@@ -575,8 +605,9 @@ would have to grant one the other's authority.
   "observedAt": "2026-07-30T09:00:00Z",
   "reproducibility": "deterministic",
   "server": { "name": "com.example/weather", "registry": "urn:awr:mtl:1:registry:example" },
-  "profileRevision": "1.2.0",
-  "toolSet": { "count": 2, "digestSRI": "sha256-9+Gp…=" },
+  "profileRevision": "1.3.0",
+  "toolSet": { "count": 2, "digestSRI": "sha256-9+Gp…=",
+               "extras": { "profile": "mcp-tool-set-digest/1#8.1", "digestSRI": "sha256-Ul…=" } },
   "scope": "…",
   "patternSet": { "id": "urn:…", "digestSRI": "sha256-…=" },
   "patternMatches": [],
@@ -595,9 +626,15 @@ would have to grant one the other's authority.
   read the label without holding the descriptor. It is not evidence of anything: only §4.6's
   recomputation binds the label to a server.
 - `profileRevision` (since 1.2) **MUST** be the revision of this document the issuer followed, as
-  `major.minor.patch` (`"1.2.0"`). It names the rules that decided the digest and every reason. A
+  `major.minor.patch` (`"1.3.0"`). It names the rules that decided the digest and every reason. A
   reader **MUST NOT** assume a revision for a label that lacks it.
 - `toolSet` **MUST** restate `count`, and **MUST** restate `digestSRI` when the MSD carried one.
+- `toolSet.extras` (since 1.3) is **OPTIONAL**. When present it **MUST** name its `profile`
+  (`"mcp-tool-set-digest/1#8.1"`) and carry either `digestSRI`, the extras digest of the set read at
+  `observedAt`, or `"none": true` when no tool carried a member beyond `name`, `description`,
+  `inputSchema` and `outputSchema`. It is not part of the subject and changes no verdict. A consumer
+  that relied on an annotation (a host that did not ask because of `readOnlyHint`) **SHOULD** compare
+  it, and **MUST NOT** read its absence as "no extras".
 - `toolSet.noDigest` (since 1.2) **MUST** be present when a tool set was read and has no digest:
   `{"reason": "not_digestible", "code": "<the §11 code>"}`. `reason` is from a closed list:
   `not_observed` (no tool set was read) or `not_digestible` (a set was read and this revision

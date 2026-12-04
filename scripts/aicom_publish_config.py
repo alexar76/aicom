@@ -334,7 +334,15 @@ FACTORY_LOCAL_EXCLUDES = [
     # Addon-declaration signing workdir: raw 64-byte Ed25519 *signatures* (not key
     # seeds). verify_mirror_secrets' raw-key-shape heuristic flags them. Keep the
     # statements/inputs on Gitea; do not weaken the global 64-byte guard.
+    # work/ is the default kit path; work-*/ covers named sessions (e.g. work-sym106).
     "artifacts/addon-declarations-*/work/*.sig",
+    "artifacts/addon-declarations-*/work-*/*.sig",
+    # HISTOR xcheck protocol kit embeds private host/IP (factory gate 2026-12-04).
+    # Gitea keeps the tree; trimmed factory must not.
+    "artifacts/histor-xcheck-protocol-*",
+    # Warden reach measurement pack embeds private host/IP in measure.sh
+    # (factory gate 2026-12-04). Gitea keeps the tree.
+    "artifacts/warden-reach-*",
     # Server-cards-vs-served measurement pack embeds private host/IP in the
     # reproduce SSH line (factory gate 2026-11-28). Gitea keeps the tree.
     "artifacts/server-cards-vs-served-*",

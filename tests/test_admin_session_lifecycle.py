@@ -103,13 +103,13 @@ def test_current_role_controls_authorization(sessions):
     assert sessions.client.get("/api/admin/users", headers=bearer(token)).status_code == 403
 
 
-def test_pre_migration_unbound_token_requires_new_login(sessions):
+@pytest.mark.parametrize("old_claim", ["uid", "auth_version", "public_demo"])
+def test_pre_migration_unbound_token_requires_new_login(sessions, old_claim):
     from core.jwt_tokens import encode_hs256
 
     _, token = login_subject(sessions)
     claims = sessions.security.decode_token(token)
-    claims.pop("uid")
-    claims.pop("auth_version")
+    claims.pop(old_claim)
     old_token = encode_hs256(claims, sessions.security.secret_key)
     assert sessions.client.get("/api/admin/users", headers=bearer(old_token)).status_code == 401
 

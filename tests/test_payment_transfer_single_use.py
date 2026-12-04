@@ -450,10 +450,13 @@ def test_unsignable_payment_is_held_for_operator_review(env):
     pid = quote["payment_id"]
     review = env.payment._pending_payments[pid]["claim_review"]
     assert review["tx_hash"] == TX and review["payer"].lower() == payer.address.lower()
+    status, _ = _call(env.payment.approve_claim_review(
+        pid, ConfirmPaymentRequest(tx_hash="0x" + "31" * 32), admin={"role": "admin", "sub": "ops-1"}))
+    assert status == 409 and _orders(env) == []
 
     # An expired quote under review survives a restart instead of being dropped.
     env.payment._pending_payments[pid]["expires_at"] = time.time() - 1
-    env.payment._persist_pending_payments()
+    env.payment._persist_pending_payment(pid)
     env.payment._load_pending_payments_from_disk()
     assert pid in env.payment._pending_payments
 

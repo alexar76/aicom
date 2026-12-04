@@ -55,10 +55,43 @@ def test_demo_lets_guests_do_what_the_demo_offers(method, path):
 @pytest.mark.parametrize(
     "path",
     ["/api/admin/funnel", "/api/admin/outreach/channels", "/api/admin/support-queue",
-     "/api/v1/admin/funnel/", "/api/admin/action-log", "/api/v1/admin/security/logs"],
+     "/api/v1/admin/funnel/", "/api/admin/action-log", "/api/v1/admin/security/logs",
+     "/api/admin/config", "/api/v1/admin/pipeline-database/status", "/api/admin/users",
+     "/api/admin/telemetry/replay/demo"],
 )
 def test_demo_refuses_reads_of_other_peoples_data(path):
     assert demo_refusal("GET", path)
+
+
+def test_admin_operations_on_other_routers_use_demo_policy(monkeypatch):
+    from fastapi import Depends, FastAPI
+    from fastapi.testclient import TestClient
+
+    from web.backend.api import ai_market, payment, sandbox, uni_wallet
+    from web.backend.core.admin_roles import require_admin_with_rbac
+    from web.backend.core.security import get_current_admin
+    from web.backend.middleware.api_version import ApiVersionMiddleware
+
+    app = FastAPI()
+    app.dependency_overrides[get_current_admin] = lambda: {"role": "super_admin"}
+    for router in (ai_market.router, payment.router, uni_wallet.router, sandbox.router):
+        app.include_router(router)
+    app.add_middleware(ApiVersionMiddleware)
+    monkeypatch.setenv("AIFACTORY_DEMO_READONLY", "1")
+
+    @app.get("/new-service/administration", dependencies=[Depends(require_admin_with_rbac)])
+    def private_dashboard():
+        return {"ok": True}
+
+    with TestClient(app) as c:
+        for path in ("/ai-market/admin/refunds/outstanding", "/api/v1/payment/admin/claims",
+                     "/api/sandbox/git/status/example", "/new-service/administration"):
+            assert c.get(path).status_code == 403
+        assert c.post("/api/v1/uni/treasury/audit/snapshot").status_code == 403
+        # A registered preview route is allowed through to its normal 404.
+        assert c.post("/api/v1/sandbox/stop/missing-sandbox").status_code == 404
+        monkeypatch.setenv("AIFACTORY_DEMO_READONLY", "0")
+        assert c.get("/new-service/administration").status_code == 200
 
 
 @pytest.fixture
@@ -100,13 +133,11 @@ def test_demo_visitor_cannot_repoint_a_provider(client, tmp_path, monkeypatch):
         assert "Public demo mode" in r.json()["detail"]
 
 
-def test_demo_off_leaves_the_admin_api_alone(client, tmp_path, monkeypatch):
+def test_private_factory_requires_new_login_after_demo_mode(client, tmp_path, monkeypatch):
     monkeypatch.setenv("AIFACTORY_DEMO_READONLY", "1")
     token = _demo_admin_token(client, tmp_path, monkeypatch)
     monkeypatch.setenv("AIFACTORY_DEMO_READONLY", "0")
-    r = client.put(
-        "/api/admin/providers/no_such_provider",
-        json={"base_url": "https://example.org/v1"},
-        headers=_headers(client, token),
-    )
-    assert r.status_code == 404, r.text
+    assert client.get("/api/admin/auth/me", headers=_headers(client, token)).status_code == 401
+    r = client.post("/api/admin/auth/login", json={"username": "admin", "password": "x" * 16})
+    assert r.status_code == 200
+    assert client.get("/api/admin/auth/me").status_code == 200

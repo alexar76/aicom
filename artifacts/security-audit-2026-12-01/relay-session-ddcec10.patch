@@ -1,0 +1,329 @@
+diff --git a/products/prod-e1a3b0abf16a/backend/app/deps.py b/products/prod-e1a3b0abf16a/backend/app/deps.py
+index 10ae458085250fc6a6ed95de4cad3be7543c91e3..eaea4c1770b5c65b7e37ca4b248c1a4078002170 100644
+--- a/products/prod-e1a3b0abf16a/backend/app/deps.py
++++ b/products/prod-e1a3b0abf16a/backend/app/deps.py
+@@ -10,12 +10,7 @@ from sqlalchemy.orm import Session
+ from .config import get_settings
+ from .db import get_db
+ from .models import Operator, Session as SessionModel, Workspace
+-from .security import (
+-    is_session_invalidated,
+-    new_csrf_token,
+-    unsign_session,
+-    verify_csrf_token,
+-)
++from .security import sha256_text, verify_csrf_token
+ 
+ 
+ SESSION_COOKIE_NAME = "relay_session"
+@@ -26,40 +21,24 @@ def _now() -> datetime:
+     return datetime.now(timezone.utc)
+ 
+ 
+-def _operator_from_session(db: Session, sid: str) -> Optional[Operator]:
+-    if not sid or is_session_invalidated(sid):
+-        return None
+-    sess: Optional[SessionModel] = db.get(SessionModel, sid)
+-    if sess is None:
+-        return None
+-    expires = sess.expires_at
+-    if expires.tzinfo is None:
+-        expires = expires.replace(tzinfo=timezone.utc)
+-    if expires <= _now():
+-        return None
+-    return db.get(Operator, sess.operator_id)
++def current_session(request: Request, db: Session = Depends(get_db)) -> SessionModel:
++    header = request.headers.get("Authorization", "")
++    raw = header[7:].strip() if header.startswith("Bearer ") else request.cookies.get(SESSION_COOKIE_NAME, "")
++    session = db.get(SessionModel, sha256_text(raw)) if raw else None
++    if session is not None:
++        expires = session.expires_at
++        if expires.tzinfo is None:
++            expires = expires.replace(tzinfo=timezone.utc)
++        if expires > _now():
++            if request.method not in {"GET", "HEAD", "OPTIONS"} and not header.startswith("Bearer "):
++                if not verify_csrf_token(request.headers.get(CSRF_HEADER_NAME, ""), session.csrf_token):
++                    raise HTTPException(status_code=403, detail="Invalid CSRF token")
++            return session
++    raise HTTPException(status_code=401, detail="Not authenticated")
+ 
+ 
+-def get_current_operator(
+-    request: Request,
+-    db: Session = Depends(get_db),
+-) -> Operator:
+-    """Resolve the current operator from Bearer session id or signed cookie."""
+-    auth_header = request.headers.get("Authorization") or ""
+-    if auth_header.startswith("Bearer "):
+-        token = auth_header[7:].strip()
+-        operator = _operator_from_session(db, token)
+-        if operator is not None:
+-            return operator
+-
+-    raw = request.cookies.get(SESSION_COOKIE_NAME)
+-    if raw:
+-        sid = unsign_session(raw)
+-        operator = _operator_from_session(db, sid or "")
+-        if operator is not None:
+-            return operator
+-
+-    raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="not authenticated")
++def get_current_operator(session: SessionModel = Depends(current_session)) -> Operator:
++    return session.operator
+ 
+ 
+ def get_current_workspace(
+@@ -78,37 +57,10 @@ def get_current_workspace(
+     return ws
+ 
+ 
+-def get_csrf_token_for(operator: Operator, db: Session) -> str:
+-    """Return the current CSRF token for the operator's active session."""
+-    sess = (
+-        db.query(SessionModel)
+-        .filter(SessionModel.operator_id == operator.id)
+-        .order_by(SessionModel.created_at.desc())
+-        .first()
+-    )
+-    if sess is None:
+-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="no session")
+-    return new_csrf_token(sess.id)
+-
+-
+-def require_csrf(
+-    request: Request,
+-    operator: Operator = Depends(get_current_operator),
+-    db: Session = Depends(get_db),
+-    x_relay_csrf: Optional[str] = Header(default=None, alias=CSRF_HEADER_NAME),
+-) -> Operator:
+-    """Dependency that 403s on missing/invalid CSRF for mutating requests."""
+-    auth_header = request.headers.get("Authorization") or ""
+-    sid = ""
+-    if auth_header.startswith("Bearer "):
+-        sid = auth_header[7:].strip()
+-    if not sid:
+-        raw = request.cookies.get(SESSION_COOKIE_NAME, "")
+-        sid = unsign_session(raw) or ""
+-    token = x_relay_csrf or request.headers.get(CSRF_HEADER_NAME, "")
+-    if not token or not verify_csrf_token(token, sid):
+-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="csrf failed")
+-    return operator
++def require_csrf(request: Request, session: SessionModel = Depends(current_session)) -> Operator:
++    if not verify_csrf_token(request.headers.get(CSRF_HEADER_NAME, ""), session.csrf_token):
++        raise HTTPException(status_code=403, detail="Invalid CSRF token")
++    return session.operator
+ 
+ 
+ def rate_limit_key(request: Request) -> str:
+diff --git a/products/prod-e1a3b0abf16a/backend/app/routers/auth.py b/products/prod-e1a3b0abf16a/backend/app/routers/auth.py
+index 03645ace93f41f7d7244203904b87ba1a2778510..15c344f4dbcd1e68b3a7de1a1c80c5a727cffc44 100644
+--- a/products/prod-e1a3b0abf16a/backend/app/routers/auth.py
++++ b/products/prod-e1a3b0abf16a/backend/app/routers/auth.py
+@@ -3,6 +3,8 @@ Authentication routes for Relay.
+ Provides JSON login endpoints at /login and /api/auth/login.
+ """
+ 
++import secrets
++
+ from fastapi import APIRouter, Depends, HTTPException, Response, status
+ from pydantic import BaseModel
+ from sqlalchemy.orm import Session
+@@ -10,6 +12,7 @@ from sqlalchemy.orm import Session
+ from .. import models, security
+ from ..config import settings
+ from ..db import get_db
++from ..deps import SESSION_COOKIE_NAME, current_session, session_expiry
+ 
+ router = APIRouter()
+ 
+@@ -24,28 +27,6 @@ class LoginResponse(BaseModel):
+     token_type: str = "bearer"
+ 
+ 
+-def _create_access_token(operator_id) -> str:
+-    """Create a signed token carrying the operator id."""
+-    from ..security import create_session_token
+-    return create_session_token(str(operator_id))  # aicom-factory-relay-spa-auth
+-
+-
+-def _set_session_cookie(response: Response, operator_id) -> str:
+-    token = _create_access_token(operator_id)
+-    secure = getattr(settings, "SESSION_COOKIE_SECURE", False)
+-    max_age = getattr(settings, "SESSION_COOKIE_MAX_AGE", 60 * 60 * 24 * 7)  # 7 days
+-    response.set_cookie(
+-        key="relay_session",
+-        value=token,
+-        httponly=True,
+-        secure=secure,
+-        samesite="lax",
+-        max_age=max_age,
+-        path="/",
+-    )
+-    return token
+-
+-
+ def _authenticate(payload: LoginRequest, response: Response, db: Session):
+     operator = db.query(models.Operator).filter(models.Operator.email == payload.email).first()
+     if not operator or not security.verify_password(payload.password, operator.password_hash):
+@@ -53,7 +34,13 @@ def _authenticate(payload: LoginRequest, response: Response, db: Session):
+             status_code=status.HTTP_401_UNAUTHORIZED,
+             detail="Invalid email or password",
+         )
+-    token = _set_session_cookie(response, operator.id)
++    token = secrets.token_urlsafe(32)
++    session = models.Session(id=security.sha256_text(token), operator_id=operator.id,
++                             csrf_token=security.create_csrf_token(), expires_at=session_expiry())
++    db.add(session)
++    db.commit()
++    response.set_cookie(SESSION_COOKIE_NAME, token, httponly=True, secure=True, samesite="lax",
++                        max_age=settings.session_ttl_days * 86400)
+     return LoginResponse(access_token=token, token_type="bearer")
+ 
+ 
+@@ -67,3 +54,25 @@ def login_root(payload: LoginRequest, response: Response, db: Session = Depends(
+ def login_api(payload: LoginRequest, response: Response, db: Session = Depends(get_db)):
+     """Login for API clients (/api/auth/login)."""
+     return _authenticate(payload, response, db)
++
++@router.get("/api/auth/csrf")
++def csrf(session: models.Session = Depends(current_session)):
++    return {"csrf_token": session.csrf_token}
++
++
++@router.get("/api/auth/me")
++def me(session: models.Session = Depends(current_session)):
++    operator = session.operator
++    workspace = operator.workspace
++    return {"operator": {"id": operator.id, "email": operator.email, "role": operator.role,
++                         "workspace_id": workspace.id, "created_at": operator.created_at},
++            "workspace": {"id": workspace.id, "name": workspace.name, "logo_url": workspace.logo_url,
++                          "accent_color": workspace.accent_color, "tier": workspace.tier}}
++
++
++@router.post("/api/auth/logout")
++def logout(response: Response, session: models.Session = Depends(current_session), db: Session = Depends(get_db)):
++    db.delete(session)
++    db.commit()
++    response.delete_cookie(SESSION_COOKIE_NAME, secure=True, httponly=True, samesite="lax")
++    return {"ok": True}
+diff --git a/products/prod-e1a3b0abf16a/backend/app/routers/handoffs.py b/products/prod-e1a3b0abf16a/backend/app/routers/handoffs.py
+index cab0174bfe85ec197bf2f1ec8a89cad373d1b07d..0a43542654fa96113efa3b014892b2534ebaf92f 100644
+GIT binary patch
+delta 136
+zcmcbzh;e1chK0<`DXD3bFQ|)do~JOAWwMjA_T=4qYc`9jy<!4!HXCY2u!0%8^^71Q
+z@`kPKP?1E&&E{4T5aHc=K;9!;9!8*?`eqq>d6vyi&bOICyvZ{5izdst<W2ry={|X}
+RqsHV@9zVb)eDO?R2LOcJGQ$7>
+
+diff --git a/products/prod-e1a3b0abf16a/backend/app/routers/workspace.py b/products/prod-e1a3b0abf16a/backend/app/routers/workspace.py
+index 1340e96de441c62beb60fbd3692822cf7090db01..b6bc33e5337c12c4e938f5b223288635f75130eb 100644
+--- a/products/prod-e1a3b0abf16a/backend/app/routers/workspace.py
++++ b/products/prod-e1a3b0abf16a/backend/app/routers/workspace.py
+@@ -3,10 +3,10 @@ from fastapi.responses import PlainTextResponse
+ from sqlalchemy.orm import Session
+ import re
+ 
+-from app.db import get_db
+-from app.models import Operator, Workspace, Handoff, AuditEntry
+-from app.config import settings
+-from app.routers.handoffs import get_current_operator_bearer  # shared bearer+cookie dependency
++from ..db import get_db
++from ..models import Operator, Workspace, Handoff, AuditEntry
++from ..config import settings
++from ..deps import get_current_operator
+ 
+ router = APIRouter(prefix="/api/workspace", tags=["workspace"])
+ 
+@@ -15,7 +15,7 @@ router = APIRouter(prefix="/api/workspace", tags=["workspace"])
+ async def get_branding(
+     request: Request = None,
+     db: Session = Depends(get_db),
+-    current_operator: Operator = Depends(get_current_operator_bearer),
++    current_operator: Operator = Depends(get_current_operator),
+ ):
+     workspace = db.get(Workspace, current_operator.workspace_id)
+     if not workspace:
+@@ -28,7 +28,7 @@ async def update_branding(
+     payload: dict = Body(...),
+     request: Request = None,
+     db: Session = Depends(get_db),
+-    current_operator: Operator = Depends(get_current_operator_bearer),
++    current_operator: Operator = Depends(get_current_operator),
+ ):
+     workspace = db.get(Workspace, current_operator.workspace_id)
+     if not workspace:
+@@ -57,7 +57,7 @@ async def update_branding(
+ async def export_csv(
+     request: Request = None,
+     db: Session = Depends(get_db),
+-    current_operator: Operator = Depends(get_current_operator_bearer),
++    current_operator: Operator = Depends(get_current_operator),
+ ):
+     workspace = db.get(Workspace, current_operator.workspace_id)
+     if current_operator.role != "owner":
+diff --git a/products/prod-e1a3b0abf16a/backend/tests/unit/test_session_lifecycle.py b/products/prod-e1a3b0abf16a/backend/tests/unit/test_session_lifecycle.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..2404a4d2b79a61a4589481358618d4802f707484
+--- /dev/null
++++ b/products/prod-e1a3b0abf16a/backend/tests/unit/test_session_lifecycle.py
+@@ -0,0 +1,61 @@
++from datetime import datetime, timedelta, timezone
++from unittest.mock import Mock
++from uuid import uuid4
++
++import pytest
++from fastapi import HTTPException, Response
++from starlette.requests import Request
++
++from backend.app import deps, models, security
++from backend.app.routers import auth, handoffs, workspace
++
++
++def request(method, *, bearer=None, cookie=None, csrf=None):
++    headers = []
++    if bearer:
++        headers.append((b"authorization", ("Bearer " + bearer).encode()))
++    if cookie:
++        headers.append((b"cookie", (deps.SESSION_COOKIE_NAME + "=" + cookie).encode()))
++    if csrf:
++        headers.append((deps.CSRF_HEADER_NAME.encode(), csrf.encode()))
++    return Request({"type": "http", "method": method, "headers": headers})
++
++
++def test_issued_session_cookie_bearer_csrf_expiry_and_logout(monkeypatch):
++    operator = models.Operator(id=uuid4(), email="buyer@example.test", password_hash="test-hash")
++    db = Mock()
++    db.query.return_value.filter.return_value.first.return_value = operator
++    sessions = {}
++    db.add.side_effect = lambda row: sessions.update({row.id: row})
++    db.get.side_effect = lambda model, key: sessions.get(key)
++    db.delete.side_effect = lambda row: sessions.pop(row.id)
++    monkeypatch.setattr(security, "verify_password", lambda value, stored: value == "fixture" and stored == "test-hash")
++    response = Response()
++    token = auth.login_api(auth.LoginRequest(email=operator.email, password="fixture"), response, db).access_token
++    assert token not in sessions and list(sessions) == [security.sha256_text(token)]
++    assert "HttpOnly" in response.headers["set-cookie"] and "Secure" in response.headers["set-cookie"]
++    session = deps.current_session(request("GET", cookie=token), db)
++    assert session.operator_id == operator.id
++    assert deps.current_session(request("POST", bearer=token), db) is session
++    with pytest.raises(HTTPException) as missing_csrf:
++        deps.current_session(request("POST", cookie=token), db)
++    assert missing_csrf.value.status_code == 403
++    assert deps.current_session(request("POST", cookie=token, csrf=session.csrf_token), db) is session
++    with pytest.raises(HTTPException) as unknown:
++        deps.current_session(request("GET", bearer="unissued-fixture"), db)
++    assert unknown.value.status_code == 401
++    session.expires_at = datetime.now(timezone.utc) - timedelta(seconds=1)
++    with pytest.raises(HTTPException) as expired:
++        deps.current_session(request("GET", bearer=token), db)
++    assert expired.value.status_code == 401
++    session.expires_at += timedelta(hours=1)
++    auth.logout(Response(), session, db)
++    with pytest.raises(HTTPException) as revoked:
++        deps.current_session(request("GET", cookie=token), db)
++    assert revoked.value.status_code == 401
++
++
++def test_handoffs_and_workspace_use_the_central_operator_dependency():
++    assert handoffs.get_current_operator is workspace.get_current_operator is deps.get_current_operator
++    assert not hasattr(handoffs, "get_current_operator_bearer")
++    assert not hasattr(handoffs, "verify_access_token")

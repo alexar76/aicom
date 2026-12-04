@@ -41,7 +41,7 @@ def checkout_http(isolated, monkeypatch):
                  "site": "https://checkout.example.test", "quote_version": 1}
     quote["quote_seal"] = p._quote_seal(quote)
     p._pending_payments[quote["payment_id"]] = quote
-    p._persist_pending_payments()
+    p._persist_pending_payment(quote["payment_id"])
     signature = payer.sign_message(encode_defunct(text=claim_message(quote, TX))).signature.hex()
     real_verifier = p._verify_evm_transaction
     def verifier(**_):
@@ -69,6 +69,37 @@ def assert_one_license(env, response):
     assert response.json()["license_key"] == order["license_key"]
     assert env.store.conn.execute("SELECT count(*) FROM orders").fetchone()[0] == 1
     assert env.store.conn.execute("SELECT count(*) FROM licenses").fetchone()[0] == 1
+
+
+def test_paid_receipt_remains_owner_scoped_after_pending_cleanup(checkout_http):
+    env = checkout_http
+    done = env.confirm()
+    assert_one_license(env, done)
+    pid = env.quote["payment_id"]
+    assert pid not in env.p._pending_payments
+    env.p._load_pending_payments_from_disk()
+    status_path = f"/api/payment/status/{pid}"
+    status = env.client.get(status_path, headers=env.headers)
+    assert_one_license(env, status)
+    assert_one_license(env, env.confirm())
+    assert env.confirm(tx_hash="0x" + "11" * 32).status_code == 409
+    other = env.store.register_customer("second@example.test", "synthetic-password")
+    auth = {"Authorization": "Bearer " + env.store.create_token(other["id"], other["email"])}
+    for denied in (env.client.get(status_path, headers=auth), env.confirm(headers=auth)):
+        assert denied.status_code == 404 and done.json()["license_key"] not in denied.text
+
+
+def test_independent_worker_quotes_survive_insert_refresh_and_cleanup(checkout_http):
+    env = checkout_http
+    pid = env.quote["payment_id"]
+    # A second worker has a different in-memory snapshot of the same ledger.
+    env.p._pending_payments = {"pay-second": {**env.quote, "payment_id": "pay-second"}}
+    env.p._persist_pending_payment("pay-second")
+    assert set(json.loads(env.p.PENDING_PAYMENTS_FILE.read_bytes())) == {pid, "pay-second"}
+    assert_one_license(env, env.confirm())
+    assert set(json.loads(env.p.PENDING_PAYMENTS_FILE.read_bytes())) == {"pay-second"}
+    env.p._load_pending_payments_from_disk()
+    assert env.client.get("/api/payment/status/pay-second", headers=env.headers).status_code == 200
 
 
 @pytest.mark.parametrize("after_commit", [False, True])
@@ -138,7 +169,7 @@ def test_unavailable_quote_key_is_not_replaced_and_backup_recovers(checkout_http
 def test_legacy_confirmed_without_order_cannot_claim_success(checkout_http):
     env = checkout_http
     env.quote["status"] = "confirmed"
-    env.p._persist_pending_payments()
+    env.p._persist_pending_payment(env.quote["payment_id"])
     assert_one_license(env, env.confirm())
 
 
@@ -408,7 +439,7 @@ def test_solana_checkout_joins_rpc_proof_claim_and_license(checkout_http, monkey
     recipient = base58(b"\x12" * 32)
     env.quote.update(chain="solana", wallet_address=recipient)
     env.quote["quote_seal"] = env.p._quote_seal(env.quote)
-    env.p._persist_pending_payments()
+    env.p._persist_pending_payment(env.quote["payment_id"])
     tx_hash = "A" * 88
     signature = key.sign(claim_message(env.quote, tx_hash).encode()).hex()
 

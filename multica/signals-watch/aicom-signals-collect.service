@@ -1,0 +1,20 @@
+[Unit]
+Description=Outside-signals facts for the Multica agent «вжик» (multica/signals-watch/collect.py)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Facts go into the agents' tools folder (root-owned: an agent reads them and cannot change them).
+ExecStart=/usr/bin/python3 -I /opt/aicom-signals/collect.py --state /var/lib/aicom-signals/state.json --out /var/lib/docker/volumes/multica_daemon_home/_data/tools/signals
+# Yesterday's outside referrers, written on each web host by aicom-referrers.timer at 07:20 UTC (referrers.py); the
+# hosts answer only this host's address.
+Environment="SIGNALS_REFERRER_URLS=https://histor.modelmarket.dev/.aicom/referrers.json https://modelmarket.dev/.aicom/referrers.json"
+EnvironmentFile=-/etc/aicom-signals.env
+TimeoutStartSec=900
+Nice=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/aicom-signals /var/lib/docker/volumes/multica_daemon_home/_data/tools/signals

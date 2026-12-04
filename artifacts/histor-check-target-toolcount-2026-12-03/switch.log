@@ -1,0 +1,26 @@
+2026-12-03T11:20:29Z tests: 18 passed, 18 skipped, 98 deselected in 33.59s
+2026-12-03T11:21:38Z tests: 18 passed, 18 skipped, 98 deselected in 31.58s
+2026-12-03T11:21:39Z start
+ Container histor-histor-1 Recreate 
+ Container histor-histor-1 Recreated 
+ Container histor-histor-1 Starting 
+ Container histor-histor-1 Started 
+2026-12-03T11:22:10Z health=healthy image=sha256:ab98c76ee3c58ac10ab95df640eabb70f0f04fe716fac91c7ff728670e5ce871
+2026-12-03T11:22:26Z route / 200
+2026-12-03T11:22:26Z route /health 200
+2026-12-03T11:22:30Z route /api/v1/stats 200
+2026-12-03T11:22:30Z route /api/v1/changes?limit=2 200
+2026-12-03T11:22:30Z route /feed.xml 200
+2026-12-03T11:22:31Z route /checkpoint 200
+2026-12-03T11:22:32Z route /api/v1/log/checkpoint/cosigned 200
+2026-12-03T11:22:33Z route /api/v1/issuer 200
+2026-12-03T11:22:34Z route /api/v1/servers/d38ffb966992bc45 200
+2026-12-03T11:22:34Z route /s/d38ffb966992bc45 200
+2026-12-03T11:22:35Z route /sitemap.xml 200
+2026-12-03T11:22:35Z route /robots.txt 200
+2026-12-03T11:22:36Z route /v0.1/servers?limit=1 200
+2026-12-03T11:22:37Z route /api/v1/check?endpoint=https://homouniversalis.ai/mcp 200
+2026-12-03T11:22:38Z route /api/v1/security-events?limit=2 200
+2026-12-03T11:22:38Z check answer: target.toolCount=4 observed.toolCount=4 signature=True
+2026-12-03T11:22:39Z ML-DSA key file (bytes mode owner) 32 600 65532
+2026-12-03T11:22:39Z SWITCH-OK latest=sha256:ab98c76ee3c58ac10ab95df640eabb70f0f04fe716fac91c7ff728670e5ce871; /opt/histor/histor synced

@@ -1,0 +1,10 @@
+[Unit]
+Description=Outside-signals facts, daily before the agent's 08:10 UTC task
+
+[Timer]
+OnCalendar=*-*-* 07:40:00 UTC
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

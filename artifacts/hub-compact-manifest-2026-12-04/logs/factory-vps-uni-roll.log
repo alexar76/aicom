@@ -1,0 +1,5 @@
+backup /root/hub-backups/modelmarket-hub-uni-pre-compactsig-20261204T112104Z.db 113M
+previous image sha256:0d802b0bc335d155e6520f39c7a38ff919fe5a2ec6afc1ca66d5aca334f9a773
+{"container": "modelmarket-hub-uni", "healthy": true, "image": "compactsig-20261204:modelmarket-hub-uni", "previous_container": "modelmarket-hub-uni-security-prev-1796383266641117350", "removed_env_names": [], "image_env_names": ["AIMARKET_CRAWL_INTERVAL_S", "AIMARKET_DB_PATH", "AIMARKET_PEER_REJECTIONS_FILE", "AIMARKET_SIGNING_KEY_PATH", "AIMARKET_ZK_BACKEND", "AIMARKET_ZK_NULLIFIER_DB", "AIMARKET_ZK_VERIFIER_SOL", "AIMARKET_ZK_VKEY_JSON", "AIMARKET_ZK_WASM", "AIMARKET_ZK_ZKEY", "GPG_KEY", "LANG", "PATH", "PYTHON_SHA256", "PYTHON_VERSION"], "set_env_names": [], "borrowers": {}, "snapshot": "/root/security-rollbacks/modelmarket-hub-uni-1796383266641117350/inspect.json"}
+modelmarket-hub-uni	compactsig-20261204:modelmarket-hub-uni	Up 5 seconds (health: starting)
+themis	76bc0eb8ba31	Up 2 hours (healthy)

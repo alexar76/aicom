@@ -878,6 +878,19 @@ class CommerceService:
         ).fetchone()
         return dict(row) if row else None
 
+    def completed_checkout(self, payment_id: str, customer_id: str) -> Optional[dict]:
+        """Recover the customer's committed receipt after pending-quote cleanup."""
+        with self._db_lock:
+            row = self.conn.execute(
+                """SELECT o.id AS order_id, o.payment_id, o.product_id, o.amount, o.currency,
+                          o.tx_hash, o.created_at AS confirmed_at, l.license_key
+                   FROM orders o JOIN licenses l ON l.order_id = o.id AND l.license_key = o.license_key
+                   WHERE o.payment_id = ? AND o.customer_id = ? AND l.customer_id = o.customer_id
+                     AND l.product_id = o.product_id AND o.status = 'paid' AND l.status = 'active'""",
+                (payment_id, customer_id),
+            ).fetchone()
+        return dict(row) if row else None
+
     def create_order_and_license(
         self,
         customer_id: str,

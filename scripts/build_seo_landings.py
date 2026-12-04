@@ -185,6 +185,32 @@ def _link(base: str, lang: str, path: str) -> str:
     return f"{base}{_lang_prefix(lang)}{path}"
 
 
+_MODELDEV_ORIGIN = "https://modeldev.modelmarket.dev"
+_ECOSYSTEM_ORIGIN = "https://ecosystem.modelmarket.dev"
+_PAGES_MIRROR = "https://alexar76.github.io/aicom"
+
+
+def _copy_canonical_origin(cfg: dict[str, Any]) -> str:
+    """Course, oracle, guide and encyclopedia copies canonicalise to modeldev.
+
+    ``SEO_BASE_URL`` is only where the files are linked and where CSS is loaded.
+    The GitHub Pages workflow sets that to alexar76.github.io so /aicom/ assets
+    resolve; it must not become the canonical host.
+    """
+    return str(cfg.get("default_base_url") or _MODELDEV_ORIGIN).rstrip("/")
+
+
+def _root_canonical_origin(link_base: str) -> str:
+    """The tree root is the ecosystem atlas, including when built for Pages."""
+    if link_base.rstrip("/") == _PAGES_MIRROR:
+        return _ECOSYSTEM_ORIGIN
+    return link_base.rstrip("/")
+
+
+def _canonical_link(cfg: dict[str, Any], lang: str, path: str) -> str:
+    return _link(_copy_canonical_origin(cfg), lang, path)
+
+
 def _ui(lang: str):
     """Return a getter U(key) → localized chrome string with English fallback."""
     table = _load_i18n().get("ui", {})
@@ -553,7 +579,10 @@ def _meta_head(
     # For hreflang pages, `path` is the canonical (en) path and the current lang's
     # URL carries the "/{lang}" prefix. For non-hreflang pages (encyclopedia) the
     # `path` already encodes its language, so it is used verbatim.
-    url = f"{base}{_lang_prefix(lang)}{path}" if hreflang else f"{base}{path}"
+    # `base` is the link origin (Pages or modeldev). Canonical and og:url always
+    # name the modeldev copy, so a Pages build does not canonicalise itself.
+    canon = _copy_canonical_origin(cfg)
+    url = f"{canon}{_lang_prefix(lang)}{path}" if hreflang else f"{canon}{path}"
     kw = ", ".join(keywords) if keywords else ""
     og_image = cfg.get("brand", {}).get("og_image", "")
     ld = ""
@@ -563,11 +592,11 @@ def _meta_head(
     alt_links = ""
     if hreflang:
         rows = [
-            f'<link rel="alternate" hreflang="{l}" href="{html.escape(base + _lang_prefix(l) + path)}" />'
+            f'<link rel="alternate" hreflang="{l}" href="{html.escape(canon + _lang_prefix(l) + path)}" />'
             for l in LANGS
         ]
         rows.append(
-            f'<link rel="alternate" hreflang="x-default" href="{html.escape(base + path)}" />'
+            f'<link rel="alternate" hreflang="x-default" href="{html.escape(canon + path)}" />'
         )
         alt_links = "\n".join(rows)
     css_link = (
@@ -920,8 +949,8 @@ def _build_learn(base: str, cfg: dict[str, Any]) -> list[tuple[str, str]]:
                 "@type": "Course",
                 "name": title,
                 "description": desc,
-                "provider": {"@type": "Organization", "name": "AIMarket", "url": base},
-                "url": _link(base, lang, f"/learn/{folder}/"),
+                "provider": {"@type": "Organization", "name": "AIMarket", "url": _copy_canonical_origin(cfg)},
+                "url": _canonical_link(cfg, lang, f"/learn/{folder}/"),
                 "isAccessibleForFree": True,
                 "inLanguage": LANGS,
             }
@@ -1031,7 +1060,7 @@ def _build_learn(base: str, cfg: dict[str, Any]) -> list[tuple[str, str]]:
                 "@context": "https://schema.org",
                 "@type": "CollectionPage",
                 "name": "AIMarket Courses",
-                "url": _link(base, lang, "/learn/"),
+                "url": _canonical_link(cfg, lang, "/learn/"),
                 "inLanguage": LANGS,
                 "numberOfItems": n,
             },
@@ -1111,7 +1140,7 @@ def _build_oracles(base: str, cfg: dict[str, Any]) -> list[tuple[str, str]]:
                 "name": f"{o['name']} Oracle",
                 "applicationCategory": "DeveloperApplication",
                 "description": blurb,
-                "url": _link(base, lang, f"/oracles/{slug}/"),
+                "url": _canonical_link(cfg, lang, f"/oracles/{slug}/"),
                 "inLanguage": lang,
                 "offers": {"@type": "Offer", "price": "0.001", "priceCurrency": "USD"},
             }
@@ -1255,7 +1284,7 @@ def _build_guides(base: str, cfg: dict[str, Any]) -> list[tuple[str, str]]:
                 "@type": "TechArticle",
                 "headline": title,
                 "description": desc,
-                "url": _link(base, lang, f"/guides/{slug}/"),
+                "url": _canonical_link(cfg, lang, f"/guides/{slug}/"),
                 "inLanguage": lang,
                 "author": {"@type": "Organization", "name": "AICOM"},
             }
@@ -1369,6 +1398,7 @@ def _build_sitemap(
     base: str,
     alt_urls: list[tuple[str, str]],
     plain_urls: list[tuple[str, str]] | None = None,
+    cfg: dict[str, Any] | None = None,
 ) -> None:
     """Emit sitemap.xml.
 
@@ -1383,13 +1413,17 @@ def _build_sitemap(
     )
     today = date.today().isoformat()
     seen: set[str] = set()
+    copy_origin = _copy_canonical_origin(cfg or {})
+    root_origin = _root_canonical_origin(base)
 
     def _add(path: str, freq: str, alternates: bool) -> None:
         if path in seen:
             return
         seen.add(path)
+        # "/" is the atlas root. Every other path in this sitemap is a modeldev copy.
+        origin = root_origin if path == "/" else copy_origin
         u = ET.SubElement(urlset, "url")
-        ET.SubElement(u, "loc").text = f"{base}{path}"
+        ET.SubElement(u, "loc").text = f"{origin}{path}"
         ET.SubElement(u, "lastmod").text = today
         ET.SubElement(u, "changefreq").text = freq
         pri = "1.0" if path == "/" else "0.8" if path.count("/") <= 2 else "0.6"
@@ -1399,12 +1433,12 @@ def _build_sitemap(
                 ET.SubElement(
                     u,
                     f"{{{XHTML_NS}}}link",
-                    {"rel": "alternate", "hreflang": l, "href": f"{base}{_lang_prefix(l)}{path}"},
+                    {"rel": "alternate", "hreflang": l, "href": f"{origin}{_lang_prefix(l)}{path}"},
                 )
             ET.SubElement(
                 u,
                 f"{{{XHTML_NS}}}link",
-                {"rel": "alternate", "hreflang": "x-default", "href": f"{base}{path}"},
+                {"rel": "alternate", "hreflang": "x-default", "href": f"{origin}{path}"},
             )
 
     _add("/", "daily", alternates=False)
@@ -1451,7 +1485,7 @@ def build(*, base_url: str | None = None) -> dict[str, Any]:
     alt_urls.extend(_build_guides(base, cfg))
     # Encyclopedia keeps its own per-language mirror (not the "/{lang}" scheme).
     enc_urls = _build_encyclopedia(base, cfg)
-    _build_sitemap(base, alt_urls, enc_urls)
+    _build_sitemap(base, alt_urls, enc_urls, cfg)
     _build_robots(base)
     # Localized HTML pages actually written = canonical paths × languages,
     # plus the encyclopedia mirror pages and the home entry.

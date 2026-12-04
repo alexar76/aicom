@@ -19,6 +19,10 @@ def test_github_project_pages_prefix_atlas_assets():
         html = (out / "index.html").read_text()
         assert 'href="/aicom/ecosystem-atlas/assets/site.css' in html
         assert 'src="/aicom/ecosystem-atlas/assets/scene.js' in html
+        assert '<link rel="canonical" href="https://ecosystem.modelmarket.dev/">' in html
+        assert '<meta property="og:url" content="https://ecosystem.modelmarket.dev/">' in html
+        ru = (out / "ru" / "index.html").read_text()
+        assert '<link rel="canonical" href="https://ecosystem.modelmarket.dev/ru/">' in ru
         _assert_no_bare_ecosystem_atlas(html)
         assert (out / "ecosystem-atlas/assets/site.css").is_file()
         assert (out / "ecosystem-atlas/assets/scene.js").is_file()
@@ -32,3 +36,4 @@ def test_apex_host_keeps_root_absolute_atlas_assets():
         assert 'href="/ecosystem-atlas/assets/site.css' in html
         assert 'src="/ecosystem-atlas/assets/scene.js' in html
         assert 'href="/aicom/' not in html
+        assert '<link rel="canonical" href="https://ecosystem.modelmarket.dev/">' in html

@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-01T20:31:15+00:00",
+  "scope": "factory-vps/modelmarket-hub publisher_withdrawals, paid",
+  "evidence": "Current read-only ledger matched to previously captured finalized ERC-20 Transfer receipts",
+  "historical_rpc_observations_utc_dates": [
+    "2026-11-12",
+    "2026-11-13"
+  ],
+  "chain_id": 8453,
+  "asset": "Base USDC",
+  "matched_fields": [
+    "withdrawal_id",
+    "transaction_hash",
+    "sender",
+    "recipient",
+    "token",
+    "chain_id",
+    "amount_atomic"
+  ],
+  "paid_rows": 3,
+  "matched_finalized_transfers": 3,
+  "matched_atomic_units": 30,
+  "unmatched_paid_rows": 0
+}

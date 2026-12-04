@@ -22,6 +22,9 @@ number is since the test began, our own traffic left out, callers counted, never
     requests by profile and method, tools/call per tool and outcome (ok, error, capacity), by
     client family (from the User-Agent), from the gateway's own counters (/tools/mcp/_counters,
     read on this host, our addresses already left out); a running total across gateway restarts.
+    Since 2026-12-03 a failed call is also under ``tools/refused:<tool>:<reason code>``, a call
+    an alias filled a field for under ``tools/alias:<tool>:<outcome>``, and a tool name no server
+    has under ``tools/call:unknown_tool``; no key holds anything a caller typed.
   - ``hubs``: the operator funnel — hubs run by someone else that crawled the apex with a public
     address, that wait in its queue, what the admission assay said about them, and how many are
     admitted. Counts only, from the hub's peers / federation_inbound / peer_assays tables.

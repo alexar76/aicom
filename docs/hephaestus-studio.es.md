@@ -240,8 +240,8 @@ cualquier penalización (slashing) resultante— solo la veía quien hizo el POS
 La separación es deliberada. Una firma cubre el objeto tal como fue escrito, así que filtrar la
 respuesta por identificador devolvería algo no verificable. Enumerar es el problema inverso: un flujo
 público de ejecuciones publicaría qué canal de pago financió qué, y los nonces de recibo por salto,
-que son claves de búsqueda de recibos públicos con importes. Por eso el listado quita `channel_id` y
-`receipt_nonce`, y cada fila indica la ruta a su propio original firmado.
+que son claves de búsqueda de recibos públicos con importes. Cada fila lleva un `run_id` derivado
+de sus campos públicos. Quien ejecuta el proceso recibe el `trace_id` para consultar el original firmado.
 
 ### Culpa
 

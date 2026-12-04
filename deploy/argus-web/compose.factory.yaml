@@ -1,17 +1,21 @@
 # Use with argus-web/compose.demo.yaml. The project directory holds secrets/.
 services:
   web:
-    image: argus-web-public:web-redesign-20261201
+    image: argus-web-public:web-search-links-20261202
     mem_limit: 96m
     networks: [default, chat]
   demo:
-    image: argus-web-public:demo-deepseek-continuation-20261130
+    image: argus-web-public:demo-search-ws-20261202
     mem_limit: 160m
     environment:
       ARGUS_DEMO_MODEL_KEY_FILE: /run/secrets/deepseek_api_key
     extra_hosts: !reset []
     secrets: [deepseek_api_key]
-    networks: [chat, model-egress]
+    networks: [chat, model-egress, search-client]
+  search:
+    image: argus-web-public:metis-hardened-20261202
+    mem_limit: 192m
+    networks: [search-client, search-egress]
 
 secrets:
   deepseek_api_key:
@@ -21,3 +25,6 @@ networks:
   chat:
     internal: true
   model-egress: {}
+  search-client:
+    internal: true
+  search-egress: {}

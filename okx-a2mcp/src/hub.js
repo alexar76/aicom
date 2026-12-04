@@ -110,7 +110,8 @@ export async function hubInvoke({ base, apiKey, fetchImpl, timeoutMs }, call, in
   try { body = await res.json(); } catch { body = null; }
   if (!res.ok || !body || body.success === false) {
     return { status: res.status === 400 || res.status === 422 ? 400 : 502, error: String(body?.error || "hub_error"),
-             message: String(body?.detail || body?.message || "the hub refused the call").slice(0, 300) };
+             // `reason` is what the hub's own gates say (a response withheld as class:PII, say).
+             message: String(body?.detail || body?.message || body?.reason || "the hub refused the call").slice(0, 300) };
   }
   return { status: 200, result: body.result ?? body.output ?? body, receipt: body.receipt ?? body.signed_receipt ?? null };
 }

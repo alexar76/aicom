@@ -188,3 +188,15 @@ export function createHash(algorithm) {
 export function randomBytes() {
   throw new Error("randomBytes is not available in the HESTIA sandbox");
 }
+
+// WARDEN 0.41 signs operator approvals (warden/src/approver.ts), and pinning.ts imports it, so the scan's import
+// chain names these. The scan never calls them: esbuild drops them with the approver code, and the bundle check in
+// tests/test_warden_scan.py asserts none of it is left. Should one ever run here, it says why it cannot.
+function unavailable(name) {
+  return () => { throw new Error(`${name} is not available in the HESTIA sandbox`); };
+}
+export const createPrivateKey = /* @__PURE__ */ unavailable("createPrivateKey");
+export const createPublicKey = /* @__PURE__ */ unavailable("createPublicKey");
+export const generateKeyPairSync = /* @__PURE__ */ unavailable("generateKeyPairSync");
+export const sign = /* @__PURE__ */ unavailable("sign");
+export const verify = /* @__PURE__ */ unavailable("verify");

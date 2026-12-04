@@ -15,6 +15,14 @@ from fastapi import HTTPException
 
 DEMO_ROUTING_OWNER_CLAIM = "demo_routing_rules_owner"
 
+# Administrative handlers also live on payment, treasury, sandbox and market
+# routers. Only the documented sandbox preview lifecycle is shared with guests.
+DEMO_PREVIEW_ROUTES = frozenset({
+    ("POST", "/api/sandbox/start/{product_id}"),
+    ("POST", "/api/sandbox/stop/{sandbox_id}"),
+    ("GET", "/api/sandbox/active"),
+})
+
 
 def is_public_demo() -> bool:
     return os.environ.get("AIFACTORY_DEMO_READONLY", "").strip() == "1"

@@ -283,14 +283,13 @@ async def recent_pipelines(limit: int = 20):
     """Recent pipeline runs, redacted — cost, hops and hop-level blame.
 
     A projection, not the signed artefact: the payment channel and the per-hop receipt
-    nonces are left out so a feed cannot enumerate who bought what. Each row names the
-    path to its own signed bill of materials.
+    nonces and the original's lookup ID are private to the run.
     """
     return {
         "traces": list_traces(limit=limit),
         "note": (
-            "Projection. The signed bill of materials for a run is at "
-            "/ai-market/pipelines/{trace_id}."
+            "The public run ID identifies a dashboard entry. The pipeline caller "
+            "receives the trace ID for its signed bill of materials."
         ),
         "protocol_version": "v1",
     }

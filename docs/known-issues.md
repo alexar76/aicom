@@ -693,6 +693,40 @@ automatic. Keep deployments below the value ceiling in KI-4.
 
 ---
 
+## KI-12 — Solana `aimarket-escrow` opens a channel on any SPL mint (not deployed)
+
+**Where:** `contracts/solana/programs/aimarket-escrow/src/lib.rs`, `open_channel` / `OpenChannel`.
+
+**Why:** the only check on the token is that the depositor's account and the vault use the mint
+that was passed in. Any mint is accepted, including one the depositor created. The EVM escrow has a
+token whitelist (`setTokenWhitelist`; Base USDC only on the live V2). A hub that credits a Solana
+channel by its amount, without reading the mint, would credit a worthless token as dollars.
+Found by the source audit of 2026-12-02.
+
+**State:** the program is not a member of the `contracts/solana` workspace (only `aimarket-lottery`
+is), `Anchor.toml` carries a placeholder program id, and no deployment is recorded. Nothing runs it.
+It was not changed in that audit pass because it cannot be built or tested in the tree as it stands,
+and an untested change to a payment program is worse than a written warning.
+
+**Required action, before any deployment:** keep the allowed mints in program state (a `Config`
+list or one PDA per mint, set by the admin as `authorize_hub` is), refuse `open_channel` for any
+other mint, add the program to the workspace with tests for both cases, and make the off-chain
+reader compare the mint with the expected one.
+
+**Acceptance:** a test opens a channel with an unlisted mint and gets `TokenNotSupported`.
+
+**Until done:** do not deploy the program and do not describe Solana channels as available.
+
+## Source audit of 2026-12-02: what it found that was already settled
+
+- **Escrow V1 lets a depositor take the deposit back while `usedAmount` is still zero.** True of
+  `AIMarketEscrow.sol` (V1), and it is defect 2 of `contracts/evm/ESCROW-V2.md`. The live contract
+  since 2026-10-08 is V2 (`0xa4cb…B2Eb`), which the hub, the signer and the deployment files point
+  at. V1 holds no USDC by the last reading recorded there and stays in the tree as the record of
+  what ran. Nothing to change in code; the chain was not read again on 2026-12-02.
+
+---
+
 ## How to close an entry
 
 When one of these is resolved:

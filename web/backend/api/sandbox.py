@@ -791,6 +791,8 @@ async def get_sandbox_file(request: Request, sandbox_id: str, file_path: str):
             content = inject_sandbox_storage_shim(content)
             sbrec = _active_sandboxes.get(sandbox_id) or {}
             if sbrec.get("backend_preview_port"):
+                # This page embeds the API credential for its opaque-origin iframe.
+                await require_sandbox_view_access(sandbox_id, request, sandbox=sbrec)
                 content = inject_preview_api_fetch_shim(
                     content,
                     sandbox_id,
@@ -920,24 +922,25 @@ async def stop_sandbox(sandbox_id: str, _admin: dict = Depends(require_admin_wit
 
 
 @router.get("/status/{sandbox_id}")
-async def sandbox_status(sandbox_id: str):
+async def sandbox_status(sandbox_id: str, request: Request):
     """Get sandbox status."""
     sandbox = _lookup_sandbox(sandbox_id)
     if not sandbox:
         raise HTTPException(status_code=404, detail="Sandbox not found")
 
-    return sandbox
+    await require_sandbox_view_access(sandbox_id, request, sandbox=sandbox)
+    return {key: value for key, value in sandbox.items() if key != "preview_token"}
 
 
 @router.get("/active")
 async def list_active_sandboxes(_admin: dict = Depends(require_admin_with_rbac)):
     """List all active sandboxes."""
     _load_registry()
-    active = {
-        sid: sb for sid, sb in _active_sandboxes.items()
-        if sb.get("status") == "running"
-    }
-    return {"active_sandboxes": len(active), "sandboxes": list(active.values())}
+    active = [
+        {key: value for key, value in sb.items() if key != "preview_token"}
+        for sb in _active_sandboxes.values() if sb.get("status") == "running"
+    ]
+    return {"active_sandboxes": len(active), "sandboxes": active}
 
 
 @router.post("/git/init/{product_id}")

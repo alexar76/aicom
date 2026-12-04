@@ -1,12 +1,15 @@
 # okx-a2mcp
 
 AIMarket's own services on [OKX.AI](https://www.okx.ai) as **A2MCP** endpoints — the marketplace's
-pay-per-call mode, where an agent calls an HTTPS endpoint directly. Two services, both free for now:
+pay-per-call mode, where an agent calls an HTTPS endpoint directly. These services are free for now:
 
 | Service | Endpoint | What it answers |
 |---|---|---|
 | `histor-check` | `POST /a2mcp/histor-check` (or `GET ?endpoint=…`) | HISTOR's signed record of an MCP server: when its tool set was first pinned, whether it changed, what the pattern scan found. HISTOR answers from its own daily observations and never fetches the URL it is asked about. |
 | `warden-scan` | `POST /a2mcp/warden-scan` | WARDEN's verdict on a `tools/list`: allow/block, a 0–1 score, every finding with the matched text, and the ruleset version and digest. Every member of each tool reaches WARDEN as sent; a description or title over 20 000 characters is refused (`400 bad_tool`), never cut — a cut would hide whatever follows it. No network, no state. |
+| `check-server` | `POST /a2mcp/check-server` (or `GET ?server=…`) | HISTOR's record of an MCP server from whatever names it — an https URL, a host, `npm:`/`pypi:` package or registry name — in one answer: tools and their token cost, since when the set stands, its changes, the pattern scan as counts and rule codes. A server HISTOR has no record of is an answer with a next step |
+| `find-server` | `POST /a2mcp/find-server` (or `GET ?task=…`) | Up to five MCP servers HISTOR has read for a task given in a few words, steadiest first, each with its token cost |
+| `package-check` | `POST /a2mcp/package-check` | The HESTIA agent `package.check@v1`, free: is an npm or PyPI package real, misspelt, malicious or brand new (needs the hearth key) |
 
 Only services we run ourselves are listed. Reselling other sellers' hub listings here would make
 this endpoint hold their money, which the hub's seller-direct rails exist to avoid.

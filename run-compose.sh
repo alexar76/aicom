@@ -54,7 +54,13 @@ resolve_compose_files() {
     echo -e "${RED}║  — prefer the default DinD sidecar. NEVER use in production.      ║${NC}" >&2
     echo -e "${RED}╚══════════════════════════════════════════════════════════════════╝${NC}" >&2
     COMPOSE_FILES+=(-f docker-compose.host-docker.yml)
+  elif [[ "${AIFACTORY_DIND:-}" == "rootless" ]]; then
+    # A break-out from a sandbox lands as an unprivileged host user (needs cgroup v2 delegation
+    # and /etc/subuid + /etc/subgid; see docker-compose.dind-rootless.yml).
+    COMPOSE_FILES+=(-f docker-compose.dind-rootless.yml)
   else
+    echo -e "${YELLOW}Docker-in-Docker runs privileged: a sandbox break-out reaches the host kernel as root.${NC}" >&2
+    echo -e "${YELLOW}Where the host allows it, start with AIFACTORY_DIND=rootless (docker-compose.dind-rootless.yml).${NC}" >&2
     COMPOSE_FILES+=(-f docker-compose.dind.yml)
   fi
   local secrets_dir="data/secrets/llm"

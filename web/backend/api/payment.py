@@ -10,6 +10,9 @@ Recipient addresses are loaded from runtime config.
 from __future__ import annotations
 
 import asyncio
+import fcntl
+import hashlib
+from contextlib import asynccontextmanager, contextmanager
 import hmac
 import json
 import logging
@@ -37,7 +40,7 @@ from aimarket_hub import chain_net
 from web.backend.services.commerce import CommerceService, TxHashAlreadyUsedError
 from web.backend.services.ai_market_protocol.channels import claim_transfer
 from web.backend.services.payment_claim import (
-    DOOR_CHECKOUT, checkout_tx_hash, claim_message, verify_claim)
+    DOOR_CHECKOUT, canonical_tx_hash, checkout_tx_hash, claim_message, verify_claim)
 from core.public_site_url import resolve_public_site_url
 from web.backend.services.storefront_pricing import checkout_usdt_from_sales_file
 from web.backend.services.checkout_quote import seal_quote
@@ -185,18 +188,91 @@ _confirm_locks: dict[str, asyncio.Lock] = {}
 commerce = CommerceService()
 
 
-def _persist_pending_payments() -> None:
+_pending_version: tuple | None = None
+
+
+def _version(stat):
+    return (PENDING_PAYMENTS_FILE, stat.st_ino, stat.st_size, stat.st_mtime_ns)
+
+
+def _read_pending():
     try:
-        # A corrupt-but-present history is unknown state, not an empty ledger.
-        # Do not erase the only evidence of an unpaid/paid quote on the next write.
+        with PENDING_PAYMENTS_FILE.open(encoding="utf-8") as handle:
+            rows = json.load(handle)
+            version = _version(os.fstat(handle.fileno()))
+    except FileNotFoundError:
+        return {}, None
+    if not isinstance(rows, dict) or any(not isinstance(row, dict) for row in rows.values()):
+        raise ValueError("Invalid pending payment history")
+    return rows, version
+
+
+@contextmanager
+def _pending_lock(suffix: str, *, wait: bool = True):
+    path = PENDING_PAYMENTS_FILE.with_name(PENDING_PAYMENTS_FILE.name + suffix)
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        handle = path.open("a+b")
+    except OSError as exc:
+        raise HTTPException(status_code=503, detail="Payment storage is unavailable") from exc
+    with handle:
         try:
-            with PENDING_PAYMENTS_FILE.open(encoding="utf-8") as handle:
-                previous = json.load(handle)
-        except FileNotFoundError:
-            previous = {}
-        if not isinstance(previous, dict) or any(not isinstance(row, dict) for row in previous.values()):
-            raise ValueError("Invalid pending payment history")
-        write_json_atomic(PENDING_PAYMENTS_FILE, _pending_payments)
+            fcntl.flock(handle, fcntl.LOCK_EX if wait else fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise HTTPException(status_code=409, detail="A payment is being updated; retry shortly") from exc
+        except OSError as exc:
+            raise HTTPException(status_code=503, detail="Payment storage is unavailable") from exc
+        yield
+
+
+def _refresh_pending_payments():
+    global _pending_version
+    try:
+        if _version(PENDING_PAYMENTS_FILE.stat()) == _pending_version:
+            return
+        rows, version = _read_pending()
+        if version is None:
+            raise HTTPException(status_code=503, detail="Pending payment history is unavailable")
+        for row in rows.values():
+            if row.get("status") == "confirming":
+                row["status"] = "pending_confirmation" if row.get("tx_hash") else "pending"
+        _pending_payments.clear()
+        _pending_payments.update(rows)
+        _pending_version = version
+    except FileNotFoundError:
+        if _pending_version and _pending_version[0] == PENDING_PAYMENTS_FILE:
+            raise HTTPException(status_code=503, detail="Pending payment history is unavailable")
+    except (OSError, ValueError, TypeError) as exc:
+        raise HTTPException(status_code=503, detail="Pending payment history is unavailable") from exc
+
+
+@asynccontextmanager
+async def _checkout_update(payment_id: str):
+    # A bounded number of lock files protects the same quote across API workers.
+    # Return promptly on contention rather than blocking a worker's event loop
+    # while another worker waits for the chain. Other quotes can still progress.
+    stripe = hashlib.sha256(payment_id.encode()).hexdigest()[:2]
+    with _pending_lock(".checkout-" + stripe + ".lock", wait=False):
+        _refresh_pending_payments()
+        yield
+
+
+def _persist_pending_payment(payment_id: str) -> None:
+    global _pending_version
+    try:
+        with _pending_lock(".lock"):
+            previous, version = _read_pending()
+            if version is None and _pending_version and _pending_version[0] == PENDING_PAYMENTS_FILE:
+                raise ValueError("Missing pending payment history")
+            rows = previous
+            if payment_id in _pending_payments:
+                rows[payment_id] = _pending_payments[payment_id]
+            else:
+                rows.pop(payment_id, None)
+            write_json_atomic(PENDING_PAYMENTS_FILE, rows)
+            # If another process added a quote, read its committed row on the
+            # next request. Keep references used by this in-flight operation.
+            _pending_version = _version(PENDING_PAYMENTS_FILE.stat()) if rows == _pending_payments else None
     except (OSError, ValueError, TypeError) as exc:
         logger.exception("Could not persist pending payments")
         raise HTTPException(status_code=503, detail=(
@@ -222,7 +298,7 @@ def _complete_checkout(payment: dict, order: dict, tx_hash: str) -> None:
     payment_id = payment["payment_id"]
     _pending_payments.pop(payment_id, None)
     try:
-        _persist_pending_payments()
+        _persist_pending_payment(payment_id)
     except BaseException:
         _pending_payments[payment_id] = payment
         raise
@@ -249,31 +325,13 @@ def _payment_block_time(chain: str, verified: dict) -> float | None:
 
 
 def _load_pending_payments_from_disk() -> None:
-    """Recover retryable quotes after restart, including expired paid claims."""
-    global _pending_payments
-    if not PENDING_PAYMENTS_FILE.is_file():
-        return
+    """Load historical quotes without rewriting other workers' state during startup."""
+    global _pending_version
+    _pending_version = None
     try:
-        with open(PENDING_PAYMENTS_FILE, encoding="utf-8") as f:
-            data = json.load(f)
-    except Exception as e:
-        logger.warning("Could not load pending payments file: %s", e)
-        return
-    if not isinstance(data, dict):
-        return
-    cleaned: dict[str, dict] = {}
-    for pid, pay in data.items():
-        if not isinstance(pay, dict):
-            continue
-        # A quote held for operator review (the buyer paid but could not sign) is the
-        # only record of what they are owed, so it outlives the quote's expiry.
-        # A quote can expire while a transfer is mining or the API is down.
-        # Preserve it so the actual payer can still recover their purchase.
-        if pay.get("status") == "confirming":
-            pay["status"] = "pending_confirmation" if pay.get("tx_hash") else "pending"
-        cleaned[str(pid)] = pay
-    _pending_payments = cleaned
-    _persist_pending_payments()
+        _refresh_pending_payments()
+    except HTTPException:
+        logger.warning("Pending payment history unavailable at startup; mutations will retry")
 
 
 _load_pending_payments_from_disk()
@@ -958,18 +1016,28 @@ async def create_payment(body: CreatePaymentRequest, authorization: Optional[str
     payment["quote_seal"] = _quote_seal(payment)
 
     _pending_payments[payment_id] = payment
-    _persist_pending_payments()
+    _persist_pending_payment(payment_id)
     logger.info(f"Created payment {payment_id}: {price} {payment['currency']} on {body.chain}")
 
     return {key: value for key, value in payment.items() if key not in ("quote_seal", "quote_version")}
 
 
+def _completed_checkout(payment_id: str, customer: dict, tx_hash: str | None = None) -> dict:
+    record = commerce.completed_checkout(payment_id, str(customer.get("sub") or ""))
+    if not record:
+        raise HTTPException(status_code=404, detail="Payment not found")
+    if tx_hash is not None and canonical_tx_hash(tx_hash) != canonical_tx_hash(record["tx_hash"]):
+        raise HTTPException(status_code=409, detail="Payment was confirmed with another transaction")
+    return {**record, "status": "confirmed"}
+
+
 @router.get("/status/{payment_id}")
 async def payment_status(payment_id: str, customer: dict = Depends(require_customer)):
     """Check the current status of a payment (customer must own the payment)."""
+    _refresh_pending_payments()
     payment = _pending_payments.get(payment_id)
     if not payment:
-        raise HTTPException(status_code=404, detail="Payment not found")
+        return _completed_checkout(payment_id, customer)
     owner = str(payment.get("customer_id") or "").strip()
     caller = str(customer.get("sub") or "").strip()
     if not owner or owner != caller:
@@ -993,6 +1061,7 @@ async def payment_status(payment_id: str, customer: dict = Depends(require_custo
 @router.get("/proof/{payment_id}")
 async def payment_proof(payment_id: str, tx_hash: str = Query(..., max_length=128),
                         customer: dict = Depends(require_customer)):
+    _refresh_pending_payments()
     payment = _pending_payments.get(payment_id)
     if not payment:
         raise HTTPException(status_code=404, detail="Payment not found")
@@ -1002,8 +1071,13 @@ async def payment_proof(payment_id: str, tx_hash: str = Query(..., max_length=12
         raise HTTPException(status_code=409, detail="Legacy payment lacks a recipient quote; contact support")
     if not payment.get("site"):
         # Pin the site the message names, so confirm rebuilds exactly what was signed.
-        payment["site"] = resolve_public_site_url()
-        _persist_pending_payments()
+        async with _checkout_update(payment_id):
+            payment = _pending_payments.get(payment_id)
+            if payment is None:
+                raise HTTPException(status_code=404, detail="Payment not found")
+            if not payment.get("site"):
+                payment["site"] = resolve_public_site_url()
+                _persist_pending_payment(payment_id)
     try:
         return {"message": claim_message(payment, tx_hash), "chain": payment["chain"]}
     except ValueError as exc:
@@ -1021,7 +1095,7 @@ def _hold_for_review(payment: dict, tx_hash: str, payer: str, reason: str) -> di
         "tx_hash": tx_hash, "payer": payer, "reason": reason, "requested_at": time.time(),
     }
     _pending_payments[payment["payment_id"]] = payment
-    _persist_pending_payments()
+    _persist_pending_payment(payment["payment_id"])
     who = f"the wallet that sent it ({payer})" if payer else "the wallet that sent it"
     return {
         "message": "Sign the checkout ownership message with the paying wallet",
@@ -1077,9 +1151,10 @@ async def _confirm_payment(
     if not tx_hash:
         raise HTTPException(status_code=400, detail="Transaction hash is required")
 
+    _refresh_pending_payments()
     payment = _pending_payments.get(payment_id)
     if not payment:
-        raise HTTPException(status_code=404, detail="Payment not found")
+        return _completed_checkout(payment_id, customer, tx_hash)
 
     if not payment.get("customer_id") or payment["customer_id"] != customer.get("sub"):
         raise HTTPException(status_code=403, detail="Payment does not belong to this customer")
@@ -1088,14 +1163,19 @@ async def _confirm_payment(
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     use_stub = test_confirmations is not None and payment_verify_stub_enabled()
-    if not use_stub and operator is None and not payer_signature:
-        raise HTTPException(status_code=400, detail=_hold_for_review(payment, tx_hash, "", "no_signature"))
 
     lock = _confirm_locks.setdefault(payment_id, asyncio.Lock())
-    async with lock:
+    async with lock, _checkout_update(payment_id):
         payment = _pending_payments.get(payment_id)
         if not payment:
-            raise HTTPException(status_code=404, detail="Payment not found")
+            return _completed_checkout(payment_id, customer, tx_hash)
+
+        if not use_stub and operator is None and not payer_signature:
+            raise HTTPException(status_code=400, detail=_hold_for_review(payment, tx_hash, "", "no_signature"))
+        if operator is not None:
+            reviewed = canonical_tx_hash((payment.get("claim_review") or {}).get("tx_hash"))
+            if reviewed != tx_hash:
+                raise HTTPException(status_code=409, detail="Reviewed transfer changed; refresh the claim")
 
         # The request lock owns the in-flight attempt. Do not persist an
         # unleased "confirming" state: a process exit must leave a retryable quote.
@@ -1145,7 +1225,7 @@ async def _confirm_payment(
                 }
             payment["status"] = "pending"
             _pending_payments[payment_id] = payment
-            _persist_pending_payments()
+            _persist_pending_payment(payment_id)
             raise HTTPException(
                 status_code=409,
                 detail={
@@ -1155,19 +1235,19 @@ async def _confirm_payment(
             )
 
         if prior_status == "pending_confirmation":
-            if payment.get("tx_hash") and payment.get("tx_hash") != tx_hash_clean:
+            if payment.get("tx_hash") and canonical_tx_hash(payment["tx_hash"]) != tx_hash_clean:
                 payment["status"] = "pending_confirmation"
                 _pending_payments[payment_id] = payment
-                _persist_pending_payments()
+                _persist_pending_payment(payment_id)
                 raise HTTPException(
                     status_code=400,
                     detail="This payment is awaiting confirmations for a different transaction hash",
                 )
         elif payment.get("tx_hash"):
-            if payment.get("tx_hash") != tx_hash_clean:
+            if canonical_tx_hash(payment["tx_hash"]) != tx_hash_clean:
                 payment["status"] = prior_status
                 _pending_payments[payment_id] = payment
-                _persist_pending_payments()
+                _persist_pending_payment(payment_id)
                 raise HTTPException(
                     status_code=400,
                     detail="Transaction hash does not match the one submitted earlier",
@@ -1219,7 +1299,7 @@ async def _confirm_payment(
                     "required_confirmations": MIN_CONFIRMATIONS,
                 }
                 _pending_payments[payment_id] = payment
-                _persist_pending_payments()
+                _persist_pending_payment(payment_id)
                 raise HTTPException(
                     status_code=409,
                     detail={
@@ -1234,7 +1314,7 @@ async def _confirm_payment(
             payment["failed_at"] = time.time()
             payment["failure_reason"] = result.get("error", "verification_failed")
             _pending_payments[payment_id] = payment
-            _persist_pending_payments()
+            _persist_pending_payment(payment_id)
             raise HTTPException(
                 status_code=400,
                 detail={
@@ -1278,7 +1358,7 @@ async def _confirm_payment(
             unavailable = transfer.get("error") == "deposit_registry_unavailable"
             payment["status"] = prior_status if unavailable else "pending"
             _pending_payments[payment_id] = payment
-            _persist_pending_payments()
+            _persist_pending_payment(payment_id)
             if unavailable:
                 raise HTTPException(status_code=503, detail=(
                     "Payment claims are temporarily unavailable; your transfer has not been "
@@ -1297,7 +1377,7 @@ async def _confirm_payment(
             "from": result.get("from", ""),
             "block_number": result.get("block_number", 0),
         }
-        _persist_pending_payments()
+        _persist_pending_payment(payment_id)
 
         try:
             order = commerce.create_order_and_license(
@@ -1370,6 +1450,7 @@ def _require_payment_admin(admin: dict = Depends(require_admin_with_rbac)) -> di
 @router.get("/admin/claims")
 async def list_claim_reviews(admin: dict = Depends(_require_payment_admin)):
     """Quotes whose buyer paid but could not prove it with a signature."""
+    _refresh_pending_payments()
     claims = [
         {key: p.get(key) for key in ("payment_id", "customer_id", "customer_email", "product_id",
                                      "amount", "currency", "chain", "wallet_address", "claim_review")}
@@ -1384,6 +1465,7 @@ async def list_claim_reviews(admin: dict = Depends(_require_payment_admin)):
 async def approve_claim_review(payment_id: str, body: ConfirmPaymentRequest,
                                admin: dict = Depends(_require_payment_admin)):
     """Release a held quote against ``body.tx_hash`` after reviewing the buyer's evidence."""
+    _refresh_pending_payments()
     payment = _pending_payments.get(payment_id)
     if not payment or not payment.get("claim_review"):
         raise HTTPException(status_code=404, detail="No held claim for this payment")

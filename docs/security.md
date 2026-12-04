@@ -37,15 +37,17 @@ under `/api/admin` (or `/api/v1/admin`) returns **403** unless it is one of:
 
 | Allowed on demo | Why |
 |-----------------|-----|
-| `POST /api/admin/auth/login`, `logout`, `verify-2fa`, `webauthn/login/options` | Signing in and out |
+| `POST /api/admin/auth/login`, `logout`, `webauthn/login/options` | Signing in and out |
 | `POST /api/admin/settings` | Only the `factory_on_hold` soft hold; the route refuses every other key |
 | `POST /api/admin/products/create` | Product creation within the normal limits |
 
-Everything else — LLM providers and routing (a changed `base_url` would receive the
-factory's provider key), outreach sends, blog edits, storefront prices, prompt edits,
-2FA enrolment on the shared account, backup/restore, users, password — is refused.
-These reads are refused too, because they hold other visitors' personal data or stored
-credentials: `/api/admin/funnel`, `/api/admin/outreach`, `/api/admin/support-queue`.
+The authenticated owner can also update routing rules after the separate owner sign-in.
+The demo settings response shows the factory hold, focused product, autonomy mode and
+automatic pipeline schedule. The full config, database details, visitor records, payment
+claims, refunds, admin users and individual telemetry replays require a private factory.
+The same restriction covers administrative handlers mounted on the payment, market,
+treasury and sandbox Git routers. Admin sessions are bound to the current factory mode.
+After installing this change or switching between demo and private mode, sign in again.
 
 **Still allowed on demo:** sandbox preview (admin and storefront), pipeline browsing, product creation within normal limits. Storefront starts are rate-limited.
 

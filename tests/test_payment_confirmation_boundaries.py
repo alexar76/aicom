@@ -60,7 +60,7 @@ def test_legacy_quote_without_amount_uses_server_price_and_one_license(checkout_
 
 def test_pinned_transfer_retries_in_a_legacy_pending_state(checkout_http):
     env = checkout_http
-    env.quote["tx_hash"] = TX
+    env.quote["tx_hash"] = TX.upper()
     assert_one_license(env, env.confirm(tx_hash=TX.upper()))
 
 

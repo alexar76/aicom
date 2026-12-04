@@ -28,6 +28,17 @@ def test_mask_database_url_hides_password():
     assert "user" in masked
 
 
+@pytest.mark.parametrize("dsn", [
+    "postgresql://db.example/db?password=fixture-secret",
+    "postgresql://user:p%40ss@db.example/db?options=fixture-secret#fixture-secret",
+    "password=fixture-secret dbname=test",
+    "postgresql://[fixture-secret",
+])
+def test_display_dsn_omits_query_secrets_and_invalid_inputs(dsn):
+    assert "fixture-secret" not in mask_database_url(dsn)
+    assert "p%40ss" not in mask_database_url(dsn)
+
+
 def test_apply_config_postgres(monkeypatch):
     monkeypatch.delenv("PIPELINE_DB_BACKEND", raising=False)
     cfg = _Cfg(

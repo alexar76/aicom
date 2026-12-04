@@ -642,6 +642,14 @@ def test_money_left_unsubmitted_pages(monkeypatch):
     assert "signer refused" in checks["settlement_nothing_stuck"].detail
 
 
+def test_missing_settlement_measurement_is_reported_as_unknown(monkeypatch):
+    recent = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - 300))
+    monkeypatch.setattr(alert, "_get", lambda *a, **k: (200, {"checked_at": recent, "ok": True}, ""))
+    checks = {c.name: c for c in alert.probe_settlement("https://v/settlement.json", now=NOW)}
+    assert not checks["settlement_nothing_stuck"].ok
+    assert "unknown" in checks["settlement_nothing_stuck"].detail
+
+
 def test_a_healthy_sweep_is_quiet(monkeypatch):
     recent = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - 300))
     monkeypatch.setattr(alert, "_get", lambda *a, **k: (

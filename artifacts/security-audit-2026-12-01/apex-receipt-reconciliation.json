@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-01T20:21:16+00:00",
+  "asset": "Base USDC",
+  "finalized_block": 64825990,
+  "routes": {
+    "other": 11
+  },
+  "groups": [
+    {
+      "network_check": "finalized_matching_transfer",
+      "local_evidence": "finalized_full_refund",
+      "count": 1,
+      "atomic_units": 1000
+    },
+    {
+      "network_check": "finalized_matching_transfer",
+      "local_evidence": "no_matching_delivery_or_refund_record",
+      "count": 10,
+      "atomic_units": 11000
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
- "source": "https://modelmarket.dev/providers/symmartys/ai-market/v2/manifest",
- "read_at": "2026-10-20T09:32:18Z",
+ "source": "symmartys 0.6.1 build_spec, read locally 2026-12-04 without a Companies House key, as on the apex (the live manifest at https://modelmarket.dev/providers/symmartys/ai-market/v2/manifest shows the same two changes); the old name `number` of company_lookup is left out here, an alias at the door",
+ "read_at": "2026-12-04T06:57:00Z",
  "source_hub": "https://modelmarket.dev/providers/symmartys",
  "tools": [
   {
@@ -121,11 +121,11 @@
       ],
       "default": "NO"
      },
-     "number": {
+     "company_number": {
       "type": "string",
       "maxLength": 20,
       "default": "923609016",
-      "description": "NO organisation number, FR SIREN or SIRET, CZ IČO, FI Business ID, GB company number"
+      "description": "NO organisation number, FR SIREN or SIRET, CZ IČO, FI Business ID"
      },
      "name": {
       "type": "string",
@@ -145,7 +145,7 @@
     "anyOf": [
      {
       "required": [
-       "number"
+       "company_number"
       ]
      },
      {
@@ -251,8 +251,10 @@
      "country": {
       "type": "string",
       "maxLength": 2,
-      "default": "DE",
-      "description": "ISO 3166 alpha-2"
+      "examples": [
+       "DE"
+      ],
+      "description": "ISO 3166 alpha-2, e.g. DE; give country or market"
      },
      "subdiv": {
       "type": "string",
@@ -287,7 +289,19 @@
       "maxLength": 8,
       "description": "holiday names, e.g. en_US"
      }
-    }
+    },
+    "anyOf": [
+     {
+      "required": [
+       "country"
+      ]
+     },
+     {
+      "required": [
+       "market"
+      ]
+     }
+    ]
    }
   },
   {
@@ -346,6 +360,86 @@
     },
     "required": [
      "domain"
+    ]
+   }
+  },
+  {
+   "name": "company_verify",
+   "capability_id": "symmartys.company.verify@v1",
+   "product_id": "symmartys",
+   "price_usd": 0.005,
+   "description": "One card about a counterparty from whatever names it: an LEI, an EU VAT number, a register number with its country, a name or a domain (or any one as `query`). Asks GLEIF, VIES, the national register (NO, FR, CZ, FI), the OFAC, EU and UK sanctions lists and the domain's registry; one answer feeds the next (the register number an LEI or a VAT number carries); says where they agree and where not. Verdict confirmed, attention, candidates, not_found or inconclusive, with every source's evidence. A lookup in public records, not a compliance determination.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "maxLength": 253,
+      "default": "FR27552032534",
+      "description": "any one of the fields below as a plain string: an LEI, an EU VAT number, a domain or a name; SYMMARTYS tells which"
+     },
+     "lei": {
+      "type": "string",
+      "maxLength": 24,
+      "description": "20-character LEI"
+     },
+     "vat": {
+      "type": "string",
+      "maxLength": 20,
+      "description": "EU VAT number with its country prefix"
+     },
+     "company_number": {
+      "type": "string",
+      "maxLength": 20,
+      "description": "its number in a national register; needs country"
+     },
+     "country": {
+      "type": "string",
+      "maxLength": 2,
+      "description": "ISO 3166 alpha-2; required with company_number, optional with name (it narrows the search and picks the register)"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "its legal name"
+     },
+     "domain": {
+      "type": "string",
+      "maxLength": 253,
+      "description": "a domain it trades under; a URL is reduced to the name"
+     }
+    },
+    "anyOf": [
+     {
+      "required": [
+       "query"
+      ]
+     },
+     {
+      "required": [
+       "lei"
+      ]
+     },
+     {
+      "required": [
+       "vat"
+      ]
+     },
+     {
+      "required": [
+       "company_number"
+      ]
+     },
+     {
+      "required": [
+       "name"
+      ]
+     },
+     {
+      "required": [
+       "domain"
+      ]
+     }
     ]
    }
   }

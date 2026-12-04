@@ -244,9 +244,8 @@ pénalité (slashing) qui en découle — n'était visible que par l'auteur du P
 La séparation est délibérée. Une signature couvre l'objet tel qu'il a été écrit : filtrer la réponse
 par identifiant renverrait donc quelque chose d'invérifiable. Énumérer pose le problème inverse : un
 flux public d'exécutions publierait quel canal de paiement a financé quoi, ainsi que les nonces de
-reçu par saut, qui sont des clés de recherche de reçus publics portant des montants. Le listing retire
-donc `channel_id` et `receipt_nonce`, et chaque ligne indique le chemin vers son propre original
-signé.
+reçu par saut, qui sont des clés de recherche de reçus publics portant des montants. Chaque ligne
+porte un `run_id` dérivé de ses champs publics. À la fin de l’exécution, l’appelant reçoit le `trace_id` permettant de consulter l’original signé.
 
 ### Faute
 

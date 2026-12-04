@@ -1,0 +1,22 @@
+ok    before: set contract digest = label toolSet.digestSRI  sha256-aME5Dqmhpbp8OCT74nQ3lIkbh+Vf7ijoI8t9XYdyLp8=
+ok    before: set extras digest = HISTOR's recorded digest  sha256-2EMmSaC6IB71osa6GPBhj4Vp/I0MxBzUxmsL6A8PR2A=
+      before: proje_getir contract 076cccdfabbfc6a17d36deffce1d2d7503a0c5a82395ebc9e4917d308b50e930
+      before: proje_getir extras   03ffb2ef4c389ccaf873d172d017eb2ac96da921462c5037d62b6732647714b6  {"annotations": {"destructiveHint": false, "openWorldHint": true, "readOnlyHint": false}}
+ok    after: set contract digest = label toolSet.digestSRI  sha256-pDEIGF9Oz6+YlzP5aRmITJDhHu54sR/TKWaByvS6U+k=
+ok    after: set extras digest = HISTOR's recorded digest  sha256-UjHTuLRjfpa+IuctS5dJsQ1O6A//8WR9UifeBGML50M=
+      after: proje_getir contract 076cccdfabbfc6a17d36deffce1d2d7503a0c5a82395ebc9e4917d308b50e930
+      after: proje_getir extras   3fd38dc4656f346e04d024af9b28e3ece27b245633b2ece9ac99f2ec0281970b  {"annotations": {"destructiveHint": false, "idempotentHint": true, "openWorldHint": true, "readOnlyHint": true, "title": "Get project file"}}
+ok    per-tool contract digest unchanged across the switch
+ok    per-tool extras digest moved
+ok    before: per-tool contract digest = the one in example.json
+ok    before: per-tool extras digest = the one in example.json
+ok    after: per-tool contract digest = the one in example.json
+ok    after: per-tool extras digest = the one in example.json
+      cosigned checkpoint: size 4216875, root 96cee0330c548c2b4fdf3a20fff14b5ad057a27cf377cb33aacd96d708c284d5, cosigned by crawlcheck.io/witness, krabbel.ct.ipng.ch, markovianprotocol.com/witness, staging.witness.transparency.goog/ring-any-bells, witness.navigli.sunlight.geomys.org, witness.stagemole.eu
+ok    label urn:uuid:ea887c64-6512-4988-a333-239b0bf4a210 (tool-set-continuity, observed 2026-11-02T22:54:35Z, leaf 1539493) is in the cosigned tree
+ok          its toolSet.digestSRI is the before set
+ok    label urn:uuid:fc546232-12f1-46cc-83e4-5e980dbdd7d6 (tool-set-observation, observed 2026-11-03T19:04:34Z, leaf 1567769) is in the cosigned tree
+ok          its toolSet.digestSRI is the after set
+ok    label urn:uuid:8c2f2f7a-44a4-42da-8c39-2f16f943037b (tool-set-continuity, observed 2026-11-03T19:04:34Z, leaf 1567772) is in the cosigned tree
+ok          its toolSet.digestSRI is the after set
+all checks passed

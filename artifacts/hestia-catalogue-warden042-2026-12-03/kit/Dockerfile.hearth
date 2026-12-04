@@ -1,0 +1,9 @@
+# The running hearth (aicom-security:hestia-hearth-pkgcheck-20261203) with the agent catalogue rebuilt for
+# warden.scan@v1 on WARDEN 0.42.0 (aicom main 6a2127edc): only /app/docs/agents changes; no code. Tag the running image first:
+# BuildKit refuses FROM sha256:.
+ARG BASE=w042base-hestia-hearth:20261203
+FROM ${BASE}
+COPY --chown=65532:65532 overlay/hestia/docs/agents/ /app/docs/agents/
+COPY --chown=65532:65532 agents-overlay.sha256 /app/agents-overlay.sha256
+RUN cd /app/docs && sha256sum -c --quiet /app/agents-overlay.sha256 \
+ && test "$(find agents -type f | wc -l)" = "$(wc -l < /app/agents-overlay.sha256)"
