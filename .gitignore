@@ -121,6 +121,13 @@ data/logs/
 # SQLite WAL/SHM files and generated keys/salts (never commit — operator-local)
 data/*.db-shm
 data/*.db-wal
+# HISTOR uses ./data when started from the monorepo root.
+/data/*.key
+/data/*.key_mldsa
+/data/histor.sqlite3
+/data/histor.sqlite3-wal
+/data/histor.sqlite3-shm
+/data/histor.sqlite3-journal
 data/dataset_salt
 data/hub_signing_key
 data/provenance_signing_key

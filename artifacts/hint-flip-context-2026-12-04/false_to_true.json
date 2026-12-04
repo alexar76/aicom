@@ -1,0 +1,151 @@
+{
+ "window": [
+  "2026-10-23T18:22:44Z",
+  "2026-11-16T06:29:45Z"
+ ],
+ "direction": "false_to_true",
+ "moves": 323,
+ "tools": 321,
+ "servers": 78,
+ "tools_remote": 284,
+ "tools_package": 37,
+ "q2_per_tool": {
+  "description_or_input_schema_changed_in_the_same_read": {
+   "tools": 55,
+   "servers": 47
+  },
+  "of_which_description": {
+   "tools": 52,
+   "servers": 45
+  },
+  "of_which_input_schema": {
+   "tools": 36,
+   "servers": 31
+  },
+  "any_contract_field_of_that_tool_changed": {
+   "tools": 55,
+   "servers": 47
+  },
+  "not_known__read_compared_names_only": {
+   "tools": 12,
+   "servers": 5
+  },
+  "hint_alone_for_that_tool": {
+   "tools": 254,
+   "servers": 28
+  },
+  "hint_alone__only_its_title_moved_with_it": {
+   "tools": 4,
+   "servers": 3
+  },
+  "hint_alone__another_tool_of_the_server_changed_in_that_read": {
+   "tools": 204,
+   "servers": 12
+  },
+  "hint_alone__nothing_in_the_contract_of_any_tool_moved": {
+   "tools": 50,
+   "servers": 17
+  }
+ },
+ "q2_fields_on_moves": {
+  "description": 54,
+  "inputSchema": 38,
+  "outputSchema": 9
+ },
+ "q2_moves_in_names_only_reads": 12,
+ "q2_moves_with_truncated_annotation_summary": 172,
+ "q1_moves_by_version": {
+  "remote": {
+   "unknown": 50,
+   "same": 217,
+   "changed": 19
+  },
+  "package": {
+   "unrecorded": 7,
+   "changed": 30
+  }
+ },
+ "q1_tools_by_version_of_first_move": {
+  "remote": {
+   "changed": {
+    "tools": 17,
+    "servers": 12
+   },
+   "same": {
+    "tools": 217,
+    "servers": 28
+   },
+   "unknown": {
+    "tools": 50,
+    "servers": 17
+   }
+  },
+  "package": {
+   "changed": {
+    "tools": 30,
+    "servers": 17
+   },
+   "unrecorded": {
+    "tools": 7,
+    "servers": 5
+   }
+  }
+ },
+ "largest_server_share": {
+  "tools": 168,
+  "of": 321,
+  "servers_with_one_tool": 54
+ },
+ "hint_alone_at_an_unchanged_recorded_version": {
+  "tools": 191,
+  "servers": 6
+ },
+ "hint_alone_by_version_of_first_move": {
+  "remote": {
+   "changed": {
+    "tools": 5,
+    "servers": 2
+   },
+   "same": {
+    "tools": 191,
+    "servers": 6
+   },
+   "unknown": {
+    "tools": 50,
+    "servers": 17
+   }
+  },
+  "package": {
+   "changed": {
+    "tools": 8,
+    "servers": 4
+   }
+  }
+ },
+ "with_description_or_schema_by_version_of_first_move": {
+  "remote": {
+   "changed": {
+    "tools": 11,
+    "servers": 10
+   },
+   "same": {
+    "tools": 25,
+    "servers": 21
+   }
+  },
+  "package": {
+   "changed": {
+    "tools": 15,
+    "servers": 12
+   },
+   "unrecorded": {
+    "tools": 4,
+    "servers": 4
+   }
+  }
+ },
+ "moves_per_tool": {
+  "1": 319,
+  "2": 2
+ }
+}

@@ -315,3 +315,26 @@ def test_escape_hatch_truthiness_is_wider_than_the_runtime(
     monkeypatch.setenv("AIMARKET_SUPPLY_SECURITY_RELAXED", spelling)
     issues = guard.production_startup_issues()
     assert any("AIMARKET_SUPPLY_SECURITY_RELAXED" in i for i in issues)
+
+
+def test_production_does_not_start_on_an_admin_file_it_could_not_check(monkeypatch, tmp_path):
+    """Audit 2026-12-02: an unreadable admin file, or a password check that raised, passed as "nothing weak"."""
+    from security.prod_startup_guard import production_startup_issues
+
+    monkeypatch.setenv("AIFACTORY_PROD", "1")
+    broken = tmp_path / "users.json"
+    broken.write_text("{not json", encoding="utf-8")
+    monkeypatch.setenv("ADMIN_USERS_PATH", str(broken))
+    monkeypatch.setattr("security.prod_startup_guard.legacy_admin_path", lambda: tmp_path / "absent.json")
+    assert any("could not be read" in i for i in production_startup_issues())
+
+    good = tmp_path / "ok.json"
+    good.write_text('{"users": [{"username": "a", "password_hash": "x"}]}', encoding="utf-8")
+    monkeypatch.setenv("ADMIN_USERS_PATH", str(good))
+
+    class Raises:
+        def verify_password(self, *_a):
+            raise RuntimeError("backend missing")
+
+    monkeypatch.setattr("web.backend.core.security.SecurityManager", Raises)
+    assert any("could not be checked" in i for i in production_startup_issues())

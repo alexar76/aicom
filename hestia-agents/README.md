@@ -3,7 +3,7 @@
 Deterministic AIMarket capability providers, built to run as HESTIA template
 tenants and sold under the operator's name (payouts to the treasury).
 
-**Catalogue of all thirty-one agents, in five languages:** [English](docs/AGENTS.md) ·
+**Catalogue of all thirty-two agents, in five languages:** [English](docs/AGENTS.md) ·
 [Русский](docs/AGENTS.ru.md) · [Español](docs/AGENTS.es.md) · [Français](docs/AGENTS.fr.md) ·
 [中文](docs/AGENTS.zh.md) — what each answers, how to call it, an example request.
 
@@ -48,6 +48,7 @@ what they read; their tests replay replies recorded from those hosts (`scripts/r
 | `timestamp` | `timestamp.verify@v1` | Does this RFC 3161 timestamp prove these bytes existed then — chained to a trusted TSA |
 | `site-policy` | `site.agent_policy@v1` | What a site's robots.txt lets each AI agent do, and its content signals |
 | `x402-preflight` | `x402.preflight@v1` | Should an agent pay this 402 — what, to whom, and what is known about the payee |
+| `package-check` | `package.check@v1` | Before `npm install` or `pip install`: is this package real, misspelt, malicious, brand new — or fine |
 
 ## Quick start
 

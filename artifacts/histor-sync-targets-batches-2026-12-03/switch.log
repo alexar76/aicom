@@ -1,0 +1,28 @@
+2026-12-03T10:13:03Z tests failed in the new image (tests.log); not switching
+2026-12-03T10:14:23Z tests failed in the new image (tests.log); not switching
+2026-12-03T10:15:58Z tests: 74 passed, 39 skipped in 59.06s
+2026-12-03T10:17:30Z tests: 74 passed, 39 skipped in 60.62s (0:01:00)
+2026-12-03T10:17:31Z start
+ Container histor-histor-1 Recreate 
+ Container histor-histor-1 Recreated 
+ Container histor-histor-1 Starting 
+ Container histor-histor-1 Started 
+2026-12-03T10:18:06Z health=healthy image=sha256:5bb6a289ca29c8d0635277266fda91772b924f66b58bff152563d0926d397376
+2026-12-03T10:18:22Z route / 200
+2026-12-03T10:18:22Z route /health 200
+2026-12-03T10:18:29Z route /api/v1/stats 200
+2026-12-03T10:18:30Z route /api/v1/changes?limit=2 200
+2026-12-03T10:18:31Z route /feed.xml 200
+2026-12-03T10:18:31Z route /checkpoint 200
+2026-12-03T10:18:33Z route /api/v1/log/checkpoint/cosigned 200
+2026-12-03T10:18:33Z route /api/v1/issuer 200
+2026-12-03T10:18:37Z route /api/v1/servers/d38ffb966992bc45 200
+2026-12-03T10:18:38Z route /s/d38ffb966992bc45 200
+2026-12-03T10:18:39Z route /sitemap.xml 200
+2026-12-03T10:18:40Z route /robots.txt 200
+2026-12-03T10:18:40Z route /v0.1/servers?limit=1 200
+2026-12-03T10:18:42Z route /api/v1/check?endpoint=https://homouniversalis.ai/mcp 200
+2026-12-03T10:18:42Z route /api/v1/security-events?limit=2 200
+2026-12-03T10:18:49Z the running app has SYNC_TARGETS_BATCH=500
+2026-12-03T10:18:49Z ML-DSA key file (bytes mode owner) 32 600 65532
+2026-12-03T10:18:49Z SWITCH-OK latest=sha256:5bb6a289ca29c8d0635277266fda91772b924f66b58bff152563d0926d397376; /opt/histor/histor synced

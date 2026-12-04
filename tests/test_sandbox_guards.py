@@ -50,3 +50,28 @@ def test_degraded_when_low_disk(tmp_path: Path, monkeypatch):
     plan = guards.evaluate_sandbox_resource_plan(tmp_path, has_static_preview=True)
     assert plan.tier == "degraded"
     assert "low_disk" in plan.reasons
+
+
+def test_status_and_live_preview_keep_sandbox_credentials_private(tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from web.backend.api import sandbox
+
+    row = {"id": "test-preview", "status": "running", "product_id": "test-product",
+           "preview_token": "fixture-preview-credential", "backend_preview_port": 9000}
+    monkeypatch.setattr(sandbox, "_lookup_sandbox", lambda sid: row)
+    monkeypatch.setattr(sandbox, "_active_sandboxes", {row["id"]: row})
+    monkeypatch.setattr(sandbox, "_get_product_code_dir", lambda pid: tmp_path)
+    (tmp_path / "page.html").write_text("<html><head></head><body>Fixture</body></html>")
+    app = FastAPI()
+    app.include_router(sandbox.router)
+    with TestClient(app) as client:
+        for path in ("/api/sandbox/status/test-preview", "/api/sandbox/file/test-preview/page.html"):
+            assert client.get(path).status_code == 403
+        auth = {"X-Sandbox-Preview-Token": row["preview_token"]}
+        status = client.get("/api/sandbox/status/test-preview", headers=auth)
+        assert status.status_code == 200 and status.json()["status"] == "running"
+        assert row["preview_token"] not in status.text
+        preview = client.get("/api/sandbox/file/test-preview/page.html", headers=auth)
+        assert preview.status_code == 200 and "aicom-sandbox-api-proxy" in preview.text

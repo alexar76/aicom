@@ -28,3 +28,30 @@ def test_build_oracles_skips_when_oracles_ts_missing(monkeypatch):
 def test_build_learn_skips_when_no_courses(monkeypatch):
     monkeypatch.setattr(bsl, "_load_courses", lambda: [])
     assert bsl._build_learn("https://example.test", {}) == []
+
+
+def test_pages_mirror_canonical_points_at_modeldev_not_github_io():
+    cfg = {"default_base_url": "https://modeldev.modelmarket.dev", "brand": {}}
+    pages = "https://alexar76.github.io/aicom"
+    head = bsl._meta_head(
+        base=pages,
+        path="/learn/",
+        title="Learn",
+        description="Courses copied from modeldev.",
+        cfg=cfg,
+    )
+    assert 'rel="canonical" href="https://modeldev.modelmarket.dev/learn/"' in head
+    assert 'property="og:url" content="https://modeldev.modelmarket.dev/learn/"' in head
+    assert 'hreflang="ru" href="https://modeldev.modelmarket.dev/ru/learn/"' in head
+    assert f'href="{pages}/shared/seo.css' in head
+    encyclopedia = bsl._meta_head(
+        base=pages,
+        path="/encyclopedia/ru/",
+        title="Encyclopedia",
+        description="A copy of the modeldev encyclopedia.",
+        cfg=cfg,
+        hreflang=False,
+    )
+    assert 'rel="canonical" href="https://modeldev.modelmarket.dev/encyclopedia/ru/"' in encyclopedia
+    assert bsl._root_canonical_origin(pages) == "https://ecosystem.modelmarket.dev"
+    assert bsl._root_canonical_origin("https://modeldev.modelmarket.dev") == "https://modeldev.modelmarket.dev"

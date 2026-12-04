@@ -1,0 +1,32 @@
+{
+  "evm_offline_forge": {
+    "AIMarketCapabilityNFTTest": {
+      "Success": 28
+    },
+    "AIMarketEscrowTest": {
+      "Success": 60
+    },
+    "AIMarketEscrowV2Test": {
+      "Success": 17
+    },
+    "BountySplitterTest": {
+      "Success": 22
+    },
+    "EscrowMeasuresWhatArrivedTest": {
+      "Success": 3
+    },
+    "FakeUSDTTest": {
+      "Success": 4
+    },
+    "MarketSplitterTest": {
+      "Success": 14
+    },
+    "UniUSDTest": {
+      "Success": 2
+    }
+  },
+  "solana_lottery_cargo_test_lib": {
+    "passed": 10,
+    "failed": 0
+  }
+}

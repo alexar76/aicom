@@ -79,6 +79,16 @@ def test_real_raw_keypair_and_named_private_seed_are_detected(tmp_path):
     }
 
 
+def test_histor_identity_seeds_are_detected_at_custom_data_paths(tmp_path):
+    names = ("issuer.key", "witness.key", "provider.key", "checkpoint-mldsa44.key")
+    for name in names:
+        (tmp_path / name).write_bytes(bytes(range(32)))
+    (tmp_path / "issuer.key.pub").write_bytes(bytes(range(32)))
+    assert {(r.path, r.kind) for r in guard.scan(tmp_path)} == {
+        (name, "named-private-seed") for name in names
+    }
+
+
 def test_binary_and_pem_pkcs8_private_keys_are_detected(tmp_path):
     private = Ed25519PrivateKey.from_private_bytes(bytes(range(32)))
     (tmp_path / "document.bin").write_bytes(private.private_bytes(Encoding.DER, PrivateFormat.PKCS8, NoEncryption()))

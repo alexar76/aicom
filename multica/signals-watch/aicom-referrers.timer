@@ -1,0 +1,10 @@
+[Unit]
+Description=Outside referrers of the finished UTC day, before the outside-signals collector (07:40 UTC)
+
+[Timer]
+OnCalendar=*-*-* 07:20:00 UTC
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

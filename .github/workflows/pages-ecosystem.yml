@@ -82,7 +82,11 @@ jobs:
         run: |
           for l in en ru es; do test -s "docs/encyclopedia/pdf/aicom-encyclopedia-$l.pdf"; done
 
-      - name: Build SEO landings (GitHub Pages canonical)
+      # SEO_BASE_URL is the link/asset origin (/aicom/ CSS). Canonicals are not
+      # this host: learn/oracles/guides/encyclopedia point at modeldev, and the
+      # atlas root points at ecosystem.modelmarket.dev. See build_seo_landings.py
+      # and scripts/github-io/build.py.
+      - name: Build SEO landings (Pages assets, modeldev/ecosystem canonicals)
         env:
           SEO_BASE_URL: https://alexar76.github.io/aicom
         run: ./scripts/build_ecosystem_landing.sh

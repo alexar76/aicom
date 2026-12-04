@@ -1152,6 +1152,40 @@ AGENTS: dict[str, dict[str, Any]] = {
             },
         },
     },
+    "package-check": {
+        "capability_id": "package.check@v1",
+        "name": "Before npm install or pip install: is this package real, and what is known",
+        "description": (
+            "Give an npm or PyPI package (npm:left-pad, pypi:requests, left-pad@1.3.0, "
+            "requests==2.31.0) and optionally a version. From the registry itself and OSV: "
+            "not_found (a name a model made up is the name an attacker registers next; npm "
+            "answers with the existing names it resembles), malicious (an OSV MAL- record, or "
+            "npm's security placeholder), suspicious (one edit from a package downloaded at "
+            "least a hundred times more, or created under 30 days ago and almost unused), "
+            "caution (the version is under 7 days old, deprecated or yanked, runs install "
+            "scripts, or has advisories), version_not_found or ok. With the dates, age, "
+            "versions, last week's npm downloads, install scripts, npm's provenance "
+            "attestation and the OSV ids, and every threshold used. The package's code is not "
+            "read: ok is not a statement that it is safe."
+        ),
+        "price_per_call_usd": 0,
+        "note": "before a coding agent installs a package it was told to, or made up",
+        "egress_hosts": ["registry.npmjs.org", "api.npmjs.org", "pypi.org", "api.osv.dev"],
+        "sandbox_only": True,
+        "probe": {"package": "npm:left-pad"},
+        "input_schema": {
+            "type": "object",
+            "required": ["package"],
+            "properties": {
+                "package": {"type": "string", "maxLength": 300,
+                            "description": "npm:<name>, pypi:<name>, or a name with ecosystem; "
+                                           "<name>@<version> and <name>==<version> work too"},
+                "ecosystem": {"enum": ["npm", "pypi"]},
+                "version": {"type": "string", "maxLength": 80,
+                            "description": "one exact version; default the latest"},
+            },
+        },
+    },
 }
 
 HANDLER_FILES = {"python": "handler.py", "javascript": "handler.js"}

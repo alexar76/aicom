@@ -207,8 +207,37 @@ def test_mark_refund_settled_requires_verified_outbound_tx(chain_env):
     assert ch["refund_status"] == "paid"
     assert ch["refund_owed_usd"] == 0.0
     assert any(e["type"] == "refund_settled" for e in ch["ledger"])
-    # Re-recording the same payout is refused, not double-counted.
-    assert ch_mod.mark_refund_settled(channel_id=channel_id, settle_tx_hash=real)["ok"] is False
+    # A caller that lost its response can recover the same durable receipt.
+    before = ch_mod.get_channel(channel_id)
+    assert ch_mod.mark_refund_settled(channel_id=channel_id, settle_tx_hash=real) == good
+    assert ch_mod.get_channel(channel_id) == before
+
+
+@pytest.mark.parametrize("settle_first", [False, True])
+def test_close_preserves_earlier_refund_and_its_payout_reference(chain_env, settle_first):
+    opened, _ = _open(chain_env, deposit=2)
+    channel_id = opened["channel"]["channel_id"]
+    with ch_mod.channel_store_lock():
+        channels = ch_mod._load_channels()
+        ch = channels[channel_id]
+        ch.update(balance_usd=1.5, spent_usd=0.5, refund_owed_usd=0.5)
+        ch["ledger"].append({"type": "credit_owed", "amount_usd": 0.5, "ref": "prior-reversal"})
+        ch_mod._save_channels(channels)
+    first = _tx("2a")
+    if settle_first:
+        chain_env[first] = {"from": PLATFORM, "to": PAYER, "amount": 0.5}
+        earlier = ch_mod.mark_refund_settled(channel_id=channel_id, settle_tx_hash=first)
+        assert earlier["ok"]
+    last = _tx("2b")
+    chain_env[last] = {"from": PLATFORM, "to": PAYER, "amount": 1.5}
+    out = ch_mod.close_channel(channel_id=channel_id, settle_tx_hash=last, customer_id=ch["customer_id"])
+    receipt = out["settlement"]
+    assert receipt["refund_owed_usd"] == (0 if settle_first else 0.5)
+    assert receipt["refund_paid_usd"] == (2 if settle_first else 1.5)
+    assert receipt["refund_status"] == ("paid" if settle_first else "owed")
+    if settle_first:
+        assert ch_mod._tx_hash_already_used(first)
+        assert ch_mod.mark_refund_settled(channel_id=channel_id, settle_tx_hash=first) == earlier
 
 
 def test_close_with_zero_balance_needs_no_settlement(chain_env):

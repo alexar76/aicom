@@ -107,8 +107,8 @@ def _http_json(
             return exc.code, json.loads(body)
         except json.JSONDecodeError:
             return exc.code, {"error": body.decode("utf-8", "replace")[:800]}
-    except Exception as exc:
-        return 0, {"error": str(exc)}
+    except Exception:  # transport diagnostics can contain internal addresses
+        return 0, {"error": "transport_unavailable"}
 
 
 class AimarketParticipant:

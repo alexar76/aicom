@@ -1,0 +1,100 @@
+{
+  "utc": "2026-12-01T20:29:20+00:00",
+  "hub": {
+    "backend": "sqlite",
+    "results": {
+      "active_credit_holds": [
+        {
+          "n": 0,
+          "millicredits": 0,
+          "oldest": null
+        }
+      ],
+      "credit_reserve_mismatches": [
+        {
+          "n": 0
+        }
+      ],
+      "payment_proofs": [
+        {
+          "network": "base",
+          "asset": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+          "status": "settled",
+          "n": 3,
+          "without_receipt": 0,
+          "units_without_receipt": 0
+        }
+      ],
+      "consumed_invoices_without_payment_row": [
+        {
+          "n": 0
+        }
+      ],
+      "verified_settlements_in_flight": [],
+      "pipeline_refunds": [
+        {
+          "n": 0,
+          "busy": 0
+        }
+      ],
+      "card_topups": [],
+      "observed_deposits": [],
+      "topups_redeeming": [
+        {
+          "n": 0,
+          "oldest": null
+        }
+      ],
+      "publisher_withdrawals": []
+    }
+  },
+  "channels": {
+    "backend": "sqlite",
+    "results": {
+      "channels_by_status": [
+        {
+          "status": "expired",
+          "n": 870
+        },
+        {
+          "status": "open",
+          "n": 1
+        },
+        {
+          "status": "settled",
+          "n": 267
+        }
+      ],
+      "open_balance_mismatches": [
+        {
+          "n": 0
+        }
+      ],
+      "active_channel_holds": [
+        {
+          "n": 0,
+          "cents": 0,
+          "oldest": null
+        }
+      ],
+      "payout_obligations": [
+        {
+          "chain": "base",
+          "token": "USDC",
+          "kind": "close_remainder",
+          "n": 14,
+          "cents": 43670,
+          "oldest": "2026-11-09T01:08:02Z"
+        },
+        {
+          "chain": "base",
+          "token": "USDC",
+          "kind": "expiry_remainder",
+          "n": 852,
+          "cents": 11628418,
+          "oldest": "2026-09-08T12:19:35Z"
+        }
+      ]
+    }
+  }
+}

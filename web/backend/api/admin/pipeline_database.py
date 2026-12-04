@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 
+from core.pipeline_database import SECRET_MASK
 from web.backend.core.admin_roles import require_admin_with_rbac
 from web.backend.services.pipeline_database_admin import (
     migrate_sqlite_to_postgres,
@@ -14,8 +15,11 @@ from web.backend.services.pipeline_database_admin import (
 router = APIRouter(prefix="/api/admin/pipeline-database", tags=["admin-pipeline-database"])
 
 
-def _config(request: Request):
-    return request.app.state.config
+def _requested_database_url(body: dict, request: Request) -> str:
+    url = str(body.get("database_url") or "").strip()
+    if url and url != SECRET_MASK:
+        return url
+    return str(request.app.state.config.get("general.pipeline_database_url", "") or "").strip()
 
 
 @router.get("/status")
@@ -23,7 +27,7 @@ async def get_pipeline_database_status(
     request: Request,
     _admin: dict = Depends(require_admin_with_rbac),
 ):
-    return pipeline_db_status(_config(request))
+    return pipeline_db_status(request.app.state.config)
 
 
 @router.post("/test-connection")
@@ -32,10 +36,7 @@ async def post_test_postgres_connection(
     _admin: dict = Depends(require_admin_with_rbac),
 ):
     body = await request.json()
-    url = str(body.get("database_url") or "").strip()
-    if not url:
-        url = str(_config(request).get("general.pipeline_database_url", "") or "").strip()
-    return test_postgres_connection(url)
+    return test_postgres_connection(_requested_database_url(body, request))
 
 
 @router.post("/migrate-sqlite-to-postgres")
@@ -44,9 +45,7 @@ async def post_migrate_sqlite_to_postgres(
     _admin: dict = Depends(require_admin_with_rbac),
 ):
     body = await request.json()
-    url = str(body.get("database_url") or "").strip()
-    if not url:
-        url = str(_config(request).get("general.pipeline_database_url", "") or "").strip()
+    url = _requested_database_url(body, request)
     if not url:
         raise HTTPException(status_code=400, detail="database_url is required (save in Settings first)")
     clear_target = bool(body.get("clear_target", False))

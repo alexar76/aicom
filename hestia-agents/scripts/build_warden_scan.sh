@@ -4,7 +4,8 @@
 #
 #   ESBUILD=/path/to/esbuild scripts/build_warden_scan.sh
 #
-# node:crypto, Buffer and TextDecoder come from agents/warden-scan/src/node-shims.js. The output
+# node:crypto, Buffer and TextDecoder come from agents/warden-scan/src/node-shims.js; node:fs/promises, which
+# WARDEN's approver code imports for its CLI and the scan never calls, from agents/warden-scan/src/fs-shim.js. The output
 # names the WARDEN version and the esbuild version it was built with; tests/test_warden_scan.py
 # rebuilds it when an esbuild is at hand and fails if the committed file differs.
 set -euo pipefail
@@ -19,7 +20,8 @@ cd "$here"  # esbuild names modules relative to the working directory: keep it f
 trap 'rm -rf "$tmp"' EXIT
 "$esbuild" "$agent/src/entry.ts" --bundle --format=iife --global-name=handler --platform=neutral \
   --target=es2022 --charset=utf8 --legal-comments=none --log-level=warning \
-  --alias:node:crypto="$agent/src/node-shims.js" --inject:"$agent/src/globals.js" \
+  --alias:node:crypto="$agent/src/node-shims.js" --alias:node:fs/promises="$agent/src/fs-shim.js" \
+  --inject:"$agent/src/globals.js" \
   --define:WARDEN_VERSION="\"$version\"" --outfile="$tmp/bundle.js"
 {
   echo "// warden.scan@v1 for HESTIA: @aimarket/warden $version static scan, bundled by esbuild $("$esbuild" --version)."

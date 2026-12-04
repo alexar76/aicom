@@ -9,6 +9,6 @@ Determinism is what makes the receipt worth paying for.
 
 from __future__ import annotations
 
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 
 AGENT_SLUGS = ("rules-decide", "json-canonical", "commit-referee")

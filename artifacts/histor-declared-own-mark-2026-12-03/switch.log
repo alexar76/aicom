@@ -1,0 +1,30 @@
+2026-12-03T13:27:19Z tests: 10 passed, 7 skipped in 19.97s
+2026-12-03T13:27:55Z tests: 10 passed, 7 skipped in 22.48s
+2026-12-03T13:27:56Z start
+ Container histor-histor-1 Recreate 
+ Container histor-histor-1 Recreated 
+ Container histor-histor-1 Starting 
+ Container histor-histor-1 Started 
+2026-12-03T13:28:29Z health=healthy image=sha256:18e89b8bb770bba1f92f52cfa4b61b8f57ee1018b387f060a67c5c63ccc61c62
+2026-12-03T13:28:45Z route / 200
+2026-12-03T13:28:45Z route /health 200
+2026-12-03T13:28:48Z route /api/v1/stats 200
+2026-12-03T13:28:49Z route /api/v1/changes?limit=2 200
+2026-12-03T13:28:49Z route /feed.xml 200
+2026-12-03T13:28:49Z route /checkpoint 200
+2026-12-03T13:28:50Z route /api/v1/log/checkpoint/cosigned 200
+2026-12-03T13:28:50Z route /api/v1/issuer 200
+2026-12-03T13:28:52Z route /api/v1/servers/d38ffb966992bc45 200
+2026-12-03T13:28:53Z route /s/d38ffb966992bc45 200
+2026-12-03T13:28:54Z route /sitemap.xml 200
+2026-12-03T13:28:54Z route /robots.txt 200
+2026-12-03T13:28:55Z route /v0.1/servers?limit=1 200
+2026-12-03T13:28:55Z route /api/v1/check?endpoint=https://homouniversalis.ai/mcp 200
+2026-12-03T13:28:55Z route /api/v1/security-events?limit=2 200
+2026-12-03T13:28:56Z /declared marks the operator's own servers
+2026-12-03T13:28:56Z route /declared 200
+2026-12-03T13:28:56Z route /api/v1/declared 200
+2026-12-03T13:28:57Z route /p/dev.modelmarket 200
+2026-12-03T13:28:57Z route /weekly 200
+2026-12-03T13:28:58Z ML-DSA key file (bytes mode owner) 32 600 65532
+2026-12-03T13:28:58Z SWITCH-OK latest=sha256:18e89b8bb770bba1f92f52cfa4b61b8f57ee1018b387f060a67c5c63ccc61c62; /opt/histor/histor synced

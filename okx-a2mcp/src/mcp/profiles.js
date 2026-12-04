@@ -24,19 +24,126 @@ const SYMMARTYS_TITLES = {
   business_days: "Business days and holidays",
   eori_check: "EORI number check",
   domain_rdap: "Domain registration data (RDAP)",
+  company_verify: "Counterparty check: one card from any identifier",
 };
 // The manifest is written for paid calls: "A registry that is down costs nothing." means the call is
 // not charged. These tools are free, so the sentence only confuses here.
 const unpaid = (description) => description.replace(/\s*A [^.]*\bcosts nothing\.\s*$/, "");
 
+// The door's own wording of the provider's tools, said as the task an agent is given. Agent
+// routers pick a tool by matching the task's words against its description (Glimind's /v1/route
+// is an embedding match, then health); on 2026-12-04 none of our tools came up for "validate EU
+// VAT number", "look up a company LEI" or "sanctions screening of a name", and the tools chosen
+// began with the task and its plain terms where ours began with a question. Same facts as the
+// manifest's text (symmartys-tools.json keeps that as read); a tool not named here keeps it.
+const SYMMARTYS_DESCRIPTIONS = {
+  vat_check: "Validate an EU VAT number (VAT ID) with VIES, the European Commission's VAT Information Exchange System, which asks the member state's registry: valid or not today, the registered name and address, and the time of the check. Pass requester_vat (your own EU VAT number) to get VIES's consultation number, official proof of the check in your name.",
+  sanctions_screen: "Screen a name (a person, company, vessel or aircraft) or a crypto wallet address against public sanctions lists: OFAC SDN (with about 500 digital-currency addresses), the EU and UK lists, and UN designations through them, each hit with its UN number. Name matches are scored and ranked; every answer names each list's date and SHA-256. A lookup, not a compliance determination.",
+  company_lookup: "Look up a company in its national business register by registration number or by name: Norway (Brønnøysund), France (SIRENE/RNE), Czech Republic (ARES), Finland (PRH). Returns whether it is active, its legal name, status, legal form, founding date, address and VAT number where published, plus the register's own fields.",
+  lei_lookup: "Look up a Legal Entity Identifier (LEI) in GLEIF's public register, or find a company's LEI by its legal name (ranked candidates). Returns the legal name, jurisdiction, legal form, status, addresses, registration and renewal dates, and the direct and ultimate parent entities. LEI check digits are verified before asking. GLEIF data is CC0.",
+  fx_rate: "Convert an amount or get the exchange rate between two currencies from the European Central Bank's euro reference rates, for any date since 1999 (the latest ECB day on or before it, named in the answer). Cross rates go through the euro in Decimal; an amount is rounded to the currency's minor units. A reference rate, not a dealing rate.",
+  business_days: "Check whether a date is a business day or a public holiday in a country (or one of its regions) or on a market (TARGET2, NYSE, LSE…): the holiday's name, the next and previous business day, a date plus N business days, the business days between two dates, or a year's list of holidays. Offline, from python-holidays.",
+  eori_check: "Validate an EORI number (Economic Operators Registration and Identification) for EU customs with the European Commission's EOS service, up to 10 numbers per call: valid or not, with the name and address where the operator agreed to their publication.",
+  domain_rdap: "Look up who registered a domain and when (RDAP, the successor of WHOIS), from the TLD's own registry found through IANA's bootstrap: creation, update and expiry dates, age in days, registrar, status, nameservers and DNSSEC. Or registered: false.",
+  company_verify: "Verify a company (a supplier, customer or other counterparty) in one call from whatever identifies it: an LEI, an EU VAT number, a register number with its country, a name or a domain (or any one as `query`). Asks GLEIF, VIES, the national register (NO, FR, CZ, FI), the OFAC, EU and UK sanctions lists and the domain's registry; one answer feeds the next (the register number an LEI or a VAT number carries); says where they agree and where not. Verdict confirmed, attention, candidates, not_found or inconclusive, with every source's evidence. A lookup in public records, not a compliance determination.",
+};
+
+// The provider's schema leaves these parameters without a description (12 in six tools, Glimind's
+// readiness audit of 2026-12-04), and those tools are the ones callers most often got wrong:
+// 15 of 37 calls on this door in the 11 hours after 2026-12-03 18:07 UTC were refused for
+// incomplete input. A description is added only where the provider gave none.
+const SYMMARTYS_PARAMS = {
+  business_days: {
+    add_business_days: "move date by this many business days (negative goes back) and return the day reached, e.g. 10",
+    list_year: "also list every holiday of this year, e.g. 2027",
+  },
+  company_lookup: {
+    country: "which register: NO (Norway), FR (France), CZ (Czech Republic) or FI (Finland)",
+    limit: "with name: how many candidates to return, 1 to 10 (default 5)",
+  },
+  eori_check: { eori: "one EORI number with its country prefix, e.g. CZ00177041" },
+  fx_rate: {
+    base: "ISO 4217 code of the currency to convert from, e.g. USD",
+    quote: "ISO 4217 code of the currency to convert to, e.g. EUR",
+  },
+  lei_lookup: {
+    limit: "with name: how many candidates to return, 1 to 10 (default 5)",
+    parents: "with lei: also return the direct and ultimate parent entities (default true)",
+  },
+  sanctions_screen: {
+    kind: "with name: only entries of this kind (individual, entity, vessel or aircraft); leave out to search all",
+    threshold: "with name: lowest name-match score to report, 0.7 to 1.0 (default 0.85); 1.0 keeps only exact matches, case, punctuation and word order aside",
+    limit: "with name: most name matches to return, 1 to 50 (default 10)",
+  },
+};
+
+// What a tool needs before the hub is asked. business_days names a calendar by a country or a market;
+// until SYMMARTYS 0.6.1 its schema said country defaulted to DE, which no code applied: a call naming
+// neither was refused and the hub passed the refusal on as a server error (reproduced 2026-12-04; all
+// six failed business_days calls of 2026-12-03/04, counted as upstream_failed, each a hub call). 0.6.1
+// declares it (anyOf country / market); the door answers such a call itself, without asking the hub.
+const SYMMARTYS_NEEDS = {
+  business_days: { oneOf: ["country", "market"],
+                   need: "send country (ISO 3166 alpha-2, e.g. DE) or market (e.g. XECB for TARGET2, XNYS, XLON)" },
+};
+const given = (v) => v !== undefined && v !== null && v !== "";
+
+/** `schema` with a description on each named property that has none; the provider's own text wins. */
+function describedSchema(schema, texts) {
+  if (!texts || !schema?.properties) return schema;
+  const properties = { ...schema.properties };
+  for (const [key, text] of Object.entries(texts)) {
+    if (properties[key] && !properties[key].description) properties[key] = { ...properties[key], description: text };
+  }
+  return { ...schema, properties };
+}
+
 const LAT = { type: "number", minimum: -90, maximum: 90, description: "Latitude in degrees" };
 const LON = { type: "number", minimum: -180, maximum: 180, description: "Longitude in degrees" };
 const CITY = { type: "string", maxLength: 120, description: "A city instead of coordinates, e.g. Tokyo" };
 
-const hubTool = (name, id, inputSchema, title) => {
+// Other names callers give a field. A model that has not read the schema writes `location` for a
+// city and `url` for an endpoint (both refused as "input required" when tried live on 2026-12-03),
+// and the caller's arguments are never stored, so the cause could not be read from a log. An alias
+// fills a field only when the caller did not send it; calls it rescued are counted per tool
+// (tools/alias) so the list can be judged by numbers.
+const PLACE_ALIASES = { city: ["location", "place", "q", "query", "address", "town"], latitude: ["lat"], longitude: ["lon", "lng", "long"] };
+const SYMMARTYS_ALIASES = {
+  vat_check: { vat: ["vat_number", "vat_id", "vatNumber", "number"], country: ["country_code"] },
+  lei_lookup: { lei: ["lei_code", "code"], name: ["company", "company_name", "legal_name", "query", "q"] },
+  company_lookup: { name: ["company", "company_name", "query", "q"], country: ["country_code", "cc", "jurisdiction"],
+                    company_number: ["number", "registration_number", "org_number", "siren", "ico", "business_id", "id"] },
+  company_verify: { query: ["q", "search", "identifier", "id", "company", "counterparty"], vat: ["vat_number", "vat_id"],
+                    company_number: ["number", "registration_number", "org_number"], name: ["company_name", "legal_name"],
+                    domain: ["website", "url", "host"] },
+  fx_rate: { base: ["from", "from_currency", "source"], quote: ["to", "to_currency", "target"] },
+  eori_check: { eori: ["eori_number", "number"] },
+  domain_rdap: { domain: ["url", "host", "hostname", "domain_name", "name"] },
+  sanctions_screen: { address: ["wallet", "wallet_address"], name: ["query", "q", "entity", "person"] },
+  business_days: { country: ["country_code", "cc"] },
+};
+const SERVER_ALIASES = ["url", "endpoint", "address", "mcp_url", "server_url", "name", "package"];
+
+/** `params` with each missing field filled from the first alias the caller did send; [params, used]. */
+export function withAliases(params, aliases) {
+  if (!aliases) return [params, false];
+  const out = { ...params };
+  let used = false;
+  const present = (v) => v !== undefined && v !== null && v !== "";
+  for (const [field, others] of Object.entries(aliases)) {
+    if (present(out[field])) continue;
+    const other = others.find((k) => present(params[k]));
+    if (other === undefined) continue;
+    out[field] = params[other];
+    used = true;
+  }
+  return [out, used];
+}
+
+const hubTool = (name, id, inputSchema, title, aliases) => {
   const t = HUB_TOOLS[id];
   return { name, title, kind: "hub", call: { product_id: t.product_id, capability_id: t.capability_id, source_hub: t.source_hub },
-           build: t.build, need: t.need, description: t.description, inputSchema, x402: `/x402/${id}` };
+           build: t.build, need: t.need, description: t.description, inputSchema, x402: `/x402/${id}`, aliases };
 };
 
 export const PROFILES = {
@@ -45,8 +152,8 @@ export const PROFILES = {
     description: "Current weather, air quality and the nearest live public sensors for any place on Earth, each answer with a signed receipt. Free, no key.",
     perMinute: 30, perDay: 500,
     tools: [
-      hubTool("weather_now", "weather-now", { type: "object", properties: { latitude: LAT, longitude: LON, city: CITY } }, "Current weather"),
-      hubTool("air_quality_now", "air-quality-now", { type: "object", properties: { latitude: LAT, longitude: LON, city: CITY } }, "Current air quality"),
+      hubTool("weather_now", "weather-now", { type: "object", properties: { latitude: LAT, longitude: LON, city: CITY } }, "Current weather", PLACE_ALIASES),
+      hubTool("air_quality_now", "air-quality-now", { type: "object", properties: { latitude: LAT, longitude: LON, city: CITY } }, "Current air quality", PLACE_ALIASES),
       hubTool("nearby_sensors", "nearby-sensors", {
         type: "object", required: ["latitude", "longitude"],
         properties: {
@@ -54,19 +161,27 @@ export const PROFILES = {
           layers: { type: "array", items: { type: "string" }, description: "Sensor layers, e.g. [\"weather\", \"air\", \"radiation\", \"quake\"]; default weather" },
           max_km: { type: "number", minimum: 0, description: "Refuse sensors farther than this" },
         },
-      }, "Nearest live sensors"),
+      }, "Nearest live sensors", { latitude: PLACE_ALIASES.latitude, longitude: PLACE_ALIASES.longitude }),
     ],
   },
   symmartys: {
     title: "Business facts from public registers (SYMMARTYS)",
-    description: "EU VAT and EORI validity, sanctions screening (OFAC, EU, UK, UN), company and LEI lookup, ECB exchange rates, business days and domain registration data — answered from the official public sources, each with a signed receipt. Free, no key.",
+    description: "Check a counterparty in one call from whatever you have (an LEI, an EU VAT number, a register number, a name or a domain), or ask one source: EU VAT and EORI validity, sanctions screening (OFAC, EU, UK, UN), company and LEI lookup, ECB exchange rates, business days and domain registration data — answered from the official public sources, each with a signed receipt. Free, no key.",
     perMinute: 30, perDay: 300,
     tools: SYMMARTYS.tools.map((t) => ({
       name: t.name, title: SYMMARTYS_TITLES[t.name] ?? t.name.replace(/_/g, " "), kind: "hub",
       call: { product_id: t.product_id, capability_id: t.capability_id, source_hub: SYMMARTYS.source_hub },
-      build: (p) => (p && typeof p === "object" && !Array.isArray(p) ? p : null),
-      need: "send the input the schema describes",
-      description: unpaid(t.description), inputSchema: t.input_schema,
+      // Only the fields the schema names go on: an alias the caller used (number for
+      // company_number) stays here, and so does anything else a model added.
+      build: (p) => {
+        if (!p || typeof p !== "object" || Array.isArray(p)) return null;
+        const input = Object.fromEntries(Object.entries(p).filter(([k]) => Object.hasOwn(t.input_schema.properties ?? {}, k)));
+        const needs = SYMMARTYS_NEEDS[t.name];
+        return needs && !needs.oneOf.some((k) => given(input[k])) ? null : input;
+      },
+      need: SYMMARTYS_NEEDS[t.name]?.need ?? "send the input the schema describes",
+      description: SYMMARTYS_DESCRIPTIONS[t.name] ?? unpaid(t.description),
+      inputSchema: describedSchema(t.input_schema, SYMMARTYS_PARAMS[t.name]), aliases: SYMMARTYS_ALIASES[t.name],
     })),
   },
   domains: {
@@ -78,6 +193,7 @@ export const PROFILES = {
         call: { product_id: "domains-modelmarket", capability_id: "domains.quote@v1", source_hub: "https://domains.modelmarket.dev" },
         build: (p) => (typeof p.domain === "string" && p.domain.trim() && p.domain.length <= 253 ? { domain: p.domain.trim().toLowerCase() } : null),
         need: "send domain, an exact .com, .net or .org name such as example.com",
+        aliases: { domain: ["name", "domain_name", "query", "q", "url"] },
         description: "Check whether an exact .com, .net or .org domain is available and get a signed one-year quote: supplier cost, the seller's fixed markup and the total in USDC. Availability is read from the registry's RDAP and is not a reservation. Demo seller: prices are illustrative and register/renew are refused with demo_mode.",
         inputSchema: { type: "object", required: ["domain"], properties: {
           domain: { type: "string", maxLength: 253, description: "An exact registrable domain, e.g. example.com", examples: ["example.com"] } } } },
@@ -85,20 +201,29 @@ export const PROFILES = {
   },
   security: {
     title: "MCP security checks (WARDEN, HISTOR)",
-    description: "Scan an MCP server's tool definitions for prompt injection, exfiltration and credential theft with WARDEN, look up a server's tool-set history in the HISTOR transparency log, count what its tool list costs in tokens per request, and check an x402 payment signature. Free, no key.",
+    description: "Check an MCP server by its address in one call: what HISTOR, a public log of MCP tool sets, recorded about its tools, their token cost, its changes and its pattern scan. Also scan tool definitions you paste for prompt injection, exfiltration and credential theft with WARDEN, count what a tool list costs in tokens per request, and check an x402 payment signature. Free, no key.",
     perMinute: 60, perDay: 3000,
     tools: [
+      { name: "check_server", title: "Check an MCP server by its address", kind: "service", service: "check-server",
+        aliases: { server: SERVER_ALIASES },
+        description: "Check an MCP server before you connect it or trust its tools, starting from its address. Give its https URL, npm:<package>, pypi:<package> or registry name and get what HISTOR, a public log of MCP tool sets, has recorded: how many tools it lists and what they cost a model in tokens, since when the tool set has not changed and how often it did, and what the pattern scan matched. HISTOR answers from its own reads and sends nothing to the address you name. A server it has no record of is answered as such, with what to do next.",
+        inputSchema: { type: "object", required: ["server"], properties: {
+          server: { type: "string", maxLength: 2048, description: "https URL of the MCP server, npm:<package>, pypi:<package>, or its registry name such as io.github.owner/server",
+                    examples: ["https://mcp.example.com/mcp", "npm:@playwright/mcp"] } } } },
       { name: "warden_scan", title: "Scan tool definitions (WARDEN)", kind: "service", service: "warden-scan",
         description: "Scan an MCP server's tools/list with WARDEN, the open-source MCP firewall: static rules and a threat list over every name, description, schema and annotation. Returns allow or block and each finding with its rule and severity. Quoted fragments of the scanned text are left out of the answer.",
         inputSchema: { type: "object", required: ["tools"], properties: {
           tools: { type: "array", items: { type: "object" }, description: "The server's tools/list result: [{name, description, inputSchema, ...}]" },
           server: { type: "object", description: "Optional {name, url} to label the verdict" } } } },
       { name: "histor_check", title: "Server history (HISTOR)", kind: "service", service: "histor-check",
+        aliases: { endpoint: ["url", "server_url", "mcp_url"], name: ["server_name", "registry_name"] },
         description: "Look up an MCP server in HISTOR, a public append-only log of MCP tool sets: when its tool set was first pinned, how often it changed, and what the pattern scan found. HISTOR answers from its own observations and never contacts the server.",
         inputSchema: { type: "object", properties: {
           endpoint: { type: "string", description: "https URL of the MCP server" },
-          name: { type: "string", description: "Or its registry name, e.g. io.github.owner/server" } } } },
+          name: { type: "string", description: "Or its registry name, e.g. io.github.owner/server" },
+          package: { type: "string", description: "Or its package: npm:<name> or pypi:<name>" } } } },
       { name: "tool_list_cost", title: "Tool list token cost", kind: "service", service: "tool-list-cost",
+        aliases: { server: ["url", "endpoint", "name", "package"] },
         description: "How many tokens an MCP server's tool list adds to every model request, what that costs per 1,000 requests, the heaviest tools, and where it sits among 18,204 packages and 16,170 remote servers. Send a tools/list or name a server HISTOR observes.",
         inputSchema: { type: "object", properties: {
           tools: { type: "array", items: { type: "object" }, description: "A tools/list result" },
@@ -113,6 +238,31 @@ export const PROFILES = {
           network: { type: "string", description: "With authorization: base, base-sepolia, … or eip155:<id>" } } } },
     ],
   },
+};
+
+// For coding agents: the three questions before something new goes into a project.
+PROFILES.dev = {
+  title: "For coding agents: packages and MCP servers",
+  description: "Before a coding agent installs a package or connects an MCP server: is this npm or PyPI package real, misspelt, malicious or brand new; which MCP servers fit a task, steadiest first; and what is known about one server by its address. From the registries, OSV and HISTOR, a public log of MCP tool sets. Free, no key.",
+  perMinute: 30, perDay: 1000,
+  tools: [
+    { name: "package_check", title: "Check a package before installing it", kind: "service", service: "package-check",
+      aliases: { package: ["name", "pkg", "package_name", "dependency"], ecosystem: ["registry", "manager"] },
+      description: "Check whether an npm or PyPI package is real, malicious or a typosquat before you install it (npm install, pip install), above all a package name you were not given by a person. Give its name: npm:<name> or pypi:<name>, <name>@<version> (npm) or <name>==<version> (PyPI); a bare name is checked in both registries. Answers from the registry and OSV: not_found (nothing is published under the name, and anyone could register it: npm also lists the real names it resembles), malicious, suspicious (one edit from a far more downloaded package, or new and unused), caution (a release under 7 days old, deprecated, install scripts, advisories), version_not_found or ok, with dates, downloads and advisory ids. It reads no package code: ok is not a statement that the code is safe.",
+      inputSchema: { type: "object", required: ["package"], properties: {
+        package: { type: "string", maxLength: 300, description: "the package name: npm:<name> or pypi:<name>, <name>@<version> (npm), <name>==<version> (PyPI), or a bare name to check both registries",
+                   examples: ["npm:left-pad", "pypi:requests==2.31.0", "lodash"] },
+        ecosystem: { type: "string", enum: ["npm", "pypi"], description: "when package has no npm: or pypi: prefix" },
+        version: { type: "string", maxLength: 80, description: "one exact version; default the latest" } } } },
+    { name: "find_server", title: "Find an MCP server for a task", kind: "service", service: "find-server",
+      aliases: { task: ["query", "q", "need", "search", "description"] },
+      description: "Find MCP servers for a task from a few words (postgres, github issues, pdf to text): up to five servers HISTOR has read whose name, title or registry description holds them, the steadiest first, each with its tool count, what its tool list costs a model in tokens, since when its tools have not changed and what the pattern scan matched. Titles are the publishers' words, not a recommendation.",
+      inputSchema: { type: "object", required: ["task"], properties: {
+        task: { type: "string", maxLength: 300, description: "what the server is for, in a few words", examples: ["postgres", "github issues"] },
+        kind: { type: "string", enum: ["remote", "package", "any"], default: "any",
+                description: "remote: an https endpoint; package: npm or PyPI, run locally" } } } },
+    PROFILES.security.tools.find((t) => t.name === "check_server"),
+  ],
 };
 
 // Old addresses that keep working. EMPORION was renamed SYMMARTYS (2026-10-29); clients and

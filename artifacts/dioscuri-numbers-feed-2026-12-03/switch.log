@@ -1,0 +1,39 @@
+2026-12-03T13:43:19Z smoke in the new image: dioscuri smoke ok
+2026-12-03T13:43:19Z the running image fails the smoke, as it must
+2026-12-03T13:43:38Z smoke in the new image: dioscuri smoke ok
+2026-12-03T13:43:38Z the running image fails the smoke, as it must
+2026-12-03T13:43:38Z start
+ Container dioscuri Recreate 
+ Container dioscuri Recreated 
+ Container dioscuri Starting 
+ Container dioscuri Started 
+2026-12-03T13:45:56Z health=healthy image=sha256:2bf0d0f5d69a08f17edf512d2f82fe704d2cf80b5559baed43616569484b5901
+{"ts":"2026-12-03T13:45:42.282Z","level":"info","scope":"dioscuri","msg":"KERYX armed","sinks":["bluesky"]}
+{"ts":"2026-12-03T13:45:42.284Z","level":"info","scope":"dioscuri","msg":"KERYX blog relay armed","feed":"https://modelmarket.dev/blog/feed.xml","sinks":["bluesky"]}
+{"ts":"2026-12-03T13:45:42.286Z","level":"info","scope":"dioscuri","msg":"KERYX numbers relay armed","feed":"https://histor.modelmarket.dev/weekly/feed.xml","sinks":["bluesky"]}
+{"ts":"2026-12-03T13:45:42.402Z","level":"info","scope":"dioscuri.keryx.numbers","msg":"blog relay baseline recorded — older articles not posted","entries":1}
+2026-12-03T13:46:16Z the blog relay did not arm
+-rw------- 7237 /data/keryx-blog.json
+-rw------- 111 /data/keryx-numbers.json
+2026-12-03T13:46:16Z error lines since start: 0
+2026-12-03T13:46:16Z CHECKS-FAILED
+ Container dioscuri Recreate 
+ Container dioscuri Recreated 
+ Container dioscuri Starting 
+ Container dioscuri Started 
+2026-12-03T13:48:33Z ROLLED-BACK
+2026-12-03T13:49:03Z smoke in the new image: dioscuri smoke ok
+2026-12-03T13:49:04Z the running image fails the smoke, as it must
+2026-12-03T13:49:04Z start
+ Container dioscuri Recreate 
+ Container dioscuri Recreated 
+ Container dioscuri Starting 
+ Container dioscuri Started 
+2026-12-03T13:51:22Z health=healthy image=sha256:8a249801e630fdaa2afedefd45bc8082e0c3b46085afd071fa9535998c09ebe0
+{"ts":"2026-12-03T13:51:05.833Z","level":"info","scope":"dioscuri","msg":"KERYX armed","sinks":["bluesky"]}
+{"ts":"2026-12-03T13:51:05.834Z","level":"info","scope":"dioscuri","msg":"KERYX blog relay armed","feed":"https://modelmarket.dev/blog/feed.xml","sinks":["bluesky"]}
+{"ts":"2026-12-03T13:51:05.835Z","level":"info","scope":"dioscuri","msg":"KERYX numbers relay armed","feed":"https://histor.modelmarket.dev/weekly/feed.xml","sinks":["bluesky"]}
+-rw------- 7237 /data/keryx-blog.json
+-rw------- 111 /data/keryx-numbers.json
+2026-12-03T13:51:42Z error lines since start: 0
+2026-12-03T13:51:42Z SWITCH-OK aicom-security:dioscuri-numbers-20261203 = sha256:8a249801e630fdaa2afedefd45bc8082e0c3b46085afd071fa9535998c09ebe0

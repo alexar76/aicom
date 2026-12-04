@@ -132,6 +132,27 @@ def _rate_check(ip: str, bucket: str, max_hits: int) -> None:
     hits.append(now)
 
 
+# Per-address limits are not a budget: a proxy pool or an IPv6 /64 brings as many addresses as it likes,
+# and every answer is paid on the operator's provider key. One ceiling for all callers together.
+_HOUR_HITS: list[float] = []
+
+
+def _hourly_budget() -> int:
+    try:
+        return max(1, int(os.environ.get("AIFACTORY_SUPPORT_MAX_PER_HOUR", "300")))
+    except (TypeError, ValueError):
+        return 300
+
+
+def _budget_check() -> None:
+    now = time.time()
+    while _HOUR_HITS and _HOUR_HITS[0] < now - _RATE_WINDOW_SEC:
+        _HOUR_HITS.pop(0)
+    if len(_HOUR_HITS) >= _hourly_budget():
+        raise HTTPException(status_code=429, detail="Support chat is busy. Try again later.")
+    _HOUR_HITS.append(now)
+
+
 _SAFE_SESSION_ID = re.compile(r"^spt-[a-zA-Z0-9_-]{1,128}$")
 
 
@@ -263,6 +284,7 @@ async def post_message(
 
     sess = _load_session(session_id)
     _verify_session_token(sess, x_aif_support_token)
+    _budget_check()   # after the session check: a request without a valid session spends none of it
     now = time.time()
     ui_context = _ui_context_dict(body.ui_context)
     if ui_context:

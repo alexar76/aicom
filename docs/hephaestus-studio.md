@@ -230,8 +230,8 @@ was visible only to whoever made the original POST.
 The split is deliberate. A signature covers the object as written, so filtering the by-id response
 would hand back something unverifiable. Enumeration is the opposite problem: a public feed of runs
 would publish which payment channel funded what, and the per-hop receipt nonces that are lookup
-keys for public receipts carrying amounts. So the listing drops `channel_id` and `receipt_nonce`,
-and each row names the path to its own signed original.
+keys for public receipts carrying amounts. Each public row has a `run_id` derived from its visible
+fields. The caller receives the `trace_id` for the signed original when the run finishes.
 
 ### Blame
 

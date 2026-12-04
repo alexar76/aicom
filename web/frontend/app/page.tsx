@@ -2,12 +2,17 @@ import { cookies, headers } from 'next/headers';
 
 import HomePage from './HomePage';
 import FactoryLanding from '@/components/factory/FactoryLanding';
+import { DocumentLang } from '@/components/DocumentLang';
 import { factoryLandingMetadata } from '@/components/factory/metadata';
 import { isFactoryLanding } from '@/lib/siteRole';
-
-export function generateMetadata() { return isFactoryLanding() ? factoryLandingMetadata('en') : {}; }
-import { DocumentLang } from '@/components/DocumentLang';
 import { SITE_LOCALE_COOKIE, resolveSiteLocale, asSiteLocale } from '@/lib/siteLocale';
+
+export function generateMetadata() {
+  // Canonical lives on the homepage only. The root layout is shared by every route;
+  // a canonical there would mark /docs, /blog and the rest as copies of `/`.
+  if (isFactoryLanding()) return factoryLandingMetadata('en');
+  return { alternates: { canonical: 'https://magic-ai-factory.com/' } };
+}
 
 // The locale is decided here, on the server, so the server render and the browser's
 // hydration agree. HomePage used to detect it in the browser during its first render, and

@@ -3,6 +3,8 @@
 #
 #   ./scripts/build_ecosystem_landing.sh
 #   SEO_BASE_URL=https://alexar76.github.io/aicom ./scripts/build_ecosystem_landing.sh
+# SEO_BASE_URL is where links and CSS point. Canonicals of learn/oracles/guides/
+# encyclopedia stay on modeldev; the atlas root stays on ecosystem.modelmarket.dev.
 #
 # Always run before deploy_ecosystem_landing.sh or GitHub Pages workflow.
 set -euo pipefail

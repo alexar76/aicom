@@ -23,6 +23,7 @@ from passlib.context import CryptContext
 
 from web.backend.core.oidc_auth import username_from_trusted_header
 from web.backend.http.client_ip import client_ip
+from web.backend.services.public_demo_guard import is_public_demo
 from core.jwt_tokens import decode_hs256_optional, encode_hs256
 from core.paths import jwt_secret_file_path, legacy_admin_path, legacy_audit_log_path
 from core.logging_utils import log_suppressed
@@ -177,6 +178,8 @@ class SecurityManager:
         if row:
             payload["uid"] = str(row["id"])
             payload["auth_version"] = str(row.get("session_version") or "0")
+            if is_admin:
+                payload["public_demo"] = is_public_demo()
             if demo_routing_owner and is_admin:
                 from web.backend.services.public_demo_guard import DEMO_ROUTING_OWNER_CLAIM
 
@@ -211,7 +214,7 @@ class SecurityManager:
         OIDC provisions its account before issuance as well.
         """
         payload = self.decode_token(token)
-        if not payload or not payload.get("admin"):
+        if not payload or not payload.get("admin") or payload.get("public_demo") is not is_public_demo():
             return None
         from web.backend.services import admin_users_store
 

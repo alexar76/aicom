@@ -1,0 +1,18 @@
+[Unit]
+Description=Yesterday's outside referrers from the nginx access log (multica/signals-watch/referrers.py)
+
+[Service]
+Type=oneshot
+# Our own sites are not outside referrers. Addresses of our servers (REFERRERS_OWN_CLIENTS) and the name of this
+# host's site (REFERRERS_SITE) are in the host-local file: addresses stay out of the repository.
+Environment="REFERRERS_OWN_DOMAINS=modelmarket.dev magic-ai-factory.com pingblip.com attestedmemory.net independentai.network alexar76.github.io"
+EnvironmentFile=/etc/aicom-referrers.env
+ExecStart=/usr/bin/python3 -I /opt/aicom-referrers/referrers.py --site ${REFERRERS_SITE} --out /var/www/aicom-referrers/referrers.json
+TimeoutStartSec=600
+Nice=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/www/aicom-referrers

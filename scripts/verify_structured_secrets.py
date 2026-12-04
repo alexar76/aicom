@@ -48,7 +48,7 @@ _HEX_FIELD_BYTES = re.compile(_HEX_FIELD.pattern.encode("ascii"))
 _JSON_KEYPAIR_BYTES = re.compile(_JSON_KEYPAIR.pattern.encode("ascii"))
 _PRIVATE_PEM_BYTES = re.compile(_PRIVATE_PEM.pattern.encode("ascii"))
 _PRIVATE_NAME = re.compile(
-    r"(?i)(?:^id_(?:rsa|ecdsa|ed25519)$|^master\.key$|"
+    r"(?i)(?:^id_(?:rsa|ecdsa|ed25519)$|^(?:master|issuer|provider|witness|checkpoint-mldsa44)\.key$|"
     r"(?:^|[._-])(?:session[._-]secret|dataset[._-]salt|vrf[._-]sk|"
     r"conductor[._-]key|treasury[._-]scanner[._-]ref[._-]key|mldsa)(?:[._-]|$)|"
     r"(?:^|[._-])(?:private(?:[._-](?:key|seed))?|signing[._-](?:key|seed)|"

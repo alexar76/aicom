@@ -23,7 +23,7 @@ export function renderMcpDocs(origin) {
   const body = `<header class="hero">
 <span class="eyebrow">MCP · free · no key</span>
 <h1><span class="grad">Free MCP servers from modelmarket.dev</span></h1>
-<p class="tagline">Four remote MCP servers over Streamable HTTP: live weather and air quality, business facts from official public registers, MCP security checks, and domain availability. No account, no API key, no OAuth. Every tool is read-only.</p>
+<p class="tagline">Five remote MCP servers over Streamable HTTP: live weather and air quality, business facts from official public registers, MCP security checks, domain availability, and checks for coding agents before they install a package or connect a server. No account, no API key, no OAuth. Every tool is read-only.</p>
 </header>
 <section class="section">
 <h2 class="section-title">Connect</h2>
@@ -69,6 +69,7 @@ export function renderPrivacy(origin) {
 <li>Arguments are used only to answer the call. The servers keep no copy of them: pasted tool lists and payments are checked in memory and answered.</li>
 <li>Web server logs are used to run the service, stop abuse and count demand. They are rotated daily and deleted after 15 days (rotation began on 20 October 2026, so the older lines kept before it are gone by 4 November 2026).</li>
 <li>To count distinct callers, the demand counter keeps a salted hash of an address, never the address. Published statistics are aggregate counts.</li>
+<li>Each tool call is counted by tool and outcome. A call that fails is also counted under a short reason code, such as <code>input_required</code>, and a call where a field arrived under another name (<code>location</code> for <code>city</code>) is counted as such. The arguments themselves, and a tool name no server has, are not part of any count.</li>
 <li>Per-address rate limits are held in memory for a minute and never written down.</li>
 <li>When a call is answered by the AIMarket hub (weather, SYMMARTYS, domains), the hub records that a capability was invoked, when, how long it took and whether it succeeded, under this gateway's own account, with a signed receipt. Your address is not part of that record.</li>
 </ul>
@@ -79,6 +80,7 @@ export function renderPrivacy(origin) {
 <li>To answer, a call's arguments go to the source that holds the fact: Open-Meteo and Copernicus CAMS (coordinates), the EU VIES service (a VAT number), the EU EOS service (an EORI number), GLEIF (an LEI or company name), national company registers in Norway, France, Czechia and Finland (a company number or name), the domain's registry RDAP service (a domain name).</li>
 <li>Sanctions screening, business-day calendars, exchange rates, the WARDEN scan and the x402 check run on our own servers and send your input to no one else.</li>
 <li>A HISTOR lookup asks our own HISTOR log; it never contacts the server you ask about.</li>
+<li>A package check runs on our HESTIA hearth, which asks the npm or PyPI registry, and OSV, about the package you name. A server search sends the words of your task to our own HISTOR log.</li>
 <li>We do not sell, rent or share call data or logs with anyone else, and we do not use them to train models.</li>
 </ul>
 </section>

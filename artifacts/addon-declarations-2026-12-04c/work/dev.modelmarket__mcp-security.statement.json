@@ -1,0 +1,26 @@
+{
+  "spec": "addon-declaration/0.2",
+  "name": "dev.modelmarket/mcp-security",
+  "version": "1.0.4",
+  "toolSetDigest": {
+    "spec": "mcp-tool-set-digest/1",
+    "contract": "sha256-npl6E5gZuHICECBTUsY1pUPk91VNGRthtHJa/mMnowM=",
+    "extras": "sha256-rZwW56lxayepHK8MAa+QmWPtv76aKpjMB1NfgE+6ltc="
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://modelmarket.dev/tools/mcp/security"
+    }
+  ],
+  "contact": "mailto:qwezzy721@gmail.com",
+  "issuedAt": "2026-12-04T07:02:28Z",
+  "expiresAt": "2027-06-02T07:02:28Z",
+  "key": {
+    "method": "http",
+    "domain": "modelmarket.dev",
+    "alg": "ed25519",
+    "id": "sha256:caff01d70193e8c6bd7e2eefd007705f5a6a0e29a48b479d5eec0a21f1ffffa2"
+  },
+  "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+}

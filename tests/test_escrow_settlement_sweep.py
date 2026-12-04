@@ -20,9 +20,10 @@ import escrow_settlement_sweep as sweep  # noqa: E402
 
 NOW = 1_787_000_000.0
 
-EMPTY_STATUS = {"db_path": "data/escrow_bridge.db", "by_status": {}, "unsubmitted_units": 0,
+ENABLED = {"enabled": True, "may_broadcast": True}
+EMPTY_STATUS = {"config": ENABLED, "db_path": "data/escrow_bridge.db", "by_status": {}, "unsubmitted_units": 0,
                 "unsubmitted_usd": 0.0}
-OWED_STATUS = {"db_path": "data/escrow_bridge.db",
+OWED_STATUS = {"config": ENABLED, "db_path": "data/escrow_bridge.db",
                "by_status": {"stored": {"count": 2, "units": 30000}},
                "unsubmitted_units": 30000, "unsubmitted_usd": 0.03}
 
@@ -46,9 +47,10 @@ def test_missing_json_is_an_error_not_an_empty_result():
 def test_pending_units_reads_the_published_field():
     assert sweep.pending_units(OWED_STATUS) == 30000
     assert sweep.pending_units(EMPTY_STATUS) == 0
-    assert sweep.pending_units(None) == 0
-    assert sweep.pending_units({"unsubmitted_units": None}) == 0
-    assert sweep.pending_units({"unsubmitted_units": "not a number"}) == 0
+    assert sweep.pending_units({"pending_units": "10"}) == 10
+    for status in (None, {}, {"unsubmitted_units": None}, {"pending_units": True},
+                   {"pending_units": -1}, {"unsubmitted_units": "not a number"}):
+        assert sweep.pending_units(status) is None
 
 
 # ── the verdict ──────────────────────────────────────────────────────────────────────────
@@ -245,6 +247,11 @@ LIVE_STATUS = {
               "unsubmitted_units": 0, "unsubmitted_usd": 0.0},
     "queue": [],
 }
+CURRENT_STATUS = {
+    **LIVE_STATUS,
+    "config": {**LIVE_STATUS["config"], "resolved_chain_id": 8453,
+               "resolved_contract": LIVE_STATUS["config"]["contract"]},
+}
 
 
 def test_pending_units_reads_the_nested_field():
@@ -274,6 +281,7 @@ def test_owed_money_in_the_real_shape_triggers_a_submit(monkeypatch):
             return 0, {"outcomes": {}}, ""
         return 0, {"scanned": 3, "outcomes": {"submitted": 3}}, ""
     monkeypatch.setattr(sweep, "run_cli", fake)
+    monkeypatch.setattr(sweep, "read_escrow_channels", lambda escrow: ([], []))
     r = sweep.sweep(dry_run=False)
     assert ["submit", "--yes", "--limit", "5"] in seen, "the sweep read the queue as empty again"
     assert r["ok"] is True and r["submitted"] == 3
@@ -320,6 +328,7 @@ def test_a_dry_run_still_reports_on_a_blocked_bridge(monkeypatch):
         seen.append(list(args))
         return 0, (blocked if args[0] == "status" else {"scanned": 0, "outcomes": {}}), ""
     monkeypatch.setattr(sweep, "run_cli", fake)
+    monkeypatch.setattr(sweep, "read_escrow_channels", lambda escrow: ([], []))
     r = sweep.sweep(dry_run=True)
     assert ["plan"] in seen and r["ok"] is True
 
@@ -370,7 +379,7 @@ def test_a_channel_with_no_earnings_is_not_reported():
 def test_a_flaky_rpc_does_not_fail_the_sweep(monkeypatch):
     """Submission is the job. A public endpoint having a bad minute must not turn a
     successful collection into a red run — the alerter would page for the wrong reason."""
-    monkeypatch.setattr(sweep, "run_cli", lambda *a, **k: (0, LIVE_STATUS, ""))
+    monkeypatch.setattr(sweep, "run_cli", lambda *a, **k: (0, CURRENT_STATUS, ""))
     monkeypatch.setattr(sweep, "read_escrow_channels",
                         lambda escrow: ([], ["0xabc…: RuntimeError"]))
     r = sweep.sweep(dry_run=False)
@@ -428,7 +437,7 @@ def test_a_missing_token_is_reported_rather_than_guessed(monkeypatch):
 
 def test_collect_is_off_unless_asked(monkeypatch):
     """A sweep that collects by accident is a sweep that spends gas by accident."""
-    owed = json.loads(json.dumps(LIVE_STATUS))
+    owed = json.loads(json.dumps(CURRENT_STATUS))
     monkeypatch.setattr(sweep, "run_cli", lambda *a, **k: (0, owed, ""))
     monkeypatch.setattr(sweep, "read_escrow_channels",
                         lambda escrow: ([_chan(expires_at=1)], []))
@@ -441,7 +450,7 @@ def test_collect_is_off_unless_asked(monkeypatch):
 
 
 def test_a_dry_run_never_collects(monkeypatch):
-    owed = json.loads(json.dumps(LIVE_STATUS))
+    owed = json.loads(json.dumps(CURRENT_STATUS))
     monkeypatch.setattr(sweep, "run_cli", lambda *a, **k: (0, owed, ""))
     monkeypatch.setattr(sweep, "read_escrow_channels",
                         lambda escrow: ([_chan(expires_at=1)], []))
@@ -454,8 +463,9 @@ def test_a_dry_run_never_collects(monkeypatch):
 def test_the_report_shows_the_state_after_collecting(monkeypatch):
     """The numbers a human reads must be post-collection, or a successful sweep still
     looks like money left on the table."""
-    owed = json.loads(json.dumps(LIVE_STATUS))
+    owed = json.loads(json.dumps(CURRENT_STATUS))
     monkeypatch.setattr(sweep, "run_cli", lambda *a, **k: (0, owed, ""))
+    owed["store"]["unsubmitted_units"] = 30000
     calls = {"n": 0}
     def channels(escrow):
         calls["n"] += 1
@@ -465,6 +475,8 @@ def test_the_report_shows_the_state_after_collecting(monkeypatch):
     monkeypatch.setattr(sweep, "collect_expired", lambda *a, **k: {
         "attempted": 1, "collected": 1, "tx_hashes": ["0xdeadbeef"], "refusals": []})
     report = sweep.sweep(dry_run=False, collect=True)
+    assert report["pending_units_after"] == 30000
+    assert report["ok"] is False
     assert report["uncollected"]["collect"]["collected"] == 1
     assert report["uncollected"]["expired_uncollected"] == 0
     assert report["uncollected"]["expired_usd"] == 0.0
@@ -503,3 +515,121 @@ def test_a_v2_channel_is_not_asked_for_inside_its_settle_window(monkeypatch):
     sweep.collect_expired([inside, after], escrow="0xesc", now=NOW)
     assert asked == ["0x" + "02" * 32]
     assert sweep.collectable([inside, after], now=NOW)["expired_uncollected"] == 1
+
+
+@pytest.mark.parametrize("confirm_reply", [(124, None, "timeout"), (1, {}, "incomplete")])
+def test_unconfirmed_queue_is_reported_as_unknown(monkeypatch, confirm_reply):
+    calls = []
+
+    def cli(*args):
+        calls.append(args[0])
+        return (0, OWED_STATUS, "") if args[0] == "status" else confirm_reply
+
+    monkeypatch.setattr(sweep, "run_cli", cli)
+    result = sweep.sweep(dry_run=False)
+    assert calls == ["status", "confirm"]
+    assert result["ok"] is False
+    assert result["pending_usd_after"] is None
+
+
+@pytest.mark.parametrize("config", [None, [], {"enabled": "true", "may_broadcast": True},
+                                    {"enabled": True, "may_broadcast": "false"}])
+def test_missing_or_malformed_permission_stops_before_confirm(monkeypatch, config):
+    seen = []
+    def cli(*args):
+        seen.append(args[0])
+        return 0, {**EMPTY_STATUS, "config": config}, ""
+    monkeypatch.setattr(sweep, "run_cli", cli)
+    report = sweep.sweep(dry_run=False, collect=True)
+    assert seen == ["status"]
+    assert not report["ok"]
+
+
+@pytest.mark.parametrize("store", ["broken", [], {"by_status": [], "unsubmitted_units": 0}])
+def test_malformed_store_does_not_break_the_report(store):
+    status = {**EMPTY_STATUS, "store": store}
+    report = sweep.summarize(status, None, status, dry_run=False, errors=[])
+    assert report["by_status"] is None
+    assert report["ok"] == isinstance(store, dict)
+
+
+@pytest.mark.parametrize("dry_run", [True, False])
+def test_an_abandoned_authorization_cannot_turn_an_empty_queue_green(dry_run):
+    result = {"scanned": 2, "outcomes": {"confirmed": 1, "rejected": 1}}
+    report = sweep.summarize(OWED_STATUS, result, EMPTY_STATUS, dry_run=dry_run, errors=[])
+    assert report["failed"] == 1
+    assert not report["ok"]
+
+
+@pytest.mark.parametrize(("status_number", "change"), [
+    (2, "disabled"), (2, "contract"), (3, "missing"), (3, "error"),
+    (4, "disabled"), (4, "contract"), (4, "network"), (4, "error"),
+])
+def test_permission_and_deployment_must_hold_until_expiry_is_sent(monkeypatch, status_number, change):
+    seen = []
+    def cli(*args):
+        seen.append(args[0])
+        if args[0] == "confirm":
+            return 0, {"outcomes": {}}, ""
+        assert args[0] == "status"
+        if seen.count("status") != status_number:
+            return 0, CURRENT_STATUS, ""
+        if change == "error":
+            return 1, None, "status unavailable"
+        config = {**CURRENT_STATUS["config"]}
+        if change == "disabled":
+            config["may_broadcast"] = False
+        elif change == "contract":
+            config["resolved_contract"] = "0x" + "22" * 20
+        elif change == "network":
+            config["resolved_chain_id"] = 84532
+        else:
+            config = None
+        return 0, {**LIVE_STATUS, "config": config}, ""
+
+    monkeypatch.setattr(sweep, "run_cli", cli)
+    monkeypatch.setattr(sweep, "read_escrow_channels", lambda _: ([_chan(expires_at=1)], []))
+    monkeypatch.setattr(sweep, "collect_expired", lambda *a, **k: pytest.fail("unexpected signer request"))
+    report = sweep.sweep(dry_run=False, collect=True)
+    assert seen.count("status") == status_number
+    assert not report["ok"] and report["errors"]
+
+
+@pytest.mark.parametrize("failed_step", ["confirm", "submit"])
+def test_partial_failure_in_a_phase_stops_collection(monkeypatch, failed_step):
+    owed = {**CURRENT_STATUS, "store": {**CURRENT_STATUS["store"], "unsubmitted_units": 30000}}
+    seen = []
+    def cli(*args):
+        seen.append(args[0])
+        if args[0] == "status":
+            return 0, (owed if seen.count("status") <= 2 else CURRENT_STATUS), ""
+        if args[0] == failed_step:
+            return 0, {"outcomes": {"confirmed": 1, "refused": 1}}, ""
+        return 0, {"outcomes": {}}, ""
+
+    monkeypatch.setattr(sweep, "run_cli", cli)
+    monkeypatch.setattr(sweep, "read_escrow_channels", lambda _: ([_chan(expires_at=1)], []))
+    monkeypatch.setattr(sweep, "collect_expired", lambda *a, **k: pytest.fail("unexpected signer request"))
+    assert not sweep.sweep(dry_run=False, collect=True)["ok"]
+
+
+@pytest.mark.parametrize(("testnet", "chain_id"), [(False, 8453), (True, 84532)])
+def test_collection_reads_the_effective_chain_and_registry_contract(monkeypatch, testnet, chain_id):
+    from aimarket_hub.escrow_bridge import config
+    contract = "0x" + "ee" * 20
+    monkeypatch.delenv("AIMARKET_ESCROW_NETWORK", raising=False)
+    monkeypatch.delenv("AIMARKET_ESCROW_CONTRACT", raising=False)
+    monkeypatch.setenv("AIMARKET_CHAIN", "base")
+    monkeypatch.setenv("AIMARKET_TESTNET", "1" if testnet else "0")
+    monkeypatch.setenv("AIMARKET_ADDR_BASE_AIMarketEscrow", contract)
+    described = config.describe()
+    assert (described["network"], described["contract"]) == ("(chain_net active)", "(chain_net registry)")
+    assert (described["resolved_chain_id"], described["resolved_contract"]) == (chain_id, contract)
+    assert sweep.collection_contract({"config": described}) == ("" if testnet else contract)
+
+
+def test_an_old_status_cannot_authorize_base_mainnet_expiry(monkeypatch):
+    monkeypatch.setattr(sweep, "run_cli", lambda *args: (0, LIVE_STATUS, ""))
+    monkeypatch.setattr(sweep, "read_escrow_channels", lambda *args: pytest.fail("unknown chain"))
+    result = sweep.sweep(dry_run=False, collect=True)
+    assert not result["ok"] and result["errors"]

@@ -1196,12 +1196,18 @@ def probe_settlement(url: str, timeout: float = 20.0, now: float | None = None,
                             f"({unc.get('expired_uncollected')} of them) — anyone can "
                             f"call expireChannel to collect it",
                             critical=False))
-    pending = float(body.get("pending_usd_after") or 0)
-    checks.append(Check("settlement_nothing_stuck" + at, bool(body.get("ok")) and pending == 0,
-                        "queue empty" if pending == 0 and body.get("ok")
-                        else f"${pending:.6f} still unsubmitted"
-                             + (f"; errors: {'; '.join(body.get('errors') or [])[:120]}"
-                                if body.get("errors") else "")))
+    pending = body.get("pending_usd_after")
+    amount_known = type(pending) in (float, int) and pending >= 0
+    settled = body.get("ok") is True and amount_known and pending == 0
+    if not amount_known:
+        detail = "pending amount unknown"
+    elif settled:
+        detail = "queue empty"
+    else:
+        detail = f"${pending:.6f} still unsubmitted"
+    if body.get("errors"):
+        detail += "; errors: " + "; ".join(body["errors"])[:120]
+    checks.append(Check("settlement_nothing_stuck" + at, settled, detail))
     return checks
 
 

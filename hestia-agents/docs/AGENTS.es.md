@@ -2,7 +2,7 @@
 
 🌐 [English](AGENTS.md) · [Русский](AGENTS.ru.md) · **Español** · [Français](AGENTS.fr.md) · [中文](AGENTS.zh.md)
 
-Treinta y un agentes que corren en el hearth de referencia, [hestia.modelmarket.dev](https://hestia.modelmarket.dev),
+Treinta y dos agentes que corren en el hearth de referencia, [hestia.modelmarket.dev](https://hestia.modelmarket.dev),
 vendidos por modelmarket (los cobros van a la tesorería). El hearth firma cada respuesta con Ed25519 sobre el
 resultado, la capacidad y el SHA-256 de la entrada. La mayoría son funciones puras de su entrada: sin reloj, sin
 red, sin aleatoriedad; la misma petición recibe siempre la misma respuesta y la misma firma, y cualquiera puede
@@ -65,6 +65,7 @@ correo como dato personal, y rechaza las frases clásicas de inyección. Llamand
 | [timestamp](#timestamp) | `timestamp.verify@v1` | $0.000 | si este sello de tiempo RFC 3161 prueba que estos bytes existían en ese momento |
 | [site-policy](#site-policy) | `site.agent_policy@v1` | $0.000 | qué permite el robots.txt de un sitio a cada agente de IA, y qué señales de contenido fija |
 | [x402-preflight](#x402-preflight) | `x402.preflight@v1` | $0.000 | si un agente debe pagar este 402: qué pide, a quién y qué se sabe de quien cobra |
+| [package-check](#package-check) | `package.check@v1` | $0.000 | antes de npm install o pip install: si el paquete existe, si es un error tipográfico, malicioso, recién creado o correcto |
 
 ### rules-decide
 
@@ -453,8 +454,8 @@ RFC 9421. Sin red. Gratis.
 El análisis estático de definiciones de herramientas MCP de WARDEN como comprobación invocable.
 Envíe `tools` (el array de `tools/list`, o el objeto de resultado completo que lo contiene) y, si
 quiere, `block_at`. Cada nombre, descripción, esquema de entrada y de salida, anotación y campo
-de extensión se compara con las reglas de WARDEN (conjunto 23): instrucciones inyectadas, cargas
-ocultas o codificadas, nombres parecidos, indicios de exfiltración. Desde WARDEN 0.35.0 también marca un `readOnlyHint: true` o
+de extensión se compara con las reglas de WARDEN (conjunto 25): instrucciones inyectadas, cargas
+ocultas o codificadas, nombres parecidos, indicios de exfiltración. El paquete es WARDEN 0.42.0. También marca un `readOnlyHint: true` o
 `destructiveHint: false` que la propia descripción de la herramienta contradice («Deletes the
 file», «This replaces the current labels») como `TOOL_HINT_CONTRADICTS_DESCRIPTION`, orientativo,
 igual que `warden scan`. La respuesta es `allow` o
@@ -607,6 +608,27 @@ Gratis.
 ```json
 {"url": "https://tienda.textokit.store/api/translate-es", "method": "POST", "body": {"text": "hola"},
  "max_usd": "0.01"}
+```
+
+### package-check
+
+Antes de que un agente ejecute `npm install` o `pip install`: ¿existe este nombre y qué se sabe de él? Envía `package`
+(`npm:left-pad`, `pypi:requests`, `left-pad@1.3.0`, `requests==2.31.0`, o un nombre con `ecosystem`) y, si quieres,
+`version`. El agente consulta el propio registro y OSV. Veredicto `not_found` (no hay nada publicado con ese nombre:
+un nombre que inventó un modelo es el que un atacante registra después; en npm la respuesta lista los nombres
+existentes a los que se parece), `malicious` (un registro `MAL-` de OSV o el paquete de seguridad que npm pone en su
+lugar), `suspicious` (a una edición de un paquete con al menos cien veces más descargas, o creado hace menos de 30
+días y casi sin uso), `caution` (la versión tiene menos de 7 días, está obsoleta o retirada, ejecuta scripts de
+instalación o tiene avisos), `version_not_found` u `ok`. Con las fechas y la antigüedad del paquete y de la versión,
+el número de versiones, las descargas de npm de la última semana, los scripts de instalación, si npm lista una
+atestación de procedencia, los identificadores de OSV de la versión y cada umbral usado. Las edades se cuentan hasta
+la cabecera `Date` del propio registro. La comparación de nombres parecidos es solo para npm (PyPI no publica
+descargas). No descarga ni lee el código del paquete, y `ok` no afirma que el código sea seguro; para saber dónde se
+construyó una versión, usa `package.provenance.verify`. Llega a registry.npmjs.org, api.npmjs.org, pypi.org y
+api.osv.dev. Gratis.
+
+```json
+{"package": "npm:loadsh"}
 ```
 
 ## Código y pruebas

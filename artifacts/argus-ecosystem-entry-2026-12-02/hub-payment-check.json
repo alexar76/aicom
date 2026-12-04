@@ -1,0 +1,32 @@
+{
+  "utc": "2026-12-02T10:35:02.732273+00:00",
+  "results": {
+    "active_credit_holds": [
+      [
+        0
+      ]
+    ],
+    "held_balance_mismatches": [
+      [
+        0
+      ]
+    ],
+    "duplicate_payout_requests": [
+      [
+        0
+      ]
+    ],
+    "duplicate_verified_nonces": [
+      [
+        0
+      ]
+    ],
+    "unresolved_verified_by_status": [],
+    "withdrawals_by_status": [
+      [
+        "paid",
+        3
+      ]
+    ]
+  }
+}

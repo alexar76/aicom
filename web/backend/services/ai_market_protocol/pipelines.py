@@ -44,7 +44,7 @@ def get_trace(trace_id: str) -> dict[str, Any] | None:
 
     Verbatim matters: the signature covers the object as written, so anything filtered
     here would hand back something unverifiable. Reaching a trace requires knowing its
-    opaque ``tr_<hex12>`` id — the same obscurity ``/receipt/{nonce}`` relies on. Listing,
+    opaque ``tr_...`` id — the same possession model ``/receipt/{nonce}`` relies on. Listing,
     which turns that into a browsable feed of who bought what, is the projection below.
     """
     row = _load_traces().get(str(trace_id))
@@ -58,7 +58,7 @@ def get_trace(trace_id: str) -> dict[str, Any] | None:
 _PROJECTION_STEP_FIELDS = ("id", "product_id", "capability_id", "status_code", "success", "price_usd")
 
 
-def _project_trace(trace_id: str, row: dict[str, Any]) -> dict[str, Any]:
+def _project_trace(row: dict[str, Any]) -> dict[str, Any]:
     steps = [s for s in (row.get("steps") or []) if isinstance(s, dict)]
     blame = row.get("blame") if isinstance(row.get("blame"), dict) else None
     projected_blame = None
@@ -73,8 +73,7 @@ def _project_trace(trace_id: str, row: dict[str, Any]) -> dict[str, Any]:
             "not_at_fault": list(blame.get("not_at_fault") or []),
             "not_executed": list(blame.get("not_executed") or []),
         }
-    return {
-        "trace_id": trace_id,
+    projected = {
         "completed_at": row.get("completed_at"),
         "duration_ms": row.get("duration_ms"),
         "total_usd": row.get("total_usd"),
@@ -82,11 +81,12 @@ def _project_trace(trace_id: str, row: dict[str, Any]) -> dict[str, Any]:
         "steps": [{k: s.get(k) for k in _PROJECTION_STEP_FIELDS} for s in steps],
         "blame": projected_blame,
         "failed": projected_blame is not None,
-        # The projection is not the signed object; say where the signed one lives rather
-        # than shipping a signature that does not cover what is being shown.
         "signed": bool(row.get("signature")),
-        "trace_path": f"/ai-market/pipelines/{trace_id}",
     }
+    # Derive the dashboard key from the public fields only. An older stored trace
+    # may have a short lookup ID; even its hash would disclose an offline verifier.
+    encoded = json.dumps(projected, sort_keys=True, separators=(",", ":")).encode()
+    return {**projected, "run_id": f"run_{hashlib.sha256(encoded).hexdigest()[:20]}"}
 
 
 def list_traces(limit: int = 20) -> list[dict[str, Any]]:
@@ -97,11 +97,9 @@ def list_traces(limit: int = 20) -> list[dict[str, Any]]:
     the evidence a dispute and any resulting slash rests on — was visible only to
     whoever made the original POST.
     """
-    rows = [
-        (tid, row) for tid, row in _load_traces().items() if isinstance(row, dict)
-    ]
-    rows.sort(key=lambda item: float(item[1].get("completed_at") or 0.0), reverse=True)
-    return [_project_trace(tid, row) for tid, row in rows[: max(1, min(limit, 200))]]
+    rows = [row for row in _load_traces().values() if isinstance(row, dict)]
+    rows.sort(key=lambda row: float(row.get("completed_at") or 0.0), reverse=True)
+    return [_project_trace(row) for row in rows[: max(1, min(limit, 200))]]
 
 
 
@@ -166,11 +164,9 @@ async def execute_pipeline(
     if reference_problems:
         return {"error": "unresolvable_references", "problems": reference_problems}
 
-    # NB: this ``trace_id`` is the PIPELINE'S opaque id (``tr_<hex12>``) used
-    # to look up the persisted BoM, NOT the OTel W3C trace id (32-hex) used by
-    # UNI receipts (``core.uni.receipts.trace_id``). The two namespaces collide
-    # by name only; we emit BOTH below so consumers don't conflate them.
-    trace_id = f"tr_{uuid.uuid4().hex[:12]}"
+    # A caller holding this random identifier can retrieve the signed original.
+    # OTel assigns its own, independent identifier to distributed tracing.
+    trace_id = f"tr_{uuid.uuid4().hex}"
     from core.tracing import current_trace_id_hex
 
     otel_trace_id = current_trace_id_hex()  # None when tracing is disabled
@@ -388,6 +384,6 @@ async def execute_pipeline(
         bom["continue_on_error"] = True
     bom["signature"] = sign_payload(bom)
     _save_trace(trace_id, bom)
-    append_stat({"type": "pipeline", "trace_id": trace_id, "steps": len(steps_out), "total_usd": total_usd})
+    append_stat({"type": "pipeline", "steps": len(steps_out), "total_usd": total_usd})
     return {"trace_id": trace_id, "bill_of_materials": bom, "final_result": context,
             "step_results": step_results, "protocol_version": "v1"}

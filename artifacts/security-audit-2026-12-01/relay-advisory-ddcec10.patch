@@ -1,0 +1,71 @@
+--- a/products/prod-e1a3b0abf16a/backend/app/routers/handoffs.py
++++ b/products/prod-e1a3b0abf16a/backend/app/routers/handoffs.py
+@@ -470,7 +470,7 @@
+     Reads the bbox fields (east, north, south, west) from the JSON body and
+     forwards them to ``atlas.situation.brief@v1``. The participant handles
+     trial/paid auth headers and Hub v2 invocation; this endpoint never
+-    fabricates a result on failure — it surfaces the participant's error so
++    fabricates a result on failure — it returns a stable refusal so
+     the operator UI can show "verification_unavailable".
+     """
+     body = await request.json() if request.headers.get("content-type", "").startswith("application/json") else {}
+@@ -500,14 +500,12 @@
+     participant = get_participant()
+     result = participant.invoke("atlas.situation.brief@v1", input_data)
+ 
+-    if not isinstance(result, dict) or not result.get("ok", False):
+-        # Surface the participant's structured failure instead of inventing a
+-        # placeholder. The operator UI maps this to "verification_unavailable".
++    if not isinstance(result, dict) or result.get("ok") is not True:
+         return {
+             "ok": False,
+             "verification_source": "unavailable",
+-            "error": (result or {}).get("error", "advisory_invoke_failed"),
+-            "detail": (result or {}).get("detail"),
++            "error": "advisory_invoke_failed",
++            "detail": "Situation brief unavailable",
+         }
+ 
+     return {
+--- a/products/prod-e1a3b0abf16a/backend/app/services/aimarket_participant.py
++++ b/products/prod-e1a3b0abf16a/backend/app/services/aimarket_participant.py
+@@ -104,8 +104,8 @@
+             return exc.code, json.loads(body)
+         except json.JSONDecodeError:
+             return exc.code, {"error": body.decode("utf-8", "replace")[:800]}
+-    except Exception as exc:  # noqa: BLE001 — surface to caller as mesh failure
+-        return 0, {"error": str(exc)}
++    except Exception:  # transport diagnostics can contain internal addresses
++        return 0, {"error": "transport_unavailable"}
+ 
+ 
+ class AimarketParticipant:
+--- /dev/null
++++ b/products/prod-e1a3b0abf16a/backend/tests/unit/test_advisory_errors.py
+@@ -0,0 +1,26 @@
++import asyncio
++from unittest.mock import AsyncMock, Mock
++
++import pytest
++from backend.app.routers.handoffs import advisory
++from backend.app.services import aimarket_participant
++
++
++@pytest.mark.parametrize("reply", [None, "unavailable", {"ok": False, "error": "internal diagnostic", "detail": "internal diagnostic"}])
++def test_advisory_failure_keeps_diagnostics_private(monkeypatch, reply):
++    participant = Mock()
++    participant.invoke.return_value = reply
++    monkeypatch.setattr(aimarket_participant, "get_participant", lambda: participant)
++    request = Mock(headers={"content-type": "application/json"})
++    request.json = AsyncMock(return_value=dict(west=1, south=2, east=3, north=4))
++    result = asyncio.run(advisory(request, operator=object(), db=None))
++    assert result == {"ok": False, "verification_source": "unavailable", "error": "advisory_invoke_failed", "detail": "Situation brief unavailable"}
++    brief = {"ok": True, "score": 7, "summary": "fixture", "receipt": {"digest": "fixture"}}
++    participant.invoke.return_value = brief
++    assert asyncio.run(advisory(request, operator=object(), db=None))["brief"] == brief
++
++
++def test_transport_failure_has_a_public_code(monkeypatch):
++    opener = Mock(side_effect=OSError("internal diagnostic"))
++    monkeypatch.setattr(aimarket_participant.urllib.request, "urlopen", opener)
++    assert aimarket_participant._http_json("GET", "https://example.test") == (0, {"error": "transport_unavailable"})

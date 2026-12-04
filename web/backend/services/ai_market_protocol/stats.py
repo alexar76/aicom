@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import time
+from collections import deque
 from typing import Any
 
 from web.backend.services.ai_market_protocol.paths import stats_path
@@ -21,11 +22,17 @@ def list_recent_stats(*, limit: int = 50) -> list[dict[str, Any]]:
     p = stats_path()
     if not p.exists():
         return []
-    lines = p.read_text(encoding="utf-8").strip().splitlines()
+    with p.open(encoding="utf-8") as log:
+        lines = deque(log, maxlen=max(1, min(limit, 200)))
     out: list[dict[str, Any]] = []
-    for line in reversed(lines[-limit:]):
+    for line in reversed(lines):
         try:
-            out.append(json.loads(line))
-        except Exception:
+            row = json.loads(line)
+        except ValueError:
             continue
+        if isinstance(row, dict):
+            # Historical pipeline events also stored the signed bill's lookup ID.
+            if row.get("type") == "pipeline":
+                row.pop("trace_id", None)
+            out.append(row)
     return out

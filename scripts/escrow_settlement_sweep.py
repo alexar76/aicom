@@ -33,6 +33,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -91,7 +92,7 @@ def run_cli(*args: str, timeout: float = TIMEOUT_S) -> tuple[int, Any, str]:
         return proc.returncode, None, f"{exc}{hint}; stderr={proc.stderr[-300:]}"
 
 
-def pending_units(status: Any) -> int:
+def pending_units(status: Any) -> int | None:
     """Unsubmitted value the hub is still owed, in token units.
 
     The number lives under `store`, not at the top level — `status --json` returns
@@ -104,17 +105,17 @@ def pending_units(status: Any) -> int:
     disagreed once, when an abandoned row's units stayed in the total.
     """
     if not isinstance(status, dict):
-        return 0
-    for scope in (status.get("store"), status):
-        if not isinstance(scope, dict):
-            continue
-        for key in ("unsubmitted_units", "pending_units"):
-            if key in scope:
-                try:
-                    return int(scope.get(key) or 0)
-                except (TypeError, ValueError):
-                    return 0
-    return 0
+        return None
+    store = status.get("store", status)
+    if not isinstance(store, dict):
+        return None
+    for key in ("unsubmitted_units", "pending_units"):
+        if key in store:
+            value = store[key]
+            if isinstance(value, str) and value.isascii() and value.isdigit() and len(value) <= 78:
+                value = int(value)
+            return value if type(value) is int and value >= 0 else None
+    return None
 
 
 def broadcast_blocked(status: Any) -> str:
@@ -126,15 +127,26 @@ def broadcast_blocked(status: Any) -> str:
     """
     config = status.get("config") if isinstance(status, dict) else None
     if not isinstance(config, dict):
-        return ""
-    if not config.get("enabled"):
+        return "missing or invalid bridge configuration"
+    if config.get("enabled") is not True:
         return "bridge disabled (AIMARKET_ESCROW_BRIDGE_ENABLED)"
     reason = str(config.get("blocked_reason") or "").strip()
     if reason:
         return f"blocked: {reason}"
-    if not config.get("may_broadcast"):
+    if config.get("may_broadcast") is not True:
         return (f"may_broadcast=false (strategy={config.get('strategy')!r}) — "
                 "the confirm phrase or the strategy is missing")
+    return ""
+
+
+def collection_contract(status: Any) -> str:
+    """The channel reader and expiry signer request both target Base (8453)."""
+    config = status.get("config") if isinstance(status, dict) else None
+    if not isinstance(config, dict) or config.get("resolved_chain_id") != 8453:
+        return ""
+    address = config.get("resolved_contract")
+    if isinstance(address, str) and re.fullmatch(r"0x[0-9a-fA-F]{40}", address):
+        return address.lower()
     return ""
 
 
@@ -341,6 +353,14 @@ def collect_expired(channels: list, *, escrow: str, now: float) -> dict:
             "refusals": refusals}
 
 
+def failed_outcomes(report: Any) -> int:
+    outcomes = report.get("outcomes") if isinstance(report, dict) else None
+    if not isinstance(outcomes, dict):
+        return 0
+    return sum(int(count) for key, count in outcomes.items()
+               if key not in ("submitted", "confirmed", "skipped", "planned"))
+
+
 def summarize(before: Any, result: Any, after: Any, *, dry_run: bool,
               errors: list[str], now: float | None = None,
               uncollected: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -354,12 +374,14 @@ def summarize(before: Any, result: Any, after: Any, *, dry_run: bool,
     pending_before = pending_units(before)
     pending_after = pending_units(after)
     submitted = outcomes.get("submitted", 0) + outcomes.get("confirmed", 0)
-    failed = sum(v for k, v in outcomes.items()
-                 if k not in ("submitted", "confirmed", "skipped", "planned"))
+    failed = failed_outcomes(result)
+    store = before.get("store", before) if isinstance(before, dict) else None
+    by_status = store.get("by_status") if isinstance(store, dict) else None
 
     # "Nothing to do" and "tried and left money on the table" must not look alike. A sweep
     # is only ok when the queue is empty afterwards — or when it never intended to send.
-    ok = not errors and (dry_run or pending_after == 0)
+    ok = (not errors and failed == 0 and pending_before is not None
+          and pending_after is not None and (dry_run or pending_after == 0))
 
     return {
         "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)),
@@ -371,9 +393,8 @@ def summarize(before: Any, result: Any, after: Any, *, dry_run: bool,
         "outcomes": outcomes,
         "pending_units_before": pending_before,
         "pending_units_after": pending_after,
-        "pending_usd_after": round(pending_after / 1_000_000, 6),
-        "by_status": ((before or {}).get("store") or {}).get("by_status")
-                     if isinstance(before, dict) else None,
+        "pending_usd_after": round(pending_after / 1_000_000, 6) if pending_after is not None else None,
+        "by_status": by_status if isinstance(by_status, dict) else None,
         # Money the chain already holds for us, waiting only for somebody to pay gas.
         # Separate from `pending_*`, which is about authorizations not yet broadcast: this
         # is about debits that ARE on chain and have not been swept out of escrow.
@@ -386,8 +407,8 @@ def sweep(*, dry_run: bool, collect: bool = False) -> dict[str, Any]:
     errors: list[str] = []
 
     code, before, err = run_cli("status")
-    if before is None:
-        errors.append(f"status failed (exit {code}): {err}")
+    if code or pending_units(before) is None:
+        errors.append(f"status failed (exit {code}): {err or 'missing or invalid queue amount'}")
         return summarize(None, None, None, dry_run=dry_run, errors=errors)
 
     # A bridge that cannot broadcast is not an empty queue, and must not read as one.
@@ -395,41 +416,54 @@ def sweep(*, dry_run: bool, collect: bool = False) -> dict[str, Any]:
     if blocked and not dry_run:
         errors.append(blocked)
         return summarize(before, None, before, dry_run=dry_run, errors=errors)
+    escrow = collection_contract(before)
 
     result: Any = None
     confirm_result: Any = None
     if not dry_run:
         # Submitted-but-unconfirmed rows count as unsubmitted; clear them before broadcast.
         c_code, confirm_result, c_err = run_cli("confirm", "--limit", "20")
-        if confirm_result is None and c_code not in (0, 124, 127):
-            errors.append(f"confirm failed (exit {c_code}): {c_err}")
+        if c_code or not isinstance(confirm_result, dict) or failed_outcomes(confirm_result):
+            errors.append(f"confirm failed (exit {c_code}): {c_err or 'unsuccessful confirmation'}")
+            return summarize(before, None, None, dry_run=dry_run, errors=errors)
         code, before, err = run_cli("status")
-        if before is None:
-            errors.append(f"post-confirm status failed (exit {code}): {err}")
+        if code or pending_units(before) is None:
+            errors.append(f"post-confirm status failed (exit {code}): {err or 'missing or invalid queue amount'}")
+            return summarize(None, None, None, dry_run=dry_run, errors=errors)
+        blocked = broadcast_blocked(before)
+        if blocked or collection_contract(before) != escrow:
+            errors.append(blocked or "escrow contract changed after confirmation")
+            return summarize(before, None, before, dry_run=dry_run, errors=errors)
 
     pending = pending_units(before)
-    if pending > 0 or dry_run:
+    if dry_run or (pending is not None and pending > 0):
         # `plan` is the CLI's own dry run; `submit --yes` is the only broadcasting call,
         # and the four opt-in gates (enabled / strategy / confirm phrase / --yes) all have
         # to be in place already — this script sets none of them.
         # Small `--limit` per tick avoids OOM on heavy hub cold paths (exit 137).
         submit_args = ["plan"] if dry_run else ["submit", "--yes", "--limit", "5"]
         code, result, err = run_cli(*submit_args)
-        if result is None:
+        if code or not isinstance(result, dict):
             errors.append(f"{submit_args[0]} failed (exit {code}): {err}")
-        if not dry_run and pending > 0 and result is not None:
+        if not dry_run and not code and isinstance(result, dict):
             c_code, confirm_result, c_err = run_cli("confirm", "--limit", "20")
-            if confirm_result is None and c_code not in (0, 124, 127):
-                errors.append(f"post-submit confirm failed (exit {c_code}): {c_err}")
+            if c_code or not isinstance(confirm_result, dict) or failed_outcomes(confirm_result):
+                errors.append(f"post-submit confirm failed (exit {c_code}): {c_err or 'unsuccessful confirmation'}")
 
     code, after, err = run_cli("status")
-    if after is None:
-        errors.append(f"post-status failed (exit {code}): {err}")
+    if code or pending_units(after) is None:
+        errors.append(f"post-status failed (exit {code}): {err or 'missing or invalid queue amount'}")
+        after = None
+    elif not dry_run:
+        blocked = broadcast_blocked(after)
+        if blocked or collection_contract(after) != escrow:
+            errors.append(blocked or "escrow contract changed during the sweep")
+        elif collect and not escrow:
+            errors.append("collection requires a Base escrow contract address")
 
     # Read the chain last, and never let it fail the sweep: submission is the job, and a
     # flaky public RPC must not turn a successful collection into a red run.
     uncollected: dict[str, Any] = {}
-    escrow = ((before or {}).get("config") or {}).get("contract") or ""
     if escrow:
         channels, read_errors = read_escrow_channels(escrow)
         uncollected = collectable(channels, now=time.time())
@@ -438,14 +472,23 @@ def sweep(*, dry_run: bool, collect: bool = False) -> dict[str, Any]:
             uncollected["read_errors"] = read_errors[:4]
         # Ask the signer to sweep what is past expiry. Its policy decides; this only
         # asks, and a refusal is information rather than a failure of the sweep.
-        if collect and not dry_run and uncollected.get("expired_uncollected"):
+        if (collect and not dry_run and not errors and not failed_outcomes(result)
+                and uncollected.get("expired_uncollected")):
+            # Reading all the channels can take minutes. Recheck the permission and
+            # deployment immediately before asking the signer to spend gas.
+            code, latest, err = run_cli("status")
+            blocked = broadcast_blocked(latest)
+            if code or pending_units(latest) is None or blocked or collection_contract(latest) != escrow:
+                errors.append(f"collection status failed: {err or blocked or 'invalid status or changed contract'}")
+                return summarize(before, result, after, dry_run=dry_run, errors=errors, uncollected=uncollected)
             uncollected["collect"] = collect_expired(channels, escrow=escrow,
                                                      now=time.time())
-            after, _ = read_escrow_channels(escrow)
-            uncollected.update({k: v for k, v in collectable(after, now=time.time()).items()
-                                if k in ("expired_uncollected", "expired_usd",
-                                         "collectable_usd", "collectable_units",
-                                         "open_with_earnings")})
+            refreshed_channels, refresh_errors = read_escrow_channels(escrow)
+            if refresh_errors:
+                uncollected["read_errors"] = refresh_errors[:4]
+            else:
+                uncollected.update(collectable(refreshed_channels, now=time.time()))
+                uncollected["channels_read"] = len(refreshed_channels)
 
     return summarize(before, result, after, dry_run=dry_run, errors=errors,
                      uncollected=uncollected)
@@ -469,9 +512,11 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(report, indent=1))
     else:
         unc = report.get("uncollected") or {}
+        amount = report["pending_usd_after"]
+        pending_text = "unknown" if amount is None else f"${amount:.6f}"
         print(f"{report['mode']}: scanned {report['scanned']}, submitted "
               f"{report['submitted']}, failed {report['failed']}, "
-              f"pending ${report['pending_usd_after']:.6f}, "
+              f"pending {pending_text}, "
               f"uncollected ${unc.get('collectable_usd', 0):.6f} "
               f"({unc.get('expired_uncollected', 0)} expired)"
               + (f" | errors: {'; '.join(report['errors'])}" if report["errors"] else ""))

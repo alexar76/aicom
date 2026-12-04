@@ -53,8 +53,11 @@ def build(output: Path, base_url: str, with_community: bool = False) -> None:
     else:
         tree = ET.ElementTree(ET.Element(f'{{{namespace}}}urlset'))
     urls = {node.text for node in tree.findall(f'.//{{{namespace}}}loc')}
+    # Locale and document URLs follow the atlas canonical host. On the Pages
+    # mirror that is ecosystem.modelmarket.dev, while asset paths stay on base_url.
+    origin = atlas.CANONICAL_ORIGIN.rstrip('/')
     for path in [*(atlas.locale_path(locale) for locale in atlas.LANGUAGES), *document_paths]:
-        url = base_url.rstrip('/') + path
+        url = origin + path
         if url not in urls:
             entry = ET.SubElement(tree.getroot(), f'{{{namespace}}}url')
             ET.SubElement(entry, f'{{{namespace}}}loc').text = url

@@ -29,6 +29,7 @@ if TYPE_CHECKING:
 
 from web.backend.core.security import get_current_admin
 from web.backend.middleware.api_version import canonical_api_path
+from web.backend.services.public_demo_guard import DEMO_PREVIEW_ROUTES, require_not_public_demo
 
 
 class AdminRole(str, Enum):
@@ -126,6 +127,14 @@ def check_admin_rbac(request: Request, admin: dict) -> dict:
     role = normalize_role(admin.get("role"))
     method = request.method.upper()
     path = canonical_api_path(request.url.path).rstrip("/")
+
+    if not _path_under(path, "/api/admin"):
+        route_path = getattr(request.scope.get("route"), "path", "")
+        if (method, route_path) not in DEMO_PREVIEW_ROUTES:
+            require_not_public_demo("private factory administration")
+
+    if _path_under(path, "/api/admin/config") and rank(role) < rank(AdminRole.ADMIN):
+        raise HTTPException(status_code=403, detail="Admin role required for full configuration")
 
     if path.startswith("/api/admin/users"):
         if role != AdminRole.SUPER_ADMIN:

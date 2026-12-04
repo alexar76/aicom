@@ -1,0 +1,13 @@
+{"rolled_back": false, "rollback_errors": ["health http://127.0.0.1:9320/health: Health check failed"]}
+Traceback (most recent call last):
+  File "/root/audit2-fixes-20261202/rollout_container.py", line 442, in <module>
+    main()
+  File "/root/audit2-fixes-20261202/rollout_container.py", line 420, in main
+    forward(run, units, args.health)
+  File "/root/audit2-fixes-20261202/rollout_container.py", line 229, in forward
+    run.wait(f"wait for {url} to answer 200", health, url)
+  File "/root/audit2-fixes-20261202/rollout_container.py", line 202, in wait
+    check(*args)
+  File "/root/audit2-fixes-20261202/rollout_container.py", line 78, in health
+    raise RuntimeError("Health check failed")
+RuntimeError: Health check failed

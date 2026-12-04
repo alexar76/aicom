@@ -3,11 +3,7 @@
   "name": "dev.modelmarket/emporion",
   "title": "EMPORION — business facts from public registers",
   "description": "EU VAT and EORI checks, sanctions screening, company and LEI lookup, ECB rates. Free, no key.",
-  "repository": {
-    "url": "https://github.com/alexar76/emporion",
-    "source": "github"
-  },
-  "version": "1.0.1",
+  "version": "1.0.6",
   "websiteUrl": "https://modelmarket.dev/tools/",
   "remotes": [
     {
@@ -18,8 +14,8 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "addonDeclaration": {
-        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/emporion/by-hash/ec734906e253e36f37dc8c8ca10abfc57ddecd01726eae80b2885e847c6f1308.json",
-        "hash": "sha256:ec734906e253e36f37dc8c8ca10abfc57ddecd01726eae80b2885e847c6f1308"
+        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/emporion/by-hash/ff5259b082c783537007cd8c669be9fe693194adfd09ee8c1a2b16a014da032c.json",
+        "hash": "sha256:ff5259b082c783537007cd8c669be9fe693194adfd09ee8c1a2b16a014da032c"
       }
     }
   }

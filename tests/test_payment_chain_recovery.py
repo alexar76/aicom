@@ -88,7 +88,7 @@ def checkout(isolated, monkeypatch):
     quote["quote_version"] = 1
     quote["quote_seal"] = p._quote_seal(quote)
     p._pending_payments[quote["payment_id"]] = quote
-    p._persist_pending_payments()
+    p._persist_pending_payment(quote["payment_id"])
     monkeypatch.setattr(p, "_verify_evm_transaction", lambda **_: dict(
         verified=True, confirmations=100, **{"from": payer.address}, block_number=100))
     signature = payer.sign_message(encode_defunct(text=claim_message(quote, tx))).signature.hex()
@@ -255,7 +255,7 @@ def test_expired_quote_recovers_on_time_payment_only(checkout, monkeypatch, paid
     quote["created_at"] = time.time() - 3600
     quote["expires_at"] = time.time() - 10
     quote["quote_seal"] = p._quote_seal(quote)
-    p._persist_pending_payments()
+    p._persist_pending_payment(quote["payment_id"])
     verifier = p._verify_evm_transaction
     monkeypatch.setattr(p, "_verify_evm_transaction", lambda **kw: {
         **verifier(**kw), "block_time": quote["expires_at"] + (-1 if paid_on_time else 1)})
@@ -282,7 +282,7 @@ def test_crashed_confirmation_retries_after_restart(checkout, monkeypatch, legac
         confirm()
     if legacy_confirming:
         quote["status"] = "confirming"
-        p._persist_pending_payments()
+        p._persist_pending_payment(quote["payment_id"])
     p._pending_payments = {}
     p._confirm_locks = {}
     p._load_pending_payments_from_disk()
@@ -303,6 +303,7 @@ p.commerce = CommerceService(base_dir=str(Path(sys.argv[1]) / 'orders'))
 p.PENDING_PAYMENTS_FILE = Path(sys.argv[1]) / 'pending.json'
 p._pending_payments = {}
 p._load_pending_payments_from_disk()
+p._hold_for_review(p._pending_payments[sys.argv[2]], '0x'+'ab'*32, '', 'no_signature')
 p._verify_evm_transaction = lambda **kw: dict(verified=True, confirmations=100, block_number=100)
 original = p.commerce.create_order_and_license
 def exit_at_commit(**kw):

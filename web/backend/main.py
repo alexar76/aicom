@@ -41,7 +41,7 @@ from core.paths import (
     pipeline_db_path,
     pipeline_json_path,
 )
-from core.pipeline_database import apply_pipeline_db_config_from_app_config, mask_database_url
+from core.pipeline_database import SECRET_MASK, apply_pipeline_db_config_from_app_config, mask_database_url
 from web.backend.services.pipeline_database_admin import pipeline_db_status
 
 from .core.config import AppConfig
@@ -663,7 +663,14 @@ async def reload_config(_admin: dict = Depends(require_admin_with_rbac)):
 async def get_config(_admin: dict = Depends(require_admin_with_rbac)):
     """Get full configuration (admin only)."""
     _ = _admin
-    return app.state.config.get_all()
+    result = app.state.config.get_all()
+    if isinstance(result.get("general"), dict):
+        general = dict(result["general"])
+        for field in ("docker_password", "pipeline_database_url"):
+            if general.get(field):
+                general[field] = SECRET_MASK
+        result["general"] = general
+    return result
 
 
 @app.post("/api/admin/config/theme")
@@ -736,12 +743,6 @@ async def trigger_benchmark_league(_admin: dict = Depends(require_admin_with_rba
 # ── Admin Settings ─────────────────────────────────────────────────────────
 # Manage platform settings (auto-pipeline, git, docker, etc.)
 
-# Sentinel returned in place of stored secrets (docker registry password). The
-# frontend renders this in the password field; on save the backend treats an
-# unchanged sentinel as "leave existing value" so a GET→POST round-trip never
-# clobbers the real secret. The raw value is never returned or logged.
-SECRET_MASK = "***"
-
 # Hard cap on the optional <head> snippet injected into generated static sites.
 PUBLISHED_SITE_HEAD_MAX_CHARS = 100_000
 
@@ -786,6 +787,19 @@ def _sanitize_published_site_head_html(raw: Any) -> str:
 @app.get("/api/admin/settings")
 async def get_admin_settings(_admin: dict = Depends(require_admin_with_rbac)):
     """Get platform settings (auto-pipeline, git, docker, Telegram alerts)."""
+    from web.backend.services.public_demo_guard import is_public_demo
+
+    config = app.state.config
+    dashboard_settings = {
+        "factory_on_hold": bool(config.get("general.factory_on_hold", False)),
+        "factory_focus_product_id": config.get("general.factory_focus_product_id") or None,
+        "autonomy_mode": str(config.get("general.autonomy_mode", "supervised") or "supervised"),
+        "auto_pipeline": config.get("general.auto_pipeline", False),
+        "auto_pipeline_interval_minutes": config.get("general.auto_pipeline_interval_minutes", 60),
+    }
+    if is_public_demo():
+        return dashboard_settings
+
     from web.backend.services.railway_deploy import railway_token_configured
     from web.backend.services.reference_templates import list_reference_templates_catalog
     from web.backend.services.telegram_credentials import resolve_telegram_token_chat_id, telegram_token_configured
@@ -799,7 +813,6 @@ async def get_admin_settings(_admin: dict = Depends(require_admin_with_rbac)):
     )
 
     _ = _admin
-    config = app.state.config
     _, chat_resolved = resolve_telegram_token_chat_id()
     try:
         from core.throughput_limits import throughput_snapshot
@@ -816,11 +829,7 @@ async def get_admin_settings(_admin: dict = Depends(require_admin_with_rbac)):
         logger.warning("llm_limits panel for admin settings failed: %s", exc)
         llm_limits = None
     return {
-        "factory_on_hold": bool(config.get("general.factory_on_hold", False)),
-        "factory_focus_product_id": config.get("general.factory_focus_product_id") or None,
-        "autonomy_mode": str(config.get("general.autonomy_mode", "supervised") or "supervised"),
-        "auto_pipeline": config.get("general.auto_pipeline", False),
-        "auto_pipeline_interval_minutes": config.get("general.auto_pipeline_interval_minutes", 60),
+        **dashboard_settings,
         "local_high_throughput_enabled": bool(config.get("general.local_high_throughput_enabled", False)),
         "pipeline_cost_optimized": bool(config.get("general.pipeline_cost_optimized", True)),
         "git_remote_url": config.get("general.git_remote_url", ""),
@@ -875,7 +884,7 @@ async def get_admin_settings(_admin: dict = Depends(require_admin_with_rbac)):
         "llm_limits": llm_limits,
         "quality": admin_quality_panel_dict(),
         "pipeline_db_backend": str(config.get("general.pipeline_db_backend", "sqlite") or "sqlite"),
-        "pipeline_database_url": str(config.get("general.pipeline_database_url", "") or ""),
+        "pipeline_database_url": SECRET_MASK if config.get("general.pipeline_database_url") else "",
         "pipeline_database_url_masked": mask_database_url(
             str(config.get("general.pipeline_database_url", "") or "")
         ),
@@ -959,7 +968,7 @@ async def update_admin_settings(request: Request, admin: dict = Depends(require_
     for key in allowed_keys:
         if key in body:
             val = body[key]
-            if key == "docker_password" and isinstance(val, str) and val == SECRET_MASK:
+            if key in {"docker_password", "pipeline_database_url"} and val == SECRET_MASK:
                 # GET returns a mask; an unchanged mask means "keep the stored secret".
                 continue
             if key == "reference_prompt_max_chars" and val is not None:

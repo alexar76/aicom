@@ -367,6 +367,9 @@ def _tx_hash_already_used(tx_clean: str, *, orders: Any = None) -> bool:
             return True
         if canonical_tx_hash(str(ch.get("settle_tx_hash") or "")) == tx:
             return True
+        if any(canonical_tx_hash(str(entry.get("settle_tx_hash") or "")) == tx
+               for entry in ch.get("ledger") or [] if isinstance(entry, dict)):
+            return True
     return _credited_as_uni_topup(tx)
 
 
@@ -885,14 +888,11 @@ def close_channel(
         refund_cents = _to_cents(refund)
         paid_cents = min(_to_cents(proof_amount), refund_cents) if proof_kind else 0
         owed_cents = max(0, refund_cents - paid_cents)
-        if refund_cents <= 0:
-            refund_status = "none"
-        elif owed_cents <= 0:
-            refund_status = "paid"
-        else:
-            # Partially-proved settlement (the balance moved between verification
-            # and the lock) is still an obligation for the difference.
-            refund_status = "owed"
+        # A failed UNI reversal can already be owed (or separately paid) while
+        # the channel is open. Closing adds the final remainder to that history.
+        total_owed = _to_cents(ch.get("refund_owed_usd")) + owed_cents
+        total_paid = _to_cents(ch.get("refund_paid_usd")) + paid_cents
+        refund_status = "owed" if total_owed else "paid" if total_paid else "none"
 
         now = time.time()
         ch["status"] = "closed"
@@ -901,10 +901,8 @@ def close_channel(
         ch["settle_tx_hash"] = settle_clean
         ch["refund_status"] = refund_status
         ch["refund_destination"] = destination
-        ch["refund_paid_usd"] = _from_cents(paid_cents)
-        ch["refund_owed_usd"] = _from_cents(
-            _to_cents(ch.get("refund_owed_usd")) + owed_cents
-        )
+        ch["refund_paid_usd"] = _from_cents(total_paid)
+        ch["refund_owed_usd"] = _from_cents(total_owed)
         ch["refund_proof"] = proof_kind
         if refund_cents > 0:
             ch.setdefault("ledger", []).append(
@@ -912,7 +910,7 @@ def close_channel(
                     "time": now,
                     "amount_usd": _from_cents(refund_cents),
                     "ref": f"close:{channel_id}",
-                    "type": "refund_settled" if refund_status == "paid" else "refund_obligation",
+                    "type": "refund_obligation" if owed_cents else "refund_settled",
                     "settle_tx_hash": settle_clean,
                     "destination": destination,
                     "proof": proof_kind,
@@ -938,7 +936,7 @@ def close_channel(
         "settle_tx_hash": ch["settle_tx_hash"],
         "refund_status": refund_status,
         "refund_paid_usd": ch["refund_paid_usd"],
-        "refund_owed_usd": _from_cents(owed_cents),
+        "refund_owed_usd": ch["refund_owed_usd"],
         "refund_destination": destination,
         "refund_proof": proof_kind,
     }
@@ -991,21 +989,25 @@ def mark_refund_settled(
     snapshot = _load_channels().get(channel_id)
     if not snapshot:
         return {"ok": False, "error": "channel_not_found"}
+    tx = canonical_tx_hash(settle_tx_hash)
+    if not tx:
+        return {"ok": False, "error": "settle_tx_hash_required"}
+    previous = _recorded_refund(snapshot, tx)
+    if previous:
+        return previous
     owed = _from_cents(_to_cents(snapshot.get("refund_owed_usd")))
     if owed <= 0:
         return {"ok": False, "error": "no_outstanding_refund"}
     destination = _refund_destination(snapshot)
     if not destination:
         return {"ok": False, "error": "refund_destination_unknown"}
-    tx = (settle_tx_hash or "").strip()
-    if not tx:
-        return {"ok": False, "error": "settle_tx_hash_required"}
-
     chain = str(snapshot.get("chain") or pilot_tuple()["chain"]).lower()
     token = str(snapshot.get("token") or pilot_tuple()["token"]).upper()
     tx_clean = normalize_tx_hash(tx, chain=chain)
     if _tx_hash_already_used(tx_clean):
-        return {"ok": False, "error": "tx_hash_already_used"}
+        # A concurrent settlement may have committed after the first snapshot.
+        current = _load_channels().get(channel_id) or {}
+        return _recorded_refund(current, tx_clean) or {"ok": False, "error": "tx_hash_already_used"}
     verified = verify_refund_transfer(
         tx_hash=tx_clean,
         amount_usd=owed,
@@ -1021,6 +1023,9 @@ def mark_refund_settled(
         ch = data.get(channel_id)
         if not ch:
             return {"ok": False, "error": "channel_not_found"}
+        previous = _recorded_refund(ch, tx_clean)
+        if previous:
+            return previous
         still_owed = _to_cents(ch.get("refund_owed_usd"))
         if still_owed <= 0:
             return {"ok": False, "error": "no_outstanding_refund"}
@@ -1058,3 +1063,17 @@ def mark_refund_settled(
         "settle_tx_hash": tx_clean,
         "destination": destination,
     }
+
+
+def _recorded_refund(ch: dict, tx: str) -> dict | None:
+    """Return a receipt for this exact operator settlement, including older ledger rows."""
+    for entry in ch.get("ledger") or []:
+        if (isinstance(entry, dict) and entry.get("type") == "refund_settled"
+                and entry.get("ref") == f"refund_settled:{ch.get('channel_id')}"
+                and entry.get("proof") == "on_chain"
+                and canonical_tx_hash(entry.get("settle_tx_hash")) == tx):
+            return {
+                "ok": True, "channel_id": ch["channel_id"], "settled_usd": entry["amount_usd"],
+                "settle_tx_hash": entry["settle_tx_hash"], "destination": entry["destination"],
+            }
+    return None

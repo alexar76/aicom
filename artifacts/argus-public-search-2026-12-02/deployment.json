@@ -1,0 +1,46 @@
+{
+  "factory-vps": [
+    {
+      "name": "/argus-web-public-web-1",
+      "tag": "argus-web-public:web-search-links-20261202",
+      "imageId": "sha256:e7ad70c7608a0e6273051d69f08719b8aaa0c81961d8fc163ec3162a05884806",
+      "state": "running",
+      "restarts": "0",
+      "startedAt": "2026-12-02T10:07:36.591712656Z"
+    },
+    {
+      "name": "/argus-web-public-demo-1",
+      "tag": "argus-web-public:demo-search-ws-20261202",
+      "imageId": "sha256:cde835f0f061f45a811c87e8abab49802a49cbd32d7565fbf3a3e531e65201a4",
+      "state": "running",
+      "restarts": "0",
+      "startedAt": "2026-12-02T09:56:36.380263817Z"
+    },
+    {
+      "name": "/argus-web-public-search-1",
+      "tag": "argus-web-public:metis-hardened-20261202",
+      "imageId": "sha256:039cd7168455fc28e0bfa670c91bb892a7d0073a417df9767882b539c14d7cb9",
+      "state": "running",
+      "restarts": "0",
+      "startedAt": "2026-12-02T10:06:13.578817993Z"
+    }
+  ],
+  "attested": [
+    {
+      "name": "/argus",
+      "tag": "argus-private:search-system-20261202",
+      "imageId": "sha256:af8b4f6fc68cfd55db6c4fce95d6427274eb417b46377670c1267fce378678f3",
+      "state": "running",
+      "restarts": "0",
+      "startedAt": "2026-12-02T10:07:26.267513965Z"
+    },
+    {
+      "name": "/argus-metis-search-1",
+      "tag": "argus-web-public:metis-hardened-20261202",
+      "imageId": "sha256:039cd7168455fc28e0bfa670c91bb892a7d0073a417df9767882b539c14d7cb9",
+      "state": "running",
+      "restarts": "0",
+      "startedAt": "2026-12-02T10:07:23.297668478Z"
+    }
+  ]
+}

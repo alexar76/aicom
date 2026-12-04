@@ -14,11 +14,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(site),
   applicationName: 'AI-Factory',
   title: {
-    default: 'AI-Factory — Create, preview, explore',
+    default: 'AI-Factory — agents that build software',
     template: '%s — AI-Factory',
   },
   description:
-    'Create a landing page, preview and download it. Explore factory builds, their review status, and the open agent economy.',
+    'A working factory: agents research, design, code, check and deliver software. Guests can still preview a landing page from a brief; that preview is not a finished product.',
   keywords: [
     'AI',
     'landing page',
@@ -42,17 +42,18 @@ export const metadata: Metadata = {
     title: 'AI-Factory',
   },
   openGraph: {
-    title: 'AI-Factory',
+    title: 'AI-Factory — agents that build software',
     description:
-      'Describe an idea, preview your landing page and download its files. Explore the autonomous factory and agent economy.',
+      'A working factory: agents research, design, code, check and deliver software. A landing preview is not a finished product.',
     type: 'website',
     url: site,
     siteName: 'AI-Factory',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI-Factory',
-    description: 'One brief → landing preview and files. Explore what the factory can build.',
+    title: 'AI-Factory — agents that build software',
+    description:
+      'Agents research, design, code, check and deliver software. A landing preview is not a finished product.',
   },
 };
 
