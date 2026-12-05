@@ -1,0 +1,32 @@
+2026-12-04T20:25:12Z tests: 53 passed, 33 skipped in 59.35s
+2026-12-04T20:29:02Z tests: 53 passed, 33 skipped in 56.58s
+2026-12-04T20:29:02Z a crawl is running; not switching
+2026-12-05T06:08:04Z tests: 53 passed, 33 skipped in 57.96s
+2026-12-05T06:08:04Z start
+ Container histor-histor-1 Recreate 
+ Container histor-histor-1 Recreated 
+ Container histor-histor-1 Starting 
+ Container histor-histor-1 Started 
+2026-12-05T06:08:41Z health=healthy image=sha256:42755167f28aecb8664c4f3b4de59dcd3556f604aa2a9768f7498a3de747cc6b
+2026-12-05T06:08:57Z route / 200
+2026-12-05T06:08:57Z route /health 200
+2026-12-05T06:09:03Z route /api/v1/stats 200
+2026-12-05T06:09:03Z route /api/v1/changes?limit=2 200
+2026-12-05T06:09:03Z route /feed.xml 200
+2026-12-05T06:09:04Z route /checkpoint 200
+2026-12-05T06:09:05Z route /api/v1/log/checkpoint/cosigned 200
+2026-12-05T06:09:06Z route /api/v1/issuer 200
+2026-12-05T06:09:08Z route /api/v1/servers/d38ffb966992bc45 200
+2026-12-05T06:09:09Z route /s/d38ffb966992bc45 200
+2026-12-05T06:09:10Z route /sitemap.xml 200
+2026-12-05T06:09:10Z route /robots.txt 200
+2026-12-05T06:09:10Z route /v0.1/servers?limit=1 200
+2026-12-05T06:09:11Z route /api/v1/check?endpoint=https://homouniversalis.ai/mcp 200
+2026-12-05T06:09:11Z route /api/v1/security-events?limit=2 200
+2026-12-05T06:09:12Z running code: profile 1.3.0 1.2.0
+2026-12-05T06:09:13Z route /declared 200
+2026-12-05T06:09:13Z route /api/v1/declared 200
+2026-12-05T06:09:14Z route /p/dev.modelmarket 200
+2026-12-05T06:09:14Z route /weekly 200
+2026-12-05T06:09:15Z ML-DSA key file (bytes mode owner) 32 600 65532
+2026-12-05T06:09:15Z SWITCH-OK latest=sha256:42755167f28aecb8664c4f3b4de59dcd3556f604aa2a9768f7498a3de747cc6b; /opt/histor/histor synced

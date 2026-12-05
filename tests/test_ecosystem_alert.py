@@ -1958,7 +1958,7 @@ def test_fresh_backups_everywhere_are_quiet(monkeypatch):
     assert all(c.ok for c in checks)
     assert {c.name for c in checks} == {"backup_status_published", "backup_fresh[factory-vps]",
                                         "backup_fresh[indep]", "backup_fresh[pingblip]",
-                                        "backup_receiver_disk"}
+                                        "backup_last_run[pingblip]", "backup_receiver_disk"}
 
 
 def test_a_backup_that_stopped_arriving_pages_by_name(monkeypatch):
@@ -1992,6 +1992,32 @@ def test_the_receivers_own_failed_backup_says_why(monkeypatch):
     monkeypatch.setattr(alert, "_get", lambda *a, **k: (200, doc, ""))
     bad = {c.name: c.detail for c in alert.probe_backups("https://r", now=NOW) if not c.ok}
     assert "pg_dumpall" in bad["backup_fresh[pingblip]"]
+
+
+def test_a_failed_run_pages_at_once_while_an_older_commit_is_still_fresh(monkeypatch):
+    """2026-12-05: HISTOR's backup failed at 03:43 (receiver quota); its last commit on attested was 24 h old,
+    so backup_fresh stayed green for six more hours. The host's own report says the latest run failed."""
+    iso = lambda t: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
+    receiver = _backup_status(NOW)
+    receiver["repos"]["histor-vps"] = {"last_commit": iso(NOW - 24 * 3600), "size_mb": 42000}
+    host = {"generated_at": iso(NOW - 120), "free_gb": 30.0, "repos": {},
+            "own": {"label": "histor-vps", "finished_at": iso(NOW - 6 * 3600), "ok": False,
+                    "errors": ["Borg archive failed (rc 2): The storage quota (45.00 GB) has been exceeded"]}}
+    monkeypatch.setattr(alert, "_get", lambda url, *a, **k: (200, receiver if "attested" in url else host, ""))
+    checks = {c.name: c for c in alert.probe_backups("https://attested/s.json,https://histor/s.json", now=NOW)}
+    assert checks["backup_fresh[histor-vps]"].ok          # the commit is still inside the 30 h window
+    bad = checks["backup_last_run[histor-vps]"]
+    assert not bad.ok and bad.critical and "storage quota" in bad.detail
+    # A later night that succeeds closes it, whichever receiver reports the commit.
+    receiver["repos"]["histor-vps"]["last_commit"] = iso(NOW - 3600)
+    checks = {c.name: c for c in alert.probe_backups("https://attested/s.json,https://histor/s.json", now=NOW)}
+    assert checks["backup_last_run[histor-vps]"].ok and "newer backup" in checks["backup_last_run[histor-vps]"].detail
+
+
+def test_backup_last_run_has_words_in_both_languages():
+    fail, back, impact = alert._describe("backup_last_run[histor-vps]", "https://modelmarket.dev")
+    assert fail == "the last backup run of histor-vps failed" and impact
+    assert alert._describe("backup_last_run[histor-vps]", "https://modelmarket.dev", "ru")[0] == "последний бэкап histor-vps упал"
 
 
 def test_a_dead_status_timer_is_one_failure_not_a_wall_of_stale_hosts(monkeypatch):

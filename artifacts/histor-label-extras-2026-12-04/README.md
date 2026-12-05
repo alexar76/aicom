@@ -38,3 +38,18 @@ scripts/ops/histor-momus/rebind.sh` — before MOMUS's daily run (~03:25 UTC), o
 
 `/root/histor-label-extras-20261204/switch.sh rollback` (back on b08463a1). Labels already issued under 1.3 stay in the
 log; a 1.2 reader ignores the new members.
+
+## Result (2026-12-05)
+
+- **SWITCH-OK 06:09:15 UTC**, after the crawl ended: image `sha256:42755167…` (`histor-histor:label-extras-20261204`),
+  tests in it 53 passed / 33 skipped, every route 200, running revision `1.3.0 1.2.0`, ML-DSA key file `32 600 65532`,
+  `/opt/histor/histor` synced (`switch.log`). The unit finished and is inactive.
+- **MOMUS rebound** ~09:15 UTC (`scripts/ops/histor-momus/rebind.sh`; image copied to admin-vps, `rebind` accepted).
+- **Live check** 09:20 UTC: every label issued since carries `profileRevision` 1.3.0 and `toolSet.extras`. The first,
+  `urn:uuid:82a2dbf0-93dc-448a-8c30-a71490bf7445` (continuity, pass, observed 06:09:46Z, leaf 4251580): its extras digest
+  equals the one recomputed with mcp-tool-set-digest's reference implementation from the extras body HISTOR serves for
+  that server, and the label is included in the cosigned checkpoint at tree size 4253596 (six witnesses:
+  crawlcheck.io, krabbel.ct.ipng.ch, markovianprotocol.com, staging.witness.transparency.goog,
+  witness.navigli.sunlight.geomys.org, witness.stagemole.eu). A continuity label with `priorExtras` appeared at
+  leaf 4253891.
+- Version: aimarket-histor 0.14.1 (code changed after 0.14.0 on PyPI); not published.

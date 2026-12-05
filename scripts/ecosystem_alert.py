@@ -999,13 +999,19 @@ def probe_backups(url: str, expected: list[str] | None = None, timeout: float = 
     competing-lab, everyone else to PingBlip). A label is fresh when any receiver has it fresh.
     The first receiver's own checks keep their plain names, the others' carry its host. When a
     receiver cannot be read, a label missing from the others is not called missing: it may be
-    on the one we could not read, and that receiver's own check already pages."""
+    on the one we could not read, and that receiver's own check already pages.
+
+    A host that publishes its own outgoing backup (`own`) also gets `backup_last_run[label]`: it
+    fails as soon as that host's latest run failed and no newer commit for the label reached any
+    receiver. Freshness alone waits BACKUP_STALE_HOURS: on 2026-12-05 HISTOR's backup failed at
+    03:43 UTC (receiver quota) and `backup_fresh` paged only at 10:05."""
     now = time.time() if now is None else now
     urls = [u.strip() for u in url.split(",") if u.strip()]
     checks: list[Check] = []
     disks: list[Check] = []
     last: dict[str, str] = {}
     own_errors: dict[str, list[str]] = {}
+    own_runs: dict[str, tuple[str, bool, list[str]]] = {}  # label -> newest (finished_at, ok, errors)
     unreadable = False
     for i, receiver in enumerate(urls):
         tag = "" if i == 0 else f"[{_host_of(receiver)}]"
@@ -1029,6 +1035,10 @@ def probe_backups(url: str, expected: list[str] | None = None, timeout: float = 
         if own and own.get("label"):
             seen[str(own["label"])] = str(own.get("finished_at") or "") if own.get("ok") else ""
             own_errors[str(own["label"])] = [str(e) for e in own.get("errors") or []]
+            finished = str(own.get("finished_at") or "")
+            prior = own_runs.get(str(own["label"]))
+            if prior is None or _newer_iso(finished, prior[0], now):
+                own_runs[str(own["label"])] = (finished, bool(own.get("ok")), own_errors[str(own["label"])])
         for label, when in seen.items():
             before = last.get(label)
             if before is None or _newer_iso(when, before, now):
@@ -1038,9 +1048,9 @@ def probe_backups(url: str, expected: list[str] | None = None, timeout: float = 
             if f"backup_not_shrunk[{label}]" in {c.name for c in checks}:
                 continue  # a repository being moved shows on two receivers; the first one speaks
             if isinstance(size, (int, float)) and isinstance(peak, (int, float)) and peak > 0:
-                # Repos are append-only and no longer compacted automatically, so they only grow;
-                # a drop means segments were compacted away — after a mass delete, the moment it
-                # became final.
+                # Repos are append-only. Since 2026-12-05 the receiver compacts weekly only when at most
+                # 25 % would go (aicom-backup-maintain), which stays above BACKUP_MIN_SIZE_RATIO; a larger
+                # drop means segments were compacted away after a mass delete, the moment it became final.
                 kept = size >= BACKUP_MIN_SIZE_RATIO * peak
                 checks.append(Check(f"backup_not_shrunk[{label}]", kept,
                                     f"{size:.0f} MB of a {peak:.0f} MB weekly peak"))
@@ -1064,6 +1074,15 @@ def probe_backups(url: str, expected: list[str] | None = None, timeout: float = 
         else:
             detail = "never" if hours is None else f"STALE: last backup {hours:.1f}h ago"
         checks.append(Check(f"backup_fresh[{label}]", ok, detail))
+    for label, (finished, ok, errors) in sorted(own_runs.items()):
+        if ok:
+            checks.append(Check(f"backup_last_run[{label}]", True, f"last run ok, finished {finished}"))
+        elif last.get(label) and finished and _newer_iso(last[label], finished, now):
+            checks.append(Check(f"backup_last_run[{label}]", True,
+                                f"a run failed at {finished}, a newer backup arrived at {last[label]}"))
+        else:
+            checks.append(Check(f"backup_last_run[{label}]", False,
+                                f"last run failed at {finished or '?'}: " + ("; ".join(errors)[:200] or "no error text")))
     return checks + disks
 
 
@@ -1749,6 +1768,9 @@ _EN: dict[str, tuple[str, str, str]] = {
     "backup_fresh": (
         "the nightly backup of {t} has not arrived", "the backup of {t} arrives again",
         "if that server's disk dies, its keys and data are gone — see /var/lib/aicom-backup/last-run.json there"),
+    "backup_last_run": (
+        "the last backup run of {t} failed", "the backup of {t} runs fine again",
+        "until it is fixed no new backup leaves that server; the next night repeats the failure unless the cause is gone — read the error"),
     "backup_receiver_disk": (
         "the backup receiver is running out of disk", "the backup receiver has room again",
         "the next nights' backups may not fit"),
@@ -2048,6 +2070,9 @@ _RU: dict[str, tuple[str, str, str]] = {
     "backup_fresh": (
         "ночной бэкап {t} не пришёл", "бэкап {t} снова приходит",
         "если у этого сервера умрёт диск, его ключи и данные пропадут — смотри там /var/lib/aicom-backup/last-run.json"),
+    "backup_last_run": (
+        "последний бэкап {t} упал", "бэкап {t} снова проходит",
+        "пока не исправлено, новые копии с этого сервера не уходят; следующая ночь упадёт так же, если причина не устранена — смотри текст ошибки"),
     "backup_receiver_disk": (
         "в хранилище бэкапов кончается место", "в хранилище бэкапов снова есть место",
         "следующие ночные бэкапы могут не поместиться"),
