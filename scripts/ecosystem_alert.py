@@ -149,6 +149,10 @@ DISK_FINDINGS = ("Disk almost full", "Disk usage high")
 #: stopped reporting, and a disk at 85 % pages while there is still room to act.
 DISK_REPORT_STALE_HOURS = 0.5
 DISK_FULL_PCT = 85.0
+# 85-95 % pages only when it lasts DISK_HIGH_GRACE_S: a nightly backup's temporary database dump lifts the HISTOR
+# host past 85 % for about 1.5 h and then removes it (2026-12-05, paged twice in one day). At 95 % it pages at once.
+DISK_CRITICAL_PCT = 95.0
+DISK_HIGH_GRACE_S = 3 * 3600
 #: SKOPOS notes, on every report, how far the host's clock is from its own (whole seconds; a
 #: healthy host reads 0 or 1, the second being the report's travel). Five seconds is three days of
 #: the drift the HISTOR host had in November 2026 (1.5 s a day, 16 s by the time anyone looked).
@@ -1094,7 +1098,8 @@ def _newer_iso(a: str, b: str, now: float) -> bool:
 
 
 def probe_fleet(url: str, token: str, timeout: float = 20.0, now: float | None = None,
-                expected_hosts: list[str] | None = None) -> list[Check]:
+                expected_hosts: list[str] | None = None,
+                disk_history: dict[str, Any] | None = None) -> list[Check]:
     """Is a host running out of disk, no longer reporting, or keeping the wrong time?
 
     On 2026-10-13 the root disk of admin-vps sat full for half an hour: a leaked cache
@@ -1107,8 +1112,26 @@ def probe_fleet(url: str, token: str, timeout: float = 20.0, now: float | None =
     one public server only, not the configured one, so systemd-timesyncd had run for 11 days
     without a reply while the transparency log wrote that time into signed records. SKOPOS had the
     number all along (every agent report is stamped by the host and compared with SKOPOS's clock);
-    nothing read it."""
+    nothing read it.
+
+    The disk, since 2026-12-05: with ``disk_history`` (the alert state) a host at 85-95 % fails only after it has
+    stayed there DISK_HIGH_GRACE_S; at 95 % it fails at once. Without it, 85 % fails at once, as before."""
     now = time.time() if now is None else now
+
+    def disk_check(host: str, high: bool, critical: bool, detail: str) -> Check:
+        if disk_history is None:
+            return Check(f"host_disk[{host}]", not high, detail)
+        if not high:
+            disk_history.pop(host, None)
+            return Check(f"host_disk[{host}]", True, detail)
+        since = float(disk_history.setdefault(host, now))
+        held = now - since
+        if critical or held >= DISK_HIGH_GRACE_S:
+            return Check(f"host_disk[{host}]", False, detail + (f" for {held / 3600:.1f} h" if not critical else ""))
+        return Check(f"host_disk[{host}]", True,
+                     f"{detail} for {held / 60:.0f} min; pages after {DISK_HIGH_GRACE_S // 3600} h or at "
+                     f"{DISK_CRITICAL_PCT:.0f} %")
+
     status, body, err = _get(url, timeout, headers={"X-Skopos-Export-Token": token})
     documents = body.get("documents") if isinstance(body, dict) else None
     if status != 200 or not isinstance(documents, list):
@@ -1151,9 +1174,9 @@ def probe_fleet(url: str, token: str, timeout: float = 20.0, now: float | None =
             checks.append(Check(f"host_reporting[{host}]", fresh, f"last report {disk_age * 60:.0f} min ago"))
             full = [d for d in disks if isinstance(d, dict) and isinstance(d.get("use_pct"), (int, float))
                     and d["use_pct"] >= DISK_FULL_PCT]
-            checks.append(Check(f"host_disk[{host}]", not full,
-                                "; ".join(f"{d.get('mount')} at {d['use_pct']:.0f} % ({d.get('avail')} free)" for d in full)[:200]
-                                or f"below {DISK_FULL_PCT:.0f} % on every disk"))
+            checks.append(disk_check(host, bool(full), any(d["use_pct"] >= DISK_CRITICAL_PCT for d in full),
+                                     "; ".join(f"{d.get('mount')} at {d['use_pct']:.0f} % ({d.get('avail')} free)" for d in full)[:200]
+                                     or f"below {DISK_FULL_PCT:.0f} % on every disk"))
             agents.pop(host, None)
             continue
         if host not in agents:
@@ -1163,9 +1186,10 @@ def probe_fleet(url: str, token: str, timeout: float = 20.0, now: float | None =
                                 "never" if age is None else f"last report {age:.1f}h ago"))
         full = [f for f in doc.get("findings") or []
                 if isinstance(f, dict) and str(f.get("title") or "").startswith(DISK_FINDINGS)]
-        checks.append(Check(f"host_disk[{host}]", not full,
-                            "; ".join(str(f.get("detail") or f.get("title"))[:120] for f in full)
-                            or "below 85 % on every mount"))
+        checks.append(disk_check(host, bool(full),
+                                 any(str(f.get("title") or "").startswith("Disk almost full") for f in full),
+                                 "; ".join(str(f.get("detail") or f.get("title"))[:120] for f in full)
+                                 or "below 85 % on every mount"))
     for host, seen in sorted(agents.items()):
         # An agent reports every ~5 min, so its last accepted report goes stale on the disk clock.
         age = _hours_since_iso(str(seen or ""), now)
@@ -2620,6 +2644,7 @@ def collect(mode: str, *, hub: str, signer: str, status_url: str, settlement_url
             federation_hubs: list[str] | None = None,
             sellers: list[str] | None = None, scope: Scope | None = None,
             wallet_history: dict[str, Any] | None = None,
+            disk_history: dict[str, Any] | None = None,
             extra_settlements: list[tuple[str, str]] | None = None,
             uptime: list[tuple[str, str]] | None = None,
             services: list[tuple[str, str]] | None = None) -> list[Check]:
@@ -2685,7 +2710,8 @@ def collect(mode: str, *, hub: str, signer: str, status_url: str, settlement_url
     # Every host we run, not filtered by the scope: a full disk on the PingBlip box stops the
     # backups of all the others, whatever the game it serves.
     if fleet_url.strip() and fleet_token.strip():
-        checks += probe_fleet(fleet_url, fleet_token, timeout, expected_hosts=fleet_hosts)
+        checks += probe_fleet(fleet_url, fleet_token, timeout, expected_hosts=fleet_hosts,
+                              disk_history=disk_history)
     checks += probe_security_posture(hub, min(timeout, 10.0))
     for label, url in watched_pairs:
         checks += probe_security_posture(url, min(timeout, 10.0), label=label)
@@ -2808,7 +2834,8 @@ def _run(args: argparse.Namespace) -> int:
                      backup_url=backup_url, backup_hosts=backup_hosts,
                      fleet_url=fleet_url, fleet_token=fleet_token, fleet_hosts=fleet_hosts,
                      federation_hubs=federation_hubs_from_env(hub), scope=scope,
-                     wallet_history=state.setdefault("wallets", {}))
+                     wallet_history=state.setdefault("wallets", {}),
+                     disk_history=state.setdefault("disk_high", {}))
     heartbeat_before = state.get("last_heartbeat", "")
     broke, fixed, heartbeat = decide(checks, state, flap=flap,
                                      heartbeat_hours=heartbeat_hours, now=now,

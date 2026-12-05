@@ -1,0 +1,73 @@
+before: /dev/mapper/hk-root  118G   87G   26G  78% /
+rm aicom-frontend-catalog-audit-20261011-security-prev-1796503337223494299
+rm aicom-frontend-catalog-shelves-20261011-security-prev-1796503340195910896
+rm aicom-frontend-catalog-20261011-security-prev-1796503334195575270
+rm aicom-frontend-collaboration-marketing-20261011-security-prev-1796503345851567243
+rm aicom-frontend-motion-20261011-security-prev-1796503294170439719
+rm aicom-frontend-owner-routing-v1-security-prev-1796503348813767910
+rm aicom-frontend-visitor-20261011-security-prev-1796503343033772875
+rm aicom-frontend-visitor-marketing-20261011-pre-compose-20261205T164741Z
+rm aicom-frontend-modeldev-20261011-pre-compose-20261205T164741Z
+rm aicom-frontend-landing-20261011-pre-compose-20261205T164741Z
+rmi aicom-security:aicom-frontend-motion-20261011-next-20261205c
+rmi aicom-security:aicom-frontend-visitor-20261011-next-20261205c
+rmi aicom-security:aicom-frontend-catalog-20261011-next-20261205c
+rmi aicom-security:aicom-frontend-catalog-audit-20261011-next-20261205c
+rmi aicom-security:aicom-frontend-catalog-shelves-20261011-next-20261205c
+rmi aicom-security:aicom-frontend-collaboration-marketing-20261011-next-20261205b
+rmi aicom-security:aicom-frontend-owner-routing-v1-next-20261205b
+rmi aicom-security:aicom-frontend-owner-routing-v1-pre-next-f597e680dbb467cf065c5a6f3d47a4dfbccf5cf73852f6d8ef5252146b19764a
+kept aicom-security:factory-owner-routing-frontend-v1
+kept aicom-security:factory-payment-p1-frontend-20261118
+rmi aicom-security:aicom-frontend-landing-20261011-os-20261031
+rmi aicom-security:aicom-frontend-motion-20261011-os-20261031
+rmi aicom-security:aicom-frontend-modeldev-20261011-os-20261031
+rmi aicom-security:aicom-frontend-visitor-20261011-os-20261031
+rmi aicom-security:aicom-frontend-visitor-marketing-20261011-os-20261031
+rmi aicom-security:aicom-frontend-catalog-20261011-os-20261031
+rmi aicom-security:aicom-frontend-catalog-audit-20261011-os-20261031
+rmi aicom-security:aicom-frontend-collaboration-marketing-20261011-os-20261031
+rmi aicom-security:aicom-frontend-collaboration-marketing-20261011-pre-next-dce1201b8e5e4549778a16734e84c45ddcf4d15dc8cff8ba0171ceec75855d63
+rmi aicom-python-base:aicom-frontend-landing-20261011-20261031
+rmi aicom-security:aicom-frontend-landing-20261011-20261031
+rmi aicom-python-base:aicom-frontend-motion-20261011-20261031
+rmi aicom-python-base:aicom-frontend-modeldev-20261011-20261031
+rmi aicom-python-base:aicom-frontend-visitor-20261011-20261031
+rmi aicom-python-base:aicom-frontend-visitor-marketing-20261011-20261031
+rmi aicom-python-base:aicom-frontend-catalog-20261011-20261031
+rmi aicom-python-base:aicom-frontend-catalog-audit-20261011-20261031
+rmi aicom-python-base:aicom-frontend-collaboration-marketing-20261011-20261031
+rmi aicom-python-base:aicom-frontend-catalog-shelves-20261011-20261031
+rmi ai-factory-frontend:collaboration-marketing-20261011
+rmi aicom-security-base:aicom-frontend-collaboration-marketing-20261011-20261031
+rmi aicom-security-base:aicom-frontend-catalog-shelves-20261011-20261031
+rmi aicom-security-base:aicom-frontend-catalog-audit-20261011-20261031
+rmi aicom-security-base:aicom-frontend-catalog-20261011-20261031
+rmi aicom-security-base:aicom-frontend-visitor-20261011-20261031
+rmi aicom-security-base:aicom-frontend-visitor-marketing-20261011-20261031
+rmi aicom-security-base:aicom-frontend-modeldev-20261011-20261031
+rmi aicom-security-base:aicom-frontend-motion-20261011-20261031
+rmi aicom-security-base:aicom-frontend-landing-20261011-20261031
+after: /dev/mapper/hk-root  118G   84G   29G  75% /
+before: /dev/mapper/hk-root  118G   84G   29G  75% /
+rm aicom-frontend-visitor-marketing-20261011-security-prev-1796480639176153478
+  rmi bc880533309f
+rm aicom-frontend-modeldev-20261011-security-prev-1796480624092533548
+  rmi da0546a38f58
+rm aicom-frontend-landing-20261011-security-prev-1796480605665981565
+  rmi 3cb12e0f4eaf
+rm aicom-frontend-motion-20261011-security-prev-1796480398349512886
+  rmi aa4e448c6c62
+rm aicom-frontend-visitor-20261011-security-prev-1796479962531587313
+  rmi 1868d8b54010
+rm aicom-frontend-catalog-20261011-security-prev-1796479071408310452
+  rmi 4304ef777807
+rm aicom-frontend-catalog-audit-20261011-security-prev-1796478750366619750
+  rmi f4ede8b1bbb1
+rm aicom-frontend-catalog-shelves-20261011-security-prev-1796478484559001683
+  rmi 0984d59d9764
+rm aicom-frontend-collaboration-marketing-20261011-security-prev-1796478390715322729
+  rmi dce1201b8e5e
+rm aicom-frontend-owner-routing-v1-security-prev-1796478306405015175
+  rmi f597e680dbb4
+after: /dev/mapper/hk-root  118G   64G   49G  57% /

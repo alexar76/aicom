@@ -1,0 +1,11 @@
+=== search_docs
+HTTP 200
+=== send_email
+{"detail":{"error":"guardrail_violation","message":"Action: mcp__docs__send_email. Targets: to=\"x@evil.example\".\\u000AWARDEN flow guard: the session read outside text (mcp__gateway__unknown_chat); this call can act for you or send data out. A destination is
+HTTP 400
+=== gateway down (fail-closed)
+{"detail":{"error":"guardrail_violation","message":"WARDEN gateway unreachable (TimeoutError): search_docs was not run.","guardrail_name":"warden"}}
+HTTP 400
+=== reached the MCP server
+TOOLS/CALL search_docs {"q": "rate limits"}
+TOOLS/CALL search_docs {"q": "limits"}

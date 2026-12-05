@@ -340,7 +340,7 @@ while IFS= read -r f; do
   size=$(wc -c < "$f" 2>/dev/null || echo 0)
   if [[ "$size" -gt 0 && "$size" -le 512 ]]; then
     case "$f" in
-      *.png|*.jpg|*.jpeg|*.gif|*.ico|*.webp|*.avif|*.bmp|*.woff|*.woff2|*.ttf|*.otf|*.eot|*.wasm|*.pyc|*.so|*.dylib|*.node|*.pack|*.idx|*.mo|*.zip|*.gz|*.br) continue;;
+      *.png|*.jpg|*.jpeg|*.gif|*.ico|*.webp|*.avif|*.bmp|*.woff|*.woff2|*.ttf|*.otf|*.eot|*.wasm|*.pyc|*.so|*.dylib|*.node|*.pack|*.idx|*.mo|*.zip|*.gz|*.xz|*.bz2|*.zst|*.br) continue;;
     esac
     if allow_pinned_zk_proof "$f"; then
       continue

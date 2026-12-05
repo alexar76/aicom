@@ -1,0 +1,11 @@
+# Daily, after Canari's own daily append (~13:25 UTC) and outside HISTOR's nightly crawl (~19:15-06:30 UTC).
+[Unit]
+Description=Daily HISTOR peer log audit (%i)
+
+[Timer]
+OnCalendar=*-*-* 14:10:00 UTC
+RandomizedDelaySec=300
+Persistent=true
+
+[Install]
+WantedBy=timers.target

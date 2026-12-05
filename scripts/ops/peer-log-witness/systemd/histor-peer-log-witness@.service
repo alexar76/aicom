@@ -1,0 +1,18 @@
+# Audit one peer log (instance = config name in /etc/histor-peer-logs/<name>.json) and hand its checkpoint to
+# HISTOR's witness on this host. Source: scripts/ops/peer-log-witness/ in the aicom monorepo.
+[Unit]
+Description=HISTOR peer log audit and witness hand-off (%i)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/lib/histor-peer-log-witness/peer_log_witness.py --config /etc/histor-peer-logs/%i.json --state /var/lib/histor-peer-logs-state/%i --out /var/lib/histor-peer-logs/%i
+User=nobody
+Group=nogroup
+ProtectSystem=strict
+ReadWritePaths=/var/lib/histor-peer-logs-state/%i /var/lib/histor-peer-logs/%i
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+TimeoutStartSec=300

@@ -1,0 +1,39 @@
+pass-with-findings -> out/attestations/pypi_geoproje-mcp_20261205T200230_f6361f00.bundle.json
+pass -> out/attestations/npm__modelcontextprotocol_server-filesystem_20261205T200231_bd40c65f.bundle.json
+out:
+attestations
+private_key.pem
+
+out/attestations:
+npm__modelcontextprotocol_server-filesystem_20261205T200231_bd40c65f.bundle.json
+public_key.json
+pypi_geoproje-mcp_20261205T200230_f6361f00.bundle.json
+ls: cannot access 'out/*.json': No such file or directory
+--- verify out/attestations/npm__modelcontextprotocol_server-filesystem_20261205T200231_bd40c65f.bundle.json
+                     [--gate-policy GATE_POLICY]
+                     [--gate-policy-file GATE_POLICY_FILE]
+                     [bundle]
+canari-verify: error: argument --key: expected one argument
+--- verify out/attestations/public_key.json
+                     [--gate-policy GATE_POLICY]
+                     [--gate-policy-file GATE_POLICY_FILE]
+                     [bundle]
+canari-verify: error: argument --key: expected one argument
+--- verify out/attestations/pypi_geoproje-mcp_20261205T200230_f6361f00.bundle.json
+                     [--gate-policy GATE_POLICY]
+                     [--gate-policy-file GATE_POLICY_FILE]
+                     [bundle]
+canari-verify: error: argument --key: expected one argument
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+KeyError: 'payload'
+--- npm__modelcontextprotocol_server-filesystem_20261205T200231_bd40c65f.bundle.json
+run verdict: pass | verdict-gate: ALLOW
+payload digest: sha256:bd40c65f1c1f4416...
+subject: @modelcontextprotocol/server-filesystem@2.4.1 (npm) sha256:b8345a2ff1ccab2e...
+--- pypi_geoproje-mcp_20261205T200230_f6361f00.bundle.json
+run verdict: pass-with-findings | verdict-gate: ALLOW
+payload digest: sha256:f6361f000d4a43ff...
+subject: geoproje-mcp@0.8.24 (pypi) sha256:7283a4b4ebca852f...
+npm__modelcontextprotocol_server-filesystem_20261205T200231_bd40c65f.bundle.json | subject {'sha256': 'b8345a2ff1ccab2eb838a923f667e85b390c169898e5392849fce64559cb5d31'} | verdict pass | tool ['HISTOR/0.14.1']
+pypi_geoproje-mcp_20261205T200230_f6361f00.bundle.json | subject {'sha256': '7283a4b4ebca852f4c12d224f3e247c0b99a8bd42a5c8cea92a39aa44bfbd6c4'} | verdict pass-with-findings | tool ['HISTOR/0.14.1']

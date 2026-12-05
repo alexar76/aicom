@@ -264,6 +264,14 @@ FACTORY_LOCAL_EXCLUDES = [
     # Fleet diagnostics and security rollout inventories are operator evidence,
     # not public factory documentation. Keep them in the Gitea monorepo.
     "artifacts/security-rollout-*",
+    # Dated security audit / follow-up dumps embed private fleet hostnames and
+    # IPs (ssh-*, runtime-status, reboot/connectivity logs). Blocked factory
+    # publish 2026-12-05. Pattern covers all dated packs; Gitea keeps the trees.
+    "artifacts/security-audit-*",
+    "artifacts/security-followup-*",
+    # x402 paid-volume measurement packs include .xz logs that trip the raw-key
+    # seed-shape heuristic (compressed binary ≠ a signing key). Gitea only.
+    "artifacts/x402-paid-volume-*",
     "docs/evidence/fleet-*",
     # Native social-page captures can contain embedded infrastructure literals;
     # the public summaries and source links remain available separately.

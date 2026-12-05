@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: fixed ID executes real TLS bytes after credentials/outside text while generic Bash stays refused
+ok 1 - fixed ID executes real TLS bytes after credentials/outside text while generic Bash stays refused
+  ---
+  duration_ms: 235.489209
+  type: 'test'
+  ...
+# Subtest: arbitrary arguments/job/URL/body are refused before any TLS request
+ok 2 - arbitrary arguments/job/URL/body are refused before any TLS request
+  ---
+  duration_ms: 110.328584
+  type: 'test'
+  ...
+# Subtest: expired and tampered manifests remove delegation and never reach the broker
+ok 3 - expired and tampered manifests remove delegation and never reach the broker
+  ---
+  duration_ms: 49.628167
+  type: 'test'
+  ...
+# Subtest: ten-use capability remains spent across adapter recreation and identical lease rewrite
+ok 4 - ten-use capability remains spent across adapter recreation and identical lease rewrite
+  ---
+  duration_ms: 1068.522333
+  type: 'test'
+  ...
+# Subtest: actual env-i MCP TaskAdapter succeeds only with fixed ID and rejects custom URL over stdio
+ok 5 - actual env-i MCP TaskAdapter succeeds only with fixed ID and rejects custom URL over stdio
+  ---
+  duration_ms: 1429.049125
+  type: 'test'
+  ...
+# Subtest: actual env-i MCP refuses TLS without the public CA and never sends a broker request
+ok 6 - actual env-i MCP refuses TLS without the public CA and never sends a broker request
+  ---
+  duration_ms: 1267.3075
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4630.759375

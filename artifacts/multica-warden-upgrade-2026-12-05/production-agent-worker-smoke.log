@@ -1,0 +1,106 @@
+{
+  "started_at_utc": "2026-12-05T14:37:29.448597+00:00",
+  "stage": "accepted",
+  "agent_id": "0a068508-d359-4b14-b200-df8f41f2e13c",
+  "prior_issue_untouched": "MY-87",
+  "prior_issue_id_untouched": "01a1c583-58c2-7a6b-9abb-c017b2ba3873",
+  "keeps_permanent_profile": true,
+  "other_agents_modified": false,
+  "raw_output_persisted": false,
+  "accept_only": true,
+  "preserved_issue_history": [
+    "MY-87",
+    "MY-88"
+  ],
+  "profile_updates_skipped": true,
+  "owned_profile_metadata_before": {
+    "exact_owned_id": true,
+    "private": true,
+    "runtime_matches": true,
+    "model_matches": true,
+    "one_concurrent_task": true
+  },
+  "effective_config_checks": {
+    "global": {
+      "qa_globally_disabled": true
+    },
+    "private": {
+      "qa_enabled": true,
+      "qa_command_matches": true,
+      "other_mcp_disabled": true,
+      "other_tools_disabled": true,
+      "qa_tool_enabled": true,
+      "generic_permission_denied": true,
+      "qa_permission_allowed": true,
+      "effective_qa_allowed": true,
+      "effective_bash_denied": true,
+      "effective_unknown_qa_denied": true
+    }
+  },
+  "cleared_environment_names": [
+    "AIMARKET_API_KEY",
+    "AIMARKET_PROVIDER_API_KEY",
+    "AIMARKET_SHOPPER_API_KEY",
+    "GH_TOKEN",
+    "GITHUB_TOKEN",
+    "TELEGRAM_BOT_TOKEN",
+    "TELEGRAM_CHAT_ID"
+  ],
+  "owned_profile_metadata_after": {
+    "exact_owned_id": true,
+    "private": true,
+    "runtime_matches": true,
+    "model_matches": true,
+    "one_concurrent_task": true
+  },
+  "issue_create_attempted": true,
+  "issue_id": "01a246a3-a38c-7cff-8afb-2126c1ae0f9c",
+  "issue_identifier": "MY-171",
+  "acceptance": {
+    "task_ids": [
+      "01a246a3-a3b3-70ec-9169-4462db9f2b28"
+    ],
+    "task_states": [
+      "completed"
+    ],
+    "one_task_only": true,
+    "completed": true,
+    "message_count": 3,
+    "message_capture_complete": true,
+    "tool_calls": {
+      "qa_runner_task_execute": 1
+    },
+    "qa_execute_calls": 1,
+    "unexpected_tool_calls": 0,
+    "validated_passing_tool_report": true,
+    "public_marker_in_result": true,
+    "check_names_in_result": true,
+    "public_marker_in_comment": true,
+    "comment_count": 1,
+    "fixed_report": {
+      "job": "platform_smoke",
+      "checks": [
+        {
+          "name": "backend_health",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "modelmarket_https",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "hub_https",
+          "pass": true,
+          "status": 200
+        }
+      ],
+      "passed": true
+    },
+    "passed": true
+  },
+  "completed_at_utc": "2026-12-05T14:37:58.381473+00:00",
+  "test_issue_closed": true,
+  "test_issue_terminal_status": "done"
+}

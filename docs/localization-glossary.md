@@ -524,6 +524,11 @@ confiance», ZH «安全 / 已验证 / 已认证 / 可信». A change is never �
 | split view | раздельное представление (split view) | vista dividida (split view) | vue scindée (split view) | 分裂视图（split view） | A server showing different clients different definitions. Gloss English once. |
 | witness (log) | свидетель | testigo | témoin | 见证者 | A second, separately operated observer co-signing heads. |
 | contribute (a digest) | передать дайджест | aportar el resumen (digest) | contribuer l’empreinte (digest) | 贡献摘要 | Opt-in; only `(endpoint, digest, day)` is stored. Uses the AWR `digest` rendering. |
+| checkpoint (C2SP) | контрольная точка | punto de control (checkpoint) | point de contrôle (checkpoint) | 检查点 | The signed head in c2sp.org/tlog-checkpoint form. `cosignature/v1`, `add-checkpoint` stay Latin. Added 2026-12-05. |
+| cosignature (witness) | соподпись | cofirma | cosignature | 联署签名 | A witness's signature on a checkpoint, made only after a consistency proof. |
+| peer log | журнал другого проекта | registro de otro proyecto | journal d’un autre projet | 其他项目的日志 | A transparency log someone else runs that HISTOR audits and witnesses (Canari). Never «чужой» in the sense of hostile. |
+| artifact (package file) | артефакт (файл пакета) | artefacto (archivo del paquete) | artefact (fichier du paquet) | 制品（包文件） | The npm tarball or PyPI wheel a version installs; its digest is SHA-256. |
+| SARIF | SARIF | SARIF | SARIF | SARIF | Format name, Latin everywhere; `security-severity`, `executionSuccessful` stay as written. |
 
 ## WARDEN scanner terms (scan, scanner comparison, classifier)
 
@@ -619,6 +624,8 @@ follows `pinned (tool set)`. Same vocabulary rule: the gateway refuses or asks; 
 | scripted model | сценарная модель | modelo con guion | modèle scénarisé | 脚本化模型 | The test "model" that always does what the injected text asks. |
 | live check | живая проверка | comprobación en vivo | vérification en direct | 实机检查 | On a running OpenWebUI, as opposed to unit tests. |
 | independent review | независимая проверка | revisión independiente | revue indépendante | 独立审查 | By a separate agent; not a human audit. |
+| guardrail (LiteLLM, Portkey) | guardrail | guardrail | guardrail | guardrail | The platforms' own feature name: Latin in every locale, glossed once (RU «guardrail — проверка, которую платформа вызывает перед действием»). Modes `pre_mcp_call`, hooks `beforeRequestHook` / `afterRequestHook`, `verdict` stay Latin. Added 2026-12-05. |
+| judged strictly (no tool results seen) | решает строго | se juzga con criterio estricto | jugé de façon stricte | 从严判定 | Every call is judged as made after outside text, because the platform never shows WARDEN a tool's result. |
 
 ## WARDEN continuous quality cycle
 

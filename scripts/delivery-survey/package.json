@@ -14,10 +14,14 @@
   "dependencies": {
     "@x402/core": "2.28.0+aimarket.zod4.1",
     "@x402/evm": "2.28.0+aimarket.zod4.1",
-    "viem": "2.57.2"
+    "viem": "2.57.2",
+    "ws": "8.23.0"
   },
   "bundleDependencies": [
     "@x402/core",
     "@x402/evm"
-  ]
+  ],
+  "overrides": {
+    "ws": "$ws"
+  }
 }

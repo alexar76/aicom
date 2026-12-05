@@ -2662,3 +2662,40 @@ def test_the_hestia_guard_script_publishes_what_the_alerter_reads(tmp_path, monk
     (keep / "tree/hestia/.env").unlink()
     (tree / "hestia/.env").unlink()
     assert guard.repair() == 1 and probe() == ["hestia_tree_whole", "hestia_tree_untouched"]
+
+
+def _disk_doc(pct: float) -> dict:
+    doc = _fleet_export(NOW)
+    stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - 300))
+    doc["documents"][1].update(disks_observed_at=stamp, disks=[
+        {"filesystem": "/dev/vda1", "mount": "/", "use_pct": pct, "avail": "15G"}])
+    return doc
+
+
+def test_a_backup_dump_that_lifts_a_disk_past_85_for_an_hour_does_not_page(monkeypatch):
+    """2026-12-05: HISTOR's nightly backup writes a database dump to /var/tmp for ~1.5 h; the host crossed 85 %
+    and paged at 03:27 and again at 11:11, both closed by themselves within the hour."""
+    history: dict = {}
+    monkeypatch.setattr(alert, "_get", lambda *a, **k: (200, _disk_doc(87.0), ""))
+    first = {c.name: c for c in alert.probe_fleet("https://s", "tok", now=NOW, disk_history=history)}
+    assert first["host_disk[admin-vps]"].ok and "pages after 3 h or at 95 %" in first["host_disk[admin-vps]"].detail
+    later = {c.name: c for c in alert.probe_fleet("https://s", "tok", now=NOW + 5400, disk_history=history)}
+    assert later["host_disk[admin-vps]"].ok
+    monkeypatch.setattr(alert, "_get", lambda *a, **k: (200, _disk_doc(73.0), ""))
+    after = {c.name: c for c in alert.probe_fleet("https://s", "tok", now=NOW + 6000, disk_history=history)}
+    assert after["host_disk[admin-vps]"].ok and "admin-vps" not in history   # the window starts again next time
+
+
+def test_a_disk_that_stays_past_85_pages_after_three_hours_and_95_pages_at_once(monkeypatch):
+    history: dict = {}
+    monkeypatch.setattr(alert, "_get", lambda *a, **k: (200, _disk_doc(88.0), ""))
+    alert.probe_fleet("https://s", "tok", now=NOW, disk_history=history)
+    held = {c.name: c for c in alert.probe_fleet("https://s", "tok", now=NOW + 3 * 3600, disk_history=history)}
+    assert not held["host_disk[admin-vps]"].ok and held["host_disk[admin-vps]"].detail.endswith("for 3.0 h")
+    monkeypatch.setattr(alert, "_get", lambda *a, **k: (200, _disk_doc(96.0), ""))
+    at_once = {c.name: c for c in alert.probe_fleet("https://s", "tok", now=NOW, disk_history={})}
+    assert not at_once["host_disk[admin-vps]"].ok
+    # Old-style SKOPOS findings: "Disk almost full" is the 95 % one.
+    doc = _fleet_export(NOW, disk=[{"severity": "high", "title": "Disk usage high (/)", "detail": "/ at 86%"}])
+    monkeypatch.setattr(alert, "_get", lambda *a, **k: (200, doc, ""))
+    assert {c.name: c for c in alert.probe_fleet("https://s", "tok", now=NOW, disk_history={})}["host_disk[admin-vps]"].ok

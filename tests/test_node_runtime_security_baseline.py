@@ -1,6 +1,6 @@
 """Build inputs must not silently select an unpatched Node runtime.
 
-The 2026-10-21 security release fixes the 22.x line in 22.23.4. These checks
+The 2026-10-21 security release fixes 22.x in 22.23.4 and 24.x in 24.22.1. These checks
 inspect tracked Docker/Compose inputs without building images or contacting a
 registry. Official image-tag and checksum evidence is in the security audit.
 """
@@ -15,7 +15,7 @@ import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-FLOOR = (22, 23, 4)
+FLOORS = {22: (22, 23, 4), 24: (24, 22, 1)}
 ARCHIVE_SHA256 = {
     "arm64": "6287aa46b6c375d816e63ae66d024fbbfd70404825aabdfdf898a970871d2f4b",
     "x64": "1805bcd35e6815559bd2eb97db438d3fdb0eb3a5e6a977b7c1badca76337e9ce",
@@ -34,15 +34,16 @@ def _secure_node_tag(image: str) -> bool:
     if not match:
         return False
     version = tuple(map(int, match.groups()))
-    return version[0] == FLOOR[0] and version >= FLOOR
+    floor = FLOORS.get(version[0])
+    return floor is not None and version >= floor
 
 
-@pytest.mark.parametrize("image", ["node:20-alpine", "node:22", "node:22-alpine", "node:22.22.1-slim", "node:22.23.3"])
+@pytest.mark.parametrize("image", ["node:20-alpine", "node:22", "node:22-alpine", "node:22.22.1-slim", "node:22.23.3", "node:24.22.0"])
 def test_unpatched_and_floating_node_tags_are_rejected(image):
     assert not _secure_node_tag(image)
 
 
-@pytest.mark.parametrize("image", ["node:22.23.4-alpine", "node:22.23.4-bookworm-slim", "node:22.24.0-slim"])
+@pytest.mark.parametrize("image", ["node:22.23.4-alpine", "node:22.23.4-bookworm-slim", "node:22.24.0-slim", "node:24.22.1-trixie-slim"])
 def test_security_patch_and_later_same_line_tags_are_accepted(image):
     assert _secure_node_tag(image)
 

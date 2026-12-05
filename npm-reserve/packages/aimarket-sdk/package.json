@@ -16,5 +16,8 @@
   "publishConfig": { "access": "public" },
   "scripts": {
     "test": "node -e \"require('@aimarket/agent'); require('./index.js')\""
+  },
+  "overrides": {
+    "ws@>=8.0.0 <8.23.0": "8.23.0"
   }
 }

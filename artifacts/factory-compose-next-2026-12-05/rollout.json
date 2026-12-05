@@ -1,0 +1,192 @@
+[
+  {
+    "preflight": "OK",
+    "composeSHA256": "b4a91b55c48eacd4eb125af4e8835ebea57e16921a9b18d52a924213ade1ea73",
+    "services": 3,
+    "publicBefore": [
+      {
+        "url": "https://magic-ai-factory.com/",
+        "status": 200
+      },
+      {
+        "url": "https://magic-ai-factory.com/api/health",
+        "status": 200
+      },
+      {
+        "url": "https://modeldev.modelmarket.dev/",
+        "status": 200
+      },
+      {
+        "url": "https://modeldev.modelmarket.dev/ru/",
+        "status": 200
+      },
+      {
+        "url": "https://modelmarket.dev/ai-market/v2/health",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "role": "landing",
+    "canonicalContainer": "aicom-frontend-landing-20261011",
+    "oldId": "37df2d0df14d",
+    "composeId": "6bb02069f031",
+    "rollbackContainer": "aicom-frontend-landing-20261011-pre-compose-20261205T164741Z",
+    "versions": {
+      "next": "16.4.6",
+      "@next/env": "16.4.6",
+      "@next/swc-linux-x64-gnu": "16.4.6",
+      "ws": "8.23.0"
+    },
+    "health": "healthy",
+    "restartCount": 0,
+    "runtimeParity": true,
+    "stableMounts": 7,
+    "local": {
+      "url": "http://127.0.0.1:9086/",
+      "status": 200,
+      "cssAndJs": true
+    },
+    "public": [
+      {
+        "url": "https://magic-ai-factory.com/",
+        "status": 200
+      },
+      {
+        "url": "https://magic-ai-factory.com/api/health",
+        "status": 200
+      },
+      {
+        "url": "https://modeldev.modelmarket.dev/",
+        "status": 200
+      },
+      {
+        "url": "https://modeldev.modelmarket.dev/ru/",
+        "status": 200
+      },
+      {
+        "url": "https://modelmarket.dev/ai-market/v2/health",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "role": "modeldev",
+    "canonicalContainer": "aicom-frontend-modeldev-20261011",
+    "oldId": "19d9f0982799",
+    "composeId": "ed3163706520",
+    "rollbackContainer": "aicom-frontend-modeldev-20261011-pre-compose-20261205T164741Z",
+    "versions": {
+      "next": "16.4.6",
+      "@next/env": "16.4.6",
+      "@next/swc-linux-x64-gnu": "16.4.6",
+      "ws": "8.23.0"
+    },
+    "health": "healthy",
+    "restartCount": 0,
+    "runtimeParity": true,
+    "stableMounts": 7,
+    "local": {
+      "url": "http://127.0.0.1:9088/",
+      "status": 200,
+      "cssAndJs": true
+    },
+    "public": [
+      {
+        "url": "https://magic-ai-factory.com/",
+        "status": 200
+      },
+      {
+        "url": "https://magic-ai-factory.com/api/health",
+        "status": 200
+      },
+      {
+        "url": "https://modeldev.modelmarket.dev/",
+        "status": 200
+      },
+      {
+        "url": "https://modeldev.modelmarket.dev/ru/",
+        "status": 200
+      },
+      {
+        "url": "https://modelmarket.dev/ai-market/v2/health",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "role": "visitor-marketing",
+    "canonicalContainer": "aicom-frontend-visitor-marketing-20261011",
+    "oldId": "15601bb21609",
+    "composeId": "657532d4b0b1",
+    "rollbackContainer": "aicom-frontend-visitor-marketing-20261011-pre-compose-20261205T164741Z",
+    "versions": {
+      "next": "16.4.6",
+      "@next/env": "16.4.6",
+      "@next/swc-linux-x64-gnu": "16.4.6",
+      "ws": "8.23.0"
+    },
+    "health": "healthy",
+    "restartCount": 0,
+    "runtimeParity": true,
+    "stableMounts": 7,
+    "local": {
+      "url": "http://127.0.0.1:9091/",
+      "status": 200,
+      "cssAndJs": true
+    },
+    "public": [
+      {
+        "url": "https://magic-ai-factory.com/",
+        "status": 200
+      },
+      {
+        "url": "https://magic-ai-factory.com/api/health",
+        "status": 200
+      },
+      {
+        "url": "https://modeldev.modelmarket.dev/",
+        "status": 200
+      },
+      {
+        "url": "https://modeldev.modelmarket.dev/ru/",
+        "status": 200
+      },
+      {
+        "url": "https://modelmarket.dev/ai-market/v2/health",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "complete": true,
+    "protectedServices": [
+      "aicom-app-1",
+      "aicom-frontend-owner-routing-v1",
+      "aicom-frontend-collaboration-marketing-20261011"
+    ],
+    "composeSHA256": "b4a91b55c48eacd4eb125af4e8835ebea57e16921a9b18d52a924213ade1ea73",
+    "publicFinal": [
+      {
+        "url": "https://magic-ai-factory.com/",
+        "status": 200
+      },
+      {
+        "url": "https://magic-ai-factory.com/api/health",
+        "status": 200
+      },
+      {
+        "url": "https://modeldev.modelmarket.dev/",
+        "status": 200
+      },
+      {
+        "url": "https://modeldev.modelmarket.dev/ru/",
+        "status": 200
+      },
+      {
+        "url": "https://modelmarket.dev/ai-market/v2/health",
+        "status": 200
+      }
+    ]
+  }
+]

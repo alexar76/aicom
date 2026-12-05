@@ -1,0 +1,119 @@
+name: aicom-factory-frontends
+
+x-frontend: &frontend
+  pull_policy: never
+  restart: unless-stopped
+  user: '10001:10001'
+  working_dir: /app/web/frontend
+  command: [node, node_modules/next/dist/bin/next, start, --hostname, '0.0.0.0', --port, '8080']
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+  logging:
+    driver: json-file
+  healthcheck:
+    test: [CMD-SHELL, 'curl -fsS http://127.0.0.1:8080/ > /dev/null || exit 1']
+    interval: 15s
+    timeout: 5s
+    start_period: 30s
+    retries: 3
+  networks: [factory]
+
+x-bind: &bind
+  type: bind
+  bind: {create_host_path: false}
+
+x-readonly-bind: &readonly-bind
+  <<: *bind
+  read_only: true
+
+x-next: &next
+  <<: *readonly-bind
+  source: ./runtime/next-16.4.6-ws-8.23.0/next
+  target: /app/web/frontend/node_modules/next
+
+x-next-env: &next-env
+  <<: *readonly-bind
+  source: ./runtime/next-16.4.6-ws-8.23.0/@next/env
+  target: /app/web/frontend/node_modules/@next/env
+
+x-next-swc: &next-swc
+  <<: *readonly-bind
+  source: ./runtime/next-16.4.6-ws-8.23.0/@next/swc-linux-x64-gnu
+  target: /app/web/frontend/node_modules/@next/swc-linux-x64-gnu
+
+x-ws: &ws
+  <<: *readonly-bind
+  source: ./runtime/next-16.4.6-ws-8.23.0/ws
+  target: /app/web/frontend/node_modules/ws
+
+services:
+  aicom-frontend-landing-20261011:
+    <<: *frontend
+    container_name: aicom-frontend-landing-20261011
+    image: sha256:3cb12e0f4eaf035cf0979539be0558523e266bd112aca710daaaabecb4def934
+    env_file:
+      - {path: ./runtime/landing.env, format: raw}
+    ports: ['127.0.0.1:9086:8080']
+    volumes:
+      - *next
+      - *next-env
+      - *next-swc
+      - *ws
+      - <<: *bind
+        source: ./runtime/landing/.next
+        target: /app/web/frontend/.next
+      - <<: *readonly-bind
+        source: ./runtime/landing/package.json
+        target: /app/web/frontend/package.json
+      - <<: *readonly-bind
+        source: ./runtime/landing/package-lock.json
+        target: /app/web/frontend/package-lock.json
+
+  aicom-frontend-modeldev-20261011:
+    <<: *frontend
+    container_name: aicom-frontend-modeldev-20261011
+    image: sha256:da0546a38f58ffb5a8e5a6501872c067aaee4e7ada94c89a01916f7c1a34be93
+    env_file:
+      - {path: ./runtime/modeldev.env, format: raw}
+    ports: ['127.0.0.1:9088:8080']
+    volumes:
+      - *next
+      - *next-env
+      - *next-swc
+      - *ws
+      - <<: *bind
+        source: ./runtime/modeldev/.next
+        target: /app/web/frontend/.next
+      - <<: *readonly-bind
+        source: ./runtime/modeldev/package.json
+        target: /app/web/frontend/package.json
+      - <<: *readonly-bind
+        source: ./runtime/modeldev/package-lock.json
+        target: /app/web/frontend/package-lock.json
+
+  aicom-frontend-visitor-marketing-20261011:
+    <<: *frontend
+    container_name: aicom-frontend-visitor-marketing-20261011
+    image: sha256:bc880533309f3391c94b54076b8da4afacf929169627a0026ae575e9fdc20666
+    env_file:
+      - {path: ./runtime/visitor-marketing.env, format: raw}
+    ports: ['127.0.0.1:9091:8080']
+    volumes:
+      - *next
+      - *next-env
+      - *next-swc
+      - *ws
+      - <<: *bind
+        source: ./runtime/visitor-marketing/.next
+        target: /app/web/frontend/.next
+      - <<: *readonly-bind
+        source: ./runtime/visitor-marketing/package.json
+        target: /app/web/frontend/package.json
+      - <<: *readonly-bind
+        source: ./runtime/visitor-marketing/package-lock.json
+        target: /app/web/frontend/package-lock.json
+
+networks:
+  factory:
+    external: true
+    name: aicom_aicom_net

@@ -116,6 +116,9 @@ def test_factory_rsync_excludes_cursor_and_github():
     assert "docs/evidence/mcp-sdk-recovery-2026-10-24" in excludes
     assert "docs/evidence/external-presence-2026-10-24" in excludes
     assert "artifacts/security-audit-2026-10-25" in excludes
+    assert "artifacts/security-audit-*" in excludes
+    assert "artifacts/security-followup-*" in excludes
+    assert "artifacts/x402-paid-volume-*" in excludes
     assert "artifacts/security-bincode-2026-10-25" in excludes
     assert "artifacts/security-migration-2026-10-25" in excludes
     assert "artifacts/quality-audit-2026-10-24" in excludes
