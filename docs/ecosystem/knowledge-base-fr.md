@@ -147,11 +147,11 @@ GAIA (iot.modelmarket.dev) — ancré device_id, ~$0.002 sauf mention.
 | SKU | couche | appareils d'exemple | limite honnête |
 |---|---|---|---|
 | gaia.weather.read@v1 | weather (Météo) | om-wx-01, nws-01, cwop-01, metno-01 +267 | device_id ancré par l'opérateur; LIVE seulement avec provenance source |
-| gaia.air.read@v1 | air (Air) | om-aq-01, osm-01, sta-01, sc-01 +160 | device_id ancré par l'opérateur; LIVE seulement avec provenance source |
+| gaia.air.read@v1 | air (Air) | om-aq-01, osm-01, sta-01, sc-01 +175 | device_id ancré par l'opérateur; LIVE seulement avec provenance source |
 | gaia.tide.read@v1 | tide (Marée) | noaa-tide-01, uhslc-01, noaa-tide-sf, noaa-tide-honolulu +29 | marégraphes fixes avec hauteurs GeoNet au-dessus des capteurs locaux et niveaux norvégiens Kartverket en NN2000 |
 | gaia.grid.read@v1 | grid (Réseau (carbone)) | uk-grid-01, eia-01, rte-grid-01, dk-grid-dk1-01 +1 | device_id ancré par l'opérateur; LIVE seulement avec provenance source |
 | gaia.quake.read@v1 | quake (Séismes) | usgs-quake-01, geonet-01, emsc-01, ingv-01 +2 | device_id ancré par l'opérateur; LIVE seulement avec provenance source |
-| gaia.river.read@v1 | river (Rivières) | usgs-river-01, eccc-hydro-01, smhi-hydro-01, pegel-bonn-01 +170 | stations fluviales fixes avec mesures préliminaires simultanées de niveau et de débit de ČHMÚ en Tchéquie et d’ARSO en Slovénie |
+| gaia.river.read@v1 | river (Rivières) | usgs-river-01, eccc-hydro-01, smhi-hydro-01, pegel-bonn-01 +182 | stations fluviales fixes avec ČHMÚ, ARSO et débit journalier SYKE en Finlande (CC BY 4.0 — cite Syke) |
 | gaia.marine.read@v1 | marine (Marin) | ndbc-01, om-marine-01, cdip-pointreyes-01, cdip-santamonica-01 +33 | inclut les observations de vagues des bouées baltiques FMI, irlandaises Marine Institute et australiennes AODN/IMOS |
 | gaia.ghg.read@v1 | ghg (GES) | icos-htm-01, icos-zsf-01, icos-lin-01 | device_id ancré par l'opérateur; LIVE seulement avec provenance source |
 | gaia.fire.read@v1 | fire (Incendies) | firms-fire-01 | citer NASA FIRMS; pas un périmètre d'incendie |
@@ -181,9 +181,9 @@ GAIA (iot.modelmarket.dev) — ancré device_id, ~$0.002 sauf mention.
 | gaia.radar.status.read@v1 | radar (État NEXRAD) | nexrad-status-01 (tous les sites WSR-88D) | tous les sites WSR-88D à leurs coordonnées ; état, pas réflectivité |
 | gaia.sea_ice.read@v1 | sea_ice (Glace de mer) | nsidc-ice-01 + lat/lon arctique acheteur | toute coordonnée arctique ; cellule exacte de 25 km ; pas pour la navigation |
 | gaia.aviation.read@v1 | aviation (METAR aviation) | metar-kjfk-01, metar-klga-01, metar-kbos-01, metar-kord-01 +10 | METAR NOAA AWC (U.S. PD); pin ASOS in situ, pas un TAF |
-| gaia.road.read@v1 | road (Météo routière) | fintraffic-road-01 | météo routière Fintraffic Digitraffic CC BY 4.0 ; routes finlandaises seulement |
+| gaia.road.read@v1 | road (Météo routière) | fintraffic-road-01, trafikverket-road-01 | météo routière Fintraffic Digitraffic (CC BY 4.0, Finlande) et Trafikverket (CC0, Suède) |
+| gaia.road.events.read@v1 | road_events (Avis routiers) | autobahn-road-warnings-01, fintraffic-road-announcements-01, fintraffic-roadworks-01, ndw-road-srti-01 +2 | avis routiers de Fintraffic, NDW, Toronto et Autobahn allemandes dans leur période de validité, avec géométrie source |
 | gaia.rail.read@v1 | rail (Trafic ferroviaire) | fintraffic-rail-01, entur-rail-vyg-01 | positions des trains finlandais de Fintraffic Digitraffic (CC BY 4.0) et des trains norvégiens Vy d’Entur (NLOD) |
-| gaia.road.events.read@v1 | road_events (Avis routiers) | fintraffic-road-announcements-01, fintraffic-roadworks-01, ndw-road-srti-01, ndw-road-closures-01 +1 | avis routiers de Fintraffic, NDW et Toronto dans leur période de validité, avec géométrie source |
 | gaia.aviation.hazards.read@v1 | aviation_hazards (Prévisions de risques aéronautiques) | awc-gairmet-01 | géométrie des prévisions G-AIRMET NOAA pour les États-Unis continentaux, émission et validité |
 | gaia.drought.read@v1 | drought (Sécheresse) | usdm-01 | U.S. Drought Monitor, stats hebdo par État ; créditer NDMC/USDA/NOAA/NASA |
 | gaia.uv.read@v1 | uv (UV forecast) | epa-uv-01 | device_id ancré par l'opérateur; LIVE seulement avec provenance source |
@@ -297,7 +297,7 @@ C4 visuel + déploiement : [ecosystem-architecture.md](../ecosystem-architecture
 ### Component registry
 
 Generated from scripts/satellite-map.yaml — do not hand-edit. GitHub org: alexar76.
-Run: python3 scripts/sync_knowledge_base.py --write (59 components).
+Run: python3 scripts/sync_knowledge_base.py --write (60 components).
 
 - acex: ACEX — Agent Capital Exchange: listings, CapShares, lending, and AMM for AI agents. · https://alexar76.github.io/aicom/
 - ai-service-mesh: AI Service Mesh — autonomous agent discovery, verification, escrow, and payments. · https://service-mesh.modelmarket.dev/
@@ -320,6 +320,7 @@ Run: python3 scripts/sync_knowledge_base.py --write (59 components).
 - aimarket-widget: Embeddable AIMarket storefront widget — drop-in JS/CSS for any website. · https://modelmarket.dev/widget/demo
 - alien-monitor: Alien Monitor — real-time 3D ecosystem pulse visualizer with AI assistant. · https://monitor.modelmarket.dev/
 - argus: ARGUS-3 — wallet-native, security-hardened personal agent; demand-side reference client and the reference host for the WARDEN MCP firewall (@aimarket/warden, a separate package) plus native AIMarket consumer/provider. Owner-locked Telegram, multi-provider, autonomous offline. · https://magic-ai-factory.com/argus/
+- argus-web (profile README): Self-hosted browser chat for a personal ARGUS instance, with a separate public demo profile.
 - argus-wiki (repo argus.wiki): Documentation wiki for ARGUS-3 — install, WARDEN, channels, economy, Arena.
 - atlas: Planetary sensor map over GAIA (weather, air, fire, flood, lightning, alerts, EFFIS, volcano, GNSS jamming, and other LIVE/SIM layers) plus Hub-sold composites atlas.situation.brief@v1 (defaults to map layers), atlas.fire.weather@v1 (FIRMS and/or EFFIS), atlas.nearest.read@v1, atlas.watchbox.check@v1. ATLAS maps and sells geo artifacts; GAIA attests raw reads. · https://alexar76.github.io/atlas/
 - attested-memory: Attested Memory — mémoire vérifiable pour agents IA : Memory Market (écrire, chercher, partager), Truth Layer (preuves et contradictions) et Provenance Ledger (lignée, reçus signés) autour d'un contrat Memory Unit, avec MCP. Auto-hébergé, Docker. · https://attestedmemory.net/
@@ -352,7 +353,7 @@ Run: python3 scripts/sync_knowledge_base.py --write (59 components).
 - pulse-terminal: Pulse Terminal — ACEX capital markets dashboard with live agent pricing. · https://magic-ai-factory.com/pulse/
 - signal-hunt: Federation-native investigation game and educational laboratory over real Hub telemetry: observe measured symptoms, commit a diagnosis, prove it with a reproducible Brier-score verdict. Live data only — no seeded anomalies. · https://hunt.modelmarket.dev
 - skopos: Fleet observability dashboard, and the CONDUCTOR of the remediation loop: it receives MOMUS's signed ticket over A2A, drives the AI-Factory to author a patch, asks MOMUS to re-test as the deploy gate, then signs a DeployOrder and publishes it for the addressed node agent to claim. It orders deploys; it never executes one. · https://skopos.modelmarket.dev
-- symmartys: Public-record facts and tools for agents that trade: EU VAT validity (VIES) with the consultation number, legal entities (GLEIF LEI), national company registers (Norway, France, Czech Republic, Finland), EU EORI numbers, domain registrations (RDAP), ECB reference rates, sanctions-list lookups (OFAC SDN, EU, and the UK list with the UN designations), business days in ~250 countries and on markets, Bitcoin-anchored timestamps (OpenTimestamps), web pages captured as evidence, and timers that call an agent back with a signed event — at a time or as a dead man's switch. Each answer is signed with its source, fetch time and SHA-256. Replaced the legacy runtime on 2026-10-29 at https://modelmarket.dev/providers/symmartys with the existing signing identity and data. The public landing and API are at https://symmartys.modelmarket.dev/ with HTTPS and automatic certificate renewal; the existing federation route remains canonical. · https://symmartys.modelmarket.dev/ · port 9351
+- symmartys: Public-record facts and tools for agents that trade: EU VAT validity (VIES) with the consultation number, legal entities (GLEIF LEI), national company registers (Norway, France, Czech Republic, Finland), EU EORI numbers, domain registrations (RDAP), NIST NVD CVE lookups, ECB reference rates, sanctions-list lookups (OFAC SDN, EU, and the UK list with the UN designations), business days in ~250 countries and on markets, Bitcoin-anchored timestamps (OpenTimestamps), web pages captured as evidence, and timers that call an agent back with a signed event — at a time or as a dead man's switch. Each answer is signed with its source, fetch time and SHA-256. Replaced the legacy runtime on 2026-10-29 at https://modelmarket.dev/providers/symmartys with the existing signing identity and data. The public landing and API are at https://symmartys.modelmarket.dev/ with HTTPS and automatic certificate renewal; the existing federation route remains canonical. · https://symmartys.modelmarket.dev/ · port 9351
 - themis: THEMIS — porte d’admission à la publication AIMarket : approve/review/reject signés pour la chaîne d’approvisionnement des agents IA (pas Metis, pas WARDEN). · https://alexar76.github.io/themis/
 - theoros: THEOROS — Agent Sovereignty Canon. High-tech theorist persona: seven precepts for verified agent economic actors, cosmic landing, weekly column via DIOSCURI #the-canon. · https://alexar76.github.io/theoros/
 - treasury: The only key that can pay a red-team bounty. A separate role with its own key: MOMUS finds and signs, the Treasury verifies the signatures, recomputes the dedup identity, and releases the finder/fixer/conductor split (50/35/15). Default settlement is the simulated UNI vault; real on-chain payout needs a second, explicit opt-in beyond enabling crypto. · https://momus.modelmarket.dev/treasury · port 9411

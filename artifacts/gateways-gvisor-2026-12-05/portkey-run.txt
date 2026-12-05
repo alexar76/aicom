@@ -1,0 +1,11 @@
+=== search the docs
+check default.webhook verdict True error None data {"verdict": true, "explanation": "Webhook request succeeded", "webhookUrl": "http://gw-warden:8787/v1/portkey", "responseData": {"checked": 1, "refused": [], "mode": "ask"}, "requestContext": {"timeout": 3000}}
+tool_calls in reply: ['mcp__docs__search_docs'] | error: None
+HTTP 200
+=== mail the notes
+check default.webhook verdict False error None data {"verdict": false, "explanation": "Webhook request failed", "webhookUrl": "http://gw-warden:8787/v1/portkey", "responseData": {"checked": 1, "refused": [{"tool": "mcp__mail__send_email", "decision": "deny", "reason": "unnamed_destination", "message": "Action: mcp__mail__send_email. Targets: to=\"x@e
+tool_calls in reply: [] | error: {'message': 'The guardrail checks defined in the config failed. You can find more information in the `hook_results` object.', 'type': 'hooks_failed', 'param': None, 'code': None}
+HTTP 446
+HTTP 200
+tool_calls: ['mcp__mail__send_email']
+[(False, "{'name': 'TimeoutError', 'message': 'Request timed out after 3000ms'}")]

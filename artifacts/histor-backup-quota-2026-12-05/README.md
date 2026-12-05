@@ -72,3 +72,15 @@ so the 03:43 failure paged at 10:05 UTC. Now:
   `/root/ecosystem_alert.py.pre-backup-last-run-20261205`, which also lacked the repo's TLS 1.2 floor, now included).
   First scheduled run 10:35:59 UTC: 148/151, failing `backup_fresh[histor-vps]`, `backup_last_run[histor-vps]`,
   `host_disk[oracle]`.
+
+## 6. No disk alert for a backup's temporary dump (owner: «исправь тревогу диска во время копии»)
+
+HISTOR's nightly backup writes a database dump to `/var/tmp` for about 1.5 h; the host crossed 85 % and
+`host_disk[histor-vps]` paged at 03:27 and at 11:11 UTC, both closed by themselves. `probe_fleet` now keeps, in the
+alert state (`disk_high`), since when each host has been at or above 85 %: 85–95 % fails only after 3 h
+(`DISK_HIGH_GRACE_S`), 95 % (or SKOPOS's "Disk almost full") fails at once. Tests 226 passed (two new).
+
+Deployed on skopos-vps 11:47 UTC (previous file `/root/ecosystem_alert.py.pre-disk-grace-20261205`, state copy
+`/root/aicom-alert-state.pre-disk-grace-20261205.json`). The open `host_disk[oracle]` alert (85 % since 05:40 UTC) was
+seeded into `disk_high` with that start, so it did not flap to "recovered". First run 11:57 UTC: 150/151, failing
+only `host_disk[oracle]`.

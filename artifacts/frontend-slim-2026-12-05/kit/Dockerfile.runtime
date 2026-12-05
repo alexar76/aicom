@@ -1,0 +1,13 @@
+# Shared runtime for the factory Next.js frontends (2026-12-05): the same Ubuntu 24.04 base, the same Node binary
+# (v22.23.4, copied from the running image) and the same node_modules tree every running frontend has (byte-equal
+# across all ten, sha256 tree d3b9abb02c4c72b2). curl stays for the healthcheck the compose files call.
+FROM ubuntu:24.04
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \
+ && rm -rf /var/lib/apt/lists/* \
+ && groupadd -g 10001 aifactory && useradd -u 10001 -g 10001 -M -d /app -s /usr/sbin/nologin aifactory
+COPY node /usr/local/bin/node
+RUN ln -sf /usr/local/bin/node /usr/bin/node && node --version
+ADD node_modules.tar /app/web/frontend/
+WORKDIR /app/web/frontend
+USER 10001:10001
+LABEL org.opencontainers.image.title="aicom factory frontend runtime 2026-12-05"

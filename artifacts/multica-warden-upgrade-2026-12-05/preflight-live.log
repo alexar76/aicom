@@ -1,0 +1,45 @@
+multica-qa-broker.service
+Result=success
+ExecMainStatus=0
+Requires=multica-qa-worker.service system.slice sysinit.target -.mount multica-egress-firewall.service
+After=tmp.mount systemd-tmpfiles-setup.service multica-egress-firewall.service basic.target system.slice sysinit.target systemd-remount-fs.service -.mount multica-qa-worker.service
+ActiveState=inactive
+SubState=dead
+FragmentPath=/etc/systemd/system/multica-qa-broker.service
+UnitFileState=enabled
+multica-qa-worker.service
+Result=success
+ExecMainStatus=0
+Requires=multica-egress-firewall.service sysinit.target system.slice docker.service
+After=multica-egress-firewall.service sysinit.target basic.target system.slice docker.service
+ActiveState=active
+SubState=running
+FragmentPath=/etc/systemd/system/multica-qa-worker.service
+UnitFileState=enabled
+multica-guarded-daemon.service
+Result=success
+ExecMainStatus=0
+Requires=system.slice multica-egress-firewall.service docker.service sysinit.target
+After=system.slice multica-egress-firewall.service docker.service sysinit.target basic.target
+ActiveState=active
+SubState=running
+FragmentPath=/etc/systemd/system/multica-guarded-daemon.service
+UnitFileState=enabled
+multica-qa-lease.timer
+Result=success
+Requires=-.mount sysinit.target
+After=-.mount time-set.target sysinit.target time-sync.target
+ActiveState=active
+SubState=waiting
+FragmentPath=/etc/systemd/system/multica-qa-lease.timer
+UnitFileState=enabled
+2026-12-05T08:28:21-05:00 us-vmmedium systemd[1]: Dependency failed for multica-qa-broker.service - Fixed QA job controller (TLS key outside worker).
+2026-12-05T08:28:21-05:00 us-vmmedium systemd[1]: multica-qa-broker.service: Job multica-qa-broker.service/start failed with result 'dependency'.
+UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+0.23.1-dev.20261108
+755 root root /opt/multica/opencode-guard/qa-adapter/warden
+644 root root /opt/multica/opencode-guard/flow-policy.json
+644 root root /opt/multica/opencode-guard/qa-adapter/ca.crt

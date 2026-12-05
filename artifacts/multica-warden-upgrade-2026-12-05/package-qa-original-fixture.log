@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: fixed ID executes real TLS bytes after credentials/outside text while generic Bash stays refused
+not ok 1 - fixed ID executes real TLS bytes after credentials/outside text while generic Bash stays refused
+  ---
+  duration_ms: 151.999125
+  type: 'test'
+  location: '/private/tmp/aicom-dec05-warden042.jS3CZQ/adapter.test.mjs:37:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(decision)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/aicom-dec05-warden042.jS3CZQ/adapter.test.mjs:41:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: arbitrary arguments/job/URL/body are refused before any TLS request
+not ok 2 - arbitrary arguments/job/URL/body are refused before any TLS request
+  ---
+  duration_ms: 48.625125
+  type: 'test'
+  location: '/private/tmp/aicom-dec05-warden042.jS3CZQ/adapter.test.mjs:48:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(f.pre('mcp__qa_runner__task_execute',args))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/aicom-dec05-warden042.jS3CZQ/adapter.test.mjs:51:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: expired and tampered manifests remove delegation and never reach the broker
+not ok 3 - expired and tampered manifests remove delegation and never reach the broker
+  ---
+  duration_ms: 31.586875
+  type: 'test'
+  location: '/private/tmp/aicom-dec05-warden042.jS3CZQ/adapter.test.mjs:57:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(f.pre('mcp__qa_runner__task_execute',{id:'platform_smoke'}))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/aicom-dec05-warden042.jS3CZQ/adapter.test.mjs:60:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ten-use capability remains spent across adapter recreation and identical lease rewrite
+ok 4 - ten-use capability remains spent across adapter recreation and identical lease rewrite
+  ---
+  duration_ms: 482.6215
+  type: 'test'
+  ...
+# Subtest: actual env-i MCP TaskAdapter succeeds only with fixed ID and rejects custom URL over stdio
+not ok 5 - actual env-i MCP TaskAdapter succeeds only with fixed ID and rejects custom URL over stdio
+  ---
+  duration_ms: 920.081042
+  type: 'test'
+  location: '/private/tmp/aicom-dec05-warden042.jS3CZQ/adapter.test.mjs:84:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///private/tmp/aicom-dec05-warden042.jS3CZQ/adapter.test.mjs:89:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: actual env-i MCP refuses TLS without the public CA and never sends a broker request
+ok 6 - actual env-i MCP refuses TLS without the public CA and never sends a broker request
+  ---
+  duration_ms: 1375.327708
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 2
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3512.975916

@@ -1,0 +1,51 @@
+stage=/opt/multica/security-20261110/warden-042.5D1PYM
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+{
+  "installed": true,
+  "versions": {
+    "guard": "0.42.0",
+    "adapter": "0.42.0"
+  },
+  "archiveSHA256": "a2ea254b4ec2b60f32f3d34c09c706174c275d3a593a8da48c3b3fecde9f4398",
+  "guardModules": 24,
+  "adapterFiles": 524,
+  "loaderSHA256": "d8874d720adf2eef33720a88c04025356d36e825f6dfc08497e5f23cce08f972",
+  "addedMulticaSourcePrefixes": [
+    [
+      "multica",
+      "issue",
+      "get"
+    ],
+    [
+      "multica",
+      "issue",
+      "list"
+    ],
+    [
+      "multica",
+      "issue",
+      "search"
+    ],
+    [
+      "multica",
+      "issue",
+      "comment",
+      "list"
+    ]
+  ],
+  "qaWorkerProcessPreserved": true,
+  "backupRoot": "/opt/multica/security-20261110/warden-042.5D1PYM",
+  "productionCanary": {
+    "guardDecision": "deny",
+    "reason": "secret",
+    "ordinaryDeliveries": 1,
+    "secretDeliveries": 0,
+    "multicaSourceRecognized": true,
+    "policyMode": "ask",
+    "pinnedQaManifest": true,
+    "qaAdapterVersion": "0.42.0",
+    "credentialEnvironmentStripped": true
+  }
+}

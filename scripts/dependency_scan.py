@@ -60,7 +60,7 @@ OSV_VULN = "https://api.osv.dev/v1/vulns/"
 SKIP_DIRS = {
     "node_modules", ".git", ".next", ".venv", "venv", "dist", "build",
     "__pycache__", ".mypy_cache", ".pytest_cache", "out", ".turbo",
-    ".claude", "target", "artifacts",
+    ".claude", ".tmp", "target", "artifacts",
 }
 # Kept as a compatibility attribute; publication boundaries never exclude first-party code.
 INDEPENDENT: set[str] = set()

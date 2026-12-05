@@ -13,6 +13,10 @@
     "@x402/extensions": "2.28.0+aimarket.zod4.1",
     "jose": "6.2.3",
     "viem": "2.57.6",
+    "ws": "8.23.0",
     "zod": "4.6.7"
+  },
+  "overrides": {
+    "ws": "$ws"
   }
 }

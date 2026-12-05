@@ -133,9 +133,9 @@ components:
       Public-record facts and tools for agents that trade: EU VAT validity (VIES) with the
       consultation number, legal entities (GLEIF LEI), national company registers (Norway,
       France, Czech Republic, Finland), EU EORI
-      numbers, domain registrations (RDAP), ECB reference rates, sanctions-list lookups (OFAC
-      SDN, EU, and the UK list with the UN designations), business days in ~250 countries and
-      on markets, Bitcoin-anchored timestamps
+      numbers, domain registrations (RDAP), NIST NVD CVE lookups, ECB reference rates,
+      sanctions-list lookups (OFAC SDN, EU, and the UK list with the UN designations), business
+      days in ~250 countries and on markets, Bitcoin-anchored timestamps
       (OpenTimestamps), web pages captured as evidence, and timers that call an agent back
       with a signed event — at a time or as a dead man's switch. Each answer is signed with its
       source, fetch time and SHA-256. Replaced the legacy runtime on 2026-10-29 at

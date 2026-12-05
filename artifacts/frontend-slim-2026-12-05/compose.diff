@@ -1,0 +1,12 @@
+53c53
+<     image: sha256:3cb12e0f4eaf035cf0979539be0558523e266bd112aca710daaaabecb4def934
+---
+>     image: aicom-frontend-slim:landing-20261205
+75c75
+<     image: sha256:da0546a38f58ffb5a8e5a6501872c067aaee4e7ada94c89a01916f7c1a34be93
+---
+>     image: aicom-frontend-slim:modeldev-20261205
+97c97
+<     image: sha256:bc880533309f3391c94b54076b8da4afacf929169627a0026ae575e9fdc20666
+---
+>     image: aicom-frontend-slim:visitor-marketing-20261205
