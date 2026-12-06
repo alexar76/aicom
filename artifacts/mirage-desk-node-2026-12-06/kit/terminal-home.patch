@@ -1,0 +1,48 @@
+commit 13e7d2afe2be4dba13cbf1135fb84e3f86751a7a
+Author: aleksandr.artamokhov <alexar76@rambler.ru>
+Date:   Sun Dec 6 18:15:29 2026 +0100
+
+    Hub: a knock from a service that is not a hub now says what to do. mirage.fyi announced its domain root to modelmarket.dev on 2026-11-28 (no well-known, no manifest); its x402 seller runs on desk.mirage.fyi (19 paid routes, V2 402s with the Bazaar extension). The unapproved-hub card adds, when well_known_schema failed, a line in five languages: not a hub? aimarket node serves these documents beside your API, with a link to the run-a-node guide (no contact address: the page ships with the package). The assay's fetch-failed text names the URL the hub asked for instead of the pinned IP and drops httpx's MDN line (fetch_failed_detail). aimarket doctor's local dry run kept no response headers, so a V2 402 with the offer only in PAYMENT-REQUIRED read as no usable payment instructions; it keeps them now. Record artifacts/mirage-desk-node-2026-12-06: node.toml for desk.mirage.fyi generated from its own unpaid 400/402 answers (make_node_toml.py), checked locally with aimarket node + doctor (once public: pass); apex rolled 2026-12-06 17:13Z as modelmarket-hub:3.22.0-notahub-20261206 (rollback in README), other five hubs not rolled. Tests: related suites 241/241.
+
+diff --git a/aimarket-hub/terminal-home.html b/aimarket-hub/terminal-home.html
+index 5ba9a4d62..ecc3f84a2 100644
+--- a/aimarket-hub/terminal-home.html
++++ b/aimarket-hub/terminal-home.html
+@@ -926,6 +926,9 @@
+   .assay-why ol { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 5px; line-height: 1.45; }
+   .assay-why .why-id { font-family: var(--mono); font-size: 10px; color: #f5a524; }
+   .assay-why .why-said { margin-top: 2px; font-size: 10.5px; color: #7e9fd0; word-break: break-word; }
++  .assay-why .why-not-hub { margin-top: 8px; font-size: 11px; color: #cbd5e1; line-height: 1.5; }
++  .assay-why .why-not-hub a { color: #5ee7df; }
++  .assay-why .why-not-hub code { font-family: var(--mono); font-size: 10.5px; color: #f5a524; }
+   .assay-why code { font-family: var(--mono); color: #9aa3b2; }
+   .fed-peers {
+     list-style: none; margin: 0 16px 14px; padding: 0;
+@@ -2808,6 +2811,18 @@
+     return out.length > 300 ? out.slice(0, 299) + '…' : out;
+   }
+ 
++  // A service that is not a hub knocks too: mirage.fyi (2026-11-28) announced its domain root,
++  // which serves no well-known, while its x402 seller ran on desk.mirage.fyi. When the address
++  // publishes no hub documents at all, say what does: `aimarket node` beside the API. No contact
++  // address here: this page ships with the package and runs on other operators' hubs too.
++  // The text is escaped first; only `code` spans and the link are added.
++  const RUN_A_NODE_URL = 'https://github.com/alexar76/aimarket-hub/blob/main/docs/run-a-node.md';
++  function notHubHint(blockers) {
++    if (!blockers.some(b => b && b.id === 'well_known_schema')) return '';
++    const text = esc(t('why_not_a_hub')).replace(/`([^`]+)`/g, '<code>$1</code>');
++    return `<div class="why-not-hub">${text} <a href="${RUN_A_NODE_URL}" target="_blank" rel="noopener">${esc(t('why_not_a_hub_link'))} →</a></div>`;
++  }
++
+   function knockItem(p) {
+     const url = String(p.url || '');
+     const seen = p.first_seen ? esc(String(p.first_seen).replace('T', ' ').replace(/Z$/, ' UTC')) : '—';
+@@ -2835,7 +2850,7 @@
+           const said = squashAssayDetail(b.detail);
+           return `<li><span class="why-id">${esc(b.id)}</span> ${esc(whyText(b.id))}${said
+             ? `<div class="why-said">${esc(t('why_said'))}: <code>${esc(said)}</code></div>` : ''}</li>`;
+-        }).join('')}</ol>
++        }).join('')}</ol>${notHubHint(blockers)}
+       </details>` : '';
+     return `<div class="pending-item" data-pending-url="${esc(url)}" data-search="${esc(knockSearchText(p))}">
+       <div class="name">${esc(p.name || url)}</div>

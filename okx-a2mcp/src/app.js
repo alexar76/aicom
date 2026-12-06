@@ -196,7 +196,7 @@ export function createApp({
   });
 
   // Free MCP servers by topic (src/mcp): before the pages, whose router answers 404 for the rest of /tools/.
-  mountMcp(app, {
+  const mcpToolsByService = mountMcp(app, {
     services,
     hub: { base: hubUrl.replace(/\/+$/, ""), apiKey: hubApiKey, fetchImpl, timeoutMs: 30_000 },
     origin: publicUrl || "https://modelmarket.dev",
@@ -221,7 +221,7 @@ export function createApp({
     const paidIds = () => paywall.paths.map((p) => p.replace("POST /x402/", ""));
     const guard = challengeInBody((req, res, next) => paywall.middleware(req, res, next));
     app.get("/x402/openapi.json", (_req, res) => {
-      res.json(openapiDocument({ publicUrl, payTo: paywall.payTo, serviceIds: paidIds() }));
+      res.json(openapiDocument({ publicUrl, payTo: paywall.payTo, serviceIds: paidIds(), mcpToolsByService }));
     });
     // The x402 capability manifest (draft-hawkins-x402-dns-discovery), served at
     // /.well-known/x402 by the origin's nginx.

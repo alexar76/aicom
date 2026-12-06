@@ -117,10 +117,17 @@ python3 pair_in_label.py --digest-lib mcp-tool-set-digest/implementations/python
 Exit 0: found; 1: not found (the 0.2.1 pair, `readOnlyHint: false`, is not in the 0.8.24 set, and the row the set has
 is printed); 2: the label cannot answer (a label from before 1.3 names no extras digest) or a body does not match it.
 
+A record that names the time of a call instead of a label (a WARDEN call record, an AMEP interpretation record) is
+checked against the read before that time: `--server ccbc458711f6a91d --at 2026-12-06T12:00:00Z` in place of the label
+id uses the label of HISTOR's latest read at or before the time and prints the gap; with no such read it answers 2.
+It needs `labelsAt` in HISTOR's `/api/v1/servers/<id>?at=` answer, which is in HISTOR's code from 2026-12-06 and live
+once that release is deployed; until then the script says so and answers 2.
+
 Without the network: `--recorded recorded` reads the answers that run saved (`--record DIR` saves a new set). The
 checks are the same; offline they show that the saved answers are consistent, not that HISTOR serves them today.
 Tests: `histor/tests/test_amep_worked_example.py` (offline run, a changed label or record fails, a reference without
 `per_tool`, `--record`, the inclusion check against HISTOR's own Merkle code; `pair_in_label.py` found / not found /
-pre-1.3 label / bodies that are not the label's; 99 % of `verify.py`, 93 % of `pair_in_label.py`).
+pre-1.3 label / bodies that are not the label's / by time against HISTOR's own app, on SQLite and Postgres; 99 % of
+`verify.py`, 96 % of `pair_in_label.py`).
 
 Data: HISTOR snapshot 2026-11-16 (CC BY 4.0) and the live API, read 2026-12-04 and 2026-12-06.

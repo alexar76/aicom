@@ -1,0 +1,6 @@
+2026-12-06T17:23:00Z smoke: smoke ok /opt/independentai/venvs/hub-notahub-20261206/lib/python3.12/site-packages/aimarket_hub/federation_assay.py
+2026-12-06T17:23:00Z old venv fails the smoke, as it must: AttributeError: module 'aimarket_hub.federation_assay' has no attribute 'fetch_failed_detail'
+2026-12-06T17:23:10Z smoke: smoke ok /opt/independentai/venvs/hub-notahub-20261206/lib/python3.12/site-packages/aimarket_hub/federation_assay.py
+2026-12-06T17:23:11Z old venv fails the smoke, as it must: AttributeError: module 'aimarket_hub.federation_assay' has no attribute 'fetch_failed_detail'
+2026-12-06T17:23:11Z restart
+2026-12-06T17:23:15Z SWITCH-OK pid=95930 exe=/opt/independentai/venvs/hub-notahub-20261206/bin/python -m aimarket_hub serve  health={"status":"ok","service":"aimarket-hub","version":"3.22.0","database_backend":"postgresql","payment_ready":true,"pqc_rea

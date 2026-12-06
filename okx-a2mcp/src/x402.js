@@ -232,17 +232,19 @@ export function discoveryExtension(declareDiscoveryExtension, id) {
  * OpenAPI 3.1 for the paid routes, built from the same listing the Bazaar reads, so the two
  * cannot drift. Circle's Agent Marketplace asks for one; any agent can read it too.
  */
-export function openapiDocument({ publicUrl, payTo, serviceIds, network = BASE_MAINNET }) {
+export function openapiDocument({ publicUrl, payTo, serviceIds, network = BASE_MAINNET, mcpToolsByService }) {
   const paths = {};
   for (const id of serviceIds) {
     const l = LISTING[id];
     if (!l) continue;
+    const mcpTools = mcpToolsByService?.get(id);
     paths[`/x402/${id}`] = {
       post: {
         operationId: id.replace(/-([a-z])/g, (_, c) => c.toUpperCase()),
         summary: l.description.split(". ")[0].replace(/\.$/, ""),
         description: l.description,
         tags: l.tags,
+        ...(mcpTools ? { "x-modelmarket-mcp-tools": mcpTools } : {}),
         // The agentcash/x402scan discovery profile: structured price + protocols; the rest is detail.
         "x-payment-info": {
           price: { mode: "fixed", currency: "USD", amount: (l.price ?? "$0.001").replace(/^\$/, "") },

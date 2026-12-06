@@ -1,0 +1,4 @@
+backup /root/hub-backups/modelmarket-hub-pre-notahub-20261206T172056Z.db 2.0M
+previous image sha256:73fe7a00230b91ba945f353aa3c78efa9e789ae52da89a37e5a54030a8fca81f
+{"container": "modelmarket-hub", "healthy": true, "image": "notahub-20261206:modelmarket-hub", "previous_container": "modelmarket-hub-security-prev-1796577656684240459", "removed_env_names": [], "image_env_names": ["AIMARKET_DB_PATH", "AIMARKET_PEER_REJECTIONS_FILE", "AIMARKET_SIGNING_KEY_PATH", "AIMARKET_ZK_BACKEND", "AIMARKET_ZK_NULLIFIER_DB", "AIMARKET_ZK_VERIFIER_SOL", "AIMARKET_ZK_VKEY_JSON", "AIMARKET_ZK_WASM", "AIMARKET_ZK_ZKEY", "GPG_KEY", "LANG", "PATH", "PYTHON_SHA256", "PYTHON_VERSION"], "set_env_names": [], "borrowers": {}, "snapshot": "/root/security-rollbacks/modelmarket-hub-1796577656684240459/inspect.json"}
+modelmarket-hub	notahub-20261206:modelmarket-hub	Up 6 seconds (health: starting)
