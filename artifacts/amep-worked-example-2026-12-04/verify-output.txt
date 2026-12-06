@@ -1,22 +1,39 @@
-ok    before: set contract digest = label toolSet.digestSRI  sha256-aME5Dqmhpbp8OCT74nQ3lIkbh+Vf7ijoI8t9XYdyLp8=
-ok    before: set extras digest = HISTOR's recorded digest  sha256-2EMmSaC6IB71osa6GPBhj4Vp/I0MxBzUxmsL6A8PR2A=
+ok    before (0.2.1): set contract digest = label toolSet.digestSRI  sha256-aME5Dqmhpbp8OCT74nQ3lIkbh+Vf7ijoI8t9XYdyLp8=
+ok    before (0.2.1): set extras digest = HISTOR's recorded digest  sha256-2EMmSaC6IB71osa6GPBhj4Vp/I0MxBzUxmsL6A8PR2A=
+ok    before: per_tool() gives the same row
       before: proje_getir contract 076cccdfabbfc6a17d36deffce1d2d7503a0c5a82395ebc9e4917d308b50e930
       before: proje_getir extras   03ffb2ef4c389ccaf873d172d017eb2ac96da921462c5037d62b6732647714b6  {"annotations": {"destructiveHint": false, "openWorldHint": true, "readOnlyHint": false}}
-ok    after: set contract digest = label toolSet.digestSRI  sha256-pDEIGF9Oz6+YlzP5aRmITJDhHu54sR/TKWaByvS6U+k=
-ok    after: set extras digest = HISTOR's recorded digest  sha256-UjHTuLRjfpa+IuctS5dJsQ1O6A//8WR9UifeBGML50M=
+ok    after (0.8.5): set contract digest = label toolSet.digestSRI  sha256-pDEIGF9Oz6+YlzP5aRmITJDhHu54sR/TKWaByvS6U+k=
+ok    after (0.8.5): set extras digest = HISTOR's recorded digest  sha256-UjHTuLRjfpa+IuctS5dJsQ1O6A//8WR9UifeBGML50M=
+ok    after: per_tool() gives the same row
       after: proje_getir contract 076cccdfabbfc6a17d36deffce1d2d7503a0c5a82395ebc9e4917d308b50e930
       after: proje_getir extras   3fd38dc4656f346e04d024af9b28e3ece27b245633b2ece9ac99f2ec0281970b  {"annotations": {"destructiveHint": false, "idempotentHint": true, "openWorldHint": true, "readOnlyHint": true, "title": "Get project file"}}
+ok    current (0.8.24): set contract digest = label toolSet.digestSRI  sha256-2yM+blzT0DUeIA399xRn8WIOl5o/tKdLAIURDUAhrTc=
+ok    current (0.8.24): set extras digest = HISTOR's recorded digest  sha256-un07zvAzuqK627Uy3d54hhbNEadd84032nV7sSb68KA=
+ok    current: per_tool() gives the same row
+      current: proje_getir contract 076cccdfabbfc6a17d36deffce1d2d7503a0c5a82395ebc9e4917d308b50e930
+      current: proje_getir extras   3fd38dc4656f346e04d024af9b28e3ece27b245633b2ece9ac99f2ec0281970b  {"annotations": {"destructiveHint": false, "idempotentHint": true, "openWorldHint": true, "readOnlyHint": true, "title": "Get project file"}}
 ok    per-tool contract digest unchanged across the switch
 ok    per-tool extras digest moved
 ok    before: per-tool contract digest = the one in example.json
 ok    before: per-tool extras digest = the one in example.json
 ok    after: per-tool contract digest = the one in example.json
 ok    after: per-tool extras digest = the one in example.json
-      cosigned checkpoint: size 4216875, root 96cee0330c548c2b4fdf3a20fff14b5ad057a27cf377cb33aacd96d708c284d5, cosigned by crawlcheck.io/witness, krabbel.ct.ipng.ch, markovianprotocol.com/witness, staging.witness.transparency.goog/ring-any-bells, witness.navigli.sunlight.geomys.org, witness.stagemole.eu
+ok    0.8.24: per-tool contract digest = 0.8.5's (description and schemas unchanged)
+ok    0.8.24: per-tool extras digest = 0.8.5's (readOnlyHint still true)
+      cosigned checkpoint: size 4337713, root d80c4e374b07333bebbdf0f41ca97cd4193f5ddfe25cf61c0e8f79ddde922a83, cosigned by crawlcheck.io/witness, krabbel.ct.ipng.ch, markovianprotocol.com/witness, staging.witness.transparency.goog/ring-any-bells, witness.gdbsecurity.com, witness.navigli.sunlight.geomys.org, witness.stagemole.eu
 ok    label urn:uuid:ea887c64-6512-4988-a333-239b0bf4a210 (tool-set-continuity, observed 2026-11-02T22:54:35Z, leaf 1539493) is in the cosigned tree
 ok          its toolSet.digestSRI is the before set
+      profile revision before 1.3: the label names no extras digest
 ok    label urn:uuid:fc546232-12f1-46cc-83e4-5e980dbdd7d6 (tool-set-observation, observed 2026-11-03T19:04:34Z, leaf 1567769) is in the cosigned tree
 ok          its toolSet.digestSRI is the after set
+      profile revision before 1.3: the label names no extras digest
 ok    label urn:uuid:8c2f2f7a-44a4-42da-8c39-2f16f943037b (tool-set-continuity, observed 2026-11-03T19:04:34Z, leaf 1567772) is in the cosigned tree
 ok          its toolSet.digestSRI is the after set
+      profile revision before 1.3: the label names no extras digest
+ok    label urn:uuid:bea1d2c6-3607-4902-a445-6b5d3a24513a (tool-set-continuity, observed 2026-12-06T06:18:50Z, leaf 4311238) is in the cosigned tree
+ok          its toolSet.digestSRI is the current set
+ok          profile revision 1.3.0: toolSet.extras names mcp-tool-set-digest/1#8.1
+ok          its toolSet.extras.digestSRI is the current set's extras digest, recomputed above  sha256-un07zvAzuqK627Uy3d54hhbNEadd84032nV7sSb68KA=
+ok    5: AMEP's interpretation record (contract 076cccdf..., extras 3fd38dc4...) is proje_getir's row in the set this witnessed label covers
 all checks passed

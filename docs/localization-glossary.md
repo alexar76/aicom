@@ -529,6 +529,10 @@ confiance», ZH «安全 / 已验证 / 已认证 / 可信». A change is never �
 | peer log | журнал другого проекта | registro de otro proyecto | journal d’un autre projet | 其他项目的日志 | A transparency log someone else runs that HISTOR audits and witnesses (Canari). Never «чужой» in the sense of hostile. |
 | artifact (package file) | артефакт (файл пакета) | artefacto (archivo del paquete) | artefact (fichier du paquet) | 制品（包文件） | The npm tarball or PyPI wheel a version installs; its digest is SHA-256. |
 | SARIF | SARIF | SARIF | SARIF | SARIF | Format name, Latin everywhere; `security-severity`, `executionSuccessful` stay as written. |
+| per-tool digest | дайджест по инструменту | digest por herramienta | digest par outil | 逐工具摘要 | mcp-tool-set-digest/1 §9: two per tool, of its contract entry alone and of its extras alone. Where a page already says «resumen (digest)» / «empreinte (digest)», keep its wording. Function names (`toolDigests`, `perToolDigests`, `per_tool`, `--per-tool`) stay Latin. Added 2026-12-06. |
+| tool annotations | аннотации инструмента | anotaciones de la herramienta | annotations de l’outil | 工具注解 | The MCP `annotations` member; the hint names (`readOnlyHint`, `destructiveHint` …) stay Latin. |
+| hint (behaviour hint) | подсказка | indicación (hint) | indication (hint) | 提示（hint） | What a tool says about itself (`readOnlyHint: true`): advice, never an approved mapping. Not «гарантия», «garantía», «garantie». |
+| interpretation record (AMEP) | запись интерпретации | registro de interpretación | enregistrement d’interprétation | 解释记录 | AMEP's signed statement of how a host read a call; AMEP stays Latin. |
 
 ## WARDEN scanner terms (scan, scanner comparison, classifier)
 
