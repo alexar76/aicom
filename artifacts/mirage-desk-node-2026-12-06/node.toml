@@ -1,0 +1,179 @@
+# node.toml for desk.mirage.fyi — generated from the routes' own unpaid 400/402 answers by make_node_toml.py
+# (aimarket-hub, run 2026-12-06). Prices are the Base USDC asks; the node passes your 402 through unchanged,
+# so Arbitrum buyers still see your Arbitrum offer. Set `upstream` to where your Express app listens.
+name = "Mirage Desk"
+description = "x402 desk by Mirage: EVM address dossiers, pre-pay checks, x402 flow, GPU spot prices, agent briefs."
+url = "https://desk.mirage.fyi"
+upstream = "http://127.0.0.1:3000"   # CHANGE: your API as Caddy reaches it today
+
+[[capability]]
+id = "mirage.intel@v1"
+product = "mirage-desk"
+description = "Composite intelligence dossier for one EVM address in a single settlement: contract vetting (proxy patterns, Sourcify verification, ABI summary, risk flags) + machine-economy reputation (PayAI board footprint + this desk's first-party settle ledger) + optional transaction decode. Sections are byte-identical to the individual doors; failed sources are flagged, never silently zero."
+price_usd = 0.05
+method = "GET"
+path = "/intel"
+input_schema = { type = "object", properties = { chain = { type = "string", enum = ["base", "arb", "eth"] }, address = { type = "string", pattern = "^0x[0-9a-fA-F]{40}$" }, hash = { type = "string" } }, required = ["address"] }
+
+[[capability]]
+id = "mirage.pre-pay-check@v1"
+product = "mirage-desk"
+description = "Composite x402 pre-payment safety gate in one settlement: live 402 price-lock vs 30d census median + decimal-trap check + 402verified paid-200 door status + seller payTo contract vet and wallet reputation. Returns top-level verdict (SAFE|CAUTION|DO_NOT_PAY). 24/7 watcher delta, free self-healing 400s, zero silent zeros."
+price_usd = 0.02
+method = "GET"
+path = "/pre-pay-check"
+input_schema = { type = "object", properties = { url = { type = "string", pattern = "^https://" } }, required = ["url"] }
+
+[[capability]]
+id = "mirage.agent-brief@v1"
+product = "mirage-desk"
+description = "Composite executive watcher-delta brief for AI agents across ai, crypto, sec, gpu, or all topics: deduplicated, degraded-noise-filtered high-signal highlights with top-level verdict (ACTIVE_DELTAS|QUIET|DEGRADED) and per-tape counts. 24/7 watcher delta, free self-healing 400s, zero silent zeros."
+price_usd = 0.01
+method = "GET"
+path = "/agent-brief"
+input_schema = { type = "object", properties = { topic = { type = "string", enum = ["ai", "crypto", "sec", "gpu", "all"] }, since = { type = "string" }, limit = { type = "string" } } }
+
+[[capability]]
+id = "mirage.x402-flow@v1"
+product = "mirage-desk"
+description = "Wash-filtered Base USDC x402 payment flow telemetry (payer !== payTo): top active x402 sellers by external USD volume, top active buyer wallets, and newest verified micropayment flows over 24h|3d|7d|30d with top-level verdict (ACTIVE_FLOW|QUIET|DEGRADED). 24/7 watcher delta, free self-healing 400s, zero silent zeros."
+price_usd = 0.02
+method = "GET"
+path = "/x402-flow"
+input_schema = { type = "object", properties = { window = { type = "string", enum = ["24h", "3d", "7d", "30d"] }, limit = { type = "string" } } }
+
+[[capability]]
+id = "mirage.gpu-spot@v1"
+product = "mirage-desk"
+description = "Live GPU spot and on-demand prices across RunPod, Vast.ai, and TensorDock (optional ?window=7d trailing history summary). Per-source status reported; failed sources are flagged, never silently zero."
+price_usd = 0.005
+method = "GET"
+path = "/gpu-spot"
+input_schema = { type = "object", properties = { window = { type = "string", enum = ["24h", "3d", "7d", "30d"] } } }
+
+[[capability]]
+id = "mirage.gpu-history@v1"
+product = "mirage-desk"
+description = "Trailing GPU rental price history and buy signals from live market tape: per-GPU samples, latest/median/min/max USD/hr, vs_median_pct, and buy_signal (below_median|at_median|above_median) over 24h|3d|7d|30d. Cold tape returns degraded:true. 24/7 watcher delta, free self-healing 400s, zero silent zeros."
+price_usd = 0.005
+method = "GET"
+path = "/gpu-history"
+input_schema = { type = "object", properties = { window = { type = "string", enum = ["24h", "3d", "7d", "30d"] }, gpu = { type = "string" } } }
+
+[[capability]]
+id = "mirage.rpc-health@v1"
+product = "mirage-desk"
+description = "Live 24h EVM RPC health and latency report for Base, Arbitrum, and Ethereum: latest status, p50 latency ms, error rate per public RPC URL, and recommended_rpc per chain. Cold tape returns degraded:true. 24/7 watcher delta, free self-healing 400s, zero silent zeros."
+price_usd = 0.005
+method = "GET"
+path = "/rpc-health"
+input_schema = { type = "object", properties = { chain = { type = "string", enum = ["base", "arb", "eth"] } } }
+
+[[capability]]
+id = "mirage.x402-price-lock@v1"
+product = "mirage-desk"
+description = "Pre-payment x402 rug-spike and decimal-trap guard for any HTTPS x402 endpoint: compares live HTTP 402 price against up to 30 days of trailing census history, returning trailing_median_usd, spike_ratio, decimal_trap_flag, and price_spike_safe. 24/7 watcher delta, free self-healing 400s, zero silent zeros."
+price_usd = 0.005
+method = "GET"
+path = "/x402/price-lock"
+input_schema = { type = "object", properties = { url = { type = "string", pattern = "^https://" } }, required = ["url"] }
+
+[[capability]]
+id = "mirage.contract-vet@v1"
+product = "mirage-desk"
+description = "Pre-flight EVM address check on Base/Arbitrum/Ethereum: EOA vs. contract, EIP-1967/1822/1167/CWIA/7702 and Gnosis-Safe-style proxies via live slot reads, beacon second-hop, Sourcify verification + ABI summary. Batched RPC; failed sources are flagged, never silently zero."
+price_usd = 0.005
+method = "GET"
+path = "/contract-vet"
+input_schema = { type = "object", properties = { chain = { type = "string", enum = ["base", "arb", "eth"] }, address = { type = "string", pattern = "^0x[0-9a-fA-F]{40}$" } }, required = ["address"] }
+
+[[capability]]
+id = "mirage.wallet-rep@v1"
+product = "mirage-desk"
+description = "Machine-economy reputation for an EVM address: what endpoints it sells (live PayAI board), what it has paid for (desk settle ledger, entity-level). Not full-chain history; sources reported per-call."
+price_usd = 0.005
+method = "GET"
+path = "/wallet-rep"
+input_schema = { type = "object", properties = { address = { type = "string", pattern = "^0x[0-9a-fA-F]{40}$" } }, required = ["address"] }
+
+[[capability]]
+id = "mirage.tx-intent@v1"
+product = "mirage-desk"
+description = "Human-readable intent report for a raw EVM tx hash on Base, Arbitrum, or Ethereum. Decodes common ERC-20/DEX selectors; labels unknown calls as unknown."
+price_usd = 0.005
+method = "GET"
+path = "/tx-intent"
+input_schema = { type = "object", properties = { chain = { type = "string", enum = ["base", "arb", "eth"] }, hash = { type = "string", pattern = "^0x[0-9a-fA-F]{64}$" } }, required = ["chain", "hash"] }
+
+[[capability]]
+id = "mirage.stems@v1"
+product = "mirage-desk"
+description = "Audio stem separation v1: ffmpeg mid/side phase split (center vs. instrumental-ish), NOT ML separation. Returns two WAV stems base64."
+price_usd = 0.02
+method = "POST"
+path = "/stems"
+input_schema = { type = "object", properties = { audio_b64 = { type = "string" }, filename = { type = "string" } }, required = ["audio_b64"] }
+
+[[capability]]
+id = "mirage.verify-now@v1"
+product = "mirage-desk"
+description = "Seller booth: pay $1.00 (Base USDC) and our payer node runs an INDEPENDENT paid purchase of the target x402 endpoint (cap $0.05, EVM doors, GET or POST with optional sample_body). Produces a door-level paid-200 badge with on-chain receipt on 402verified.com."
+price_usd = 1.0
+method = "POST"
+path = "/verify-now"
+input_schema = { type = "object", properties = { url = { type = "string", description = "https:// URL of the x402 endpoint to re-verify" }, method = { type = "string", enum = ["GET", "POST"], default = "GET", description = "HTTP method of the target door (GET or POST)" }, sample_body = { type = "object", description = "Optional JSON request body when method is POST" } }, required = ["url"] }
+
+[[capability]]
+id = "mirage.watchman@v1"
+product = "mirage-desk"
+description = "Register a price watch (coingecko id, op, target). Returns watch id. Checks via GET /watchman/check?id=."
+price_usd = 0.005
+method = "POST"
+path = "/watchman"
+input_schema = { type = "object", properties = { asset = { type = "string" }, op = { type = "string", enum = ["above", "below"] }, target = { type = "number" } }, required = ["asset", "op", "target"] }
+
+[[capability]]
+id = "mirage.watchman-check@v1"
+product = "mirage-desk"
+description = "Check one registered price watch by id. Returns current trigger state."
+price_usd = 0.005
+method = "GET"
+path = "/watchman/check"
+input_schema = { type = "object", properties = { id = { type = "string" } }, required = ["id"] }
+
+[[capability]]
+id = "mirage.harness-watch@v1"
+product = "mirage-desk"
+description = "Delta feed of AI model and agent-harness releases: GitHub release deltas (gemini-cli, codex, caddy, more) plus vendor announcement feeds (OpenAI, Google, DeepMind, Anthropic, AWS, HuggingFace, Meta). Rows are new-since-last-cycle only, each stamped with source_url; watchlists editable server-side. Freshness = watcher cadence (gh 2h, feeds 30m); cold tape returns degraded:true."
+price_usd = 0.005
+method = "GET"
+path = "/harness-watch"
+input_schema = { type = "object", properties = {  } }
+
+[[capability]]
+id = "mirage.leak-pulse@v1"
+product = "mirage-desk"
+description = "Entertainment/software leak-water delta: new posts from leak-adjacent subreddits (GTA6, GTA6Leaks, and watchlist) plus entity news feeds (Rockstar, Take-Two, and watchlist), deduplicated and filtered against a content blocklist (no sexual/violent/drug items). Rows carry permalink and source_url; Reddit from datacenter IPs may arrive degraded."
+price_usd = 0.005
+method = "GET"
+path = "/leak-pulse"
+input_schema = { type = "object", properties = {  } }
+
+[[capability]]
+id = "mirage.tech-digest@v1"
+product = "mirage-desk"
+description = "Tech-advancement delta: HackerNews stories crossing a points velocity threshold (Algolia API) plus weekly GitHub trending entrants (who is rising before they are famous). One poll = rows new since your cursor, each with its original URL. Watcher runs 15m (HN) / daily (trending); cold tape returns degraded:true. 24/7 watcher delta, free self-healing 400s, zero silent zeros."
+price_usd = 0.005
+method = "GET"
+path = "/tech-digest"
+input_schema = { type = "object", properties = {  } }
+
+[[capability]]
+id = "mirage.event-delta@v1"
+product = "mirage-desk"
+description = "Current-events delta across three wires: new US Federal Register documents matching a keyword watchlist (crypto, AI, data-broker and editable terms), fresh SEC filings (8-K fast feed on top-10 CIKs + filing atom feeds), and blocklist-filtered entity news. Every row names its exact government/press URL; failed sources report degraded:true."
+price_usd = 0.005
+method = "GET"
+path = "/event-delta"
+input_schema = { type = "object", properties = {  } }
+

@@ -90,8 +90,10 @@ test("the draw seed is passed whole, never cut", async () => {
   } finally { await close(); }
 });
 
-test("the paid routes are described as OpenAPI 3.1 with their prices", async () => {
-  const { call, close } = await serve({ paywall, hubApiKey: "k", publicUrl: "https://a2mcp.example" });
+test("the paid routes are described as OpenAPI 3.1 with their prices and published MCP tools", async () => {
+  const securityRoutes = ["histor-check", "warden-scan", "x402-check", "mcp-diff"];
+  const docPaywall = { ...paywall, paths: [...paywall.paths, ...securityRoutes.map((id) => `POST /x402/${id}`)] };
+  const { call, close } = await serve({ paywall: docPaywall, hubApiKey: "k", hearthApiKey: "h", publicUrl: "https://a2mcp.example" });
   try {
     const res = await call("/x402/openapi.json");
     assert.equal(res.status, 200);
@@ -104,7 +106,21 @@ test("the paid routes are described as OpenAPI 3.1 with their prices", async () 
     assert.deepEqual(op.security, []);
     assert.ok(op.requestBody.content["application/json"].schema.required.includes("latitude"));
     assert.ok(op.responses[402]);
+    const extension = "x-modelmarket-mcp-tools";
+    const endpoint = "https://a2mcp.example/tools/mcp/security";
+    assert.deepEqual(doc.paths["/x402/histor-check"].post[extension], [{ endpoint, tool: "histor_check" }]);
+    assert.deepEqual(doc.paths["/x402/warden-scan"].post[extension], [{ endpoint, tool: "warden_scan" }]);
+    assert.deepEqual(doc.paths["/x402/x402-check"].post[extension], [{ endpoint, tool: "x402_check" }]);
+    assert.equal(doc.paths["/x402/mcp-diff"].post[extension], undefined);
+    assert.equal(doc.paths["/x402/weather-now"].post[extension], undefined);
   } finally { await close(); }
+
+  const bare = await serve({ paywall: docPaywall, hubApiKey: "k" });
+  try {
+    const doc = await (await bare.call("/x402/openapi.json")).json();
+    assert.equal(doc.paths["/x402/histor-check"].post["x-modelmarket-mcp-tools"], undefined);
+    assert.equal(doc.paths["/x402/warden-scan"].post["x-modelmarket-mcp-tools"], undefined);
+  } finally { await bare.close(); }
 });
 
 test("the x402 manifest lists every paid route on this origin", async () => {

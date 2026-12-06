@@ -1,0 +1,19 @@
+HISTOR busy (unfinished runs: remote); retry switch when idle
+HISTOR busy (unfinished runs: remote); retry switch when idle
+HISTOR busy (unfinished runs: remote); retry switch when idle
+HISTOR busy (unfinished runs: remote); retry switch when idle
+HISTOR busy (unfinished runs: remote); retry switch when idle
+ Container histor-histor-1 Recreate 
+ Container histor-histor-1 Recreated 
+ Container histor-histor-1 Starting 
+ Container histor-histor-1 Started 
+HISTOR change 266802 and server page API: exact histor_check link; label and pinned proof match baseline
+Installed HISTOR canary: histor_check → POST https://modelmarket.dev/x402/histor-check → https://vet402.com/observatory/e/9b20da03-8a1d-4d72-905a-2ae5bd9b54c4; wrong method and URL omitted
+Installed HISTOR canary: warden_scan → POST https://modelmarket.dev/x402/warden-scan → https://vet402.com/observatory/e/704f9235-b57e-4ece-9cb9-2cab488533b4; wrong method and URL omitted
+{
+  "ok": true,
+  "tree_size": 4340605,
+  "store": "postgresql",
+  "profile": "prod"
+}
+HISTOR LIVE sha256:8d65b7c87b4f248c0d6dae181aee4952e37d672490aa2180541854cfc4af0739 health=healthy restarts=0

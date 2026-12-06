@@ -1,0 +1,4 @@
+backup /root/hub-backups/attested-memory-hub-hub-1-pre-notahub-20261206T172152Z.dump 436K
+previous image sha256:6f789d3200a53072a47a09416666ba1d0edc8852ff4ac8bfc0692896b5ebe0c9
+{"container": "attested-memory-hub-hub-1", "healthy": true, "image": "notahub-20261206:attested-memory-hub-hub-1", "previous_container": "attested-memory-hub-hub-1-security-prev-1796577713936737667", "removed_env_names": [], "image_env_names": ["AIMARKET_PEER_REJECTIONS_FILE", "GPG_KEY", "LANG", "PATH", "PIP_NO_CACHE_DIR", "PYTHONDONTWRITEBYTECODE", "PYTHONUNBUFFERED", "PYTHON_SHA256", "PYTHON_VERSION"], "set_env_names": [], "borrowers": {}, "previous_kept": {"attested-memory-hub-hub-1-security-prev-1796577713936737667": "kept without its 11 Compose label(s)"}, "snapshot": "/root/security-rollbacks/attested-memory-hub-hub-1-1796577713936737667/inspect.json"}
+attested-memory-hub-hub-1	notahub-20261206:attested-memory-hub-hub-1	Up 9 seconds (health: starting)

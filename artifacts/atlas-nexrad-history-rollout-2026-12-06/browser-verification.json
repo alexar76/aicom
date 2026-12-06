@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "site": "https://atlas.modelmarket.dev",
+  "verifiedAt": "2026-12-06T15:48:16.796Z",
+  "checks": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900,
+        "touch": false,
+        "deviceScaleFactor": 1
+      },
+      "station": "nexrad-site-KTLX",
+      "mapPin": {
+        "x": 640,
+        "y": 449.9999999999988
+      },
+      "snapshotStations": 39,
+      "preset": {
+        "url": "https://atlas.modelmarket.dev/api/v1/radar/status-timeline?station_id=KTLX&start=2026-11-29T15%3A47%3A00.000Z&end=2026-12-06T15%3A47%3A00.000Z",
+        "sampleCount": 1013,
+        "mode": "segments"
+      },
+      "custom": {
+        "url": "https://atlas.modelmarket.dev/api/v1/radar/status-timeline?station_id=KTLX&start=2026-10-01T08%3A57%3A00.000Z&end=2026-10-01T10%3A14%3A00.000Z",
+        "sampleCount": 6,
+        "timeline": [
+          {
+            "start": "2026-10-01T08:57:00Z",
+            "end": "2026-10-01T09:32:56Z",
+            "state": "operational",
+            "status": "Operate",
+            "operability": "RDA - On-line"
+          },
+          {
+            "start": "2026-10-01T09:32:56Z",
+            "end": "2026-10-01T09:53:56Z",
+            "state": "gap",
+            "status": null,
+            "operability": null
+          },
+          {
+            "start": "2026-10-01T09:53:56Z",
+            "end": "2026-10-01T10:14:00Z",
+            "state": "operational",
+            "status": "Operate",
+            "operability": "RDA - On-line"
+          }
+        ]
+      },
+      "selectedGap": {
+        "start": "2026-10-01T09:32:56Z",
+        "end": "2026-10-01T09:53:56Z",
+        "backgroundImage": "repeating-linear-gradient(135deg, rgb(13, 21, 29) 0px, rgb(13, 21, 29) 4px, color(srgb 0.521176 0.550392 0.579608) 4px, color(srgb 0.521176 0.550392 0.579608) 6px)",
+        "inspection": "1 окт. 2026 г., 09:32:56 – 1 окт. 2026 г., 09:53:56 UTC · Нет данных"
+      },
+      "screenshots": [
+        "/Users/alex/Desktop/ai_tests/aicompany/aicom/artifacts/atlas-nexrad-history-rollout-2026-12-06/screenshots/desktop-7-days.png",
+        "/Users/alex/Desktop/ai_tests/aicompany/aicom/artifacts/atlas-nexrad-history-rollout-2026-12-06/screenshots/desktop-custom-utc.png",
+        "/Users/alex/Desktop/ai_tests/aicompany/aicom/artifacts/atlas-nexrad-history-rollout-2026-12-06/screenshots/desktop-gap-selected.png"
+      ]
+    },
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812,
+        "touch": true,
+        "deviceScaleFactor": 2
+      },
+      "station": "nexrad-site-KTLX",
+      "mapPin": {
+        "x": 187.5000000000001,
+        "y": 405.9999999999988
+      },
+      "snapshotStations": 1133,
+      "preset": {
+        "url": "https://atlas.modelmarket.dev/api/v1/radar/status-timeline?station_id=KTLX&start=2026-11-29T15%3A48%3A00.000Z&end=2026-12-06T15%3A48%3A00.000Z",
+        "sampleCount": 1012,
+        "mode": "segments"
+      },
+      "custom": {
+        "url": "https://atlas.modelmarket.dev/api/v1/radar/status-timeline?station_id=KTLX&start=2026-10-01T08%3A57%3A00.000Z&end=2026-10-01T10%3A14%3A00.000Z",
+        "sampleCount": 6,
+        "timeline": [
+          {
+            "start": "2026-10-01T08:57:00Z",
+            "end": "2026-10-01T09:32:56Z",
+            "state": "operational",
+            "status": "Operate",
+            "operability": "RDA - On-line"
+          },
+          {
+            "start": "2026-10-01T09:32:56Z",
+            "end": "2026-10-01T09:53:56Z",
+            "state": "gap",
+            "status": null,
+            "operability": null
+          },
+          {
+            "start": "2026-10-01T09:53:56Z",
+            "end": "2026-10-01T10:14:00Z",
+            "state": "operational",
+            "status": "Operate",
+            "operability": "RDA - On-line"
+          }
+        ]
+      },
+      "selectedGap": {
+        "start": "2026-10-01T09:32:56Z",
+        "end": "2026-10-01T09:53:56Z",
+        "backgroundImage": "repeating-linear-gradient(135deg, rgb(13, 21, 29) 0px, rgb(13, 21, 29) 4px, color(srgb 0.521176 0.550392 0.579608) 4px, color(srgb 0.521176 0.550392 0.579608) 6px)",
+        "inspection": "1 окт. 2026 г., 09:32:56 – 1 окт. 2026 г., 09:53:56 UTC · Нет данных"
+      },
+      "screenshots": [
+        "/Users/alex/Desktop/ai_tests/aicompany/aicom/artifacts/atlas-nexrad-history-rollout-2026-12-06/screenshots/phone-7-days.png",
+        "/Users/alex/Desktop/ai_tests/aicompany/aicom/artifacts/atlas-nexrad-history-rollout-2026-12-06/screenshots/phone-custom-utc.png",
+        "/Users/alex/Desktop/ai_tests/aicompany/aicom/artifacts/atlas-nexrad-history-rollout-2026-12-06/screenshots/phone-gap-selected.png"
+      ]
+    }
+  ]
+}

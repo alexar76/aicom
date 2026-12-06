@@ -1,0 +1,8 @@
+exit=0
+GAIA up: {'status': 'ok', 'service': 'gaia', 'version': '0.5.0', 'devices': 5, 'sim_control': True}
+charger connected, subprotocol ocpp1.6
+RemoteStartTransaction: GAIA profile 0 A at 1800 s
+owner on : True {'verified': True, 'summary': 'effect verified: all actuation checks passed', 'expected': {'field': 'power_w', 'op': '>=', 'value': 2000.0, 'within_s': 30.0}, 'observed': 3680.0} 2026-12-06T17:05:30Z
+owner off: True {'verified': True, 'summary': 'effect verified: all actuation checks passed', 'expected': {'field': 'power_w', 'op': '<=', 'value': 50.0, 'within_s': 30.0}, 'observed': 0.0}
+calls GAIA made to the charger: ['ChangeConfiguration', 'ChangeConfiguration', 'TriggerMessage', 'RemoteStartTransaction', 'TriggerMessage', 'TriggerMessage', 'RemoteStopTransaction', 'TriggerMessage']
+status: [('wallbox-1', False)]

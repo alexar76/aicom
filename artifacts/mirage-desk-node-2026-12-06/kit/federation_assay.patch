@@ -1,0 +1,61 @@
+diff --git a/aimarket-hub/aimarket_hub/federation_assay.py b/aimarket-hub/aimarket_hub/federation_assay.py
+index 29f9d582d..1d6215329 100644
+--- a/aimarket-hub/aimarket_hub/federation_assay.py
++++ b/aimarket-hub/aimarket_hub/federation_assay.py
+@@ -22,6 +22,7 @@ from __future__ import annotations
+ 
+ import calendar
+ import json
++import urllib.parse
+ import logging
+ import os
+ import re
+@@ -768,6 +769,30 @@ def x402_header_offer(headers: dict[str, Any] | None) -> dict[str, Any] | None:
+     return None
+ 
+ 
++_PINNED_IP_ORIGIN = re.compile(r"\bhttps?://(?:\[[0-9A-Fa-f:.]+\]|\d{1,3}(?:\.\d{1,3}){3})(?::\d+)?(?=/|'|\"|\s|$)")
++_HTTPX_DOCS_TAIL = re.compile(r"\s*For more information check: https://developer\.mozilla\.org\S*")
++
++
++def fetch_failed_detail(exc: BaseException, target: str) -> str:
++    """The "fetch failed" text a peer's operator reads, in the address they gave.
++
++    The SSRF guard connects to the address it resolved and checked, so httpx names the pinned
++    IP in its error ("404 Not Found for url 'https://198.44.107.77/.well-known/…'"). The
++    operator of mirage.fyi read that on 2026-12-06 and could not tell it was about their own
++    domain. The URL the hub asked for goes back in, and httpx's link to MDN comes out.
++    """
++    text = _HTTPX_DOCS_TAIL.sub("", str(exc))
++    try:
++        parts = urllib.parse.urlsplit(target)
++        host = parts.hostname or ""
++        origin = f"{parts.scheme}://{parts.netloc}" if parts.scheme and parts.netloc else ""
++    except ValueError:
++        host, origin = "", ""
++    if origin and host and not _PINNED_IP_ORIGIN.match(f"{parts.scheme}://{host}/"):
++        text = _PINNED_IP_ORIGIN.sub(origin, text)
++    return f"fetch failed: {text.strip()}"[:400]
++
++
+ def parse_payment_challenge(
+     payload: dict[str, Any], headers: dict[str, Any] | None = None,
+ ) -> dict[str, Any] | None:
+@@ -1004,7 +1029,7 @@ async def run_assay(
+                 )
+             except Exception as exc:
+                 well_known = {}
+-                _add(checks, "well_known_schema", False, f"fetch failed: {exc}"[:400])
++                _add(checks, "well_known_schema", False, fetch_failed_detail(exc, wk_url))
+ 
+             advertised_key = str(well_known.get("signer_public_key") or "").strip()
+             _add(
+@@ -1086,7 +1111,7 @@ async def run_assay(
+                     )
+                 except Exception as exc:
+                     manifest = {}
+-                    _add(checks, "manifest_schema", False, f"fetch failed: {exc}"[:400])
++                    _add(checks, "manifest_schema", False, fetch_failed_detail(exc, manifest_url))
+ 
+                 signed = bool(
+                     advertised_key

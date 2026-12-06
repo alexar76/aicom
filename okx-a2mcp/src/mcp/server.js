@@ -19,6 +19,7 @@ const SERVER_VERSION = "1.1.0";
 // A tool list here changes only with a deploy; a 2026-07-28 client may keep it this long.
 const MODERN_TTL_MS = 300_000;
 const MODERN_METHODS = new Set(["server/discover", "tools/list", "tools/call", "resources/list", "prompts/list"]);
+const MCP_PATH = "/tools/mcp";
 
 /** Shared per-profile budgets: per minute and per UTC day. */
 function budget(perMinute, perDay, now) {
@@ -267,5 +268,18 @@ export function mountMcp(app, { services, hub, origin, callerIdOf, perIpPerMinut
     }
   });
   app.get("/tools/privacy", (_req, res) => html(res, 200, renderPrivacy(origin)));
-  app.use("/tools/mcp", r);
+  app.use(MCP_PATH, r);
+
+  // OpenAPI can identify the MCP entry points to the exact same service handlers.
+  const toolsByService = new Map();
+  for (const [profileId, profile] of Object.entries(PROFILES)) {
+    if (!available(profile)) continue;
+    const endpoint = `${origin.replace(/\/+$/, "")}${MCP_PATH}/${profileId}`;
+    for (const tool of profile.tools) {
+      if (tool.kind !== "service") continue;
+      if (!toolsByService.has(tool.service)) toolsByService.set(tool.service, []);
+      toolsByService.get(tool.service).push({ endpoint, tool: tool.name });
+    }
+  }
+  return toolsByService;
 }

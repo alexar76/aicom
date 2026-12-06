@@ -1,0 +1,4 @@
+{"container": "okx-a2mcp", "healthy": true, "image": "okx-a2mcp:vet402-auto-20261206", "previous_container": "okx-a2mcp-security-prev-1796583455105790066", "removed_env_names": [], "image_env_names": ["HOST", "NODE_ENV", "NODE_VERSION", "PATH", "PORT", "YARN_VERSION"], "set_env_names": [], "borrowers": {}, "snapshot": "/root/security-rollbacks/okx-a2mcp-1796583455105790066/inspect.json"}
+OpenAPI histor_check → POST /x402/histor-check
+OpenAPI warden_scan → POST /x402/warden-scan
+GATEWAY LIVE sha256:5d8efd5c2a2314157e93ed0664db48886c6f8fdf7d64ca7f986c31f4b0ce2978 running restarts=0
