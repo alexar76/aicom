@@ -1,0 +1,6 @@
+2026-12-06T20:08:43Z smoke: smoke ok
+2026-12-06T20:08:45Z old venv fails the smoke, as it must: ModuleNotFoundError: No module named 'aimarket_hub.provider_errors'
+2026-12-06T20:10:43Z smoke: smoke ok
+2026-12-06T20:10:44Z old venv fails the smoke, as it must: ModuleNotFoundError: No module named 'aimarket_hub.provider_errors'
+2026-12-06T20:10:45Z restart
+2026-12-06T20:10:49Z SWITCH-OK pid=105628 exe=/opt/independentai/venvs/hub-provcode-20261206/bin/python -m aimarket_hub serve  health={"status":"ok","service":"aimarket-hub","version":"3.22.0","database_backend":"postgresql","payment_ready":true,"pqc_rea

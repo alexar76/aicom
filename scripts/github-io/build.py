@@ -102,12 +102,20 @@ def render(locale, c, extra_action=''):
         for g, title in enumerate(c['doorGroups'])
     )
     # Locale redirect: English is at /; strip BASE_PATH before matching /ru|/es|… on project Pages.
+    # Remember a manual switcher choice in localStorage so navigator.language cannot
+    # yank the visitor back (owner bug on alexar76.github.io/aicom/ru/).
+    # Deep locale URLs (shared /ru/ etc.) also win on first visit — only English root auto-redirects.
     redirect = (
-        f"(function(){{var base={BASE_PATH!r},p=location.pathname,rest=base&&p.indexOf(base)===0?p.slice(base.length)||'/':p,"
-        f"c='en',m=rest.match(/^\\/(ru|es|fr|zh)\\//);if(m)c=m[1];"
+        f"(function(){{var base={BASE_PATH!r},key='aicom-ecosystem-lang',"
+        f"p=location.pathname,rest=base&&p.indexOf(base)===0?p.slice(base.length)||'/':p,"
+        f"c='en',m=rest.match(/^\\/(ru|es|fr|zh)\\//;if(m)c=m[1];"
+        f"var stored=null;try{{stored=localStorage.getItem(key);}}catch(e){{}}"
+        f"if(stored){{try{{if(stored!==c)localStorage.setItem(key,c);}}catch(e){{}}return;}}"
+        f"if(c!=='en'){{try{{localStorage.setItem(key,c);}}catch(e){{}}return;}}"
         f"var l=(navigator.language||'').toLowerCase().slice(0,2);"
         f"var w=['ru','es','fr','zh','en'].indexOf(l)>=0?l:'en';"
-        f"if(w!==c){{location.replace((base||'')+(w==='en'?'/':'/'+w+'/'));}}}})();"
+        f"try{{localStorage.setItem(key,w);}}catch(e){{}}"
+        f"if(w!=='en'){{location.replace((base||'')+'/'+w+'/');}}}})();"
     )
     dispatch_lang = 'ru' if locale == 'ru' else 'en'
     social = f'{SITE_URL}{ASSET_DIR}/assets/social.png'
