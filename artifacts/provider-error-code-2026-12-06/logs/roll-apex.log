@@ -1,0 +1,7 @@
+payout run finished 2026-12-06T20:08:57Z; namespace borrowers: /themis 
+backup /root/hub-backups/modelmarket-hub-pre-provcode-20261206T200857Z.db 7.2M
+previous image sha256:172b12b89e86c5b59e3a3580c3cf96eca57e5eff0e6a5874ff081b24536a28ca
+{"container": "modelmarket-hub", "healthy": true, "image": "modelmarket-hub:3.22.0-provcode-20261206", "previous_container": "modelmarket-hub-security-prev-1796587738789153970", "removed_env_names": [], "image_env_names": ["AIMARKET_CRAWL_INTERVAL_S", "AIMARKET_DB_PATH", "AIMARKET_OPERATOR_ACCOUNTS", "AIMARKET_PEER_REJECTIONS_FILE", "AIMARKET_SEED_LIST", "AIMARKET_SIGNING_KEY_PATH", "AIMARKET_ZK_BACKEND", "AIMARKET_ZK_NULLIFIER_DB", "AIMARKET_ZK_VERIFIER_SOL", "AIMARKET_ZK_VKEY_JSON", "AIMARKET_ZK_WASM", "AIMARKET_ZK_ZKEY", "GPG_KEY", "LANG", "PATH", "PYTHON_SHA256", "PYTHON_VERSION"], "set_env_names": [], "borrowers": {"themis": "themis-security-prev-1796587738789153970"}, "snapshot": "/root/security-rollbacks/modelmarket-hub-1796587738789153970/inspect.json"}
+themis	76bc0eb8ba31	Up 7 seconds (healthy)
+modelmarket-hub	modelmarket-hub:3.22.0-provcode-20261206	Up 7 seconds (health: starting)
+modelmarket-hub-uni	notahub-20261206:modelmarket-hub-uni	Up 3 hours (healthy)

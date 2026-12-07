@@ -28,6 +28,24 @@ def test_github_project_pages_prefix_atlas_assets():
         assert (out / "ecosystem-atlas/assets/scene.js").is_file()
 
 
+def test_github_project_pages_language_switcher_keeps_base_and_preference():
+    """Switcher must target /aicom/… and must not forever fight navigator.language."""
+    with tempfile.TemporaryDirectory(prefix="atlas-lang-") as tmp:
+        out = Path(tmp)
+        build(out, "https://alexar76.github.io/aicom")
+        ru = (out / "ru" / "index.html").read_text()
+        assert 'href="/aicom/" lang="en"' in ru
+        assert 'href="/aicom/ru/" lang="ru"' in ru
+        assert 'href="/aicom/es/" lang="es"' in ru
+        assert 'href="/aicom/fr/" lang="fr"' in ru
+        assert 'href="/aicom/zh/" lang="zh"' in ru
+        assert "aicom-ecosystem-lang" in ru
+        assert "localStorage.getItem(key)" in ru
+        # Once a choice (or deep locale) is stored, do not redirect away.
+        assert "if(stored)" in ru and "return;" in ru
+        assert "if(c!=='en')" in ru
+
+
 def test_apex_host_keeps_root_absolute_atlas_assets():
     with tempfile.TemporaryDirectory(prefix="atlas-apex-") as tmp:
         out = Path(tmp)
@@ -37,3 +55,4 @@ def test_apex_host_keeps_root_absolute_atlas_assets():
         assert 'src="/ecosystem-atlas/assets/scene.js' in html
         assert 'href="/aicom/' not in html
         assert '<link rel="canonical" href="https://ecosystem.modelmarket.dev/">' in html
+        assert "aicom-ecosystem-lang" in html
