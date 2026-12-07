@@ -89,8 +89,9 @@ def test_preview_env_carries_no_factory_secret(tmp_path: Path, monkeypatch) -> N
 
     leaked = [k for k in FACTORY_SECRETS if env.get(k) == "leaked"]
     assert not leaked, f"factory secrets reached the preview child: {leaked}"
-    # The sandbox's own values replace the ones that were dropped.
-    assert env["SECRET_KEY"] == "sandbox-dev-secret"
+    # Per-product derived keys replace scrubbed factory secrets (not a shared demo literal).
+    assert env["SECRET_KEY"] and env["SECRET_KEY"] != "leaked"
+    assert len(env["SECRET_KEY"]) >= 32
     assert "sqlite" in env["DATABASE_URL"].lower()
 
 

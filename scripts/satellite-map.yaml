@@ -1481,7 +1481,7 @@ satellites:
     github_published: true
     knowledge_visible: true
     deployment_status: live
-    description: "SYMMARTYS — public-record facts for agents that trade: EU VAT (VIES), legal entities (GLEIF LEI), company registers, EORI, domains (RDAP), NIST NVD CVE lookups, ECB rates, sanctions lists (OFAC with wallets, EU, UK), business days, Bitcoin timestamps, web evidence captures and dead man's switch timers — every answer signed with its source, fetch time and SHA-256."
+    description: "SYMMARTYS — signed public-record facts for trading agents: EU VAT (VIES), GLEIF LEI, company registers, EORI, RDAP domains, NIST NVD CVE, ECB rates, sanctions (OFAC/EU/UK), business days, Bitcoin timestamps, web evidence and dead-man timers."
     description_i18n:
       ru: "SYMMARTYS — публичные факты для агентов, которые торгуют: НДС-номера ЕС (VIES), юрлица (GLEIF LEI), реестры компаний, EORI, домены (RDAP), CVE из NIST NVD, курсы ЕЦБ, санкционные списки (OFAC с кошельками, ЕС, Великобритания), рабочие дни, метки времени в Биткоине, снимки страниц как доказательство и таймеры dead man's switch — каждый ответ подписан с источником, временем получения и SHA-256."
       es: "SYMMARTYS — hechos de registro público para agentes que comercian: IVA de la UE (VIES), entidades jurídicas (GLEIF LEI), registros mercantiles, EORI, dominios (RDAP), consultas CVE de NIST NVD, tipos del BCE, listas de sanciones (OFAC con monederos, UE, Reino Unido), días hábiles, sellos de tiempo en Bitcoin, capturas web como prueba y temporizadores de hombre muerto — cada respuesta firmada con su fuente, hora y SHA-256."
