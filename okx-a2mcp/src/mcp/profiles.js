@@ -211,7 +211,7 @@ export const PROFILES = {
           server: { type: "string", maxLength: 2048, description: "https URL of the MCP server, npm:<package>, pypi:<package>, or its registry name such as io.github.owner/server",
                     examples: ["https://mcp.example.com/mcp", "npm:@playwright/mcp"] } } } },
       { name: "warden_scan", title: "Scan tool definitions (WARDEN)", kind: "service", service: "warden-scan",
-        description: "Scan an MCP server's tools/list with WARDEN, the open-source MCP firewall: static rules and a threat list over every name, description, schema and annotation. Returns allow or block and each finding with its rule and severity. Quoted fragments of the scanned text are left out of the answer.",
+        description: "Pass the target MCP server's result.tools array from its tools/list response as the tools argument. Send 1–500 complete tool definition objects, each with a non-empty name. Include the optional server.name and server.url when known for the threat-list check. WARDEN scans the submitted definitions with static rules and a built-in threat list. It returns an allow or block verdict with the rule and severity of each finding. Quoted matches are omitted.",
         inputSchema: { type: "object", required: ["tools"], properties: {
           tools: { type: "array", items: { type: "object" }, description: "The server's tools/list result: [{name, description, inputSchema, ...}]" },
           server: { type: "object", description: "Optional {name, url} to label the verdict" } } } },

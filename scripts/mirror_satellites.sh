@@ -2269,6 +2269,73 @@ _move_glama_tag() {
   fi
 }
 
+# MERGE_PRS="<satellite>:<number> ..." (live satellites only; default: the lines of scripts/satellite-merge-prs.txt,
+# so the standard run needs no variable): record an outside pull request as merged, so its
+# author stays the author on GitHub. The monorepo is canonical and every sync is one "chore(satellite): sync" commit
+# by the mirror identity, so a PR whose content was taken into the monorepo would otherwise reach GitHub under that
+# commit, close unmerged, and lose its author. This adds, before the sync commit, a merge commit whose parents are the
+# satellite tip and the PR head and whose tree is the tip's unchanged; the sync commit on top brings the content from
+# the monorepo. The PR's own commits are then in the branch history with their authors, GitHub marks the PR merged,
+# and the push stays a fast-forward. Refuses when the export does not carry the PR's changes (land them in the
+# monorepo first: scripts/import_satellite_pr.sh, or the PR applied there with its author), and never rewrites history.
+#   MERGE_PRS="warden:16" ./scripts/mirror_satellites.sh warden
+_merge_prs_list() {
+  if [[ -n "${MERGE_PRS:-}" ]]; then
+    printf '%s\n' "${MERGE_PRS//,/ }"
+  elif [[ -f "$ROOT/scripts/satellite-merge-prs.txt" ]]; then
+    sed -e 's/#.*//' "$ROOT/scripts/satellite-merge-prs.txt" | tr '\n' ' '
+  fi
+}
+_merge_listed_prs() {
+  local sat_id="$1" repo="$2" mode="$3" item n prhead base f m list
+  list="$(_merge_prs_list)"
+  [[ -n "${list// /}" ]] || return 0
+  for item in $list; do
+    [[ "${item%%:*}" == "$sat_id" ]] || continue
+    n="${item#*:}"
+    if [[ "$item" != *:* || ! "$n" =~ ^[0-9]+$ ]]; then
+      echo "  ⛔ MERGE_PRS: bad entry '${item}' (want <satellite>:<pull request number>)" >&2
+      return 1
+    fi
+    if [[ "$mode" != "live" ]]; then
+      echo "  ⛔ ${repo}: MERGE_PRS needs a live satellite; ${sat_id} is published as ${mode} (PRs overwritten)" >&2
+      return 1
+    fi
+    if ! git_auth fetch --quiet origin "+refs/pull/${n}/head:refs/remotes/origin/merge-pr-${n}"; then
+      echo "  ⛔ ${repo}: cannot fetch pull request #${n}" >&2
+      return 1
+    fi
+    prhead="$(git rev-parse "refs/remotes/origin/merge-pr-${n}^{commit}")" || return 1
+    if git merge-base --is-ancestor "$prhead" HEAD; then
+      echo "  ℹ️  ${repo}: PR #${n} is already in the branch history; nothing to record"
+      continue
+    fi
+    base="$(git merge-base HEAD "$prhead")" || { echo "  ⛔ ${repo}: PR #${n} shares no history with ${BRANCH}" >&2; return 1; }
+    # Every file the PR changes must come out of the export changed too: otherwise the merge would say "merged"
+    # while the sync commit brings nothing of it.
+    local missing=()
+    while IFS= read -r f; do
+      [[ -n "$f" ]] || continue
+      if git cat-file -e "HEAD:${f}" 2>/dev/null; then
+        [[ -f "$f" ]] && git show "HEAD:${f}" | cmp -s - "$f" && missing+=("$f")
+      else
+        [[ -e "$f" ]] || missing+=("$f")
+      fi
+    done < <(git diff --name-only "$base" "$prhead")
+    if [[ ${#missing[@]} -gt 0 ]]; then
+      echo "  ⛔ ${repo}: the monorepo export does not carry PR #${n}'s changes to: ${missing[*]}" >&2
+      echo "     Land the PR in the monorepo first (with its author), then re-run with MERGE_PRS." >&2
+      return 1
+    fi
+    echo "  🤝 ${repo}: recording PR #${n} as merged; its commits keep their authors:"
+    git log --format='       %h %an <%ae>  %s' "HEAD..${prhead}"
+    m="$(git commit-tree "HEAD^{tree}" -p HEAD -p "$prhead" \
+      -m "Merge pull request #${n}" \
+      -m "Recorded with the tip's tree unchanged: the pull request's commits keep their authors in this history, and its content arrives with the monorepo sync commit that follows (the monorepo is canonical; scripts/mirror_satellites.sh MERGE_PRS).")" || return 1
+    git update-ref -m "MERGE_PRS #${n}" HEAD "$m" || return 1
+  done
+}
+
 # Body is ( … ), not { … }, ON PURPOSE: this function cd's into the satellite
 # clone and has a dozen `return` paths, so restoring the directory by hand would
 # mean getting it right on every one of them. A subshell body makes the cd
@@ -2288,6 +2355,10 @@ _commit_and_push() (
 
   local mode
   mode="$(_satellite_history_mode "$sat_id")"
+  if [[ "$mode" != "live" && " $(_merge_prs_list | tr '\n' ' ') " == *" ${sat_id}:"* ]]; then
+    echo "  ⛔ ${repo}: MERGE_PRS needs a live satellite; ${sat_id} is published as ${mode} (PRs overwritten)" >&2
+    return 1
+  fi
   if [[ "$PUSH_ONLY" -eq 1 && "$mode" != "live" ]]; then
     echo "  ⛔ ${repo}: --push-only refuses a history rewrite." >&2
     return 1
@@ -2427,6 +2498,9 @@ PY
     # (The hard secret gate now runs once at the top of this function, for every
     # history mode — live history being permanent is a reason it matters MORE here,
     # never a reason it was the only path that needed it.)
+
+    # Outside pull requests whose content the monorepo already carries: recorded as merged, authors kept.
+    _merge_listed_prs "$sat_id" "$repo" "$mode" || { rm -f "$msg_file"; return 1; }
 
     # Normal commit ON TOP of the existing history — no orphan.
     git add -A

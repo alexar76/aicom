@@ -1,0 +1,5 @@
+# Outside pull requests on live satellites whose content the monorepo has taken in, one "<satellite>:<number>" per line.
+# scripts/mirror_satellites.sh records each as merged before its sync commit (a merge commit with the PR head as second
+# parent, tree unchanged), so the PR's commits keep their authors on GitHub and the PR shows as merged. A line whose PR
+# is already in the satellite's history does nothing; remove it after the next sync if you like. MERGE_PRS overrides.
+warden:16

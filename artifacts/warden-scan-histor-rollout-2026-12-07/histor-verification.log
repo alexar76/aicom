@@ -1,0 +1,17 @@
+Watching public HISTOR changes after 271906
+{
+  "change": 292055,
+  "observed_at": "2026-12-07T05:25:26Z",
+  "label": "urn:uuid:68d52413-5c0e-4805-bf31-fb32d1659919",
+  "leaf": 4361381,
+  "toolset": "sha256-A1jfWVODweqGUYA3l5iRcXMTdY7zdWt8zO5H8bZqAZY=",
+  "history": "https://histor.modelmarket.dev/s/15a674f0502e8fdc#change-292055",
+  "api": "https://histor.modelmarket.dev/api/v1/changes/292055",
+  "delivery": {
+    "tool": "warden_scan",
+    "provider": "vet402",
+    "method": "POST",
+    "url": "https://modelmarket.dev/x402/warden-scan",
+    "recordUrl": "https://vet402.com/observatory/e/704f9235-b57e-4ece-9cb9-2cab488533b4"
+  }
+}

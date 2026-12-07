@@ -1,0 +1,11 @@
+Monorepo → Gitea#2 only (alexar76/aicom), branch=main
+
+━━━ Gitea#2: ssh://git@gitea2/alexar76/aicom.git ━━━
+  ✓ alexar76 author gate clean (aleksandr.artamokhov <alexar76@rambler.ru>)
+  ✓ AI/bot Co-authored-by gate clean (sanitize_git_commit_meta.py — same as school + other satellites)
+  ✓ satellite link gate clean
+  ✓ Python bug gate clean (syntax, undefined names)
+  ✓ code scan clean (Vulnetix-class rules + Semgrep, change since 4d27297f67)
+  ✓ pushed → Gitea#2
+
+Done. Gitea#2 should now be at b2d5f7ac8083fd95017d2eb697aa9c6b72f8f582.
