@@ -132,6 +132,9 @@ def test_factory_rsync_excludes_cursor_and_github():
     assert "artifacts/histor-zenodo-*" in locals_
     assert "scripts/delivery-survey/buy.jsonl" in locals_
     assert "iphone-awg.conf" in locals_
+    assert "killswitch-*.sh" in locals_
+    assert "killswitch-on.sh" in locals_
+    assert "killswitch-off.sh" in locals_
     assert "data/logos" in locals_
     assert "artifacts" in PUBLIC_FACTORY_ROOTS
 

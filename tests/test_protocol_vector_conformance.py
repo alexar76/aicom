@@ -229,6 +229,32 @@ class TestManifestVector:
         )
         assert hub_signer.verify_manifest_signature(doc, key) is False
 
+    def test_the_hub_accepts_the_compact_vector_under_the_advertised_key(self, key, hub_signer):
+        """manifest-compact-signed.json (§7.3.2.1): a bare string over the WHOLE manifest.
+
+        Until 2026-12-08 this form had hub tests but no vector, so an implementer could learn
+        it only from the spec text; the second outside implementation signed this way and was
+        refused for 46 days. The vector carries non-ASCII text on purpose."""
+        doc = _vector("manifest-compact-signed.json")
+        assert isinstance(doc["signature"], str)
+        assert hub_signer.verify_manifest_signature(doc, key) is True
+        assert not _ed25519_ok(doc["signature"], hub_signer.manifest_canonical(doc), key), (
+            "the compact vector must not also verify over the five-field canonical"
+        )
+
+    def test_the_hub_refuses_the_compact_vector_when_it_should(self, key, hub_signer):
+        doc = _vector("manifest-compact-signed.json")
+        tampered = json.loads(json.dumps(doc))
+        tampered["tools"][0]["price_per_call_usd"] = 999.0
+        assert hub_signer.verify_manifest_signature(tampered, key) is False, (
+            "the compact form covers every member: a rewritten price must break it"
+        )
+        assert hub_signer.verify_manifest_signature(doc, "") is False, "no pinned key, no trust"
+        other = base64.b64encode(bytes(range(1, 33))).decode()
+        assert hub_signer.verify_manifest_signature(doc, other) is False
+        # A peer whose ML-DSA key is pinned cannot be downgraded to a bare Ed25519 string.
+        assert hub_signer.verify_manifest_signature(doc, key, "pinned-ml-dsa-key") is False
+
     def test_the_oracle_library_computes_the_same_canonical(self, hub_signer):
         """oracle_core signs its own manifest and the hub verifies it, so a single differing
         byte means no oracle can federate. That happened: `by_hub_hash` was missing."""

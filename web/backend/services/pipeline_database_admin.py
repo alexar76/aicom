@@ -17,6 +17,16 @@ from core.pipeline_database import (
 logger = logging.getLogger(__name__)
 
 
+def _public_error(what: str, exc: Exception) -> str:
+    """Admin-facing text for a failed DB call: the failure class only.
+
+    The exception text can carry hosts, paths or a DSN, so it goes to the server log
+    (CodeQL py/stack-trace-exposure), never into the JSON reply.
+    """
+    logger.warning("%s failed: %s: %s", what, type(exc).__name__, exc)
+    return f"{type(exc).__name__}: see the server log for the full message."
+
+
 def pipeline_db_status(config: Any) -> dict[str, Any]:
     apply_pipeline_db_config_from_app_config(config)
     backend = pipeline_db_backend()
@@ -44,7 +54,7 @@ def pipeline_db_status(config: Any) -> dict[str, Any]:
             status["sqlite_tasks"] = sm.conn.execute("SELECT COUNT(*) FROM tasks").fetchone()[0]
             sm.close()
         except Exception as exc:
-            status["sqlite_error"] = str(exc)
+            status["sqlite_error"] = _public_error("pipeline sqlite status", exc)
     if backend == "postgres" and url:
         try:
             from orchestrator.postgres_manager import PostgresManager
@@ -55,7 +65,7 @@ def pipeline_db_status(config: Any) -> dict[str, Any]:
             status["postgres_tasks"] = pg.count_tasks()
             pg.close()
         except Exception as exc:
-            status["postgres_error"] = str(exc)
+            status["postgres_error"] = _public_error("pipeline postgres status", exc)
     return status
 
 
@@ -73,7 +83,7 @@ def test_postgres_connection(database_url: str) -> dict[str, Any]:
         version = row[0] if row else "unknown"
         return {"ok": True, "detail": f"Connected. {version[:120]}"}
     except Exception as exc:
-        return {"ok": False, "detail": str(exc)}
+        return {"ok": False, "detail": _public_error("postgres connection test", exc)}
 
 
 def migrate_sqlite_to_postgres(

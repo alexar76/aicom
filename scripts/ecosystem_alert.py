@@ -62,6 +62,9 @@ Environment (values never come from argv — argv is world-readable in `ps`):
     AICOM_ALERT_QUALITY_URL      the signed MOMUS receipt for the live WARDEN build ("" = off)
     AICOM_ALERT_HESTIA_GUARD_URL the status aicom-hestia-guard publishes on the hearth's host ("" = off)
     AICOM_ALERT_REMEDIATION_URL  the SKOPOS fix loop's counts (/remediation/stats on the MOMUS panel, "" = off)
+    AICOM_ALERT_DECLARED_URL     HISTOR's list of signed tool-set statements (/api/v1/declared, "" = off)
+    AICOM_ALERT_DECLARED_NAMES   registry names of our MCP doors that must be in that list and agree with it,
+                                 comma-separated (default: the six dev.modelmarket entries)
     AICOM_ALERT_DEPOSIT_HUBS     hubs whose top-up wallet the hub watches, comma-separated ("" = off).
                                  Named one by one, so NOT filtered by the scope, e.g.
                                  https://hub.attestedmemory.net,https://independentai.network/hub
@@ -136,6 +139,15 @@ HESTIA_GUARD_COPY_STALE_HOURS = 3.0
 # between two alerter runs is still seen by a person.
 HESTIA_GUARD_RESTORE_REPORT_HOURS = 1.0
 MOMUS_QUALITY_RUNNING_HOURS = 2.0
+DEFAULT_DECLARED = "https://histor.modelmarket.dev/api/v1/declared"
+#: The MCP doors whose tool list we sign: one registry entry each (deploy/mcp-registry/*/server.json).
+DEFAULT_DECLARED_NAMES = (
+    "dev.modelmarket/coding-agents", "dev.modelmarket/domains", "dev.modelmarket/emporion",
+    "dev.modelmarket/mcp-security", "dev.modelmarket/symmartys", "dev.modelmarket/weather")
+# A release changes the door first and publishes the statement after it, and HISTOR takes the new registry
+# version at its next hourly read of the registry: on 2026-12-07 its page agreed 63 minutes after the publish.
+# Two hours cover a release; a difference that lasts longer is a door nobody wrote a statement for.
+DECLARED_GRACE_S = 2 * 3600
 # Every server's nightly backup lands on the PingBlip host, which publishes when each
 # repository last took a commit — readable from this host's address only (deploy/backup/).
 DEFAULT_BACKUP = "https://pingblip.com/.aicom/backup-status.json"
@@ -944,6 +956,82 @@ def probe_remediation_loop(url: str, timeout: float = 20.0) -> list[Check]:
     checks.append(Check("remediation_breaker_closed", not body.get("breaker_open"),
                         "the remediation circuit breaker is OPEN: the loop deploys nothing until an "
                         "operator clears it" if body.get("breaker_open") else "breaker closed"))
+    return checks
+
+
+def declared_names_from_env(raw: str | None = None) -> list[str]:
+    raw = os.environ.get("AICOM_ALERT_DECLARED_NAMES") if raw is None else raw
+    if raw is None:
+        return list(DEFAULT_DECLARED_NAMES)
+    return [n.strip() for n in raw.split(",") if n.strip()]
+
+
+def _short_digest(value: Any) -> str:
+    text = str(value) if value else ""
+    return text[:18] + "…" if len(text) > 18 else text or "nothing"
+
+
+def probe_declared_doors(url: str, names: list[str], timeout: float = 20.0, now: float | None = None,
+                         history: dict[str, Any] | None = None) -> list[Check]:
+    """Does each MCP door of ours still serve the tool list its signed statement declares?
+
+    On 2026-12-07 at 05:16 UTC the gateway was rolled with a rewritten warden_scan description and no new
+    statement. The registry entry dev.modelmarket/mcp-security went on pointing at the 1.0.4 statement, which
+    declared a tool set the door no longer served, and HISTOR's public /declared page showed our own entry as
+    differing for about 15 hours, until a person happened to read it. The fix was a new signed statement and a
+    registry version (artifacts/addon-declarations-2026-12-07).
+
+    This reads the same list. An entry fails when HISTOR reads another tool set at the door than the statement
+    declares, or when the entry is not in the list (its statement stopped verifying, or the entry left the
+    registry). With ``history`` (the alert state) it fails only after that has lasted DECLARED_GRACE_S, because
+    a release changes the door first and HISTOR takes the new statement at its next hourly read of the
+    registry. Without it, it fails at once.
+
+    HISTOR reads a door every six hours, and every 30 minutes for a week after a change, so a changed door
+    shows here that much later."""
+    now = time.time() if now is None else now
+    status, body, err = _get(url, timeout)
+    signed = body.get("signed") if isinstance(body, dict) else None
+    if status != 200 or not isinstance(signed, list):
+        return [Check("declared_index_published", False, f"{url} -> {err or status}")]
+    rows: dict[str, list[dict[str, Any]]] = {}
+    for row in signed:
+        if isinstance(row, dict):
+            rows.setdefault(str(row.get("name")), []).append(row)
+    checks = [Check("declared_index_published", True, f"{len(signed)} signed statements listed")]
+    for name in names:
+        def door(ok: bool, detail: str, name: str = name) -> Check:
+            return Check(f"door_matches_statement[{name}]", ok, detail)
+
+        listed = rows.get(name) or []
+        differing = [r for r in listed if r.get("agrees") is not True]
+        if listed and not differing:
+            if history is not None:
+                history.pop(name, None)
+            checks.append(door(True, f"statement {listed[0].get('version')}: the door serves the declared tool set "
+                                     f"{_short_digest(listed[0].get('declaredToolSetDigest'))}"))
+            continue
+        if differing:
+            row = differing[0]
+            detail = (f"statement {row.get('version')} declares {_short_digest(row.get('declaredToolSetDigest'))}, "
+                      f"HISTOR reads {_short_digest(row.get('observedToolSetDigest'))} at {row.get('endpoint')}: "
+                      "publish a new signed statement and a registry version "
+                      "(artifacts/addon-declarations-2026-12-07/README.md)")
+        else:
+            detail = ("not among the signed statements HISTOR could verify: the statement no longer verifies "
+                      "or is not served, or the entry left the registry")
+        if history is None:
+            checks.append(door(False, detail))
+            continue
+        try:
+            since = float(history.setdefault(name, now))
+        except (TypeError, ValueError):  # a damaged state file must not stop the alerter
+            since = history[name] = now
+        held = now - since
+        if held >= DECLARED_GRACE_S:
+            checks.append(door(False, f"{detail}; for {held / 3600:.1f} h"))
+        else:
+            checks.append(door(True, f"{detail}; for {held / 60:.0f} min, pages after {DECLARED_GRACE_S // 3600} h"))
     return checks
 
 
@@ -1772,6 +1860,14 @@ _EN: dict[str, tuple[str, str, str]] = {
     "remediation_breaker_closed": (
         "the fix loop's circuit breaker tripped", "the fix loop's circuit breaker is closed again",
         "no fix is deployed until an operator clears the breaker (POST /remediation/breaker/clear)"),
+    "declared_index_published": (
+        "HISTOR's list of signed tool-set statements cannot be read",
+        "HISTOR's list of signed tool-set statements can be read again",
+        "nobody would see one of our MCP doors serving another tool list than its signed statement declares"),
+    "door_matches_statement": (
+        "MCP door {t} no longer matches its signed statement", "MCP door {t} matches its signed statement again",
+        "on HISTOR's public /declared page our own entry differs or is gone (the evidence says which); a door that "
+        "differs needs a new signed statement and a registry version (artifacts/addon-declarations-2026-12-07)"),
     "uni_demo_chain_up": (
         "the UNI demo chain is down", "the UNI demo chain is up again",
         "the charity lottery and ACEX in the UNI realm do not work — see the UNI monitor's anvil.log"),
@@ -2074,6 +2170,15 @@ _RU: dict[str, tuple[str, str, str]] = {
     "remediation_breaker_closed": (
         "сработал предохранитель цикла починок", "предохранитель цикла починок снова закрыт",
         "ни одна починка не выкатывается, пока оператор не сбросит предохранитель (POST /remediation/breaker/clear)"),
+    "declared_index_published": (
+        "список подписанных заявлений в HISTOR не читается", "список подписанных заявлений в HISTOR снова читается",
+        "никто не заметит, если одна из наших MCP-дверей начнёт отдавать не тот список инструментов, что в её заявлении"),
+    "door_matches_statement": (
+        "MCP-дверь {t} больше не сходится со своим подписанным заявлением",
+        "MCP-дверь {t} снова сходится со своим подписанным заявлением",
+        "на публичной странице HISTOR /declared наша запись расходится или пропала (что именно — в подробностях); "
+        "при расхождении двери нужны новое подписанное заявление и новая версия в реестре "
+        "(artifacts/addon-declarations-2026-12-07)"),
     "uni_demo_chain_up": (
         "демо-цепочка UNI лежит", "демо-цепочка UNI снова работает",
         "благотворительная лотерея и ACEX в мире UNI не работают — смотри anvil.log монитора UNI"),
@@ -2638,6 +2743,8 @@ def probe_tls_expiry(names: list[str], timeout: float = 8.0,
 def collect(mode: str, *, hub: str, signer: str, status_url: str, settlement_url: str,
             timeout: float, journey_url: str = "", uni_chain_url: str = "", quality_url: str = "",
             remediation_url: str = "", hestia_guard_url: str = "",
+            declared_url: str = "", declared_names: list[str] | None = None,
+            declared_history: dict[str, Any] | None = None,
             deposit_hubs: list[str] | None = None,
             backup_url: str = "", backup_hosts: list[str] | None = None,
             fleet_url: str = "", fleet_token: str = "", fleet_hosts: list[str] | None = None,
@@ -2699,6 +2806,10 @@ def collect(mode: str, *, hub: str, signer: str, status_url: str, settlement_url
         checks += probe_remediation_loop(remediation_url, timeout)
     if hestia_guard_url.strip():
         checks += probe_hestia_guard(hestia_guard_url, timeout)
+    if declared_url.strip():
+        checks += probe_declared_doors(
+            declared_url, declared_names if declared_names is not None else declared_names_from_env(),
+            timeout, history=declared_history)
     # Named one by one by the owner, like the uptime URLs, so not filtered by the scope: Attested and
     # Independent stay outside it as ecosystems (2026-09-24, 2026-10-04), yet the Independent node's
     # watcher read nothing from 2026-10-08 to 10-21 while this probe skipped it. Asked on 2026-10-22
@@ -2784,6 +2895,7 @@ def _run(args: argparse.Namespace) -> int:
     quality_url = os.environ.get("AICOM_ALERT_QUALITY_URL", DEFAULT_QUALITY)
     remediation_url = os.environ.get("AICOM_ALERT_REMEDIATION_URL", DEFAULT_REMEDIATION)
     hestia_guard_url = os.environ.get("AICOM_ALERT_HESTIA_GUARD_URL", "")
+    declared_url = os.environ.get("AICOM_ALERT_DECLARED_URL", DEFAULT_DECLARED)
     deposit_hubs = [h.strip() for h in os.environ.get("AICOM_ALERT_DEPOSIT_HUBS", DEFAULT_DEPOSIT_HUBS).split(",")
                     if h.strip()]
     backup_url = os.environ.get("AICOM_ALERT_BACKUP_URL", DEFAULT_BACKUP)
@@ -2830,6 +2942,7 @@ def _run(args: argparse.Namespace) -> int:
                      settlement_url=settlement_url, timeout=args.timeout, journey_url=journey_url,
                      uni_chain_url=uni_chain_url, quality_url=quality_url,
                      remediation_url=remediation_url, hestia_guard_url=hestia_guard_url,
+                     declared_url=declared_url, declared_history=state.setdefault("declared_differs", {}),
                      deposit_hubs=deposit_hubs,
                      backup_url=backup_url, backup_hosts=backup_hosts,
                      fleet_url=fleet_url, fleet_token=fleet_token, fleet_hosts=fleet_hosts,

@@ -6,7 +6,10 @@ consulted while writing it.
 
 ## Build and test
 
-Offline only; the dependency set is `ed25519-dalek 2.2` and `sha2 0.10`.
+The implementation works offline. Ed25519 uses `ed25519-dalek 3` with
+`curve25519-dalek` 5.1 or later in the 5.x series. Rust callers that pass
+signing keys into the library need the version 3 `SigningKey` type.
+Hashing uses `sha2 0.10`.
 
 ```sh
 cargo build --offline

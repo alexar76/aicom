@@ -1,0 +1,60 @@
+== localstreet: 338 checks, 2026-12-02T15:09:50 to 2026-12-09T15:07:20, SDK ['1.16.0']
+   baseline sha256-XeZAmFyU+thp1sHfqMdp8dxCw4JwfIobwYfdDfd8Qng= (15 tools), extras 'sha256-mwrSzv3WynlI9PfSj4lwL3tGsFYUNQHpwJTDMrgROzg='
+    338 checks: 15 tools, sha256-XeZAmFyU+thp1sHfqMdp8dxCw4JwfIobwYfdDfd8Qng= = baseline
+   list over time:
+      338  2026-12-02T15:09 to 2026-12-09T15:07  15 tools
+   connect decision records: 338; by decision: {'decision is unsupported': 9, 'decision is require_confirmation and no confirm() was given': 329}
+   decision over time: 2 stretches; the first six:
+        9  2026-12-02T15:09 to 2026-12-02T18:37  decision is unsupported
+      329  2026-12-02T19:07 to 2026-12-09T15:07  decision is require_confirmation
+   records by (would, event, effect):
+      338  ('deny', 'decision_refused', 'deny')
+      338  ('proceed', 'unchanged', 'proceed')
+   checks that did not connect: 0; continuity records besides the decision: 338
+== profitcollector: 338 checks, 2026-12-02T15:09:57 to 2026-12-09T15:07:24, SDK ['1.16.0']
+   baseline sha256-Zu1gAwMYXklDyRep0EeS1jR4q+VWynQSJuRSDTRzjk4= (31 tools), extras ''
+    235 checks: HTTP 502
+     97 checks: 31 tools, sha256-Zu1gAwMYXklDyRep0EeS1jR4q+VWynQSJuRSDTRzjk4= = baseline
+      6 checks: 25 tools, sha256-QWKUVxFHm1/fq/fmbggQkJDiAP5esGlcTQ+3hz5uJIw=
+   list over time:
+       97  2026-12-02T15:09 to 2026-12-04T14:37  31 tools
+        2  2026-12-04T15:07 to 2026-12-04T15:37  HTTP 502
+        1  2026-12-04T16:07 to 2026-12-04T16:07  25 tools
+        1  2026-12-04T16:37 to 2026-12-04T16:37  HTTP 502
+        1  2026-12-04T17:07 to 2026-12-04T17:07  25 tools
+      146  2026-12-04T17:37 to 2026-12-07T18:07  HTTP 502
+        1  2026-12-07T18:37 to 2026-12-07T18:37  25 tools
+        1  2026-12-07T19:07 to 2026-12-07T19:07  HTTP 502
+        2  2026-12-07T19:37 to 2026-12-07T20:07  25 tools
+        1  2026-12-07T20:37 to 2026-12-07T20:37  HTTP 502
+        1  2026-12-07T21:07 to 2026-12-07T21:07  25 tools
+       84  2026-12-07T21:37 to 2026-12-09T15:07  HTTP 502
+   connect decision records: 338; by decision: {'decision is unsupported': 7, 'decision is require_confirmation and no confirm() was given': 305, 'decision is block': 26}
+   decision over time: 42 stretches; the first six:
+        7  2026-12-02T15:10 to 2026-12-02T17:37  decision is unsupported
+       89  2026-12-02T18:07 to 2026-12-04T14:07  decision is require_confirmation
+        1  2026-12-04T14:37 to 2026-12-04T14:37  decision is block
+        4  2026-12-04T15:07 to 2026-12-04T16:37  decision is require_confirmation
+        1  2026-12-04T17:07 to 2026-12-04T17:07  decision is block
+        2  2026-12-04T17:37 to 2026-12-04T18:07  decision is require_confirmation
+   block: 26 checks, first 2026-12-04T14:37, last 2026-12-09T04:07; while the server answered: ['2026-12-04T14:37 (31 tools)', '2026-12-04T17:07 (25 tools)', '2026-12-07T19:37 (25 tools)']
+   records by (would, event, effect):
+      338  ('deny', 'decision_refused', 'deny')
+       97  ('proceed', 'unchanged', 'proceed')
+       16  ('pause_tool', 'description_changed', 'pause_tool')
+       14  ('pause_tool', 'tool_removed', 'proceed')
+        4  ('pause', 'response_malformed', 'pause')
+        2  ('pause_tool', 'tool_added', 'pause_tool')
+   would pause      2026-12-04T16:07:10  observed None  {('response_malformed', 'pause'): 1}
+   would pause      2026-12-04T17:07:21  observed None  {('response_malformed', 'pause'): 1}
+   would pause_tool 2026-12-07T18:37:28  observed sha256-QWKUVxFHm1/fq/fmbggQkJDiAP5esGlcTQ+3hz5uJIw=  {('tool_added', 'pause_tool'): 1, ('tool_removed', 'proceed'): 7, ('description_changed', 'pause_tool'): 8}
+   would pause      2026-12-07T19:37:15  observed None  {('response_malformed', 'pause'): 1}
+   would pause      2026-12-07T20:07:09  observed None  {('response_malformed', 'pause'): 1}
+   would pause_tool 2026-12-07T21:07:25  observed sha256-QWKUVxFHm1/fq/fmbggQkJDiAP5esGlcTQ+3hz5uJIw=  {('tool_added', 'pause_tool'): 1, ('tool_removed', 'proceed'): 7, ('description_changed', 'pause_tool'): 8}
+   checks that did not connect: 235; continuity records besides the decision: 103
+== checks that got the baseline list: 435; 'unchanged' records: 435
+== HISTOR's reads in the same window
+    315  localstreet      ok        15 tools  sha256-XeZAmFyU+thp1sHfqMdp8dxCw4JwfIobwYfdDfd8Qng=  2026-12-02T15:36:27Z to 2026-12-09T12:36:28Z
+      6  profitcollector  http-502   - tools  -  2026-12-05T00:27:12Z to 2026-12-09T12:24:11Z
+      1  profitcollector  ok        25 tools  sha256-QWKUVxFHm1/fq/fmbggQkJDiAP5esGlcTQ+3hz5uJIw=  2026-12-04T16:40:24Z to 2026-12-04T16:40:24Z
+      6  profitcollector  ok        31 tools  sha256-Zu1gAwMYXklDyRep0EeS1jR4q+VWynQSJuRSDTRzjk4=  2026-12-02T16:27:04Z to 2026-12-04T09:31:27Z

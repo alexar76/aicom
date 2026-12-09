@@ -15,11 +15,13 @@ name = "awr"
 path = "src/main.rs"
 
 [dependencies]
-# Only ed25519-dalek and sha2 are used. JSON is parsed/serialized by src/json.rs
+# JSON is parsed/serialized by src/json.rs
 # because AWR requires duplicate-key rejection, an integer/non-integer
 # distinction and order/unknown-field preservation (SPEC 3.1, 4.1, 4.2), which a
 # generic serde_json Value cannot express.
-ed25519-dalek = { version = "2.2", default-features = false, features = ["std", "fast", "zeroize"] }
+ed25519-dalek = "3"
+# Keep downstream resolutions above the AVX-512 arithmetic fix (RUSTSEC-2026-0620).
+curve25519-dalek = { version = "5.1.0", default-features = false }
 sha2 = "0.10"
 
 [profile.release]

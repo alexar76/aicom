@@ -28,6 +28,7 @@ import json
 import os
 import re
 import sys
+from html.parser import HTMLParser
 import tempfile
 import time
 import urllib.error
@@ -157,11 +158,38 @@ def has_path(doc: Any, path: str) -> bool:
     return True
 
 
+class _ScriptText(HTMLParser):
+    """Collects the text of every inline <script>; the parser, not a regexp, decides where a tag ends."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self.chunks: list[str] = []
+        self._inside = False
+
+    def handle_starttag(self, tag: str, attrs: list) -> None:
+        self._inside = tag == "script"
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "script":
+            self._inside = False
+
+    def handle_data(self, data: str) -> None:
+        if self._inside:
+            self.chunks.append(data)
+
+
+def _inline_scripts(page: str) -> str:
+    parser = _ScriptText()
+    parser.feed(page)
+    parser.close()
+    return "\n".join(parser.chunks)
+
+
 def script_reads(page: str, variables: dict[str, str]) -> list[str]:
     """Field paths of our answer that a page's inline scripts read. *variables*: script name → where it
     points in the answer ("" for the answer itself). `d.appendChild` and the like are the DOM's, not ours:
     a chain from the answer's root counts only when it starts with one of the answer's own members."""
-    scripts = "\n".join(re.findall(r"(?is)<script[^>]*>(.*?)</script>", page))
+    scripts = _inline_scripts(page)
     found: set[str] = set()
     for name, base in variables.items():
         pattern = r"(?<![\w.$])" + re.escape(name) + r"((?:\.[A-Za-z_][A-Za-z0-9_]*)+)(\s*\()?"
