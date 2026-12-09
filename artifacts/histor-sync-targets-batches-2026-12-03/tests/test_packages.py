@@ -200,7 +200,7 @@ def test_the_channel_sends_nothing_to_a_certificate_it_was_not_pinned_to(tmp_pat
             self.wfile.write(body)
 
     srv = HTTPServer(("127.0.0.1", 0), H)
-    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    ctx = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)  # TLS1.2+ server context
     ctx.load_cert_chain(cert, key)
     srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
     threading.Thread(target=srv.serve_forever, daemon=True).start()

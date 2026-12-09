@@ -15,7 +15,9 @@ Type=oneshot
 EnvironmentFile=/etc/aicom-alert.env
 # Match the production enrollment names. The environment file can override this
 # inventory for another installation or an intentional fleet change.
-Environment=AICOM_ALERT_SKOPOS_HOSTS=factory,oracle,metis,competing-lab,attested,pingblip,independentai-hub,factory-vps,histor-vps
+# histor-vps is the host that serves HISTOR (151.243.171.216 since 2026-12-08); histor-old is the host it left, still
+# a VPN exit and a backup receiver.
+Environment=AICOM_ALERT_SKOPOS_HOSTS=factory,oracle,metis,competing-lab,attested,pingblip,independentai-hub,factory-vps,histor-vps,histor-old
 # Not under /root: ProtectHome=yes below makes the root home unreadable to the service,
 # so a copy living there fails with a bare `No such file or directory` while the timer
 # happily reports itself as enabled. Found that way on the first real run.

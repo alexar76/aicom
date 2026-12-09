@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException, Request
 
 from core.pipeline_database import SECRET_MASK
@@ -11,6 +13,8 @@ from web.backend.services.pipeline_database_admin import (
     pipeline_db_status,
     test_postgres_connection,
 )
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/admin/pipeline-database", tags=["admin-pipeline-database"])
 
@@ -52,7 +56,13 @@ async def post_migrate_sqlite_to_postgres(
     try:
         result = migrate_sqlite_to_postgres(url, clear_target=clear_target)
     except FileNotFoundError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
+        logger.warning("pipeline sqlite→postgres migration: %s", exc)
+        raise HTTPException(status_code=404, detail="SQLite pipeline database not found.") from exc
     except Exception as exc:
-        raise HTTPException(status_code=500, detail=str(exc)) from exc
+        # The exception text can hold a DSN or host: it goes to the log, not to the reply.
+        logger.exception("pipeline sqlite→postgres migration failed")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Migration failed ({type(exc).__name__}); see the server log.",
+        ) from exc
     return result

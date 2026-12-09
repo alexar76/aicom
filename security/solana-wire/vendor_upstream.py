@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce/check the four minimal Solana codec patches (Python 3.11+).
+"""Reproduce/check the Solana codec patches and the Dalek security backport (Python 3.11+).
 
 Only reads public crate archives, preferring Cargo's local cache. No registry
 source directory, Git state, credentials or audit configuration is modified.
@@ -21,6 +21,7 @@ CRATES = [
     ("solana-instruction", "4.0.0", "1ea8442b67a58dd54d5497bfc6cd3106b00f9fe6f6877d33c271c3ec4672eedc"),
     ("solana-sysvar", "3.1.1", "6690d3dd88f15c21edff68eb391ef8800df7a1f5cec84ee3e8d1abf05affdf74"),
     ("solana-zk-sdk", "4.0.0", "9602bcb1f7af15caef92b91132ec2347e1c51a72ecdbefdaefa3eac4b8711475"),
+    ("curve25519-dalek", "4.1.3", "97fb8b7c4503de7d6ae7b42ab72a5a59857b4c937ec27a3d4539dba95b5ab2be"),
 ]
 OMIT = {"Cargo.lock", "Cargo.toml.orig", ".cargo-ok"}
 
@@ -64,7 +65,20 @@ def patched_files(data, name, version):
             result = original
             if relative == ".cargo_vcs_info.json":
                 vcs = json.loads(original)
-            if relative == "Cargo.toml":
+            if name == "curve25519-dalek":
+                # Upstream PR #933, IFMA negate_lazy. In 4.1.3 the radix-2^51
+                # limbs are inline constants. Scale them by 32 as in 5.1.0.
+                if relative == "src/backend/vector/ifma/field.rs":
+                    result = original.replace(
+                        b"let lo = u64x4::splat(36028797018963664u64);\n"
+                        b"        let hi = u64x4::splat(36028797018963952u64);",
+                        b"// 32p keeps each limb above the unreduced multiplication output.\n"
+                        b"        let lo = u64x4::splat(32 * ((1u64 << 51) - 19));\n"
+                        b"        let hi = u64x4::splat(32 * ((1u64 << 51) - 1));",
+                    )
+                elif relative == "src/backend/vector/ifma/edwards.rs":
+                    result = original.replace(b"|16p |16p |16p |", b"|32p |32p |32p |")
+            elif relative == "Cargo.toml":
                 text = original.decode()
                 text, count = re.subn(
                     r'(\[(?:dependencies|target\.[^\n]+\.dependencies)\.)bincode\]\nversion = "[^"]+"',
@@ -75,6 +89,11 @@ def patched_files(data, name, version):
                 result = text.encode()
             elif relative.endswith(".rs"):
                 result = original.replace(b"bincode::", b"aimarket_legacy_wire::")
+                if name == "anchor-lang" and relative in (
+                    "src/accounts/account.rs", "src/accounts/interface_account.rs"
+                ):
+                    # Preserve the repository's wording for the example owner check.
+                    result = result.replace(b"auth_account.info.owner == ", b"auth_account.info.owner is ")
             if result != original:
                 changes.append({"path": relative, "upstream_sha256": sha(original), "patched_sha256": sha(result)})
             files[relative] = result
@@ -105,7 +124,7 @@ def main():
         metadata.append({"crate": name, "version": version, "archive_sha256": checksum,
                          "source": f"https://static.crates.io/crates/{name}/{name}-{version}.crate",
                          "vcs": vcs, "omitted": sorted(OMIT), "changes": changes})
-        print(f"Verified {name} {version}: {len(files)} files, {len(changes)} minimal codec patches")
+        print(f"Verified {name} {version}: {len(files)} files, {len(changes)} patched files")
     encoded = (json.dumps(metadata, indent=2) + "\n").encode()
     provenance = DEST / "UPSTREAM.json"
     if args.check:

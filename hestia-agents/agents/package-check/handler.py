@@ -34,6 +34,32 @@ NPM_API = "https://api.npmjs.org"
 PYPI = "https://pypi.org"
 OSV = "https://api.osv.dev/v1/querybatch"
 
+
+_REPOSITORY_HOSTS = ("github.com", "gitlab.com", "codeberg.org", "bitbucket.org")
+
+
+def _is_repository_url(value) -> bool:
+    """True when *value* points at a known code host — by its parsed host name, not by a substring of the URL.
+
+    No imports: the sandbox gives a handler json and re only, so the authority is cut out by hand.
+    """
+    if not isinstance(value, str):
+        return False
+    text = value.strip()
+    scheme, sep, rest = text.partition("://")
+    if not sep or scheme.lower() not in ("http", "https"):
+        return False
+    authority, _, path = rest.partition("/")
+    authority = authority.split("?", 1)[0].split("#", 1)[0]
+    if "@" in authority:          # user:pass@host — the part before @ is not the host
+        authority = authority.rsplit("@", 1)[1]
+    host = authority.rsplit(":", 1)[0] if not authority.endswith("]") else authority
+    host = host.lower().rstrip(".")
+    if not any(host == h or host.endswith("." + h) for h in _REPOSITORY_HOSTS):
+        return False
+    return bool(path.split("?", 1)[0].split("#", 1)[0].strip("/"))
+
+
 THRESHOLDS = {
     "new_package_days": 30,           # a package younger than this is "new"
     "new_package_weekly_downloads": 1000,  # … and "almost unused" below this (npm)
@@ -435,9 +461,7 @@ def _pypi(name, version):
         out.update(exists=True, created_at=_second(min(v[0] for v in published.values())) if published else None,
                    versions=len(published), latest=latest, version=chosen)
         urls = info.get("project_urls") if isinstance(info.get("project_urls"), dict) else {}
-        out["repository_listed"] = any(
-            isinstance(u, str) and ("github.com/" in u or "gitlab.com/" in u or "codeberg.org/" in u
-                                    or "bitbucket.org/" in u) for u in urls.values())
+        out["repository_listed"] = any(_is_repository_url(u) for u in urls.values())
         if chosen in published:
             out.update(version_exists=True, version_published_at=_second(published[chosen][0]),
                        yanked=published[chosen][1])

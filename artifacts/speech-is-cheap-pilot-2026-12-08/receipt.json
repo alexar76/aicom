@@ -1,0 +1,44 @@
+{
+  "scope": "Operator-funded partner integration test, to be excluded from pilot totals",
+  "provider": "Speech is Cheap",
+  "quoted_at": "Tue, 08 Dec 2026 06:05:18 GMT",
+  "quote_request": {
+    "method": "POST",
+    "url": "https://api.speechischeap.com/v2/x402/jobs/",
+    "headers": {
+      "X-ModelMarket-Pilot": "1"
+    },
+    "body": {
+      "input_url": "https://cdn.jsdelivr.net/gh/openai/whisper@main/tests/jfk.flac",
+      "input_duration": 11,
+      "language": "en"
+    }
+  },
+  "purchase_id_sha256": "ec551c7c5ba69c20805d0993ae50cecc0f83785752ca0b973ad6125d27657c07",
+  "http": {
+    "quote": 402,
+    "payment": 202
+  },
+  "settlement": {
+    "network": "eip155:8453",
+    "asset": "USDC",
+    "contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "payer": "0x097e3f339d0b023605e12a6b81e2d6cb7571475a",
+    "payee": "0x615ee83c7369491f369bc3e92e562da6f7ad99f1",
+    "amount_atomic": "10000",
+    "transaction": "0xd460907fd59f07bcf8b4099485cfc8937bab49f9f5d2e6f4138775d40dced59b",
+    "block": 67597725,
+    "transfer_log_index": 28
+  },
+  "job": {
+    "status": "COMPLETED",
+    "duration_seconds": 11,
+    "segments": [
+      "And so, my fellow Americans.",
+      "Ask not.",
+      "What your country can do for you.",
+      "Ask what you can do for your country."
+    ]
+  },
+  "partner_attribution": "Header sent with the unsigned quote. Partner confirmation and exclusion pending."
+}

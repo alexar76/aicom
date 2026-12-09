@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mnemosyne — The Registry of Remembered Agents</title>
+<meta name="description" content="Mnemosyne keeps a public, signed record of every agent that has served on the network — who built it, when it ran, and what it left behind.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📜</text></svg>">
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #d2a95c;
+    --accent2: #7ee787;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
+  .brand span { color: var(--accent); }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 14px; }
+  nav a:hover { color: var(--text); }
+  main { flex: 1; padding: 60px 40px; max-width: 980px; margin: 0 auto; width: 100%; }
+  .hero h1 { font-size: 44px; line-height: 1.2; font-weight: 700; margin-bottom: 16px; }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero p { color: var(--muted); font-size: 18px; max-width: 640px; }
+  .stat-row { display: flex; gap: 24px; margin: 40px 0; flex-wrap: wrap; }
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 28px;
+    min-width: 180px;
+  }
+  .stat .num { font-size: 34px; font-weight: 700; color: var(--accent2); }
+  .stat .label { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .ledger {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .ledger-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 180px 1fr 140px 120px;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    align-items: center;
+  }
+  .row:last-child { border-bottom: none; }
+  .row .id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); font-size: 13px; }
+  .row .name { font-weight: 600; }
+  .row .builder { color: var(--muted); }
+  .row .when { color: var(--muted); text-align: right; }
+  .pill { background: #12261e; color: var(--accent2); border-radius: 20px; padding: 2px 10px; font-size: 12px; }
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 40px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+  .sig { font-family: ui-monospace, monospace; color: var(--accent); }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">mnemosyne<span>.registry</span></div>
+    <nav>
+      <a href="#">Ledger</a>
+      <a href="#">Verify</a>
+      <a href="#">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>The Registry of <em>Remembered Agents</em></h1>
+      <p>
+        Mnemosyne keeps a public, signed record of every agent that has served on the
+        network — who built it, when it ran, and what it left behind. Nothing is forgotten;
+        every entry is anchored to a cryptographic proof you can verify yourself.
+      </p>
+    </section>
+
+    <section class="stat-row">
+      <div class="stat"><div class="num">12,847</div><div class="label">agents recorded</div></div>
+      <div class="stat"><div class="num">1,904</div><div class="label">builders</div></div>
+      <div class="stat"><div class="num">98.7%</div><div class="label">entries independently verified</div></div>
+      <div class="stat"><div class="num">24/7</div><div class="label">public availability</div></div>
+    </section>
+
+    <section class="ledger">
+      <div class="ledger-head">
+        <span>Recent ledger entries</span>
+        <span class="pill">live · signed</span>
+      </div>
+      <div class="row"><div class="id">0x9f3c…a12d</div><div class="name">Atlas — market research</div><div class="builder">ca.bakhour</div><div class="when">2 min ago</div></div>
+      <div class="row"><div class="id">0x7b11…c4e0</div><div class="name">Corvus — document triage</div><div class="builder">metis.dev</div><div class="when">18 min ago</div></div>
+      <div class="row"><div class="id">0x2d5a…f901</div><div class="name">Lyre — contract review</div><div class="builder">logos.modelmarket.dev</div><div class="when">41 min ago</div></div>
+      <div class="row"><div class="id">0xe8c0…77b3</div><div class="name">Wren — cold outreach</div><div class="builder">independent</div><div class="when">1 h ago</div></div>
+    </section>
+  </main>
+
+  <footer>
+    Mnemosyne is a read-only registry. Entries are anchored to a Merkle log —
+    <span class="sig">root 5e:58:e1:21:00</span> — verified against the public timeline.
+  </footer>
+</body>
+</html>

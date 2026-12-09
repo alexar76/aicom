@@ -2699,3 +2699,130 @@ def test_a_disk_that_stays_past_85_pages_after_three_hours_and_95_pages_at_once(
     doc = _fleet_export(NOW, disk=[{"severity": "high", "title": "Disk usage high (/)", "detail": "/ at 86%"}])
     monkeypatch.setattr(alert, "_get", lambda *a, **k: (200, doc, ""))
     assert {c.name: c for c in alert.probe_fleet("https://s", "tok", now=NOW, disk_history={})}["host_disk[admin-vps]"].ok
+
+
+# ── Our MCP doors against their signed statements (2026-12-08) ─────────────────────────────────
+
+_DOORS = ("coding-agents", "domains", "emporion", "mcp-security", "symmartys", "weather")
+_DECLARED_1_0_4 = "sha256-npl6E5gZuHIabcdefghijklmnopqrstuvwxyz0123456="
+_SERVED_SINCE_0516 = "sha256-A1jfWVODweqGUYA3l5iRcXMTdY7zdWt8zO5H8bZqAZY="
+
+
+def _declared_index(*, differing: str | None = None, missing: str | None = None) -> dict:
+    """HISTOR's /api/v1/declared with our six doors and one foreign entry."""
+    signed = [{"id": "f" * 16, "name": "com.rtlpdf/arabic-pdf", "endpoint": "https://rtlpdf.com/mcp", "version": "1.0.1",
+               "declaredToolSetDigest": "sha256-x", "observedToolSetDigest": "sha256-y", "agrees": False}]
+    for door in _DOORS:
+        if door == missing:
+            continue
+        row = {"id": "a" * 16, "name": f"dev.modelmarket/{door}", "endpoint": f"https://modelmarket.dev/tools/mcp/{door}",
+               "version": "1.0.4", "checkedAt": "2026-12-07T18:13:33Z", "declaredToolSetDigest": _SERVED_SINCE_0516,
+               "observedToolSetDigest": _SERVED_SINCE_0516, "agrees": True}
+        if door == differing:
+            row.update(declaredToolSetDigest=_DECLARED_1_0_4, agrees=False)
+        signed.append(row)
+    return {"type": "histor.declared-index/v1", "generatedAt": "2026-12-07T18:50:00Z", "signed": signed, "unsigned": []}
+
+
+def _doors(monkeypatch, index: dict, *, at: float = NOW, history: dict | None = None) -> dict[str, alert.Check]:
+    monkeypatch.setattr(alert, "_get", lambda *a, **k: (200, index, ""))
+    names = alert.declared_names_from_env()
+    return {c.name: c for c in alert.probe_declared_doors("https://h/api/v1/declared", names, now=at, history=history)}
+
+
+def test_doors_that_serve_their_declared_tool_sets_are_quiet(monkeypatch):
+    checks = _doors(monkeypatch, _declared_index(), history={})
+    assert len(checks) == 7 and all(c.ok for c in checks.values())
+    assert set(checks) == {"declared_index_published"} | {f"door_matches_statement[dev.modelmarket/{d}]" for d in _DOORS}
+    # Somebody else's entry that differs is theirs to mind.
+    assert not any("rtlpdf" in name for name in checks)
+
+
+def test_a_door_rolled_without_a_new_statement_pages_once_a_release_would_be_over(monkeypatch):
+    """2026-12-07: the gateway was rolled at 05:16 UTC with a rewritten warden_scan description, the registry
+    entry kept the 1.0.4 statement, and HISTOR's page showed mcp-security as differing for about 15 hours."""
+    name = "door_matches_statement[dev.modelmarket/mcp-security]"
+    history: dict = {}
+    index = _declared_index(differing="mcp-security")
+    first = _doors(monkeypatch, index, history=history)
+    assert first[name].ok and "pages after 2 h" in first[name].detail
+    assert all(c.ok for c in _doors(monkeypatch, index, at=NOW + 4500, history=history).values())  # 75 min: a release
+    held = _doors(monkeypatch, index, at=NOW + 2 * 3600, history=history)
+    assert [n for n, c in held.items() if not c.ok] == [name]
+    detail = held[name].detail
+    assert "statement 1.0.4 declares sha256-npl6E5gZuHI…" in detail and "HISTOR reads sha256-A1jfWVODweq…" in detail
+    assert "https://modelmarket.dev/tools/mcp/mcp-security" in detail and detail.endswith("for 2.0 h")
+    assert "publish a new signed statement and a registry version" in detail
+    # 1.0.5 published, HISTOR's page agrees: quiet, and the next difference gets its own window.
+    after = _doors(monkeypatch, _declared_index(), at=NOW + 3 * 3600, history=history)
+    assert after[name].ok and history == {}
+
+
+def test_a_door_whose_statement_no_longer_verifies_leaves_the_list_and_pages(monkeypatch):
+    name = "door_matches_statement[dev.modelmarket/weather]"
+    history: dict = {}
+    index = _declared_index(missing="weather")
+    assert _doors(monkeypatch, index, history=history)[name].ok           # one failed hourly read of the statement
+    gone = _doors(monkeypatch, index, at=NOW + 2 * 3600 + 60, history=history)[name]
+    assert not gone.ok and "not among the signed statements HISTOR could verify" in gone.detail
+    # Without the alert state there is no window to count: it fails at once.
+    assert not _doors(monkeypatch, index)[name].ok
+    assert not _doors(monkeypatch, _declared_index(differing="weather"))[name].ok
+
+
+@pytest.mark.parametrize("answer", [(0, None, "TimeoutError: timed out"), (502, None, "HTTP 502"),
+                                    (200, {"signed": "nope"}, ""), (200, [1], "")])
+def test_an_unreadable_declared_list_is_one_page_not_seven(monkeypatch, answer):
+    monkeypatch.setattr(alert, "_get", lambda *a, **k: answer)
+    history = {"dev.modelmarket/mcp-security": NOW - 600}
+    checks = alert.probe_declared_doors("https://h/api/v1/declared", alert.declared_names_from_env(), now=NOW,
+                                        history=history)
+    assert [(c.name, c.ok) for c in checks] == [("declared_index_published", False)]
+    assert history == {"dev.modelmarket/mcp-security": NOW - 600}        # an open window survives HISTOR's restart
+
+
+def test_the_door_page_names_the_door_and_the_fix_in_both_languages():
+    name = "door_matches_statement[dev.modelmarket/mcp-security]"
+    for lang in ("en", "ru"):
+        fail, back, impact = alert._describe(name, "https://modelmarket.dev", lang)
+        assert "dev.modelmarket/mcp-security" in fail and "dev.modelmarket/mcp-security" in back
+        assert "artifacts/addon-declarations-2026-12-07" in impact
+        fail, _back, impact = alert._describe("declared_index_published", "https://modelmarket.dev", lang)
+        assert fail != "declared_index_published" and impact
+
+
+def test_the_declared_probe_is_off_without_a_url_and_reads_its_names_from_the_environment(monkeypatch):
+    assert alert.declared_names_from_env() == [f"dev.modelmarket/{d}" for d in _DOORS]
+    monkeypatch.setenv("AICOM_ALERT_DECLARED_NAMES", "dev.modelmarket/weather, dev.modelmarket/new-door")
+    assert alert.declared_names_from_env() == ["dev.modelmarket/weather", "dev.modelmarket/new-door"]
+    checks = _doors(monkeypatch, _declared_index())
+    assert checks["door_matches_statement[dev.modelmarket/weather]"].ok
+    assert not checks["door_matches_statement[dev.modelmarket/new-door]"].ok and len(checks) == 3
+    monkeypatch.setattr(alert, "_get", lambda *a, **k: (0, None, "offline in tests"))
+    off = alert.collect("quick", hub="https://modelmarket.dev", signer="", status_url="https://x/s.json",
+                        settlement_url="https://x/t.json", timeout=1.0, uptime=[], services=[], sellers=[],
+                        federation_hubs=[])
+    assert not any(c.name.startswith(("declared_", "door_")) for c in off)
+    on = alert.collect("quick", hub="https://modelmarket.dev", signer="", status_url="https://x/s.json",
+                       settlement_url="https://x/t.json", timeout=1.0, uptime=[], services=[], sellers=[],
+                       federation_hubs=[], declared_url="https://h/api/v1/declared")
+    assert [c.name for c in on if c.name.startswith(("declared_", "door_"))] == ["declared_index_published"]
+
+
+def test_a_differing_door_reaches_the_owner_as_one_page_and_one_recovery(monkeypatch):
+    """The whole path: the window in the alert state, the two-run rule, the page, the recovery."""
+    name = "door_matches_statement[dev.modelmarket/mcp-security]"
+    state = fresh_state()
+    history = state.setdefault("declared_differs", {})
+    pages: list[tuple[list[str], list[str]]] = []
+    for minutes, index in ((0, _declared_index(differing="mcp-security")), (110, _declared_index(differing="mcp-security")),
+                           (120, _declared_index(differing="mcp-security")), (130, _declared_index(differing="mcp-security")),
+                           (140, _declared_index(differing="mcp-security")), (150, _declared_index())):
+        at = NOW + minutes * 60
+        checks = list(_doors(monkeypatch, index, at=at, history=history).values())
+        broke, fixed, _ = alert.decide(checks, state, flap=2, heartbeat_hours=10_000, now=at, prune_missing=False)
+        pages.append((broke, fixed))
+    assert pages == [([], []), ([], []), ([], []), ([name], []), ([], []), ([], [name])]
+    text = alert.format_message([C(name, False, "x")], [name], [], False, host="h", hub="https://modelmarket.dev",
+                                when="t", lang="ru", state=state, now=NOW)
+    assert "MCP-дверь dev.modelmarket/mcp-security больше не сходится со своим подписанным заявлением" in text

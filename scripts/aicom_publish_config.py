@@ -311,6 +311,13 @@ FACTORY_LOCAL_EXCLUDES = [
     "artifacts/histor-rfc8785-rollout-2026-11-14",
     # HISTOR backup move kit names private hosts; blocked factory publish 2026-11-15.
     "artifacts/histor-backup-move-2026-11-14",
+    # HISTOR host move of 2026-12-08: README, kit and evidence name private hosts;
+    # blocked factory publish 2026-12-09. Gitea keeps the tree.
+    "artifacts/histor-host-move-*",
+    # Untracked local files at the repo root (a VLESS config and a reality dump
+    # with private endpoints). They are not part of any commit; keep them out of
+    # a working-tree rsync. Blocked factory publish 2026-12-09.
+    "138-mnemosyne-*",
     # HISTOR sandbox observer rollout/fix notes name private hosts; blocked factory
     # publish 2026-11-17. Pattern covers dated packs; Gitea keeps the trees.
     "artifacts/histor-observer-*",
@@ -532,6 +539,12 @@ FACTORY_LOCAL_EXCLUDES = [
     "docs/evidence/external-presence-2026-10-24",
     "scripts/delivery-survey/buy.jsonl",
     "iphone-awg.conf",
+    # Host-local WireGuard/pfctl killswitch scripts (root). Same class as
+    # iphone-awg.conf: laptop VPN ops with private endpoints. .gitignore alone
+    # is not enough — factory publish rsyncs the working tree.
+    "killswitch-*.sh",
+    "killswitch-on.sh",
+    "killswitch-off.sh",
     "data/logos",
 ]
 

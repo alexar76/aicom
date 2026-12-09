@@ -5,6 +5,7 @@ members = [
 resolver = "2"
 
 [patch.crates-io]
+curve25519-dalek = { path = "../../security/vendor-rust/curve25519-dalek" }
 anchor-lang = { path = "../../security/vendor-rust/anchor-lang" }
 solana-instruction = { path = "../../security/vendor-rust/solana-instruction" }
 solana-sysvar = { path = "../../security/vendor-rust/solana-sysvar" }

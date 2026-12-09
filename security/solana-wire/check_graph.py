@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail if any production Solana graph reintroduces the retired codec."""
+"""Check the maintained codec and selected source patches in the Solana graphs."""
 from pathlib import Path
 import tomllib
 
@@ -11,13 +11,17 @@ EXPECTED = {
 for relative in ("contracts/solana", "acex/contracts/solana", "security/solana-wire"):
     lock = tomllib.loads((ROOT / relative / "Cargo.lock").read_text())
     packages = lock["package"]
+    if relative != "security/solana-wire":
+        curves = [p for p in packages if p["name"] == "curve25519-dalek"]
+        assert len(curves) == 1 and (curves[0]["version"], curves[0].get("source")) == ("4.1.3", None), \
+            f"{relative}: expected only the Dalek 4.1.3 source backport of RUSTSEC-2026-0620"
     assert not any(p["name"] == "bincode" for p in packages), f"{relative}: retired bincode dependency"
     for name, (version, checksum) in EXPECTED.items():
         found = [p for p in packages if p["name"] == name]
         assert len(found) == 1 and (found[0]["version"], found[0].get("checksum")) == (version, checksum), f"{relative}: unreviewed {name}"
     print(f"{relative}: retired bincode absent; maintained codec/checksums pinned")
 
-for name in ("anchor-lang", "solana-instruction", "solana-sysvar", "solana-zk-sdk"):
+for name in ("anchor-lang", "solana-instruction", "solana-sysvar", "solana-zk-sdk", "curve25519-dalek"):
     for relative in ("contracts/solana", "acex/contracts/solana"):
         if name == "solana-zk-sdk" and relative == "contracts/solana":
             continue
