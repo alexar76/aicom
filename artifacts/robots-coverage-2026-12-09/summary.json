@@ -1,0 +1,193 @@
+{
+ "read_at": "2026-12-09T19:50Z (HISTOR database, targets table; other observers' files fetched 19:55Z)",
+ "remote_servers": 63051,
+ "status": {
+  "ok": 28493,
+  "http-401": 13544,
+  "robots-disallowed": 11349,
+  "(none)": 2885,
+  "http-404": 1581,
+  "protocol": 1565,
+  "blocked-address": 925,
+  "robots-unreachable": 286,
+  "connect": 274,
+  "timeout": 267,
+  "http-502": 229,
+  "http-503": 219
+ },
+ "robots_disallowed": 11349,
+ "robots_disallowed_sites": 9519,
+ "robots_unreachable": 286,
+ "groups": {
+  "User-agent: *": 11348,
+  "User-agent: histor": 1
+ },
+ "kinds": {
+  "the MCP path by name": {
+   "servers": 4016,
+   "sites": 2551,
+   "top_hosts": [
+    [
+     "cotlet.dev",
+     982
+    ],
+    [
+     "a2awire.com",
+     211
+    ],
+    [
+     "zovo.one",
+     179
+    ],
+    [
+     "caseyjhand.com",
+     148
+    ]
+   ]
+  },
+  "an API prefix": {
+   "servers": 3691,
+   "sites": 3498,
+   "top_hosts": [
+    [
+     "vercel.app",
+     35
+    ],
+    [
+     "co.uk",
+     16
+    ],
+    [
+     "inyour.chat",
+     11
+    ],
+    [
+     "co.il",
+     10
+    ]
+   ]
+  },
+  "whole site": {
+   "servers": 3571,
+   "sites": 3427,
+   "top_hosts": [
+    [
+     "usefulapi.io",
+     1910
+    ],
+    [
+     "rapidapi.com",
+     22
+    ],
+    [
+     "chipp.ai",
+     21
+    ],
+    [
+     "seoapi.com",
+     18
+    ]
+   ]
+  },
+  "another path": {
+   "servers": 71,
+   "sites": 47,
+   "top_hosts": [
+    [
+     "nltaxcalculator.nl",
+     20
+    ],
+    [
+     "megahard.pro",
+     3
+    ],
+    [
+     "eukollab.ai",
+     3
+    ],
+    [
+     "harny.ai",
+     2
+    ]
+   ]
+  }
+ },
+ "rules_top": [
+  [
+   "Disallow: /",
+   3566
+  ],
+  [
+   "Disallow: /api/",
+   3302
+  ],
+  [
+   "Disallow: /mcp",
+   2357
+  ],
+  [
+   "Disallow: /mcp/",
+   1409
+  ],
+  [
+   "Disallow: /api",
+   273
+  ],
+  [
+   "Disallow: /mcp$",
+   158
+  ],
+  [
+   "Disallow: /api/*",
+   51
+  ],
+  [
+   "Disallow: /v1/",
+   43
+  ],
+  [
+   "Disallow: /api/mcp",
+   27
+  ],
+  [
+   "Disallow: /dutch-tax/api/",
+   20
+  ],
+  [
+   "Disallow: /api/v1/",
+   8
+  ],
+  [
+   "Disallow: /m",
+   5
+  ],
+  [
+   "Disallow: /functions/",
+   4
+  ],
+  [
+   "Disallow: /_api/",
+   3
+  ],
+  [
+   "Disallow: /a/",
+   3
+  ]
+ ],
+ "read_by_other_observers": {
+  "any": 6740,
+  "mcpwatch": 4447,
+  "MCP Transparency Log": 6719,
+  "CrawlCheck": 1
+ },
+ "observer_files": {
+  "mcpwatch": 32753,
+  "MCP Transparency Log": 61652,
+  "CrawlCheck": 30
+ },
+ "survey_2026_11_02": {
+  "remote": 33520,
+  "robots_disallowed": 4708,
+  "source": "artifacts/histor-robots-survey-2026-11-02"
+ }
+}
