@@ -1,0 +1,299 @@
+{
+  "grid": {
+    "BTC": {
+      "n": 364,
+      "benchmark": "baseline",
+      "benchmark_mean": 719.070472190428,
+      "analog": 654.0496438793857,
+      "improvement_pct": 9.042344363407972,
+      "improvement_ci95": [
+        5.743447146822119,
+        13.14014565636298
+      ],
+      "wins": 279
+    },
+    "ETH": {
+      "n": 364,
+      "benchmark": "baseline",
+      "benchmark_mean": 927.01077208595,
+      "analog": 826.2030362898282,
+      "improvement_pct": 10.874494540045653,
+      "improvement_ci95": [
+        7.14178789947364,
+        15.34830939060489
+      ],
+      "wins": 291
+    },
+    "SOL": {
+      "n": 364,
+      "benchmark": "baseline",
+      "benchmark_mean": 1096.771862307154,
+      "analog": 1017.9794361498364,
+      "improvement_pct": 7.18403059607774,
+      "improvement_ci95": [
+        4.579077278247892,
+        10.301548555104912
+      ],
+      "wins": 275
+    },
+    "XRP": {
+      "n": 364,
+      "benchmark": "baseline",
+      "benchmark_mean": 1175.212876855479,
+      "analog": 1064.4655538700622,
+      "improvement_pct": 9.423596793947986,
+      "improvement_ci95": [
+        5.978966038599216,
+        13.611117158250705
+      ],
+      "wins": 280
+    }
+  },
+  "pooled": {
+    "n": 1456,
+    "benchmark": "baseline",
+    "benchmark_mean": 979.5164958597527,
+    "analog": 890.6744175472782,
+    "improvement_pct": 9.069993071887483,
+    "improvement_ci95": [
+      6.0179587186137935,
+      12.727019304162217
+    ],
+    "wins": 1125
+  },
+  "volatility_control": {
+    "BTC": {
+      "n": 364,
+      "benchmark": "vol_only",
+      "benchmark_mean": 652.8024175519365,
+      "analog": 654.0496438793857,
+      "improvement_pct": -0.19105724701913296,
+      "improvement_ci95": [
+        -0.7687371486988864,
+        0.4199000430252988
+      ],
+      "wins": 176
+    },
+    "ETH": {
+      "n": 364,
+      "benchmark": "vol_only",
+      "benchmark_mean": 825.5452866998478,
+      "analog": 826.2030362898282,
+      "improvement_pct": -0.07967456184141408,
+      "improvement_ci95": [
+        -0.7590193768734771,
+        0.5230395247771652
+      ],
+      "wins": 194
+    },
+    "SOL": {
+      "n": 364,
+      "benchmark": "vol_only",
+      "benchmark_mean": 1014.9095699363688,
+      "analog": 1017.9794361498364,
+      "improvement_pct": -0.30247682201478554,
+      "improvement_ci95": [
+        -1.3023891403828902,
+        0.5759123135861612
+      ],
+      "wins": 188
+    },
+    "XRP": {
+      "n": 364,
+      "benchmark": "vol_only",
+      "benchmark_mean": 1062.308323954803,
+      "analog": 1064.4655538700622,
+      "improvement_pct": -0.20307003782369382,
+      "improvement_ci95": [
+        -0.8097207003343093,
+        0.4909797075259272
+      ],
+      "wins": 195
+    },
+    "all": {
+      "n": 1456,
+      "benchmark": "vol_only",
+      "benchmark_mean": 888.8913995357391,
+      "analog": 890.6744175472782,
+      "improvement_pct": -0.20058895973908974,
+      "improvement_ci95": [
+        -0.8427689617794926,
+        0.3698033437262002
+      ],
+      "wins": 753
+    }
+  },
+  "field": {
+    "analog": {
+      "BTC": {
+        "n": 18,
+        "above_median": 8,
+        "top_decile": 5,
+        "best": 3,
+        "median_rank": 186.5,
+        "miner_range": [
+          243,
+          249
+        ]
+      },
+      "ETH": {
+        "n": 18,
+        "above_median": 7,
+        "top_decile": 3,
+        "best": 1,
+        "median_rank": 243.0,
+        "miner_range": [
+          245,
+          249
+        ]
+      },
+      "SOL": {
+        "n": 18,
+        "above_median": 7,
+        "top_decile": 5,
+        "best": 2,
+        "median_rank": 236.5,
+        "miner_range": [
+          245,
+          249
+        ]
+      },
+      "XRP": {
+        "n": 18,
+        "above_median": 6,
+        "top_decile": 4,
+        "best": 2,
+        "median_rank": 242.5,
+        "miner_range": [
+          242,
+          249
+        ]
+      },
+      "all": {
+        "n": 72,
+        "above_median": 28,
+        "top_decile": 17,
+        "best": 8,
+        "median_rank": 240.0,
+        "miner_range": [
+          242,
+          249
+        ]
+      }
+    },
+    "baseline": {
+      "BTC": {
+        "n": 18,
+        "above_median": 7,
+        "top_decile": 5,
+        "best": 3,
+        "median_rank": 235.5,
+        "miner_range": [
+          243,
+          249
+        ]
+      },
+      "ETH": {
+        "n": 18,
+        "above_median": 5,
+        "top_decile": 3,
+        "best": 1,
+        "median_rank": 242.0,
+        "miner_range": [
+          245,
+          249
+        ]
+      },
+      "SOL": {
+        "n": 18,
+        "above_median": 7,
+        "top_decile": 5,
+        "best": 2,
+        "median_rank": 242.5,
+        "miner_range": [
+          245,
+          249
+        ]
+      },
+      "XRP": {
+        "n": 18,
+        "above_median": 4,
+        "top_decile": 4,
+        "best": 2,
+        "median_rank": 243.5,
+        "miner_range": [
+          242,
+          249
+        ]
+      },
+      "all": {
+        "n": 72,
+        "above_median": 23,
+        "top_decile": 17,
+        "best": 8,
+        "median_rank": 242.5,
+        "miner_range": [
+          242,
+          249
+        ]
+      }
+    },
+    "vol_only": {
+      "BTC": {
+        "n": 18,
+        "above_median": 4,
+        "top_decile": 1,
+        "best": 0,
+        "median_rank": 236.0,
+        "miner_range": [
+          243,
+          249
+        ]
+      },
+      "ETH": {
+        "n": 18,
+        "above_median": 6,
+        "top_decile": 3,
+        "best": 1,
+        "median_rank": 240.0,
+        "miner_range": [
+          245,
+          249
+        ]
+      },
+      "SOL": {
+        "n": 18,
+        "above_median": 6,
+        "top_decile": 4,
+        "best": 0,
+        "median_rank": 214.5,
+        "miner_range": [
+          245,
+          249
+        ]
+      },
+      "XRP": {
+        "n": 18,
+        "above_median": 5,
+        "top_decile": 5,
+        "best": 4,
+        "median_rank": 242.5,
+        "miner_range": [
+          242,
+          249
+        ]
+      },
+      "all": {
+        "n": 72,
+        "above_median": 21,
+        "top_decile": 13,
+        "best": 5,
+        "median_rank": 238.0,
+        "miner_range": [
+          242,
+          249
+        ]
+      }
+    }
+  }
+}

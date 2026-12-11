@@ -1,0 +1,223 @@
+{
+  "currency": "USD, using USDT at parity for entry",
+  "utc_period": [
+    "2026-11-01",
+    "2026-12-01 (exclusive)"
+  ],
+  "bx_switch": "2026-11-26 23:35:00+00:00",
+  "entry": {
+    "block": 9407301,
+    "hash": "0x11e74d4cf60dce1af518e81557571fa41070c029bf3671b5ac652dbc0a5b28ec",
+    "unix": 1793491200,
+    "tao": 0.8,
+    "tao_usdt": 236.9,
+    "usdt": 189.52,
+    "burn_storage_key": "0x658faa385070e074c85bf6b568cf055501be1755d08418802946bca51b6863253200",
+    "collateral_lock_share": 0.0,
+    "permanently_burned_usdt": 189.52
+  },
+  "single_registration": {
+    "slot_audit": {
+      "first_block": 9484018,
+      "block_hash": "0x25112eb36c159e196db1748bb295733922b4c900cda248bbb41037d128cd513e",
+      "previous_hash": "0x3315a6f3526523a337b42d23f57eb85a12c07c20671af713c9c0421444815f06",
+      "time": "2026-11-11 15:46:00+00:00",
+      "uid": 253,
+      "immunity_blocks": 65535,
+      "immunity_end_block": 9472836,
+      "previous_registration": 9036894,
+      "mature_slots": 234,
+      "emission_rao": 27258076,
+      "all_emission_rao": 295201640026,
+      "incumbent_emission_share": 9.233714283429873e-05,
+      "incumbent_incentive_share": 0.000183452577508714,
+      "mature_minimum_emission_rao": 27258076,
+      "model_last_weight": 7.10864075314846e-06,
+      "model_last_day_peak_weight": 7.5260958120176525e-06,
+      "model_adjusted_usd": {
+        "calendar": 0.0845632800067261,
+        "plain": 0.08354108962487249
+      },
+      "model_raw_usd": {
+        "calendar": 0.12193695747185185,
+        "plain": 0.12046299873810476
+      },
+      "validation_peers": [
+        {
+          "uid": 1,
+          "mean_all_contest_weight": 4.902481170763096e-06,
+          "incentive_share": 0.0
+        },
+        {
+          "uid": 8,
+          "mean_all_contest_weight": 4.902481170763096e-06,
+          "incentive_share": 0.0
+        },
+        {
+          "uid": 17,
+          "mean_all_contest_weight": 4.902481170763096e-06,
+          "incentive_share": 0.0
+        },
+        {
+          "uid": 130,
+          "mean_all_contest_weight": 4.902481170763096e-06,
+          "incentive_share": 0.0
+        },
+        {
+          "uid": 209,
+          "mean_all_contest_weight": 4.902481170763096e-06,
+          "incentive_share": 0.0
+        },
+        {
+          "uid": 210,
+          "mean_all_contest_weight": 4.902481170763096e-06,
+          "incentive_share": 0.0
+        },
+        {
+          "uid": 248,
+          "mean_all_contest_weight": 4.902481170763096e-06,
+          "incentive_share": 0.22044884730630465
+        },
+        {
+          "uid": 222,
+          "mean_all_contest_weight": 0.00010599255392254243,
+          "incentive_share": 0.00010701400354674984
+        },
+        {
+          "uid": 189,
+          "mean_all_contest_weight": 0.00015008164304126538,
+          "incentive_share": 0.00015287714792392834
+        },
+        {
+          "uid": 40,
+          "mean_all_contest_weight": 0.00015039783007985522,
+          "incentive_share": 0.00015287714792392834
+        }
+      ],
+      "model_12h_weight": 5.536681409535935e-06
+    },
+    "gross_usd": 0.0845632800067261,
+    "net_existing_host_usd": -189.43543671999328,
+    "net_separate_12usd_host": -201.43543671999328
+  },
+  "calendar_multipliers": {
+    "BTC": {
+      "CPI": 2.2198061635642197,
+      "FOMC": 3.084200739754755,
+      "minutes": 0.7540925257112772
+    },
+    "ETH": {
+      "CPI": 1.9284387575137727,
+      "FOMC": 2.8104140946336718,
+      "minutes": 0.8253223605337687
+    },
+    "SOL": {
+      "CPI": 1.9771588535405284,
+      "FOMC": 2.5124679306828566,
+      "minutes": 0.9986307617330519
+    },
+    "XRP": {
+      "CPI": 2.0258444202041317,
+      "FOMC": 2.748891351395541,
+      "minutes": 0.9353155319380072
+    },
+    "HYPE": {
+      "CPI": 2.00150163687233,
+      "FOMC": 2.7796527230146064,
+      "minutes": 0.880318946235888
+    }
+  },
+  "legacy_starts_by_asset": {
+    "HYPE": 3742,
+    "SOL": 3742,
+    "BTC": 3741,
+    "ETH": 3741,
+    "XRP": 3741
+  },
+  "legacy_affected": {
+    "minutes": 59,
+    "CPI": 58
+  },
+  "legacy_hold_slot": {
+    "calendar": {
+      "adjusted_usd": 0.10966470568496271,
+      "raw_usd": 0.15813223602734805,
+      "updates": 5930,
+      "median_rank": 246.0
+    },
+    "plain": {
+      "adjusted_usd": 0.10653144153442272,
+      "raw_usd": 0.15361419110948216,
+      "updates": 5930,
+      "median_rank": 246.0
+    }
+  },
+  "legacy_30_days_oct28_nov26": {
+    "calendar": 0.18200495224457003,
+    "plain": 0.18862686977987048
+  },
+  "bx": [
+    {
+      "asset": "BTC",
+      "prompts": 385,
+      "horizons": 1540,
+      "model": -2.42046620873101,
+      "gaussian": -2.498478919697136,
+      "crowd": -2.294297940920752,
+      "rank": 48,
+      "eligible_plus_bot": 49
+    },
+    {
+      "asset": "ETH",
+      "prompts": 385,
+      "horizons": 1540,
+      "model": -2.366812974376027,
+      "gaussian": -2.442700264463915,
+      "crowd": -2.229192593308071,
+      "rank": 48,
+      "eligible_plus_bot": 49
+    },
+    {
+      "asset": "HYPE",
+      "prompts": 385,
+      "horizons": 1540,
+      "model": -2.874648106911788,
+      "gaussian": -3.1216762152062927,
+      "crowd": -2.7208839750089804,
+      "rank": 47,
+      "eligible_plus_bot": 48
+    },
+    {
+      "asset": "SOL",
+      "prompts": 385,
+      "horizons": 1540,
+      "model": -2.3954676757610893,
+      "gaussian": -2.417755403559441,
+      "crowd": -2.2931157826482593,
+      "rank": 49,
+      "eligible_plus_bot": 50
+    },
+    {
+      "asset": "XRP",
+      "prompts": 385,
+      "horizons": 1540,
+      "model": -2.398515224044011,
+      "gaussian": -2.3930831285004937,
+      "crowd": -2.29467770220196,
+      "rank": 48,
+      "eligible_plus_bot": 49
+    }
+  ],
+  "bx_ensemble": {
+    "held_out_rows": 6720,
+    "tested_blocks": 7,
+    "zero_weight_blocks": 5,
+    "gain_nats": -1.5849407383402634
+  },
+  "bx_cash_proxy_rejected": {
+    "sample": 30,
+    "spearman": -0.038988247622073174,
+    "median_abs_error_usd": 54.982601485589456,
+    "p90_abs_error_usd": 195.83539883249975
+  }
+}

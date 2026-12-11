@@ -1,0 +1,30 @@
+{
+  "endpoint": "https://agent402.tools/api/pdf-info",
+  "pdf": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+  "pdfSha256": "3df79d34abbca99308e79cb94461c1893582604d68329a41fd4bec1885e6adb4",
+  "observedAt": "2026-12-10T15:22:41.600Z",
+  "expectedPages": 1,
+  "expectedBytes": 13264,
+  "requestId": "4d1d39a9-2dff-4d3b-8db9-f54b55e8a974",
+  "status": 200,
+  "quotedAmountUSDC": "0.001",
+  "network": "eip155:8453",
+  "receiptSuccess": true,
+  "receiptTransaction": "0x8442ec4396a41c73dd7b1ff33d1e9832297ec9346cdef52f176b9c040880fa8b",
+  "verifiedBaseTransaction": "0x8442ec4396a41c73dd7b1ff33d1e9832297ec9346cdef52f176b9c040880fa8b",
+  "response": {
+    "pages": 1,
+    "title": null,
+    "author": "Evangelos Vlachogiannis",
+    "subject": null,
+    "keywords": null,
+    "creator": "Writer",
+    "producer": "OpenOffice.org 2.1",
+    "created": "2007-02-23T15:56:37.000Z",
+    "modified": null,
+    "encrypted": false,
+    "bytes": 13264
+  },
+  "paymentSubmitted": true,
+  "failure": null
+}

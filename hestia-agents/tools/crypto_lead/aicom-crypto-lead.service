@@ -1,0 +1,19 @@
+[Unit]
+Description=Paper observations of BTC momentum and altcoin turnover
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=aicom-crypto-lead
+WorkingDirectory=/opt/aicom-crypto-lead
+ExecStart=/usr/bin/python3 -B /opt/aicom-crypto-lead/watch.py /var/lib/aicom-crypto-lead/watch.sqlite3
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

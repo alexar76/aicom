@@ -1,0 +1,624 @@
+diff --git a/internal/mcp/check_live.go b/internal/mcp/check_live.go
+index 1383eab8441890e04c192ce53ae28b204a36550b..902f5a3ff076147d15adca3c8d82ba13a46ab4b2 100644
+--- a/internal/mcp/check_live.go
++++ b/internal/mcp/check_live.go
+@@ -86,7 +86,7 @@ func (s *Service) checkLive(source *Source, report *CheckReport, opts CheckOptio
+ 			result.Live = live
+ 			result.Findings = append(result.Findings, finding)
+ 			if live != nil {
+-				result.Findings = append(result.Findings, baseline.compare(i, result.Project, result.Name, p.toolHashes)...)
++				result.Findings = append(result.Findings, baseline.compare(i, result.Project, result.Name, p.toolPins)...)
+ 				costs[i] = &ToolCost{Tools: live.Tools, Tokens: live.ToolTokens, Checked: time.Now().UTC()}
+ 			}
+ 		}()
+@@ -117,8 +117,8 @@ type liveProbe struct {
+ 	headers http.Header
+ 	// secrets are the resolved env, header and token values, longest first.
+ 	secrets []string
+-	// toolHashes is each listed tool's definition hash by redacted name, set by a probe.
+-	toolHashes map[string]string
++	// toolPins holds each listed tool's pin by redacted name.
++	toolPins map[string]toolPin
+ }
+ 
+ func newLiveProbe(server Server, root string, timeout time.Duration, opts CheckOptions) *liveProbe {
+@@ -210,12 +210,12 @@ func (p *liveProbe) probe() (*CheckLive, error) {
+ 	live.ServerInfo.Name = p.redact(live.ServerInfo.Name)
+ 	live.ServerInfo.Version = p.redact(live.ServerInfo.Version)
+ 	// The pin file is keyed by the redacted name, so a configured value never reaches it.
+-	hashes := map[string]string{}
++	pins := map[string]toolPin{}
+ 	for i, name := range live.ToolNames {
+ 		live.ToolNames[i] = p.redact(name)
+-		hashes[live.ToolNames[i]] = p.toolHashes[name]
++		pins[live.ToolNames[i]] = p.toolPins[name]
+ 	}
+-	p.toolHashes = hashes
++	p.toolPins = pins
+ 	return live, nil
+ }
+ 
+@@ -417,7 +417,7 @@ func (p *liveProbe) discover(ctx context.Context, conn rpcConn, wait time.Durati
+ 	}
+ 	live := &CheckLive{ProtocolVersion: liveProtocolVersion, ServerInfo: result.Meta.ServerInfo}
+ 	if _, ok := result.Capabilities["tools"]; ok {
+-		live.ToolNames, p.toolHashes, live.ToolTokens, err = listTools(ctx, conn, p.modernParams)
++		live.ToolNames, p.toolPins, live.ToolTokens, err = listTools(ctx, conn, p.modernParams)
+ 		live.Tools = len(live.ToolNames)
+ 	}
+ 	return live, err
+@@ -445,7 +445,7 @@ func (p *liveProbe) initialize(ctx context.Context, conn rpcConn) (*CheckLive, e
+ 	live := &CheckLive{ProtocolVersion: result.ProtocolVersion, ServerInfo: result.ServerInfo}
+ 	if _, ok := result.Capabilities["tools"]; ok {
+ 		var err error
+-		live.ToolNames, p.toolHashes, live.ToolTokens, err = listTools(ctx, conn, func(cursor string) map[string]any {
++		live.ToolNames, p.toolPins, live.ToolTokens, err = listTools(ctx, conn, func(cursor string) map[string]any {
+ 			if cursor == "" {
+ 				return map[string]any{}
+ 			}
+@@ -459,10 +459,10 @@ func (p *liveProbe) initialize(ctx context.Context, conn rpcConn) (*CheckLive, e
+ 	return live, nil
+ }
+ 
+-// listTools returns the tool names, by name a hash of each tool's definition, and the tokens
++// listTools returns the tool names, their pins, and the tokens
+ // all the definitions cost together.
+-func listTools(ctx context.Context, conn rpcConn, params func(cursor string) map[string]any) ([]string, map[string]string, int, error) {
+-	names, hashes, tokens, cursor := []string{}, map[string]string{}, 0, ""
++func listTools(ctx context.Context, conn rpcConn, params func(cursor string) map[string]any) ([]string, map[string]toolPin, int, error) {
++	names, pins, tokens, cursor := []string{}, map[string]toolPin{}, 0, ""
+ 	for range liveMaxPages {
+ 		var page struct {
+ 			Tools      []liveTool `json:"tools"`
+@@ -472,8 +472,12 @@ func listTools(ctx context.Context, conn rpcConn, params func(cursor string) map
+ 			return nil, nil, 0, fmt.Errorf("tools/list: %w", err)
+ 		}
+ 		for _, tool := range page.Tools {
++			pin, err := tool.pin()
++			if err != nil {
++				return nil, nil, 0, fmt.Errorf("tools/list: %w", err)
++			}
+ 			names = append(names, tool.Name)
+-			hashes[tool.Name] = tool.hash()
++			pins[tool.Name] = pin
+ 			tokens += tool.tokens()
+ 		}
+ 		if page.NextCursor == "" {
+@@ -481,7 +485,7 @@ func listTools(ctx context.Context, conn rpcConn, params func(cursor string) map
+ 		}
+ 		cursor = page.NextCursor
+ 	}
+-	return names, hashes, tokens, nil
++	return names, pins, tokens, nil
+ }
+ 
+ // stdio starts the server, probes it over stdin/stdout, and always stops it again.
+diff --git a/internal/mcp/check_pins.go b/internal/mcp/check_pins.go
+index ef0dae5d3cf19cd55a1f4c32fb3bfecc58709e69..419c6dcb253fffd75a48a21c69c5409f4fb41f3c 100644
+--- a/internal/mcp/check_pins.go
++++ b/internal/mcp/check_pins.go
+@@ -9,17 +9,22 @@ import (
+ 	"strings"
+ )
+ 
+-// A live probe pins each tool's definition the first time a server answers and compares every
+-// later probe with it, so a tool whose description or input schema changes after the user
+-// reviewed it (a "rug pull") is named. The pins live in their own file beside state.json:
++// A live probe pins each tool's definition and read-only hint the first time a server answers.
++// Later probes report differences against that baseline. The pins live in their own file beside state.json:
+ // the ownership ledger is rewritten wholesale and would drop them.
+ 
+ // toolPinFile is the mcp/tool-pins.json content.
+ type toolPinFile struct {
+ 	Version int `json:"version"`
+ 	// Servers is, by mcp.projects root ("" for the global list) and then server name, the
+-	// definition hash of each tool by name.
+-	Servers map[string]map[string]map[string]string `json:"servers"`
++	// definition hash of each tool by name. Keep the v1 shape for older readers.
++	Servers       map[string]map[string]map[string]string `json:"servers"`
++	ReadOnlyHints map[string]map[string]map[string]string `json:"readOnlyHints,omitempty"`
++}
++
++type toolPin struct {
++	Definition   string
++	ReadOnlyHint string // true, false or omitted
+ }
+ 
+ func (s *Service) toolPinsPath() string { return filepath.Join(s.StateDir, "mcp", "tool-pins.json") }
+@@ -42,11 +47,47 @@ func (s *Service) readToolPins() (toolPinFile, error) {
+ 	return read, nil
+ }
+ 
+-// liveTool is the part of a tools/list entry a pin covers: the text and schema a model reads.
++// liveTool holds the tool definition and the advisory hint compared with the pin.
+ type liveTool struct {
+ 	Name        string          `json:"name"`
+ 	Description json.RawMessage `json:"description"`
+ 	InputSchema json.RawMessage `json:"inputSchema"`
++	Annotations json.RawMessage `json:"-"`
++}
++
++// UnmarshalJSON reads the exact annotations key. encoding/json otherwise matches
++// struct fields without case sensitivity and can consume an unrelated extension.
++func (t *liveTool) UnmarshalJSON(data []byte) error {
++	type definition liveTool
++	var decoded definition
++	if err := json.Unmarshal(data, &decoded); err != nil {
++		return err
++	}
++	var fields map[string]json.RawMessage
++	if err := json.Unmarshal(data, &fields); err != nil {
++		return err
++	}
++	decoded.Annotations = fields["annotations"]
++	*t = liveTool(decoded)
++	return nil
++}
++
++func (t liveTool) pin() (toolPin, error) {
++	var annotations map[string]json.RawMessage
++	if t.Annotations != nil {
++		if err := json.Unmarshal(t.Annotations, &annotations); err != nil || annotations == nil {
++			return toolPin{}, badReply("annotations for tool %q must be an object", t.Name)
++		}
++	}
++	hint := string(annotations["readOnlyHint"])
++	switch hint {
++	case "":
++		hint = "omitted"
++	case "true", "false":
++	default:
++		return toolPin{}, badReply("readOnlyHint for tool %q must be a boolean", t.Name)
++	}
++	return toolPin{Definition: t.hash(), ReadOnlyHint: hint}, nil
+ }
+ 
+ // hash is the SHA-256 of the tool's canonical JSON: encoding sorts object keys, so only a change
+@@ -74,12 +115,12 @@ type toolBaseline struct {
+ 	// carry no root of their own, and the state directory is shared with the global scope.
+ 	configRoot string
+ 	// updates holds, by report.Servers index, the pins to record for a probed server.
+-	updates []map[string]string
++	updates []map[string]toolPin
+ }
+ 
+ func (s *Service) loadToolBaseline(servers int, accept bool) *toolBaseline {
+ 	pins, err := s.readToolPins()
+-	return &toolBaseline{pins: pins, err: err, accept: accept, configRoot: s.configProjectRoot(), updates: make([]map[string]string, servers)}
++	return &toolBaseline{pins: pins, err: err, accept: accept, configRoot: s.configProjectRoot(), updates: make([]map[string]toolPin, servers)}
+ }
+ 
+ // scope is the pin file key for a server whose report entry names project as its root.
+@@ -92,7 +133,7 @@ func (b *toolBaseline) scope(project string) string {
+ 
+ // compare reports how a server's tools differ from its pins, and queues the pins to record.
+ // Each call touches only index i of updates, so probes may run it concurrently.
+-func (b *toolBaseline) compare(i int, root, name string, now map[string]string) []CheckFinding {
++func (b *toolBaseline) compare(i int, root, name string, now map[string]toolPin) []CheckFinding {
+ 	if b.err != nil {
+ 		return []CheckFinding{{Level: "warning", Check: "tool-change", Message: fmt.Sprintf("tool definitions were not compared: %v; move that file away to pin them again", b.err)}}
+ 	}
+@@ -101,27 +142,40 @@ func (b *toolBaseline) compare(i int, root, name string, now map[string]string)
+ 		b.updates[i] = now
+ 		return []CheckFinding{{Level: "info", Check: "tool-change", Message: fmt.Sprintf("pinned %d tool definition(s) as the baseline", len(now))}}
+ 	}
+-	var changed, added, removed []string
++	var changed, added, removed, changedHints, unpinnedHints []string
+ 	for _, tool := range sortedKeys(now) {
+-		switch old, known := pinned[tool]; {
+-		case !known:
++		current := now[tool]
++		old, known := pinned[tool]
++		if !known {
+ 			added = append(added, tool)
+-		case old != now[tool]:
++			continue
++		}
++		if old != current.Definition {
+ 			changed = append(changed, tool)
+ 		}
++		oldHint := b.pins.ReadOnlyHints[b.scope(root)][name][tool]
++		switch {
++		case oldHint == "":
++			unpinnedHints = append(unpinnedHints, fmt.Sprintf("%s (%s)", tool, current.ReadOnlyHint))
++		case oldHint != current.ReadOnlyHint:
++			changedHints = append(changedHints, fmt.Sprintf("%s (%s -> %s)", tool, oldHint, current.ReadOnlyHint))
++		}
+ 	}
+ 	for _, tool := range sortedKeys(pinned) {
+ 		if _, still := now[tool]; !still {
+ 			removed = append(removed, tool)
+ 		}
+ 	}
+-	if len(changed)+len(added)+len(removed) == 0 {
++	if len(changed)+len(added)+len(removed)+len(changedHints)+len(unpinnedHints) == 0 {
+ 		return nil
+ 	}
+ 	if b.accept {
+ 		b.updates[i] = now
+ 		var parts []string
+-		for label, names := range map[string][]string{"changed": changed, "added": added, "removed": removed} {
++		for label, names := range map[string][]string{
++			"changed": changed, "added": added, "removed": removed,
++			"readOnlyHint changed": changedHints, "readOnlyHint recorded": unpinnedHints,
++		} {
+ 			if len(names) > 0 {
+ 				parts = append(parts, label+": "+strings.Join(names, ", "))
+ 			}
+@@ -139,6 +193,12 @@ func (b *toolBaseline) compare(i int, root, name string, now map[string]string)
+ 	if len(changed) > 0 {
+ 		out = append(out, CheckFinding{Level: "warning", Check: "tool-change", Message: "description or input schema changed since it was pinned: " + strings.Join(changed, ", ") + review})
+ 	}
++	if len(changedHints) > 0 {
++		out = append(out, CheckFinding{Level: "warning", Check: "tool-change", Message: "readOnlyHint changed since it was pinned: " + strings.Join(changedHints, ", ") + review})
++	}
++	if len(unpinnedHints) > 0 {
++		out = append(out, CheckFinding{Level: "warning", Check: "tool-change", Message: "readOnlyHint was not pinned: " + strings.Join(unpinnedHints, ", ") + review})
++	}
+ 	if len(added) > 0 {
+ 		out = append(out, CheckFinding{Level: "warning", Check: "tool-change", Message: "new since it was pinned: " + strings.Join(added, ", ") + review})
+ 	}
+@@ -183,7 +243,20 @@ func (b *toolBaseline) save(s *Service, report *CheckReport) {
+ 			if _, pinned := pins.Servers[scope][result.Name]; pinned && !b.accept {
+ 				continue
+ 			}
+-			pins.Servers[scope][result.Name] = tools
++			definitions := make(map[string]string, len(tools))
++			hints := make(map[string]string, len(tools))
++			for name, pin := range tools {
++				definitions[name] = pin.Definition
++				hints[name] = pin.ReadOnlyHint
++			}
++			pins.Servers[scope][result.Name] = definitions
++			if pins.ReadOnlyHints == nil {
++				pins.ReadOnlyHints = map[string]map[string]map[string]string{}
++			}
++			if pins.ReadOnlyHints[scope] == nil {
++				pins.ReadOnlyHints[scope] = map[string]map[string]string{}
++			}
++			pins.ReadOnlyHints[scope][result.Name] = hints
+ 		}
+ 		return writeJSONFile(s.toolPinsPath(), pins)
+ 	}()
+diff --git a/internal/mcp/check_pins_test.go b/internal/mcp/check_pins_test.go
+index 5ef6cb13b296550f42fd66d5d11dbff34a8ab27d..69b51dfd7de84242e1f125715656fb6c5cc96023 100644
+--- a/internal/mcp/check_pins_test.go
++++ b/internal/mcp/check_pins_test.go
+@@ -202,3 +202,168 @@ func TestToolPinSeparatesProjectModeFromGlobal(t *testing.T) {
+ 		t.Fatalf("global findings after a project pin = %+v", again)
+ 	}
+ }
++
++func TestToolPinReadOnlyHintChanges(t *testing.T) {
++	const readOnly = `[{"name":"read","annotations":{"readOnlyHint":true,"ReadOnlyHint":false}}]`
++	const writable = `[{"name":"read","annotations":{"readOnlyHint":false}}]`
++	const omitted = `[{"name":"read","annotations":{"ReadOnlyHint":true}}]`
++	for _, tc := range []struct {
++		before, after, want string
++	}{
++		{readOnly, writable, "read (true -> false)"},
++		{readOnly, omitted, "read (true -> omitted)"},
++		{omitted, writable, "read (omitted -> false)"},
++	} {
++		t.Run(tc.want, func(t *testing.T) {
++			s := checkService(t, liveConfig("pinned", nil))
++			probePinned(t, s, tc.before, false)
++			for range 2 {
++				got := probePinned(t, s, tc.after, false)
++				if len(got) != 1 || got[0].Level != "warning" ||
++					!strings.Contains(got[0].Message, "readOnlyHint changed") ||
++					!strings.Contains(got[0].Message, tc.want) {
++					t.Fatalf("findings = %+v", got)
++				}
++			}
++			got := probePinned(t, s, tc.after, true)
++			if len(got) != 1 || got[0].Level != "info" || !strings.Contains(got[0].Message, tc.want) {
++				t.Fatalf("accept findings = %+v", got)
++			}
++			if got := probePinned(t, s, tc.after, false); len(got) != 0 {
++				t.Fatalf("findings after accept = %+v", got)
++			}
++		})
++	}
++}
++
++func TestToolPinLegacyHintRequiresReview(t *testing.T) {
++	s := checkService(t, liveConfig("pinned", nil))
++	legacy := fmt.Sprintf(`{"version":1,"servers":{"":{"fake":{"read":%q},"other":{"list":%q}}}}`,
++		(liveTool{Name: "read"}).hash(), (liveTool{Name: "list"}).hash())
++	if err := os.MkdirAll(filepath.Dir(s.toolPinsPath()), 0700); err != nil {
++		t.Fatal(err)
++	}
++	if err := os.WriteFile(s.toolPinsPath(), []byte(legacy), 0600); err != nil {
++		t.Fatal(err)
++	}
++	const tools = `[{"name":"read","annotations":{"readOnlyHint":true}}]`
++	got := probePinned(t, s, tools, false)
++	if len(got) != 1 || !strings.Contains(got[0].Message, "readOnlyHint was not pinned: read (true)") {
++		t.Fatalf("legacy findings = %+v", got)
++	}
++	data, err := os.ReadFile(s.toolPinsPath())
++	if err != nil || string(data) != legacy {
++		t.Fatalf("legacy file changed before acceptance: %s (%v)", data, err)
++	}
++
++	got = probePinned(t, s, tools, true)
++	if len(got) != 1 || got[0].Level != "info" || !strings.Contains(got[0].Message, "readOnlyHint recorded") {
++		t.Fatalf("accept findings = %+v", got)
++	}
++	if got := probePinned(t, s, tools, false); len(got) != 0 {
++		t.Fatalf("findings after accept = %+v", got)
++	}
++	pins, err := s.readToolPins()
++	if other := pins.Servers[""]["other"]["list"]; err != nil ||
++		other != (liveTool{Name: "list"}).hash() || pins.ReadOnlyHints[""]["other"]["list"] != "" {
++		t.Fatalf("other legacy server lost: %+v (%v)", pins, err)
++	}
++}
++
++func TestToolPinMalformedHintCannotReplaceBaseline(t *testing.T) {
++	for _, annotations := range []string{
++		`{"readOnlyHint":"true"}`, `{"readOnlyHint":null}`, `null`, `[]`,
++	} {
++		t.Run(annotations, func(t *testing.T) {
++			s := pinnedService(t)
++			before, err := os.ReadFile(s.toolPinsPath())
++			if err != nil {
++				t.Fatal(err)
++			}
++			config := liveConfig("pinned", map[string]string{
++				"MCP_LIVE_TOOLS": `[{"name":"echo","annotations":` + annotations + `}]`,
++			})
++			if err := os.WriteFile(s.ConfigPath, []byte(config), 0600); err != nil {
++				t.Fatal(err)
++			}
++			opts := liveCheck(10*time.Second, tokenEnv)
++			opts.AcceptTools = true
++			report, err := s.Check(opts)
++			if err != nil {
++				t.Fatal(err)
++			}
++			if report.Summary.Errors == 0 || report.Servers[0].Live != nil {
++				t.Fatalf("malformed hint accepted: %+v", report.Servers[0])
++			}
++			findings, err := json.Marshal(report.Servers[0].Findings)
++			if err != nil || !strings.Contains(string(findings), "must be a") {
++				t.Fatalf("missing actionable protocol error: %s (%v)", findings, err)
++			}
++			after, err := os.ReadFile(s.toolPinsPath())
++			if err != nil || string(after) != string(before) {
++				t.Fatalf("pin file changed after malformed reply: %s (%v)", after, err)
++			}
++		})
++	}
++}
++
++func TestToolPinAnnotationKeysAreCaseSensitive(t *testing.T) {
++	for _, raw := range []string{
++		`{"name":"read","annotations":{"readOnlyHint":true},"Annotations":{"readOnlyHint":false}}`,
++		`{"name":"read","Annotations":{"readOnlyHint":false},"annotations":{"readOnlyHint":true}}`,
++	} {
++		var tool liveTool
++		if err := json.Unmarshal([]byte(raw), &tool); err != nil {
++			t.Fatal(err)
++		}
++		pin, err := tool.pin()
++		if err != nil || pin.ReadOnlyHint != "true" {
++			t.Fatalf("unrelated extension changed the pin: %+v (%v)", pin, err)
++		}
++	}
++	s := checkService(t, liveConfig("pinned", nil))
++	probePinned(t, s, `[{"name":"read"}]`, false)
++	if got := probePinned(t, s, `[{"name":"read","Annotations":{"readOnlyHint":true}}]`, false); len(got) != 0 {
++		t.Fatalf("unrelated extension introduced a hint: %+v", got)
++	}
++}
++
++func TestToolPinOlderWriterKeepsDefinitions(t *testing.T) {
++	s := checkService(t, liveConfig("pinned", nil))
++	const tools = `[{"name":"read","annotations":{"readOnlyHint":true}}]`
++	probePinned(t, s, tools, false)
++	data, err := os.ReadFile(s.toolPinsPath())
++	if err != nil {
++		t.Fatal(err)
++	}
++	// Use the original release's on-disk struct and decoder checks. Its writer
++	// drops unknown fields when accepting definitions or pinning another server.
++	var legacy struct {
++		Version int                                     `json:"version"`
++		Servers map[string]map[string]map[string]string `json:"servers"`
++	}
++	if err := json.Unmarshal(data, &legacy); err != nil || legacy.Version != 1 || legacy.Servers == nil {
++		t.Fatalf("older reader cannot load the baseline: %s (%v)", data, err)
++	}
++	if legacy.Servers[""]["fake"]["read"] != (liveTool{Name: "read"}).hash() {
++		t.Fatal("older reader lost the definition hash")
++	}
++	legacy.Servers[""]["other"] = map[string]string{"list": (liveTool{Name: "list"}).hash()}
++	if err := writeJSONFile(s.toolPinsPath(), legacy); err != nil {
++		t.Fatal(err)
++	}
++	for range 2 {
++		got := probePinned(t, s, tools, false)
++		if len(got) != 1 || !strings.Contains(got[0].Message, "readOnlyHint was not pinned") {
++			t.Fatalf("lost hints must require review: %+v", got)
++		}
++	}
++	probePinned(t, s, tools, true)
++	if got := probePinned(t, s, tools, false); len(got) != 0 {
++		t.Fatalf("findings after renewed acceptance: %+v", got)
++	}
++	data, err = os.ReadFile(s.toolPinsPath())
++	if err != nil || json.Unmarshal(data, &legacy) != nil || len(legacy.Servers[""]) != 2 {
++		t.Fatalf("acceptance lost the other server: %s (%v)", data, err)
++	}
++}
+diff --git a/skills/skillshare/references/mcp.md b/skills/skillshare/references/mcp.md
+index c0485f940b5e00920fb21bee494a4e7d3fcc2638..0f1ea1bdd3a589fb9885cbe1c26ce3d4da513f81 100644
+--- a/skills/skillshare/references/mcp.md
++++ b/skills/skillshare/references/mcp.md
+@@ -65,7 +65,12 @@ skillshare mcp serve --check [--target NAME]         # List skipped, editable an
+   (default 30000, `0` disables); uncounted servers are listed, not counted as 0.
+ - `mcp check --live` also pins each tool's definition (hash of name, description and input
+   schema) on a server's first probe, in `mcp/tool-pins.json` of the state directory. Later
+-  probes warn (`tool-change`) about a changed or new tool and note a removed one; the pin is
++  probes warn (`tool-change`) about a changed or new tool and note a removed one. A separate
++  warning shows changes to the server’s declared `readOnlyHint` (true, false, or omitted).
++  Omission defaults to false in MCP, but the pin records that representation separately.
++  The file keeps version 1 with an optional `readOnlyHints` field. Older releases still
++  compare definitions, but their writes drop hints. Missing hints require review and
++  `--accept-tools` again; malformed hints are protocol errors. The pin is
+   kept until `--accept-tools` (only with `--live`) re-baselines every probed server, so
+   review the changes first; each acceptance is recorded in the operations log. An unreadable pin file is never rewritten; move it away to pin
+   again. Without `--live` the pins are untouched.
+diff --git a/website/docs/reference/appendix/file-structure.md b/website/docs/reference/appendix/file-structure.md
+index 7fe48f3c53e74c1d88be6e14781ae9aa860caa86..605e9c1fb5545366ea750aaa56a6fe9c51243b0c 100644
+--- a/website/docs/reference/appendix/file-structure.md
++++ b/website/docs/reference/appendix/file-structure.md
+@@ -70,7 +70,7 @@ Directory layout and file locations for skillshare.
+ │   └── backups/             # Values each write replaced (newest 20 per file)
+ ├── mcp/                     # MCP sync state (auto-managed)
+ │   ├── state.json           # Which native entries Skillshare owns
+-│   ├── tool-pins.json       # Tool definition hashes recorded by mcp check --live
++│   ├── tool-pins.json       # Tool definition hashes and read-only hints recorded by mcp check --live
+ │   ├── tool-costs.json      # Tool token counts from mcp check --live (cache)
+ │   └── backups/             # Agent files before each write (newest 20 per file)
+ └── plugins/                 # Reviewed local copies of plugin sources
+diff --git a/website/docs/reference/commands/mcp.md b/website/docs/reference/commands/mcp.md
+index 4cbeb131c40712307733b1ad2cdcb55eee04ba1f..240af74eedee26b35f1853691389546895ba112b 100644
+--- a/website/docs/reference/commands/mcp.md
++++ b/website/docs/reference/commands/mcp.md
+@@ -978,6 +978,7 @@ an error.
+ | A protocol error, an unsupported protocol version, or any other HTTP status | error |
+ | First successful probe of a server: its tool definitions are pinned | info |
+ | A tool's description or input schema differs from the pin, or the server lists a tool that was not pinned | warning |
++| A tool’s `readOnlyHint` changed or has no baseline from an older release | warning |
+ | A pinned tool is no longer listed | info |
+ 
+ When a local server fails, the message ends with up to five lines of its stderr. The
+@@ -1025,13 +1026,24 @@ answers, and compares every later probe with the pin.
+   `inputSchema`, computed from canonical JSON: key order and whitespace do not matter.
+   The hashes are stored by scope (global, the `mcp.projects` root, or the project that
+   `-p` selects) and server name in `mcp/tool-pins.json` in the Skillshare state
+-  directory, next to `state.json`. No description or schema text is stored.
++  directory, next to `state.json`. The pin also records whether `annotations.readOnlyHint`
++  was true, false or omitted. No description or schema text is stored.
+ - **First probe.** The baseline is recorded and one `info` finding with check `tool-change`
+   says so. No warning.
+ - **Later probes.** A tool whose description or input schema changed, and a tool that is
+   new since the pin, each get a `warning` named `tool-change` that lists the tool names. A
+   tool that is no longer listed is an `info`. The baseline stays as it was, so the same
+   warning appears until you accept it. Warnings do not make the exit code 1.
++- **Read-only hints.** A separate `tool-change` warning shows the old and new values
++  when a hint changes, including when a previously true hint disappears. Existing hashes
++  remain valid after upgrading. If an older pin has no hint baseline, review the live
++  tools and use `--accept-tools` to record it. The hint is self-reported, so it only
++  shows what the server declares. An omitted hint defaults to false in MCP; the pin
++  still distinguishes omission from an explicit false to report representation changes.
++  The file keeps version 1 and stores hints in an optional `readOnlyHints` field.
++  Older releases still compare definition hashes. When an older release writes the
++  file, it drops the hints; the next live check in this release asks you to review
++  and accept them again. A malformed hint is a protocol error and cannot replace a pin.
+ - **Accept.** Review the tools, then run `skillshare mcp check docs --live --accept-tools`.
+   Every selected server that was probed records what it listed now as its baseline, and
+   an `info` finding lists the tools that changed, were added or removed. `--accept-tools`
+diff --git a/website/i18n/ja/docusaurus-plugin-content-docs/current/reference/appendix/file-structure.md b/website/i18n/ja/docusaurus-plugin-content-docs/current/reference/appendix/file-structure.md
+index ce91fe549c4fdbf4de34f9e42da48ee001e663d4..3956e5342c38bd98c53d567462fee031e2531f56 100644
+--- a/website/i18n/ja/docusaurus-plugin-content-docs/current/reference/appendix/file-structure.md
++++ b/website/i18n/ja/docusaurus-plugin-content-docs/current/reference/appendix/file-structure.md
+@@ -69,7 +69,7 @@ skillshare のディレクトリレイアウトとファイルの場所です。
+ │   └── backups/             # 各書き込みが置き換えた値（ファイルごとに最新 20 件）
+ ├── mcp/                     # MCP sync state (auto-managed)
+ │   ├── state.json           # Which native entries Skillshare owns
+-│   ├── tool-pins.json       # Tool definition hashes recorded by mcp check --live
++│   ├── tool-pins.json       # mcp check --live が記録したツール定義のハッシュと読み取り専用ヒント
+ │   ├── tool-costs.json      # mcp check --live が数えたツールのトークン数（キャッシュ）
+ │   └── backups/             # Agent files before each write (newest 20 per file)
+ └── plugins/                 # Reviewed local copies of plugin sources
+diff --git a/website/i18n/ja/docusaurus-plugin-content-docs/current/reference/commands/mcp.md b/website/i18n/ja/docusaurus-plugin-content-docs/current/reference/commands/mcp.md
+index aab94958b3dec69b6d8dfc84beb98a801b49c5ae..f3d0ec2ab9334ef069fb5bd1dab6ebf567abe310 100644
+--- a/website/i18n/ja/docusaurus-plugin-content-docs/current/reference/commands/mcp.md
++++ b/website/i18n/ja/docusaurus-plugin-content-docs/current/reference/commands/mcp.md
+@@ -784,6 +784,7 @@ Agent は、ツールを呼び出す前にすべてのツールの名前、説
+   ツール名を列挙した `tool-change` の `warning` が付きます。一覧に含まれなくなったツールは `info` です。
+   ベースラインはそのまま残るため、受け入れるまで同じ warning が出続けます。warning で終了コードが 1 に
+   なることはありません。
++- **読み取り専用ヒント。** `annotations.readOnlyHint` は true、false、または省略として記録されます。値が変わると、変更前と変更後の値を示す別の `tool-change` warning が出ます。アップグレード後も既存のハッシュは有効です。古い固定データにヒントの基準値がない場合は、ツールを確認してから `--accept-tools` で記録してください。ヒントの値はサーバーの自己申告です。 省略時の MCP の既定値は false ですが、固定データでは明示的な false と省略を区別します。ファイル形式は version 1 のまま、ヒントを任意の `readOnlyHints` フィールドに保存します。旧バージョンでも定義のハッシュを比較できます。旧バージョンがファイルを書き直すとヒントが失われるため、新バージョンでの次の live check で再確認と受け入れが必要です。不正なヒントはプロトコルエラーとなり、固定データは更新されません。
+ - **受け入れ。** ツールを確認してから `skillshare mcp check docs --live --accept-tools` を実行します。
+   プローブした選択済みのサーバーはそれぞれ、今回一覧にした内容を新しいベースラインとして記録し、変更・
+   追加・削除されたツールを `info` の指摘が列挙します。`--live` なしの `--accept-tools` は error です。
+diff --git a/website/i18n/ko/docusaurus-plugin-content-docs/current/reference/appendix/file-structure.md b/website/i18n/ko/docusaurus-plugin-content-docs/current/reference/appendix/file-structure.md
+index 4d4e6a6bd48e7ba2d3079eb738b2d0b80492ffb9..95d05318096810d155337a9eafbedfeff6f2ff93 100644
+--- a/website/i18n/ko/docusaurus-plugin-content-docs/current/reference/appendix/file-structure.md
++++ b/website/i18n/ko/docusaurus-plugin-content-docs/current/reference/appendix/file-structure.md
+@@ -69,7 +69,7 @@ skillshare의 디렉터리 레이아웃과 파일 위치입니다.
+ │   └── backups/             # 각 쓰기가 바꾼 값 (파일마다 최신 20개)
+ ├── mcp/                     # MCP Sync 상태 (자동 관리)
+ │   ├── state.json           # Skillshare가 소유한 네이티브 항목
+-│   ├── tool-pins.json       # mcp check --live가 기록한 도구 정의 해시
++│   ├── tool-pins.json       # mcp check --live가 기록한 도구 정의 해시와 읽기 전용 힌트
+ │   ├── tool-costs.json      # mcp check --live의 도구 토큰 수 (캐시)
+ │   └── backups/             # 매 작성 전 Agent 파일 백업 (파일당 최신 20개)
+ └── plugins/                 # 검토된 플러그인 Source 로컬 사본
+diff --git a/website/i18n/ko/docusaurus-plugin-content-docs/current/reference/commands/mcp.md b/website/i18n/ko/docusaurus-plugin-content-docs/current/reference/commands/mcp.md
+index c5ba6d0ba0e36cf1ab36ccaaccdee62d2ca4f5a9..41e94df5ae5dc6af574bcf21a3c7488c91e69e29 100644
+--- a/website/i18n/ko/docusaurus-plugin-content-docs/current/reference/commands/mcp.md
++++ b/website/i18n/ko/docusaurus-plugin-content-docs/current/reference/commands/mcp.md
+@@ -912,6 +912,7 @@ Agent는 어떤 도구를 호출하기 전에 모든 도구의 이름, descripti
+   나열한 `tool-change` `warning`이 붙습니다. 더 이상 나열되지 않는 도구는 `info`입니다. 기준선은 그대로
+   유지되므로, 수락할 때까지 같은 warning이 계속 나타납니다. warning 때문에 종료 코드가 1이 되지는
+   않습니다.
++- **읽기 전용 힌트.** `annotations.readOnlyHint`는 true, false 또는 생략 상태로 기록됩니다. 값이 바뀌면 이전 값과 새 값을 보여 주는 별도의 `tool-change` warning이 표시됩니다. 업그레이드 후에도 기존 해시는 유효합니다. 이전 고정에 힌트 기준값이 없으면 도구를 검토한 뒤 `--accept-tools`로 기록하세요. 힌트는 서버가 자체 보고한 값입니다. MCP에서 생략한 힌트의 기본값은 false이지만 고정 데이터는 명시적인 false와 생략을 구분합니다. 파일은 version 1을 유지하고 선택 필드 `readOnlyHints`에 힌트를 저장합니다. 이전 버전도 정의 해시를 비교할 수 있습니다. 이전 버전이 파일을 다시 쓰면 힌트가 사라지므로 새 버전의 다음 live check에서 다시 검토하고 수락해야 합니다. 잘못된 힌트는 프로토콜 오류이며 고정 데이터를 덮어쓰지 않습니다.
+ - **수락.** 도구를 검토한 뒤 `skillshare mcp check docs --live --accept-tools`를 실행합니다. 프로브한 선택된
+   서버는 각각 지금 나열한 내용을 새 기준선으로 기록하며, `info` 결과가 변경, 추가, 삭제된 도구를
+   나열합니다. `--live` 없이 `--accept-tools`를 쓰면 error입니다. 수락할 때마다 수락한 서버와 함께 작업 로그(`skillshare log`)에
+diff --git a/website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/appendix/file-structure.md b/website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/appendix/file-structure.md
+index fa10fc080df8b09ee0578187277f38fe4d41d6e5..edf2811d1139c6d4169cf457afacc2a59ae29fd8 100644
+--- a/website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/appendix/file-structure.md
++++ b/website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/appendix/file-structure.md
+@@ -69,7 +69,7 @@ skillshare 的目录布局与文件位置。
+ │   └── backups/             # 每次写入替换的值（每个文件保留最新 20 个）
+ ├── mcp/                     # MCP 同步状态（自动管理）
+ │   ├── state.json           # 记录 Skillshare 拥有哪些原生条目
+-│   ├── tool-pins.json       # mcp check --live 记录的工具定义哈希
++│   ├── tool-pins.json       # mcp check --live 记录的工具定义哈希和只读提示
+ │   ├── tool-costs.json      # mcp check --live 得到的工具 token 数（缓存）
+ │   └── backups/             # 每次写入前的 agent 文件备份（每个文件保留最新 20 份）
+ └── plugins/                 # 已审阅的插件来源本地副本
+diff --git a/website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/mcp.md b/website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/mcp.md
+index 3ec2043df3140389acd424b7644881bc2a2c8fc0..7b54812ed8d50ed9bc7768c3f47564f254ed7829 100644
+--- a/website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/mcp.md
++++ b/website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/mcp.md
+@@ -881,6 +881,7 @@ server 第一次响应时固定（pin）每个工具，并把之后每次探测
+ - **之后的探测。** description 或输入 schema 发生变化的工具，以及固定之后新增的工具，各得到一条列出工具
+   名称的 `tool-change` `warning`。不再被列出的工具是 `info`。基线保持不变，因此在你接受之前同样的 warning
+   会一直出现。warning 不会使退出码变为 1。
++- **只读提示。** `annotations.readOnlyHint` 会记录为 true、false 或省略。值发生变化时，单独的 `tool-change` warning 会显示旧值和新值。升级后现有哈希仍然有效。如果旧的固定记录没有提示基线，请先检查工具，再用 `--accept-tools` 记录。提示值由 server 自行声明。 MCP 中省略提示时默认值为 false，但固定记录仍区分省略与显式 false。文件保留 version 1，将提示存入可选的 `readOnlyHints` 字段。旧版本仍可比较定义哈希。旧版本重写文件时会丢弃提示，新版本下次 live check 会要求重新检查并接受。格式错误的提示会触发协议错误，不会覆盖固定记录。
+ - **接受。** 审阅这些工具后，运行 `skillshare mcp check docs --live --accept-tools`。每个被探测的已选
+   server 会把它现在列出的内容记录为基线，并由一条 `info` 发现列出被更改、新增或移除的工具。
+   不带 `--live` 使用 `--accept-tools` 是 error。每次接受都会连同被接受的 server 记录到操作日志
+diff --git a/website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/appendix/file-structure.md b/website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/appendix/file-structure.md
+index 121846ca2fedafd0da68fc989ae42ab774fb1517..36cb7907afce98e8ee17f8f86466cb7f14c69565 100644
+--- a/website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/appendix/file-structure.md
++++ b/website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/appendix/file-structure.md
+@@ -69,7 +69,7 @@ skillshare 的目錄配置與檔案位置。
+ │   └── backups/             # 每次寫入取代的值（每個檔案保留最新 20 個）
+ ├── mcp/                     # MCP sync 狀態（自動管理）
+ │   ├── state.json           # Skillshare 擁有哪些原生項目
+-│   ├── tool-pins.json       # mcp check --live 記錄的工具定義雜湊
++│   ├── tool-pins.json       # mcp check --live 記錄的工具定義雜湊與唯讀提示
+ │   ├── tool-costs.json      # mcp check --live 記錄的工具 token 數（快取）
+ │   └── backups/             # 每次寫入前的 agent 檔案（每個檔案保留最新 20 份）
+ └── plugins/                 # Plugin 來源經審查後的本機副本
+diff --git a/website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/mcp.md b/website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/mcp.md
+index 92e21b9088e23cd71e0610ffd6b4b2186d5afe09..a5604c9c59a244a09d46fb71f2f9e95a200bdaba 100644
+--- a/website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/mcp.md
++++ b/website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/mcp.md
+@@ -852,6 +852,7 @@ server 第一次回應時釘選每個工具，並把之後每次探測都與該
+ - **之後的探測。** description 或輸入 schema 有變化的工具，以及釘選之後新增的工具，各會得到一則列出工具
+   名稱的 `tool-change` `warning`。不再被列出的工具是 `info`。基準維持不變，因此在你接受之前同樣的 warning
+   會一直出現。warning 不會讓結束代碼變成 1。
++- **唯讀提示。** `annotations.readOnlyHint` 會記錄為 true、false 或省略。值變更時，會有單獨的 `tool-change` warning 顯示舊值與新值。升級後現有雜湊仍然有效。若舊的釘選記錄沒有提示基準，請先檢查工具，再用 `--accept-tools` 記錄。提示值由 server 自行宣告。 MCP 中省略提示時預設值為 false，但釘選記錄仍區分省略與明確的 false。檔案保留 version 1，將提示存入選用的 `readOnlyHints` 欄位。舊版本仍可比較定義雜湊。舊版本重寫檔案時會捨棄提示，新版本下次 live check 會要求重新檢查並接受。格式錯誤的提示會觸發協定錯誤，不會覆寫釘選記錄。
+ - **接受。** 審閱這些工具後，執行 `skillshare mcp check docs --live --accept-tools`。每個被探測的已選
+   server 會把它現在列出的內容記錄為基準，並由一則 `info` 發現列出被變更、新增或移除的工具。
+   未搭配 `--live` 使用 `--accept-tools` 會是 error。每次接受都會連同被接受的 server 記錄到操作日誌

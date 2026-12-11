@@ -1188,6 +1188,48 @@ AGENTS: dict[str, dict[str, Any]] = {
     },
 }
 
+AGENTS.update({
+    "dynamis-check": {
+        "capability_id": "dynamis.check@v1",
+        "name": "Dynamis provider check",
+        "description": ("Runs a short chat or embeddings check on an operator-approved Dynamis GPU. "
+                        "Returns the provider, GPU, model, latency and answer or embedding size."),
+        "price_per_call_usd": 0,
+        "note": "Tests the model through the hearth's Dynamis diagnostic allowance",
+        "egress_hosts": ["dynamis.modelmarket.dev"],
+        "sandbox_only": True,
+        "probe": {"kind": "chat", "text": "Say OK."},
+        "input_schema": {
+            "type": "object", "additionalProperties": False,
+            "properties": {
+                "provider": {"type": "string", "maxLength": 40},
+                "kind": {"type": "string", "enum": ["embed", "chat"]},
+                "text": {"type": "string", "maxLength": 500},
+                "max_tokens": {"type": "integer", "minimum": 1, "maximum": 64},
+            },
+        },
+    },
+    "market-translate": {
+        "capability_id": "text.translate.market@v1",
+        "name": "Translate with a market model",
+        "description": ("Translates up to 600 characters into English, Russian, Spanish, French or Chinese. "
+                        "Uses an operator-funded Dynamis model first and can try live free chat offers. "
+                        "Returns the translated text and the model that served it. The provider sees the text."),
+        "price_per_call_usd": 0,
+        "note": "Free translation with bounded Dynamis inference and free market fallback",
+        "egress_hosts": ["dynamis.modelmarket.dev", "modelmarket.dev"],
+        "sandbox_only": True,
+        "probe": {"text": "Hello", "to": "ru"},
+        "input_schema": {
+            "type": "object", "required": ["text"], "additionalProperties": False,
+            "properties": {
+                "text": {"type": "string", "minLength": 1, "maxLength": 600},
+                "to": {"type": "string", "enum": ["en", "ru", "es", "fr", "zh"], "default": "en"},
+            },
+        },
+    },
+})
+
 HANDLER_FILES = {"python": "handler.py", "javascript": "handler.js"}
 
 

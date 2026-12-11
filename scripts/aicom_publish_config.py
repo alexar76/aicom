@@ -454,6 +454,9 @@ FACTORY_LOCAL_EXCLUDES = [
     # github_published is flipped. Never ship host/deploy runbooks, compose
     # wiring, or product-shell trees on the public factory mirror.
     "attested",
+    # Private forecast/paper-trading Docker service on the attested host (deploy.sh,
+    # compose, host paths, ssh access notes) — Gitea only; not a GitHub satellite.
+    "forecast-watch",
     "pingblip",
     "community-landing",
     "domain-kit",  # satellite alexar76/domain-operator-kit; excluded from the trimmed factory
