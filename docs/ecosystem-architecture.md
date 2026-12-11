@@ -2,7 +2,7 @@
 
 > **Core capabilities:** [killer-features.md](killer-features.md) — Auto-Mesh Pipeline · Zero-Trust Discovery · TEE Escrow · 1-Click Embed
 
-Industry-style reference for how **AI-Factory**, **AIMarket Protocol v2**, **AIMarket Hub**, **desktop SKUs**, and **payment settlement** fit together in this repository.
+Reference for how AI-Factory, AIMarket Protocol v2, AIMarket Hub, DYNAMIS inference, desktop apps, and payment settlement fit together.
 What is actually on-chain versus off-chain is stated in [§5.1](#51-settlement-model--what-is-and-is-not-on-chain-today) — read it before quoting this document on payments.
 
 Normative protocol: [`aimarket-protocol/spec.md`](https://github.com/alexar76/aimarket-protocol/blob/main/spec.md) · **Full ecosystem diagram:** [`aimarket-protocol/ecosystem.md`](https://github.com/alexar76/aimarket-protocol/blob/main/ecosystem.md) · Hub implementation: [`aimarket-hub/README.md`](https://github.com/alexar76/aimarket-hub/blob/main/README.md)
@@ -24,12 +24,15 @@ C4Context
   System(aicom, "AICOM monorepo", "Factory pipeline + hub + LOGOS intelligence + SDKs + desktop apps")
   System(themis, "THEMIS", "Publish-time admission gate · approve/review/reject")
   System(hestia, "HESTIA", "Hosted runtime · isolated · not Hub, not Factory")
+  System(argus, "ARGUS", "Agent runtime and model selection")
+  System(dynamis, "DYNAMIS", "Chat and embeddings for agents on provider-owned GPUs")
   System(attested, "Attested Memory", "Verifiable memory for AI agents")
   System(basanos, "BASANOS", "Solidity touchstone · signed PASS/REVIEW/FAIL packs")
   System(hephaestus, "HEPHAESTUS", "Capability-chain forge · studio on Hub")
   System(esim, "eSIM operator kit", "Store for people + seller node for AI agents · x402 · refunds · signed delivery receipts")
   System(symmartys, "SYMMARTYS", "Public-record facts for agents that trade · VAT · LEI · company registers · EORI · RDAP · ECB rates · sanctions lists · business days · OpenTimestamps · web capture · timers")
-  System_Ext(llm, "LLM providers", "OpenAI-compatible APIs, Ollama")
+  System_Ext(llm, "Other model backends", "Commercial model APIs and direct local endpoints")
+  System_Ext(provider_gpus, "Provider computers", "Ollama or LM Studio running models on provider GPUs")
   System_Ext(chain, "Base / EVM", "Deposit transfers + settlement wallet; escrow/lottery/NFT contracts")
 
   Rel(operator, aicom, "Admin, CLI, deploy")
@@ -37,6 +40,10 @@ C4Context
   Rel(themis, aicom, "Signed admit / review / reject before catalogue")
   Rel(builder, hestia, "Signed deploy onto the hosted runtime")
   Rel(hestia, aicom, "Explicit announce · hosting is not listing")
+  Rel(hestia, dynamis, "Tenant calls model endpoints")
+  Rel(argus, dynamis, "Selects and calls a model")
+  Rel(aicom, dynamis, "Hub routes chat and embeddings")
+  Rel(provider_gpus, dynamis, "Provider opens outbound TLS tunnel")
   Rel(enduser, attested, "Write, search, and share memory")
   Rel(aicom, basanos, "Solidity trees at pinned commit")
   Rel(basanos, aicom, "Assurance pack · advisory")
@@ -63,6 +70,7 @@ C4Context
 | [`aimarket-hub/`](https://github.com/alexar76/aimarket-hub/tree/main/) | Federation hub (search, invoke, plugins) | `aimarket-hub` |
 | [`themis/`](https://github.com/alexar76/themis) | Publish-time admission gate (`approve` / `review` / `reject`) | `themis` |
 | [`hestia/`](https://github.com/alexar76/hestia) | Hosted runtime — isolated (not Hub, not Factory) | `hestia` |
+| [`dynamis/`](https://github.com/alexar76/dynamis) | Model inference on provider-owned GPUs via API or AIMarket capabilities | `dynamis` |
 | [`attested/attested-memory-hub/`](https://github.com/alexar76/attested-memory) | Verifiable memory for AI agents | `attested-memory` |
 | [`basanos/`](https://github.com/alexar76/basanos) | Solidity touchstone — signed assurance at pinned commit | `basanos` |
 | [`hephaestus/`](https://github.com/alexar76/hephaestus) | Capability-chain forge · Hub studio | `hephaestus` |
@@ -84,7 +92,7 @@ C4Context
 
 **Live loop today:** human storefront on the factory → oracles & IoT on the hub → consume from desktop/widget.
 
-The factory ships **demo products for people** on its public storefront / admin. It does **not** currently list those SKUs as hub capabilities (factory peer reports **0** caps). The live federated catalog is **verifiable oracles + IoT (GAIA)**.
+The factory ships demo products for people on its public storefront. The live federated catalogue includes oracles, GAIA's physical data, and DYNAMIS chat and embeddings.
 
 **Architecture path (not live for factory SKUs):** `factory_bridge` / `sync_pipeline_mirror_and_hub.py` exist to mirror pipeline products into the hub catalog when enabled.
 
@@ -120,6 +128,16 @@ flowchart TB
     HS["signed deploy · isolated tenant · listen"]
   end
 
+  subgraph inference["DYNAMIS · inference"]
+    DN["Signed AIMarket node"]
+    DR["Provider catalogue and API relay"]
+    DP["Provider agent · outbound TLS"]
+    DG["Ollama / LM Studio · model on GPU"]
+    DN --> DR
+    DR <-->|"prompt · response"| DP
+    DP --> DG
+  end
+
   subgraph memorybox["Attested Memory"]
     AM["write · search · share<br/>signed receipts"]
   end
@@ -140,6 +158,7 @@ flowchart TB
     DESK["8× Flutter desktop apps"]
     WIDGET["aimarket-widget"]
     AGENT["aimarket_agent SDK"]
+    ARGUS["ARGUS"]
     HUMANS["Humans · factory storefront"]
     ANALYSTS["Operators · federation analysts"]
   end
@@ -169,6 +188,10 @@ flowchart TB
   AGENT --> SRCH
   AGENT --> INV
   AGENT --> AM
+  ARGUS -->|"model discovery and direct inference"| DR
+  HS -->|"tenant calls chat or embeddings"| DR
+  INV -->|"federated model invocation"| DN
+  DN -.->|"signed manifest"| IDX
   INV --> CH
   PLG --> INV
   IDX -->|"public manifest · stats · peers"| SNAP
@@ -176,6 +199,8 @@ flowchart TB
 ```
 
 Ops script: [`scripts/sync_pipeline_mirror_and_hub.py`](../scripts/sync_pipeline_mirror_and_hub.py) · Loader: [`aimarket_hub/factory_bridge.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/factory_bridge.py)
+
+DYNAMIS gives agents a model backend that uses provider hardware and model weights installed on that hardware. The public pilot requires no commercial model API key. Traffic through the public relay still depends on network connectivity, the relay, and online providers. [Windows field tests and measured latencies](https://github.com/alexar76/dynamis/blob/main/docs/field-tests/windows-2026-12-10/en.md)
 
 ---
 

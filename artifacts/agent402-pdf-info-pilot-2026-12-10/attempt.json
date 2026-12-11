@@ -1,0 +1,11 @@
+{
+  "endpoint": "https://agent402.tools/api/pdf-info",
+  "pdf": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+  "payer": "0x097e3F339D0b023605e12A6B81E2d6Cb7571475a",
+  "payTo": "0xaBF4FAbd7c416fB67202E5f9002389Fc75e2a9D0",
+  "nonce": "0x57c5cf4f84458794ce2bd21047abbbdef8fb9902a3e35b38459c14ad85e4e2aa",
+  "validBefore": "1796916459",
+  "amountAtomic": "1000",
+  "network": "eip155:8453",
+  "submitAt": "2026-12-10T15:22:39.580Z"
+}

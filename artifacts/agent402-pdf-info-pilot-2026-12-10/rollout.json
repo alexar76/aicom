@@ -1,0 +1,32 @@
+{
+  "listing": "agent402-pdf-info",
+  "url": "https://modelmarket.dev/#external-directory",
+  "sourceCommit": "d41233dfd4bef458b0fc00977b24159885d2dba5",
+  "serviceStartedAt": "2026-12-10T16:37:50.68082257Z",
+  "publicCheckAt": "2026-12-10T16:39:14.286Z",
+  "publicChecks": {
+    "directoryCopiesOfListing": 1,
+    "browserViewportWidths": [390, 1280],
+    "exactApprovedTitleAndDescription": true,
+    "browserSearch": "PDF Info",
+    "restSearch": ["PDF Info", "Agent402"],
+    "mcpMarketSearch": "PDF Info by Agent402",
+    "providerDocumentationHttpStatus": 200
+  },
+  "production": {
+    "host": "factory-vps",
+    "container": "modelmarket-hub",
+    "image": "modelmarket-hub:agent402-pdf-info-d41233dfd",
+    "previousImage": "hub-audit-20261207:modelmarket-hub",
+    "previousImageDigest": "sha256:5b01f19ff9869e92c77a4fda9e94fa894ef7e6a84fc631fee82ae030e0300e22",
+    "previousContainer": "modelmarket-hub-security-prev-1796920667618519088",
+    "sqliteBackup": "/root/hub-backups/modelmarket-hub-pre-compactsig-20261210T163746Z.db",
+    "rollScript": "/root/hub-compact-manifest-20261204/roll_apex.sh",
+    "comparedAgainstMain": {
+      "external_services.py": "Matched before change.",
+      "mcp_gateway.py": "Matched before change.",
+      "terminal-home.html": "Included both pending price-escaping changes from main (2fd34d1d0)."
+    },
+    "postRoll": "Hub and THEMIS healthy with zero restarts. Confirmed the previous THEMIS instance belonged to the stopped hub, then stopped it. Both previous containers are retained. The next publisher payout cycle succeeded."
+  }
+}

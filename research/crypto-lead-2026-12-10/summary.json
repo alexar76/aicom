@@ -1,0 +1,1098 @@
+{
+  "sha256": {
+    "BTCUSDT-2026-06": "c8e1d5e70b766dd2312fc9cd7085785bb25708e27e75c21a5a5aaba61a6d07f5",
+    "SOLUSDT-2026-06": "e165365110140912f07d5e250d0e7511b1b37c93db46ce8b7bb1a2ddf06c4b04",
+    "ETHUSDT-2026-06": "770fdf44aac01dbe136e5b37a10501e57069af4048e76fbb3a3a2de2e9662934",
+    "XRPUSDT-2026-06": "90cecd3b80ace2abbe3382e12f1ab7fc8c368f16a64860a74a8f74abf3f838d4",
+    "DOGEUSDT-2026-06": "18959935b2baf50c44130ac222114e2bcdee9c2450d4798107cf6f85137dc350",
+    "BTCUSDT-2026-07": "3ef15c84353da48e1c7c5fd99b9751cb036bf8986ed47f7cd1be63359c0d4f6b",
+    "SOLUSDT-2026-07": "7980195ca8f511ca8e11d7903c0031f19cd274c034fae7f54768bf235ef64470",
+    "ETHUSDT-2026-07": "1ad273218d6c33fd62515198276f00c0656ae002c0d1d9ab10cca0f5d0f7adc2",
+    "XRPUSDT-2026-07": "835f0da43f23c0d43431c81f9f5976794484b95c21b075b8de3a38c5b29eed16",
+    "DOGEUSDT-2026-07": "1cf28dc7d7e466bd7be0f2da698cecf32542d1044c1a6d316106453de2934368",
+    "BTCUSDT-2026-08": "acab442e02745177063031d402929703ae983715010064b40cf811c4beb843d4",
+    "SOLUSDT-2026-08": "138412edb2c86df6109e0800b7b7399c6f7d2b4483d0e35ddf5921e70c0d08b6",
+    "ETHUSDT-2026-08": "f2f2fe8da85467fb8ec8185e07f16f3af9f4ebcb266633ba494e76ac73c40c0c",
+    "XRPUSDT-2026-08": "c2d64e7fccc79a915659e4453b6423f49d9fbec2cf3ce8b4fcb33852c2c1f5cf",
+    "DOGEUSDT-2026-08": "ac6c9f0ecd41f903dab63c15076ed5c981b39021300d2a61d6b414312ac59a4b",
+    "BTCUSDT-2026-09": "7a021fb5981cfdb1a56457d68fa81360ab27350c981ddfe63112b2322df44b56",
+    "SOLUSDT-2026-09": "c18c258e478a84c3d87e88e2e16f17e5675bf087cb11bf789c0ae717c875ee0a",
+    "ETHUSDT-2026-09": "827b46043bdc877d542edf8ff178dc0411cfa166a56fa73f2f850ad06c951b50",
+    "XRPUSDT-2026-09": "70f33c0a260df972a5e4179ad052880c944b4bb1a84136c193a3ea4d946ac52e",
+    "DOGEUSDT-2026-09": "4a14f7aaeef51e69d26107b8b78814e273789f7838aac62721bf895ac783a19a",
+    "BTCUSDT-2026-10": "17168f260306752e39177a6c038bb8952f52bf08ff20e36d8da6068732621f1c",
+    "SOLUSDT-2026-10": "9e72021632390836accf41e4ae2746d7aae79327404997fcaeaf3740a75a3f96",
+    "ETHUSDT-2026-10": "bcbfb8f896ba57167f297e6529ce5bb73761500e3affcd47b9045bb0d5d6c833",
+    "XRPUSDT-2026-10": "49d0fb5a11005f46ec0ec246db7a41a14bc617779b4d109763d4baf35ba8507e",
+    "DOGEUSDT-2026-10": "91d5756f9ffd10eb0a60035b17f15c0c3f47f60d4fb35029b4c9e063d54346da",
+    "BTCUSDT-2026-11": "3df0dc85c91e2bbfa94ffeeb2ad8892361cd53321858765585f4dac472cf20ab",
+    "SOLUSDT-2026-11": "e7421c6f7e7be8ac9a067f8fd0bab6af441825fc71f2744d4ca593111c208736",
+    "ETHUSDT-2026-11": "3289e7714d09646ee1e7febc5c2c68fe72e16aa1d2cd9a1e17771978ac31d427",
+    "XRPUSDT-2026-11": "b65c99651d013c464e5451dbb5e4c4ad4240589fcd46c64e119e16fe2f01239a",
+    "DOGEUSDT-2026-11": "743f5480f97c40d8b756a13c8292e6a2aa639598a103d276314fd823ea55bfd0"
+  },
+  "count_fields": [
+    "alerts_or_minutes",
+    "hit15",
+    "hit30",
+    "hit60"
+  ],
+  "counts": [
+    {
+      "month": "2026-06",
+      "symbol": "DOGEUSDT",
+      "rule": "all",
+      "values": [
+        43076,
+        495,
+        1202,
+        2482
+      ]
+    },
+    {
+      "month": "2026-06",
+      "symbol": "DOGEUSDT",
+      "rule": "btc_lag",
+      "values": [
+        111,
+        2,
+        4,
+        11
+      ]
+    },
+    {
+      "month": "2026-06",
+      "symbol": "DOGEUSDT",
+      "rule": "combined",
+      "values": [
+        30,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "month": "2026-06",
+      "symbol": "DOGEUSDT",
+      "rule": "vol_lag",
+      "values": [
+        464,
+        3,
+        12,
+        21
+      ]
+    },
+    {
+      "month": "2026-06",
+      "symbol": "ETHUSDT",
+      "rule": "all",
+      "values": [
+        43076,
+        505,
+        1217,
+        2326
+      ]
+    },
+    {
+      "month": "2026-06",
+      "symbol": "ETHUSDT",
+      "rule": "btc_lag",
+      "values": [
+        92,
+        2,
+        3,
+        8
+      ]
+    },
+    {
+      "month": "2026-06",
+      "symbol": "ETHUSDT",
+      "rule": "combined",
+      "values": [
+        23,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "month": "2026-06",
+      "symbol": "ETHUSDT",
+      "rule": "vol_lag",
+      "values": [
+        386,
+        8,
+        11,
+        23
+      ]
+    },
+    {
+      "month": "2026-06",
+      "symbol": "SOLUSDT",
+      "rule": "all",
+      "values": [
+        43076,
+        822,
+        1968,
+        3787
+      ]
+    },
+    {
+      "month": "2026-06",
+      "symbol": "SOLUSDT",
+      "rule": "btc_lag",
+      "values": [
+        74,
+        2,
+        8,
+        18
+      ]
+    },
+    {
+      "month": "2026-06",
+      "symbol": "SOLUSDT",
+      "rule": "combined",
+      "values": [
+        13,
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "month": "2026-06",
+      "symbol": "SOLUSDT",
+      "rule": "vol_lag",
+      "values": [
+        397,
+        12,
+        25,
+        44
+      ]
+    },
+    {
+      "month": "2026-06",
+      "symbol": "XRPUSDT",
+      "rule": "all",
+      "values": [
+        43076,
+        485,
+        1253,
+        2591
+      ]
+    },
+    {
+      "month": "2026-06",
+      "symbol": "XRPUSDT",
+      "rule": "btc_lag",
+      "values": [
+        120,
+        0,
+        3,
+        16
+      ]
+    },
+    {
+      "month": "2026-06",
+      "symbol": "XRPUSDT",
+      "rule": "combined",
+      "values": [
+        26,
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "month": "2026-06",
+      "symbol": "XRPUSDT",
+      "rule": "vol_lag",
+      "values": [
+        404,
+        5,
+        11,
+        19
+      ]
+    },
+    {
+      "month": "2026-07",
+      "symbol": "DOGEUSDT",
+      "rule": "all",
+      "values": [
+        44516,
+        96,
+        329,
+        1155
+      ]
+    },
+    {
+      "month": "2026-07",
+      "symbol": "DOGEUSDT",
+      "rule": "btc_lag",
+      "values": [
+        53,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "month": "2026-07",
+      "symbol": "DOGEUSDT",
+      "rule": "combined",
+      "values": [
+        22,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "month": "2026-07",
+      "symbol": "DOGEUSDT",
+      "rule": "vol_lag",
+      "values": [
+        494,
+        2,
+        7,
+        16
+      ]
+    },
+    {
+      "month": "2026-07",
+      "symbol": "ETHUSDT",
+      "rule": "all",
+      "values": [
+        44516,
+        203,
+        441,
+        1219
+      ]
+    },
+    {
+      "month": "2026-07",
+      "symbol": "ETHUSDT",
+      "rule": "btc_lag",
+      "values": [
+        43,
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "month": "2026-07",
+      "symbol": "ETHUSDT",
+      "rule": "combined",
+      "values": [
+        18,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "month": "2026-07",
+      "symbol": "ETHUSDT",
+      "rule": "vol_lag",
+      "values": [
+        432,
+        4,
+        6,
+        16
+      ]
+    },
+    {
+      "month": "2026-07",
+      "symbol": "SOLUSDT",
+      "rule": "all",
+      "values": [
+        44516,
+        143,
+        450,
+        1200
+      ]
+    },
+    {
+      "month": "2026-07",
+      "symbol": "SOLUSDT",
+      "rule": "btc_lag",
+      "values": [
+        46,
+        0,
+        1,
+        6
+      ]
+    },
+    {
+      "month": "2026-07",
+      "symbol": "SOLUSDT",
+      "rule": "combined",
+      "values": [
+        16,
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "month": "2026-07",
+      "symbol": "SOLUSDT",
+      "rule": "vol_lag",
+      "values": [
+        453,
+        3,
+        7,
+        13
+      ]
+    },
+    {
+      "month": "2026-07",
+      "symbol": "XRPUSDT",
+      "rule": "all",
+      "values": [
+        44516,
+        111,
+        346,
+        990
+      ]
+    },
+    {
+      "month": "2026-07",
+      "symbol": "XRPUSDT",
+      "rule": "btc_lag",
+      "values": [
+        67,
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "month": "2026-07",
+      "symbol": "XRPUSDT",
+      "rule": "combined",
+      "values": [
+        24,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "month": "2026-07",
+      "symbol": "XRPUSDT",
+      "rule": "vol_lag",
+      "values": [
+        451,
+        2,
+        4,
+        15
+      ]
+    },
+    {
+      "month": "2026-08",
+      "symbol": "DOGEUSDT",
+      "rule": "all",
+      "values": [
+        44516,
+        494,
+        1157,
+        2368
+      ]
+    },
+    {
+      "month": "2026-08",
+      "symbol": "DOGEUSDT",
+      "rule": "btc_lag",
+      "values": [
+        59,
+        3,
+        8,
+        7
+      ]
+    },
+    {
+      "month": "2026-08",
+      "symbol": "DOGEUSDT",
+      "rule": "combined",
+      "values": [
+        16,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "month": "2026-08",
+      "symbol": "DOGEUSDT",
+      "rule": "vol_lag",
+      "values": [
+        488,
+        6,
+        11,
+        21
+      ]
+    },
+    {
+      "month": "2026-08",
+      "symbol": "ETHUSDT",
+      "rule": "all",
+      "values": [
+        44516,
+        222,
+        501,
+        1085
+      ]
+    },
+    {
+      "month": "2026-08",
+      "symbol": "ETHUSDT",
+      "rule": "btc_lag",
+      "values": [
+        59,
+        1,
+        4,
+        3
+      ]
+    },
+    {
+      "month": "2026-08",
+      "symbol": "ETHUSDT",
+      "rule": "combined",
+      "values": [
+        18,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "month": "2026-08",
+      "symbol": "ETHUSDT",
+      "rule": "vol_lag",
+      "values": [
+        424,
+        3,
+        6,
+        11
+      ]
+    },
+    {
+      "month": "2026-08",
+      "symbol": "SOLUSDT",
+      "rule": "all",
+      "values": [
+        44516,
+        369,
+        958,
+        2035
+      ]
+    },
+    {
+      "month": "2026-08",
+      "symbol": "SOLUSDT",
+      "rule": "btc_lag",
+      "values": [
+        60,
+        2,
+        8,
+        8
+      ]
+    },
+    {
+      "month": "2026-08",
+      "symbol": "SOLUSDT",
+      "rule": "combined",
+      "values": [
+        19,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "month": "2026-08",
+      "symbol": "SOLUSDT",
+      "rule": "vol_lag",
+      "values": [
+        428,
+        7,
+        13,
+        26
+      ]
+    },
+    {
+      "month": "2026-08",
+      "symbol": "XRPUSDT",
+      "rule": "all",
+      "values": [
+        44516,
+        887,
+        1805,
+        2933
+      ]
+    },
+    {
+      "month": "2026-08",
+      "symbol": "XRPUSDT",
+      "rule": "btc_lag",
+      "values": [
+        54,
+        5,
+        7,
+        9
+      ]
+    },
+    {
+      "month": "2026-08",
+      "symbol": "XRPUSDT",
+      "rule": "combined",
+      "values": [
+        15,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "month": "2026-08",
+      "symbol": "XRPUSDT",
+      "rule": "vol_lag",
+      "values": [
+        432,
+        9,
+        16,
+        23
+      ]
+    },
+    {
+      "month": "2026-09",
+      "symbol": "DOGEUSDT",
+      "rule": "all",
+      "values": [
+        43076,
+        608,
+        1437,
+        2848
+      ]
+    },
+    {
+      "month": "2026-09",
+      "symbol": "DOGEUSDT",
+      "rule": "btc_lag",
+      "values": [
+        25,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "month": "2026-09",
+      "symbol": "DOGEUSDT",
+      "rule": "combined",
+      "values": [
+        9,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "month": "2026-09",
+      "symbol": "DOGEUSDT",
+      "rule": "vol_lag",
+      "values": [
+        440,
+        7,
+        15,
+        27
+      ]
+    },
+    {
+      "month": "2026-09",
+      "symbol": "ETHUSDT",
+      "rule": "all",
+      "values": [
+        43076,
+        168,
+        422,
+        975
+      ]
+    },
+    {
+      "month": "2026-09",
+      "symbol": "ETHUSDT",
+      "rule": "btc_lag",
+      "values": [
+        46,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "month": "2026-09",
+      "symbol": "ETHUSDT",
+      "rule": "combined",
+      "values": [
+        18,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "month": "2026-09",
+      "symbol": "ETHUSDT",
+      "rule": "vol_lag",
+      "values": [
+        408,
+        2,
+        7,
+        11
+      ]
+    },
+    {
+      "month": "2026-09",
+      "symbol": "SOLUSDT",
+      "rule": "all",
+      "values": [
+        43076,
+        308,
+        826,
+        1901
+      ]
+    },
+    {
+      "month": "2026-09",
+      "symbol": "SOLUSDT",
+      "rule": "btc_lag",
+      "values": [
+        28,
+        1,
+        5,
+        4
+      ]
+    },
+    {
+      "month": "2026-09",
+      "symbol": "SOLUSDT",
+      "rule": "combined",
+      "values": [
+        8,
+        1,
+        4,
+        3
+      ]
+    },
+    {
+      "month": "2026-09",
+      "symbol": "SOLUSDT",
+      "rule": "vol_lag",
+      "values": [
+        401,
+        3,
+        7,
+        23
+      ]
+    },
+    {
+      "month": "2026-09",
+      "symbol": "XRPUSDT",
+      "rule": "all",
+      "values": [
+        43076,
+        556,
+        1331,
+        2980
+      ]
+    },
+    {
+      "month": "2026-09",
+      "symbol": "XRPUSDT",
+      "rule": "btc_lag",
+      "values": [
+        33,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "month": "2026-09",
+      "symbol": "XRPUSDT",
+      "rule": "combined",
+      "values": [
+        6,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "month": "2026-09",
+      "symbol": "XRPUSDT",
+      "rule": "vol_lag",
+      "values": [
+        395,
+        10,
+        8,
+        22
+      ]
+    },
+    {
+      "month": "2026-10",
+      "symbol": "DOGEUSDT",
+      "rule": "all",
+      "values": [
+        44516,
+        161,
+        504,
+        1195
+      ]
+    },
+    {
+      "month": "2026-10",
+      "symbol": "DOGEUSDT",
+      "rule": "btc_lag",
+      "values": [
+        34,
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "month": "2026-10",
+      "symbol": "DOGEUSDT",
+      "rule": "combined",
+      "values": [
+        11,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "month": "2026-10",
+      "symbol": "DOGEUSDT",
+      "rule": "vol_lag",
+      "values": [
+        456,
+        1,
+        6,
+        10
+      ]
+    },
+    {
+      "month": "2026-10",
+      "symbol": "ETHUSDT",
+      "rule": "all",
+      "values": [
+        44516,
+        77,
+        248,
+        753
+      ]
+    },
+    {
+      "month": "2026-10",
+      "symbol": "ETHUSDT",
+      "rule": "btc_lag",
+      "values": [
+        37,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "month": "2026-10",
+      "symbol": "ETHUSDT",
+      "rule": "combined",
+      "values": [
+        16,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "month": "2026-10",
+      "symbol": "ETHUSDT",
+      "rule": "vol_lag",
+      "values": [
+        410,
+        0,
+        3,
+        7
+      ]
+    },
+    {
+      "month": "2026-10",
+      "symbol": "SOLUSDT",
+      "rule": "all",
+      "values": [
+        44516,
+        190,
+        520,
+        1224
+      ]
+    },
+    {
+      "month": "2026-10",
+      "symbol": "SOLUSDT",
+      "rule": "btc_lag",
+      "values": [
+        26,
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "month": "2026-10",
+      "symbol": "SOLUSDT",
+      "rule": "combined",
+      "values": [
+        14,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "month": "2026-10",
+      "symbol": "SOLUSDT",
+      "rule": "vol_lag",
+      "values": [
+        418,
+        0,
+        6,
+        11
+      ]
+    },
+    {
+      "month": "2026-10",
+      "symbol": "XRPUSDT",
+      "rule": "all",
+      "values": [
+        44516,
+        161,
+        491,
+        1085
+      ]
+    },
+    {
+      "month": "2026-10",
+      "symbol": "XRPUSDT",
+      "rule": "btc_lag",
+      "values": [
+        35,
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "month": "2026-10",
+      "symbol": "XRPUSDT",
+      "rule": "combined",
+      "values": [
+        12,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "month": "2026-10",
+      "symbol": "XRPUSDT",
+      "rule": "vol_lag",
+      "values": [
+        420,
+        0,
+        4,
+        6
+      ]
+    },
+    {
+      "month": "2026-11",
+      "symbol": "DOGEUSDT",
+      "rule": "all",
+      "values": [
+        43076,
+        470,
+        1183,
+        2485
+      ]
+    },
+    {
+      "month": "2026-11",
+      "symbol": "DOGEUSDT",
+      "rule": "btc_lag",
+      "values": [
+        127,
+        5,
+        14,
+        22
+      ]
+    },
+    {
+      "month": "2026-11",
+      "symbol": "DOGEUSDT",
+      "rule": "combined",
+      "values": [
+        33,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "month": "2026-11",
+      "symbol": "DOGEUSDT",
+      "rule": "vol_lag",
+      "values": [
+        443,
+        7,
+        13,
+        30
+      ]
+    },
+    {
+      "month": "2026-11",
+      "symbol": "ETHUSDT",
+      "rule": "all",
+      "values": [
+        43076,
+        434,
+        921,
+        1808
+      ]
+    },
+    {
+      "month": "2026-11",
+      "symbol": "ETHUSDT",
+      "rule": "btc_lag",
+      "values": [
+        106,
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "month": "2026-11",
+      "symbol": "ETHUSDT",
+      "rule": "combined",
+      "values": [
+        27,
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "month": "2026-11",
+      "symbol": "ETHUSDT",
+      "rule": "vol_lag",
+      "values": [
+        394,
+        6,
+        8,
+        17
+      ]
+    },
+    {
+      "month": "2026-11",
+      "symbol": "SOLUSDT",
+      "rule": "all",
+      "values": [
+        43076,
+        548,
+        1154,
+        2408
+      ]
+    },
+    {
+      "month": "2026-11",
+      "symbol": "SOLUSDT",
+      "rule": "btc_lag",
+      "values": [
+        120,
+        4,
+        10,
+        17
+      ]
+    },
+    {
+      "month": "2026-11",
+      "symbol": "SOLUSDT",
+      "rule": "combined",
+      "values": [
+        36,
+        1,
+        1,
+        4
+      ]
+    },
+    {
+      "month": "2026-11",
+      "symbol": "SOLUSDT",
+      "rule": "vol_lag",
+      "values": [
+        409,
+        9,
+        11,
+        21
+      ]
+    },
+    {
+      "month": "2026-11",
+      "symbol": "XRPUSDT",
+      "rule": "all",
+      "values": [
+        43076,
+        523,
+        1120,
+        2285
+      ]
+    },
+    {
+      "month": "2026-11",
+      "symbol": "XRPUSDT",
+      "rule": "btc_lag",
+      "values": [
+        139,
+        5,
+        12,
+        22
+      ]
+    },
+    {
+      "month": "2026-11",
+      "symbol": "XRPUSDT",
+      "rule": "combined",
+      "values": [
+        28,
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "month": "2026-11",
+      "symbol": "XRPUSDT",
+      "rule": "vol_lag",
+      "values": [
+        415,
+        9,
+        16,
+        23
+      ]
+    }
+  ]
+}

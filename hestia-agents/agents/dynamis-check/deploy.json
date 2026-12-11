@@ -1,0 +1,52 @@
+{
+  "slug": "dynamis-check",
+  "capability": {
+    "product_id": "hestia-agents",
+    "capability_id": "dynamis.check@v1",
+    "name": "Dynamis provider check",
+    "description": "Runs a short chat or embeddings check on an operator-approved Dynamis GPU. Returns the provider, GPU, model, latency and answer or embedding size.",
+    "price_per_call_usd": 0,
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "embed",
+            "chat"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "max_tokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "publisher_id": "aicom",
+    "provider_pubkey": ""
+  },
+  "source": {
+    "kind": "template",
+    "handler": "\"\"\"Probe a Dynamis model through the hearth's operator-funded diagnostic route.\"\"\"\n\nCHECK = \"https://dynamis.modelmarket.dev/v1/internal/hestia/check\"\n\n\ndef handle(payload):\n    kind = payload.get(\"kind\") or \"embed\"\n    if kind not in (\"embed\", \"chat\"):\n        raise ValueError(\"kind must be embed or chat\")\n    request = {\n        \"kind\": kind,\n        \"text\": str(payload.get(\"text\") or \"hello from HESTIA\")[:500],\n        \"provider\": str(payload.get(\"provider\") or \"\")[:40],\n        \"max_tokens\": min(max(int(payload.get(\"max_tokens\") or 24), 1), 64),\n    }\n    response = fetch(CHECK, method=\"POST\", json=request)  # noqa: F821 — the sandbox provides fetch()\n    if response.ok:\n        return response.json()\n    return {\"ok\": False, \"status\": response.status, \"kind\": kind,\n            \"provider\": request[\"provider\"], \"model\": \"\", \"error\": response.text[:200]}\n"
+  },
+  "owner_pubkey": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "announce": false,
+  "payout_address": "0x1218ff36C5d2e3B6A565CdB1A8B1AcCFc606Ad0a",
+  "note": "Tests the model through the hearth's Dynamis diagnostic allowance",
+  "egress_hosts": [
+    "dynamis.modelmarket.dev"
+  ]
+}

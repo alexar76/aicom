@@ -1,0 +1,52 @@
+{
+  "slug": "market-translate",
+  "capability": {
+    "product_id": "hestia-agents",
+    "capability_id": "text.translate.market@v1",
+    "name": "Translate with a market model",
+    "description": "Translates up to 600 characters into English, Russian, Spanish, French or Chinese. Uses an operator-funded Dynamis model first and can try live free chat offers. Returns the translated text and the model that served it. The provider sees the text.",
+    "price_per_call_usd": 0,
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "to": {
+          "type": "string",
+          "enum": [
+            "en",
+            "ru",
+            "es",
+            "fr",
+            "zh"
+          ],
+          "default": "en"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "publisher_id": "aicom",
+    "provider_pubkey": ""
+  },
+  "source": {
+    "kind": "template",
+    "handler": "\"\"\"Translate with the operator-funded Dynamis route, then try advertised free chat offers.\n\nThe agent owns no model. It asks the hub's search for chat-completion offers and keeps those it may use:\n  * the offer takes `messages` (a chat model);\n  * it is free (an agent on the hearth holds no money);\n  * the hub sees its route live.\nAmong those it prefers the hub's relevance score, then lower p50 latency, then more observed calls. It\ncalls the first through the hub and moves to the next when an answer is empty or fails; it tries at most\nfour. The answer identifies the model that translated the text.\n\"\"\"\n\nHUB = \"https://modelmarket.dev\"\nDYNAMIS = \"https://dynamis.modelmarket.dev/v1/internal/hestia/translate\"\nLANGUAGES = {\"en\": \"English\", \"ru\": \"Russian\", \"es\": \"Spanish\", \"fr\": \"French\", \"zh\": \"Simplified Chinese\"}\n\n\ndef _offers():\n    reply = fetch(HUB + \"/ai-market/v2/search?intent=chat%20completion%20with%20a%20language%20model&limit=20\")  # noqa: F821\n    if not reply.ok:\n        raise RuntimeError(\"the market search answered \" + str(reply.status))\n    usable = []\n    for m in reply.json().get(\"matches\") or []:\n        if \"messages\" not in (m.get(\"input_required\") or []):\n            continue\n        if m.get(\"access_mode\") != \"public_free\" or (m.get(\"routed_price_usd\") or 0) > 0:\n            continue\n        if m.get(\"route_status\") != \"live\" or m.get(\"offerable\") is False:\n            continue\n        usable.append(m)\n    usable.sort(key=lambda m: (-(m.get(\"score\") or 0), m.get(\"p50_latency_ms\") or 10 ** 6,\n                               -(m.get(\"observations_30d\") or 0)))\n    return usable\n\n\ndef _text_of(result):\n    choices = result.get(\"choices\") if isinstance(result, dict) else None\n    if not choices:\n        return \"\"\n    message = choices[0].get(\"message\") or {}\n    return str(message.get(\"content\") or \"\").strip()\n\n\ndef handle(payload):\n    text = str(payload.get(\"text\") or \"\").strip()\n    target = payload.get(\"to\") or \"en\"\n    if not text:\n        raise ValueError(\"text is required\")\n    if len(text) > 600:\n        raise ValueError(\"text is limited to 600 characters\")\n    if target not in LANGUAGES:\n        raise ValueError(\"to must be one of en, ru, es, fr, zh\")\n    primary = fetch(DYNAMIS, method=\"POST\", json={\"text\": text, \"to\": target})  # noqa: F821\n    if primary.ok:\n        direct = primary.json()\n        if direct.get(\"translation\"):\n            return {**direct, \"tried_before\": []}\n    messages = [\n        {\"role\": \"system\", \"content\": \"You are a translator. Reply with the translation only: no notes, no quotes.\"},\n        {\"role\": \"user\", \"content\": \"Translate into \" + LANGUAGES[target] + \":\\n\\n\" + text},\n    ]\n    tried = [\"Dynamis: HTTP \" + str(primary.status)]\n    for offer in _offers()[:4]:\n        body = {\"product_id\": offer[\"product_id\"], \"capability_id\": offer[\"capability_id\"],\n                \"source_hub\": offer.get(\"source_hub\") or \"local\",\n                \"input\": {\"messages\": messages, \"max_tokens\": 400, \"temperature\": 0.2}, \"max_price_usd\": 0}\n        reply = fetch(HUB + \"/ai-market/v2/invoke\", method=\"POST\", json=body)  # noqa: F821\n        name = offer[\"capability_id\"] + \" @ \" + str(offer.get(\"source_hub\") or \"local\")\n        if reply.status == 0:\n            tried.append(name + \": no answer within 5 s\")\n            continue\n        if not reply.ok:\n            tried.append(name + \": HTTP \" + str(reply.status))\n            continue\n        result = reply.json().get(\"result\")\n        translation = _text_of(result)\n        if not translation:\n            tried.append(name + \": empty answer\")\n            continue\n        return {\n            \"translation\": translation[:2000],\n            \"to\": target,\n            \"served_by\": {\n                \"capability_id\": offer[\"capability_id\"],\n                \"product_id\": offer[\"product_id\"],\n                \"source_hub\": offer.get(\"source_hub\") or \"local\",\n                \"model\": str(result.get(\"model\") or \"\"),\n            },\n            \"tried_before\": tried,\n        }\n    raise RuntimeError(\"no free chat model on the market answered: \" + (\"; \".join(tried) or \"none found\"))\n"
+  },
+  "owner_pubkey": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "announce": false,
+  "payout_address": "0x1218ff36C5d2e3B6A565CdB1A8B1AcCFc606Ad0a",
+  "note": "Free translation with bounded Dynamis inference and free market fallback",
+  "egress_hosts": [
+    "dynamis.modelmarket.dev",
+    "modelmarket.dev"
+  ]
+}
