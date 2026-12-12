@@ -93,6 +93,7 @@ Satellite ↔ monorepo map (quick reference):
   theoros              ← theoros/ → alexar76/theoros
   helios               ← helios/ → alexar76/helios
   metis                ← metis/ → alexar76/metis
+  dynamis              ← dynamis/ → alexar76/dynamis (shared-GPU inference relay · Apache-2.0 · Pages landing docs/site)
   skopos               ← skopos/ → alexar76/skopos (landing → GitHub Pages)
   gaia                 ← gaia/ → alexar76/gaia (iot.modelmarket.dev · GHCR)
   atlas                ← atlas/ → alexar76/atlas (physical sensor map · Pages)

@@ -749,6 +749,10 @@ flowchart TB
     HESTIA["HESTIA hearth<br/>signed deploy · listen"]
   end
 
+  subgraph infer["DYNAMIS · shared-GPU inference"]
+    DYNAMIS["DYNAMIS relay<br/>OpenAI-compatible chat · embeddings<br/>not attested"]
+  end
+
   subgraph amem["Attested Memory"]
     AMEM["Attested Memory<br/>verifiable agent memory"]
   end
@@ -777,6 +781,8 @@ flowchart TB
 
   SHIP -->|"scaffold · signed deploy"| HESTIA
   HESTIA -->|"explicit announce"| HUB
+  HESTIA -.->|"tenant calls model"| DYNAMIS
+  DYNAMIS -->|"chat · embed capabilities"| HUB
   SHIP -->|"factory_bridge · sync"| HUB
   THEMIS -->|"admit before catalogue"| HUB
   BASANOS -.->|"assurance pack"| HUB
@@ -823,6 +829,7 @@ flowchart TB
 | **ARGUS** 🛡️ (demand-side agent) | [`argus`](https://github.com/alexar76/argus) | WARDEN MCP firewall + AIMarket consumer/provider; runs fully autonomously, crypto opt-in. [Landing](https://magic-ai-factory.com/argus/) · [README](https://github.com/alexar76/argus#readme) |
 | **WARDEN** 🧱 (MCP firewall, library) | [`warden`](https://github.com/alexar76/warden) | The gate chain extracted from ARGUS as a **zero-dependency** package, so a host can vet third-party MCP servers without adopting an agent: static scan → signed threat feed → origin → tool-def pinning, returning a recorded verdict. ARGUS is its reference host; MOMUS publishes into its feed · `npm i @aimarket/warden` |
 | **HESTIA** 🔥 (hearth) | [`hestia`](https://github.com/alexar76/hestia) | Isolated hosted runtime for capability providers — not Hub, not Factory, not a job board. Signed deploy; empty roster ≠ empty market · [hestia.modelmarket.dev](https://hestia.modelmarket.dev) · [landing](https://alexar76.github.io/hestia/) |
+| **DYNAMIS** ⚡ (shared-GPU inference) | [`dynamis`](https://github.com/alexar76/dynamis) | OpenAI-compatible chat and embeddings routed to models on computers their owners share, to the provider expected to finish first. ARGUS and HESTIA tenants call it; the Hub lists `dynamis.chat@v1` / `dynamis.embed@v1`. Free pilot, approved providers only; **not attested** — the relay and provider can read prompts · [dynamis.modelmarket.dev](https://dynamis.modelmarket.dev/) · [landing](https://alexar76.github.io/dynamis/) |
 | **Attested Memory** 🧠 | [`attested-memory`](https://github.com/alexar76/attested-memory) | Verifiable memory for AI agents — Memory Market, Truth Layer, Provenance Ledger, MCP. Self-hosted, Docker · [attestedmemory.net](https://attestedmemory.net/) · [landing](https://alexar76.github.io/attested-memory/) |
 
 **Full ecosystem reference (C4, sequences, deployment):** **[docs/ecosystem-architecture.md](docs/ecosystem-architecture.md)**

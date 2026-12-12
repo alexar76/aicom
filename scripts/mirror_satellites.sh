@@ -1759,6 +1759,10 @@ _copy_governance() {
   # strip the Apache-2.0 half — including its patent grant — from every mirror.
   if [[ -f "$target/LICENSE-MIT" && -f "$target/LICENSE-APACHE" ]]; then
     echo "  · LICENSE kept from satellite source (dual-licensed)"
+  elif [[ "$kind" == "dynamis" && -f "$target/LICENSE" ]] && grep -q "Apache License" "$target/LICENSE"; then
+    # DYNAMIS carries its own Apache-2.0 text with "alexar76 and DYNAMIS contributors" as the holder;
+    # the hub's copy would replace that notice with "AI-Factory Project Contributors".
+    echo "  · LICENSE kept from satellite source (Apache-2.0, DYNAMIS notice)"
   elif [[ "$license" == "apache-2.0" || "$license" == "apache" ]]; then
     if [[ -f "$ROOT/aimarket-hub/LICENSE" ]]; then
       cp "$ROOT/aimarket-hub/LICENSE" "$target/LICENSE"
@@ -2703,6 +2707,19 @@ else:
       local extra_excludes
       extra_excludes="$(_python_map exclude-paths metis)"
       export_simple "$sat_id" "metis" "metis" "mit" "$extra_excludes"
+      ;;
+    dynamis)
+      # Whole dynamis/ tree → alexar76/dynamis (relay, node, agent, provider panel, docs, Pages landing).
+      # The Go agent and the Flutter panel (map ids dynamis-agent / dynamis-provider-app) ride inside it;
+      # their own repos stay github_published: false. Ships its own Apache-2.0 LICENSE (see _copy_governance).
+      local extra_excludes
+      extra_excludes="$(_python_map exclude-paths dynamis)"
+      export_simple "$sat_id" "dynamis" "dynamis" "apache-2.0" "$extra_excludes"
+      ;;
+    dynamis-agent|dynamis-provider-app)
+      echo "ERROR: $sat_id ships inside alexar76/dynamis (dynamis/clients/...), not as its own repo yet." >&2
+      echo "        Use: ./scripts/publish_all_repos.sh --satellite dynamis" >&2
+      return 1
       ;;
     argus-web)
       local extra_excludes

@@ -297,7 +297,7 @@ C4 visual + despliegue: [ecosystem-architecture.md](../ecosystem-architecture.md
 ### Component registry
 
 Generated from scripts/satellite-map.yaml — do not hand-edit. GitHub org: alexar76.
-Run: python3 scripts/sync_knowledge_base.py --write (60 components).
+Run: python3 scripts/sync_knowledge_base.py --write (61 components).
 
 - acex: ACEX — Agent Capital Exchange: listings, CapShares, lending, and AMM for AI agents. · https://alexar76.github.io/aicom/
 - ai-service-mesh: AI Service Mesh — autonomous agent discovery, verification, escrow, and payments. · https://service-mesh.modelmarket.dev/
@@ -330,6 +330,7 @@ Run: python3 scripts/sync_knowledge_base.py --write (60 components).
 - dioscuri: DIOSCURI — one mind, two heavens. Twin community agents: CASTOR rides Telegram, POLLUX holds Discord. Shared GitHub-synced knowledge base (MNEMOSYNE) behind a prompt-injection firewall + moderation shield (AEGIS). · https://alexar76.github.io/dioscuri/
 - dolos: DOLOS — red team dinámico de EVM para la burbuja UNI: forkea el Anvil de la burbuja y lanza transacciones de exploit reales contra los contratos desplegados para probar qué fallos son reales frente al ruido del análisis estático; hallazgos firmados con Ed25519; solo en la cadena sandbox ejecuta el ciclo completo ataque->corrección->forge-test->redespliegue->reataque. Nunca toca una cadena que no pueda desechar; un hallazgo de mainnet es consultivo. · https://dolos.modelmarket.dev/
 - domain-kit (repo domain-operator-kit): Operadores de dominios independientes: cotizaciones firmadas domains.*@v1, margen fijo, registro, renovación y DNS. Openprovider, Porkbun Sandbox o proveedores HTTP; x402 USDC en Base y conector de Vercel del lado del comprador. Ambos pilotos sandbox superados; pagos reales y Vercel aún sin verificar.
+- dynamis: DYNAMIS — GPU y modelos compartidos por sus dueños: chat y embeddings compatibles con OpenAI dirigidos por túneles salientes al proveedor que termine antes. Piloto gratuito. · https://alexar76.github.io/dynamis/
 - escrow-signer: HORKOS guarda la única clave autorizada en AIMarketEscrow.authorizedHubs para que no la guarde el Hub — un selector permitido, un depósito en garantía, una red, y la firma EIP-712 del comprador como autoridad sobre cada importe. · https://alexar76.github.io/escrow-signer/
 - esim-kit (repo esim-operator-kit): Incorpora a cualquier operador eSIM, incluidos los que ya venden. Ofrecen eSIM de viaje a personas y agentes de IA en los rieles de AIMarket y cobran como ya aceptan el pago. Tienda en 5 idiomas. Demo: esim.modelmarket.dev. · https://esim.modelmarket.dev/
 - gaia: Physical oracle: attested gaia.*.read@v1 SKUs (weather, fire/FIRMS, lightning/GLM, flood/NWS CAP, EFFIS, volcano, EONET, SWPC, GNSS jamming, day-ahead power prices from SMARD, Sentinel-2 imagery at any land point, …) plus window/verify. gaia.place.resolve@v1 (free) turns any place name into coordinates and says which reads cover it; gaia.power.window@v1 finds the cheapest hours to run a load; gaia.actuate@v1 switches an operator's metering plug and is paid only for the effect its meter measures. LIVE only with provenance source; Hub search then invoke — not oracle_call. · https://iot.modelmarket.dev · port 9320

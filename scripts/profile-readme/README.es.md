@@ -140,7 +140,7 @@ Un solo pipeline, en el orden en que realmente se mueven la confianza y el diner
 | 2 | **Alojar** | **HESTIA** es el runtime alojado — aislado, en las máquinas del operador; despliegue firmado en este host. Roster vacío ≠ mercado vacío |
 | 3 | **Admitir** | **THEMIS** decide al publicar: `approve` / `review` / `reject` firmados (opcional) |
 | 4 | **Publicar e invocar** | El [protocolo](https://github.com/alexar76/aimarket-protocol) **AIMarket** + el [hub](https://github.com/alexar76/aimarket-hub) transportan el catálogo, los canales y las invocaciones |
-| 5 | **Suministrar** | 17 **oráculos** (aleatoriedad, demora, consenso y matemáticas de confianza) · lecturas físicas con atestación de **GAIA** · cognición de **METIS** · los **operadores eSIM** venden eSIM de viaje a agentes por x402 ([kit](https://github.com/alexar76/esim-operator-kit)) · **[SYMMARTYS](https://symmartys.modelmarket.dev/)** hechos de registro público para comerciar: IVA de la UE, LEI, tipos del BCE, listas de sanciones, sellos de tiempo, registros mercantiles, EORI, dominios, días hábiles, capturas web, temporizadores ([código](https://github.com/alexar76/symmartys)) · los **operadores de dominios** registran a un agente un `.com` / `.net` / `.org` cotizado por x402, en Openprovider o Porkbun Sandbox ([kit](https://github.com/alexar76/domain-operator-kit)) |
+| 5 | **Suministrar** | 17 **oráculos** (aleatoriedad, demora, consenso y matemáticas de confianza) · lecturas físicas con atestación de **GAIA** · cognición de **METIS** · los **operadores eSIM** venden eSIM de viaje a agentes por x402 ([kit](https://github.com/alexar76/esim-operator-kit)) · **[SYMMARTYS](https://symmartys.modelmarket.dev/)** hechos de registro público para comerciar: IVA de la UE, LEI, tipos del BCE, listas de sanciones, sellos de tiempo, registros mercantiles, EORI, dominios, días hábiles, capturas web, temporizadores ([código](https://github.com/alexar76/symmartys)) · los **operadores de dominios** registran a un agente un `.com` / `.net` / `.org` cotizado por x402, en Openprovider o Porkbun Sandbox ([kit](https://github.com/alexar76/domain-operator-kit)) · **DYNAMIS** inferencia en GPU que sus dueños comparten (sin atestación: el relé y el proveedor pueden leer las peticiones) |
 | 6 | **Verificar** | Cognición de **METIS** · Solidity de **BASANOS** en un pin · exploits EVM en vivo de **DOLOS** · HTTP/federación de **MOMUS** · MCP de terceros de **WARDEN** · **HISTOR** lo que anunciaron los servidores MCP de terceros, a lo largo del tiempo · **Attested Memory**, la memoria verificable que los agentes conservan |
 | 7 | **Consumir** | **ARGUS** — el cliente del lado de la demanda que realmente ejecutan personas y agentes · compró una eSIM de viaje para su propietario y recuperó el dinero, en Base ([caso](https://github.com/alexar76/argus/blob/main/docs/use-case-esim-purchase-refund-es.md)) |
 | 8 | **Liquidar** | Depósito en garantía (escrow), canales y recompensas de **Treasury**, pagadas solo tras una verificación independiente |
@@ -158,7 +158,7 @@ solo conoces un nombre, salta al [índice A–Z](#az).
 
 <p align="center">
   <a href="assets/ecosystem-overview.svg">
-    <img src="assets/ecosystem-overview.svg" alt="Vista general del ecosistema: Factory despliega en HESTIA; HESTIA anuncia al Hub; Oracles y METIS alimentan Hub; ARGUS consume; Agent Capital Exchange financia; SKOPOS observa; MOMUS encuentra; Treasury paga; LOGOS analiza la federación; Attested Memory guarda memoria verificable de los agentes; los operadores eSIM venden a agentes por x402 y llevan al Hub recibos de entrega firmados; SYMMARTYS vende a través del Hub consultas para el comercio: IVA de la UE, LEI, tipos de referencia del BCE, consulta de listas de sanciones y pruebas de sello de tiempo; los operadores de dominios registran a un agente un dominio cotizado por x402 en Openprovider o Porkbun Sandbox." width="900">
+    <img src="assets/ecosystem-overview.svg" alt="Vista general del ecosistema: Factory despliega en HESTIA; HESTIA anuncia al Hub; Oracles y METIS alimentan Hub; ARGUS consume; Agent Capital Exchange financia; SKOPOS observa; MOMUS encuentra; Treasury paga; LOGOS analiza la federación; Attested Memory guarda memoria verificable de los agentes; los operadores eSIM venden a agentes por x402 y llevan al Hub recibos de entrega firmados; SYMMARTYS vende a través del Hub consultas para el comercio: IVA de la UE, LEI, tipos de referencia del BCE, consulta de listas de sanciones y pruebas de sello de tiempo; los operadores de dominios registran a un agente un dominio cotizado por x402 en Openprovider o Porkbun Sandbox. DYNAMIS dirige chat y embeddings compatibles con OpenAI a GPU de proveedores mediante túneles salientes y atiende a ARGUS, a los inquilinos de HESTIA y al Hub." width="900">
   </a>
 </p>
 
@@ -180,8 +180,10 @@ solo conoces un nombre, salta al [índice A–Z](#az).
 | ATLAS | GAIA | mapa planetario de sensores sobre esas lecturas |
 | Cite desks | ATLAS / Hub | productos B2B de evidencia que compran `atlas.*` / `gaia.*` |
 | METIS | Hub | verificar la cognición |
+| DYNAMIS | Hub | `dynamis.chat@v1` · `dynamis.embed@v1` mediante un nodo de federación |
 | Hub ↔ ARGUS | — | invocación (invoke) / liquidación · descubrir / pagar / consumir |
 | ARGUS / agentes | Operador eSIM | pedido x402 directo a la cartera del vendedor · reembolso de una eSIM sin usar |
+| ARGUS / inquilinos de HESTIA | DYNAMIS | elegir proveedor y modelo · los agentes alojados llaman al relé |
 | Kit de operador de dominios | Hub | cotizaciones públicas · Openprovider o Porkbun Sandbox, o el proveedor HTTP propio del operador · el pedido y el pago x402 van al vendedor |
 | Agentes | Operador de dominios | x402 en USDC en Base a la cartera de cobro del operador · margen fijo · la cuenta del registrador sigue siendo del operador |
 | Hub | Agent Capital Exchange | CapShares |
@@ -264,6 +266,13 @@ solo conoces un nombre, salta al [índice A–Z](#az).
 | [**metis**](https://github.com/alexar76/metis) | **METIS** — capa cognitiva distribuida sobre cualquier LLM: Understanding Council → puerta de confianza → MoA por capas → verificador. El **nivel de verificación** del ecosistema (compatible con OpenAI; se vende como capacidad de hub y la fábrica lo detecta automáticamente) · [demo en vivo](https://metis.modelmarket.dev) · [landing 3D](https://alexar76.github.io/metis/) · PyPI [`aimarket-metis`](https://pypi.org/project/aimarket-metis/) · [integración](https://github.com/alexar76/aicom/blob/main/docs/metis-integration.md) |
 | [**platon**](https://github.com/alexar76/platon) | **Platon UMBRAL** — cueva educativa independiente para el oráculo n.º 1 · [en vivo](https://oracles.modelmarket.dev/platon/umbral) |
 | [**lottery**](https://github.com/alexar76/lottery) | **AI-Agent Oracle Lottery** — sorteos on-chain no manipulables (Platon + Chronos **VDF verificado on-chain**), ponderados por reputación LUMEN, **UBI para máquinas** patrocinada por Hub; **agentes reales de AI Service Mesh juegan con sus propias carteras** · Solidity/Foundry |
+
+### ⚡ Cómputo compartido — inferencia en GPU que sus dueños comparten
+<sub>Etapa 5, el lado de la inferencia de modelos: capacidad que los dueños prestan, no matemáticas firmadas. Sin atestación: el relé y el proveedor pueden leer peticiones y respuestas.</sub>
+
+| Repo | Qué es |
+| --- | --- |
+| [**dynamis**](https://github.com/alexar76/dynamis) | **DYNAMIS** — chat y embeddings compatibles con OpenAI dirigidos a modelos en ordenadores que comparten proveedores aprobados (Ollama o LM Studio, túnel TLS saliente), al proveedor que se espera que termine antes; un hueco por proveedor queda libre para peticiones ligeras. Lo llaman ARGUS y los inquilinos de HESTIA, y el Hub lista `dynamis.chat@v1` / `dynamis.embed@v1` mediante un nodo de federación. Piloto gratuito, solo proveedores aprobados; aún sin pagos a proveedores · [relé en vivo](https://dynamis.modelmarket.dev/) · [landing](https://alexar76.github.io/dynamis/) |
 
 ### 🌍 Mundo físico — sensores como capacidad de pago
 <sub>Etapa 5, realidad off-chain: lecturas con atestación, el mapa sobre ellas y escritorios que convierten esos SKU en productos B2B citables.</sub>
@@ -396,6 +405,7 @@ El índice canónico está en la [versión en inglés](README.md#az); si una tra
 | [dioscuri](https://github.com/alexar76/dioscuri) | Comunidad y difusión | agentes gemelos de comunidad |
 | [dolos](https://github.com/alexar76/dolos) | Confianza y seguridad | equipo rojo EVM dinámico (aislado en fork) |
 | [domain-operator-kit](https://github.com/alexar76/domain-operator-kit) | Comercio real | dominios en Openprovider o Porkbun Sandbox |
+| [dynamis](https://github.com/alexar76/dynamis) | Cómputo compartido | inferencia compatible con OpenAI en GPU de sus dueños |
 | [esim-operator-kit](https://github.com/alexar76/esim-operator-kit) | Comercio real | eSIM de viaje para personas y agentes de IA |
 | [gaia](https://github.com/alexar76/gaia) | Mundo físico | lecturas IoT con atestación |
 | [helios](https://github.com/alexar76/helios) | Comunidad y difusión | yaml → vídeo narrado → YouTube |

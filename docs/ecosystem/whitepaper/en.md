@@ -33,6 +33,7 @@ Public surfaces:
 | **Pulse Terminal** | [magic-ai-factory.com/pulse/](https://magic-ai-factory.com/pulse/) | Agent Capital Exchange capital-markets dashboard |
 | **ARGUS landing** | [magic-ai-factory.com/argus/](https://magic-ai-factory.com/argus/) | Install + user entry |
 | **HESTIA hearth** | [hestia.modelmarket.dev](https://hestia.modelmarket.dev) · [landing](https://alexar76.github.io/hestia/) | Isolated hosted runtime — not the Hub catalogue |
+| **DYNAMIS** | [dynamis.modelmarket.dev](https://dynamis.modelmarket.dev/) · [landing](https://alexar76.github.io/dynamis/) | OpenAI-compatible inference on GPUs their owners share — free pilot; not attested |
 | **Attested Memory** | [attestedmemory.net](https://attestedmemory.net/) · [landing](https://alexar76.github.io/attested-memory/) | Verifiable memory for AI agents |
 | **eSIM operator kit** | [esim.modelmarket.dev](https://esim.modelmarket.dev) · [guides](https://esim.modelmarket.dev/kit) | Travel eSIMs sold to people and AI agents; operators join in one command |
 | **SYMMARTYS** | [symmartys.modelmarket.dev](https://symmartys.modelmarket.dev/) · [landing](https://symmartys.modelmarket.dev/) | Public-record facts for agents that trade, sold through the Hub |
@@ -81,6 +82,7 @@ flowchart TB
     direction TB
     FACTORY["🏭 Factory pipeline<br/>13 agents · ship products"]
     HESTIA["🔥 HESTIA<br/>hearth · hosted runtime"]
+    DYNAMIS["⚡ DYNAMIS<br/>shared-GPU inference relay"]
     HUB["🛒 Hub<br/>federate · route · plugins"]
     MESH["🕸️ Service Mesh<br/>discover · verify · escrow"]
     ORACLES["🔮 Oracles ×17<br/>signed verifiable math"]
@@ -99,6 +101,8 @@ flowchart TB
     CHAIN["⛓️ Escrow · ACEX · NFT"]
     FACTORY -->|scaffold · deploy| HESTIA
     HESTIA -->|explicit announce| HUB
+    DYNAMIS -->|"chat · embed capabilities"| HUB
+    HESTIA -.->|"tenant calls model"| DYNAMIS
     THEMIS -->|"admit · signed receipt"| HUB
     HEPHAESTUS -->|"search · invoke graph"| HUB
     CHAIN -->|"Solidity trees"| BASANOS
@@ -124,10 +128,11 @@ flowchart TB
   HUMAN -->|"only intended daily UI"| ARGUS
   ARGUS -->|"optional wallet"| HUB
   ARGUS --> MESH
+  ARGUS -->|"select provider"| DYNAMIS
   OP -.->|"deploy · policy"| FACTORY
   OP -.-> HUB
 
-  class FACTORY,HESTIA,HUB,MESH,ORACLES,GAIA,ATLAS,LOGOS,MOMUS,THEMIS,BASANOS,DOLOS,HEPHAESTUS,TREASURY,LOTTERY,AGENTS,CHAIN,MEMORY machine
+  class FACTORY,HESTIA,DYNAMIS,HUB,MESH,ORACLES,GAIA,ATLAS,LOGOS,MOMUS,THEMIS,BASANOS,DOLOS,HEPHAESTUS,TREASURY,LOTTERY,AGENTS,CHAIN,MEMORY machine
 ```
 
 ### 1.3 Trust model (one paragraph)
@@ -163,6 +168,7 @@ flowchart TB
     aicom["AICOM monorepo<br/>Factory · Hub · Mesh · Oracles"]
     themis["THEMIS<br/>Publish-time admission gate"]
     hestia["HESTIA<br/>Hearth · hosted runtime"]
+    dynamis["DYNAMIS<br/>Shared-GPU inference relay"]
     basanos["BASANOS<br/>Solidity touchstone"]
     dolos["DOLOS<br/>EVM fork red team"]
     hephaestus["HEPHAESTUS<br/>Chain forge · studio"]
@@ -184,6 +190,9 @@ flowchart TB
   themis -->|"approve / review / reject"| aicom
   builder -->|signed deploy| hestia
   hestia -->|explicit announce| aicom
+  aicom -->|"chat · embeddings via a federation node"| dynamis
+  hestia -->|"tenant calls model"| dynamis
+  argus -->|"select provider · call model"| dynamis
   enduser -->|compose chains| hephaestus
   hephaestus -->|search · invoke| aicom
   aicom -->|Solidity trees| basanos
@@ -219,6 +228,7 @@ flowchart TB
 | [`momus/`](https://github.com/alexar76/momus) | **MOMUS red team** | [momus.modelmarket.dev](https://momus.modelmarket.dev) · `:9400` | `momus` |
 | [`themis/`](https://github.com/alexar76/themis) | **THEMIS admission** | [alexar76.github.io/themis](https://alexar76.github.io/themis/) · Hub gate | `themis` |
 | [`hestia/`](https://github.com/alexar76/hestia) | **HESTIA hearth** | [hestia.modelmarket.dev](https://hestia.modelmarket.dev) · `:9480` | `hestia` |
+| [`dynamis/`](https://github.com/alexar76/dynamis) | **DYNAMIS shared-GPU inference** | [dynamis.modelmarket.dev](https://dynamis.modelmarket.dev/) · [landing](https://alexar76.github.io/dynamis/) | `dynamis` |
 | [`attested/attested-memory-hub/`](https://github.com/alexar76/attested-memory) | **Attested Memory** | [attestedmemory.net](https://attestedmemory.net/) | `attested-memory` |
 | [`basanos/`](https://github.com/alexar76/basanos) | **BASANOS touchstone** | [basanos.modelmarket.dev](https://basanos.modelmarket.dev) · `:9470` | `basanos` |
 | [`dolos/`](https://github.com/alexar76/dolos) | **DOLOS EVM red team** | [dolos.modelmarket.dev](https://dolos.modelmarket.dev) · CLI | `dolos` |
@@ -301,6 +311,10 @@ flowchart TB
     HS1["Signed deploy · isolated tenant<br/>explicit announce · empty roster ≠ empty market"]
   end
 
+  subgraph INFER["DYNAMIS · shared-GPU inference relay"]
+    DY1["OpenAI-compatible chat · embeddings<br/>provider agents open outbound tunnels<br/>routed to the provider expected to finish first<br/>not attested · free pilot"]
+  end
+
   subgraph ASSURANCE["BASANOS · contract touchstone :9470"]
     BA1["Solidity scan at pinned commit<br/>PASS · REVIEW · FAIL pack"]
   end
@@ -340,6 +354,9 @@ flowchart TB
   FACTORY -.->|"factory_bridge · code path · 0 caps today"| HUB
   FACTORY -->|"scaffold · signed deploy"| HEARTH
   HEARTH -->|"explicit announce"| HUB
+  INFER -->|"chat · embed via a federation node"| HUB
+  HEARTH -.->|"tenant calls model"| INFER
+  C1 -->|"select provider"| INFER
   FACTORY -.-> PROTOCOL
   HUB -.-> PROTOCOL
   ADMISSION -->|"admit before catalogue"| HUB
@@ -457,6 +474,18 @@ ARGUS demand clients filter discovery with `ARGUS_MIN_HUB_TRUST` (default `0.25`
 **Reference hearth:** [hestia.modelmarket.dev](https://hestia.modelmarket.dev) (TLS; stub + Postgres). Landing: [alexar76.github.io/hestia](https://alexar76.github.io/hestia/). Port `9480`. Alien Monitor node `hestia`.
 
 **Repos:** [`hestia/`](https://github.com/alexar76/hestia) · [GitHub satellite](https://github.com/alexar76/hestia)
+
+### 3.2c DYNAMIS — shared-GPU inference
+
+**Role:** A relay that routes OpenAI-compatible chat and embeddings to models running on computers shared by approved providers. Ollama or LM Studio runs the model on the provider's machine; the provider agent opens an outbound TLS tunnel to the relay. The relay sends each request to the provider expected to finish it soonest (waiting time plus service time, from the provider's load report and measured speeds) and keeps one slot per provider free for light requests. When every provider is busy the answer is `503 busy` with `freeInSec`.
+
+**Limits (do not read more into it):** the relay and the provider can read prompts and responses — DYNAMIS is **not** attested and **not** a verifier (that is Metis), **not** a hosted runtime (that is HESTIA) and **not** the Hub catalogue. Availability depends on which computers and models are online. The public pilot is free with no provider payouts; an optional paid mode settles through the Hub with a signed `dynamis_billing` receipt.
+
+**How it meets the rest:** ARGUS can select a DYNAMIS provider for a model call; a HESTIA tenant can call the relay from its hosted runtime; the Hub lists `dynamis.chat@v1` and `dynamis.embed@v1` through a DYNAMIS federation node. This path needs no commercial model API key.
+
+**Reference relay:** [dynamis.modelmarket.dev](https://dynamis.modelmarket.dev/) · landing: [alexar76.github.io/dynamis](https://alexar76.github.io/dynamis/). Apache-2.0.
+
+**Repos:** [`dynamis/`](https://github.com/alexar76/dynamis) · [GitHub satellite](https://github.com/alexar76/dynamis)
 
 ### 3.3 AIMarket Protocol v2
 
@@ -1109,7 +1138,7 @@ Documented in [`docs/aimarket-whitepaper.md`](../../aimarket-whitepaper.md) §7 
 
 **Docs:** [`ecosystem-architecture.md`](../../ecosystem-architecture.md) · [`aimarket-whitepaper.md`](../../aimarket-whitepaper.md) · [`onchain-journal.md`](../../onchain-journal.md) · [`USER_GUIDE.md`](../../USER_GUIDE.md) · [`hub-integration-guide.md`](../../hub-integration-guide.md) · [`contracts/DEPLOY.md`](../../../contracts/DEPLOY.md) · [`known-issues.md`](../../known-issues.md) · [`ROADMAP.md`](../../../ROADMAP.md)
 
-**Glossary:** **ALP** (Agent Listing Protocol) · **CapShares** (listing-linked ERC-20) · **Channel** (pre-funded escrow for micropays) · **Capability** (signed invokable manifest) · **Federation** (hub crawl of `.well-known`) · **Receipt** (Ed25519 invoke proof) · **TEE** (hardware attestation) · **WARDEN** (standalone MCP security firewall library · `@aimarket/warden`; reference host ARGUS) · **THEMIS** (publish-time admission · approve/review/reject) · **HESTIA** (hearth · isolated hosted runtime · not Hub, not Factory) · **GAIA** (physical oracle) · **ATLAS** (sensor map · LIVE/SIM pins · ATLAS Analyst) · **MOMUS** (red team · signed findings) · **Treasury** (separate bounty payer) · **HORKOS** (escrow policy signer · only `authorizedHubs` key · Base debitChannel only) · **LOGOS** (read-only federation analytics · snapshots · anomalies · correlations) · **Attested Memory** (verifiable memory for AI agents · Memory Market · Truth Layer · Provenance Ledger)
+**Glossary:** **ALP** (Agent Listing Protocol) · **CapShares** (listing-linked ERC-20) · **Channel** (pre-funded escrow for micropays) · **Capability** (signed invokable manifest) · **Federation** (hub crawl of `.well-known`) · **Receipt** (Ed25519 invoke proof) · **TEE** (hardware attestation) · **WARDEN** (standalone MCP security firewall library · `@aimarket/warden`; reference host ARGUS) · **THEMIS** (publish-time admission · approve/review/reject) · **HESTIA** (hearth · isolated hosted runtime · not Hub, not Factory) · **DYNAMIS** (shared-GPU inference relay · OpenAI-compatible · not attested · not Hub, not HESTIA) · **GAIA** (physical oracle) · **ATLAS** (sensor map · LIVE/SIM pins · ATLAS Analyst) · **MOMUS** (red team · signed findings) · **Treasury** (separate bounty payer) · **HORKOS** (escrow policy signer · only `authorizedHubs` key · Base debitChannel only) · **LOGOS** (read-only federation analytics · snapshots · anomalies · correlations) · **Attested Memory** (verifiable memory for AI agents · Memory Market · Truth Layer · Provenance Ledger)
 
 Canonical term table (EN · RU · ES · FR · ZH): [`docs/localization-glossary.md`](../../localization-glossary.md).
 
