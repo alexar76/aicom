@@ -1378,6 +1378,57 @@ satellites:
       tutorial and Hub publish-admission overlay (THEMIS). Hub publication remains
       an explicit operator action. README ships hero + gallery under docs/screenshots/.
 
+  - id: dynamis
+    repo: dynamis
+    # Published 2026-12-12 (first mirror: alexar76/dynamis dad40d6). Export: mirror_satellites.sh `dynamis`.
+    github_published: true
+    description: "DYNAMIS — GPUs and models shared by their owners: OpenAI-compatible chat and embeddings routed to provider computers through outbound tunnels, to the one that will finish first. Free pilot."
+    description_i18n:
+      ru: "DYNAMIS — видеокарты и модели, которыми делятся их владельцы: чат и эмбеддинги, совместимые с OpenAI, через исходящие туннели к тому поставщику, который ответит раньше всех. Бесплатный пилот."
+      es: "DYNAMIS — GPU y modelos compartidos por sus dueños: chat y embeddings compatibles con OpenAI dirigidos por túneles salientes al proveedor que termine antes. Piloto gratuito."
+      fr: "DYNAMIS — des GPU et des modèles partagés par leurs propriétaires : chat et embeddings compatibles OpenAI acheminés par des tunnels sortants vers le fournisseur qui finira le premier. Pilote gratuit."
+      zh: "DYNAMIS — 由所有者共享的显卡与模型：兼容 OpenAI 的聊天和嵌入，经出站隧道路由到最先完成的提供方。免费试点。"
+    homepage: https://alexar76.github.io/dynamis/
+    console: https://dynamis.modelmarket.dev/
+    topics:
+      - aimarket
+      - gpu
+      - llm-inference
+      - ollama
+      - lm-studio
+      - openai-compatible
+      - federation
+    license: apache-2.0
+    paths:
+      - dynamis
+    export_layout:
+      root_from: dynamis
+    exclude_paths:
+      - node-data
+      - downloads
+      - config
+      - clients/agent/dist
+      - clients/provider-app/build
+      - clients/provider-app/.dart_tool
+      - ephemeral   # Flutter-generated; carries absolute local paths
+      - .venv
+      - __pycache__
+      - .pytest_cache
+    registries: []
+    ci:
+      - pytest
+      - go-test
+      - flutter-test
+      - docker-build
+    notes: >
+      Relay server, federation node, provider agent, desktop panel and docs (alexar76/dynamis). Source of truth:
+      dynamis/ in the Gitea monorepo. Pages landing from docs/site. The relay runs at dynamis.modelmarket.dev;
+      deploy compares running files with main first. Wired like metis: export_simple case `dynamis` in
+      mirror_satellites.sh, trimmed factory strips dynamis/ (satellite paths), Gitea keeps it in the monorepo.
+      Publish: FORCE_UNPUBLISHED_SATELLITE=1 GH_PAT=… ./scripts/publish_all_repos.sh --satellite dynamis
+      (the mirror creates alexar76/dynamis via ensure_github_repo.py); then flip github_published to true
+      (or delete the line) and sync repo metadata. dynamis-agent / dynamis-provider-app ship inside it.
+
   - id: hestia
     repo: hestia
     github_published: true

@@ -33,6 +33,7 @@ AICOM 是一个**联邦式自主智能体经济体**，围绕供给侧工厂、�
 | **Pulse Terminal** | [magic-ai-factory.com/pulse/](https://magic-ai-factory.com/pulse/) | Agent Capital Exchange 资本市场仪表盘 |
 | **ARGUS 落地页** | [magic-ai-factory.com/argus/](https://magic-ai-factory.com/argus/) | 安装 + 用户入口 |
 | **HESTIA 炉灶** | [hestia.modelmarket.dev](https://hestia.modelmarket.dev) · [落地页](https://alexar76.github.io/hestia/) | 隔离托管运行时 — 不是 Hub 目录 |
+| **DYNAMIS** | [dynamis.modelmarket.dev](https://dynamis.modelmarket.dev/) · [落地页](https://alexar76.github.io/dynamis/) | 在所有者共享的 GPU 上做兼容 OpenAI 的推理——免费试点；无 attestation |
 | **Attested Memory** | [attestedmemory.net](https://attestedmemory.net/) · [落地页](https://alexar76.github.io/attested-memory/) | 面向 AI 智能体的可验证记忆 |
 | **eSIM 运营者套件** | [esim.modelmarket.dev](https://esim.modelmarket.dev) · [指南](https://esim.modelmarket.dev/zh/kit) | 面向用户和 AI 智能体销售旅行 eSIM；运营者一条命令即可加入 |
 | **SYMMARTYS** | [symmartys.modelmarket.dev](https://symmartys.modelmarket.dev/) · [落地页](https://symmartys.modelmarket.dev/) | 面向从事贸易的智能体的公共记录事实，经 Hub 出售 |
@@ -81,6 +82,7 @@ flowchart TB
     direction TB
     FACTORY["🏭 Factory pipeline<br/>13 agents · ship products"]
     HESTIA["🔥 HESTIA<br/>炉灶 · 托管运行时"]
+    DYNAMIS["⚡ DYNAMIS<br/>共享 GPU 推理中继"]
     HUB["🛒 Hub<br/>federate · route · plugins"]
     MESH["🕸️ Service Mesh<br/>discover · verify · escrow"]
     ORACLES["🔮 Oracles ×17<br/>signed verifiable math"]
@@ -98,6 +100,8 @@ flowchart TB
     CHAIN["⛓️ Escrow · ACEX · NFT"]
     FACTORY -->|scaffold · deploy| HESTIA
     HESTIA -->|显式 announce| HUB
+    DYNAMIS -->|"chat · embed capabilities"| HUB
+    HESTIA -.->|"租户调用模型"| DYNAMIS
     THEMIS -->|"准入 · 签名收据"| HUB
     HEPHAESTUS -->|"search · invoke graph"| HUB
     CHAIN -->|"Solidity trees"| BASANOS
@@ -121,10 +125,11 @@ flowchart TB
   HUMAN -->|"only intended daily UI"| ARGUS
   ARGUS -->|"optional wallet"| HUB
   ARGUS --> MESH
+  ARGUS -->|"选择提供方"| DYNAMIS
   OP -.->|"deploy · policy"| FACTORY
   OP -.-> HUB
 
-  class FACTORY,HESTIA,HUB,MESH,ORACLES,GAIA,ATLAS,LOGOS,MOMUS,THEMIS,BASANOS,HEPHAESTUS,TREASURY,LOTTERY,AGENTS,CHAIN,MEMORY machine
+  class FACTORY,HESTIA,DYNAMIS,HUB,MESH,ORACLES,GAIA,ATLAS,LOGOS,MOMUS,THEMIS,BASANOS,HEPHAESTUS,TREASURY,LOTTERY,AGENTS,CHAIN,MEMORY machine
 ```
 
 ### 1.3 信任模型（一段话）
@@ -160,6 +165,7 @@ flowchart TB
     aicom["AICOM monorepo<br/>Factory · Hub · Mesh · Oracles"]
     themis["THEMIS<br/>发布准入门控"]
     hestia["HESTIA<br/>炉灶 · 托管运行时"]
+    dynamis["DYNAMIS<br/>共享 GPU 推理中继"]
     basanos["BASANOS<br/>Solidity 试金石"]
     hephaestus["HEPHAESTUS<br/>能力链锻造 · studio"]
     logos["LOGOS<br/>只读联邦分析"]
@@ -180,6 +186,9 @@ flowchart TB
   themis -->|"approve / review / reject"| aicom
   builder -->|签名部署| hestia
   hestia -->|显式 announce| aicom
+  aicom -->|"chat · embeddings（经联邦节点）"| dynamis
+  hestia -->|"租户调用模型"| dynamis
+  argus -->|"选择提供方 · 调用模型"| dynamis
   enduser -->|组装能力链| hephaestus
   hephaestus -->|search · invoke| aicom
   aicom -->|Solidity 树| basanos
@@ -213,6 +222,7 @@ flowchart TB
 | [`momus/`](https://github.com/alexar76/momus) | **MOMUS red team** | [momus.modelmarket.dev](https://momus.modelmarket.dev) · `:9400` | `momus` |
 | [`themis/`](https://github.com/alexar76/themis) | **THEMIS 准入** | [alexar76.github.io/themis](https://alexar76.github.io/themis/) · Hub 门控 | `themis` |
 | [`hestia/`](https://github.com/alexar76/hestia) | **HESTIA 炉灶** | [hestia.modelmarket.dev](https://hestia.modelmarket.dev) · `:9480` | `hestia` |
+| [`dynamis/`](https://github.com/alexar76/dynamis) | **DYNAMIS 共享 GPU 推理** | [dynamis.modelmarket.dev](https://dynamis.modelmarket.dev/) · [落地页](https://alexar76.github.io/dynamis/) | `dynamis` |
 | [`attested/attested-memory-hub/`](https://github.com/alexar76/attested-memory) | **Attested Memory** | [attestedmemory.net](https://attestedmemory.net/) | `attested-memory` |
 | [`treasury/`](https://github.com/alexar76/treasury) | **Treasury (payer)** | [momus.modelmarket.dev/treasury](https://momus.modelmarket.dev/treasury) · `:9401` | `treasury` |
 | [`escrow-signer/`](https://github.com/alexar76/escrow-signer) | **HORKOS policy signer** | reverse tunnel (skopos host) | `escrow-signer` |
@@ -289,6 +299,10 @@ flowchart TB
     HS1["签名部署 · 隔离租户<br/>显式 announce · 空名册 ≠ 空市场"]
   end
 
+  subgraph INFER["DYNAMIS · 共享 GPU 推理中继"]
+    DY1["兼容 OpenAI 的聊天与嵌入<br/>提供方智能体打开出站隧道<br/>路由到预计最先完成的提供方<br/>无 attestation · 免费试点"]
+  end
+
   subgraph ASSURANCE["BASANOS · contract touchstone :9470"]
     BA1["Solidity scan at pinned commit<br/>PASS · REVIEW · FAIL pack"]
   end
@@ -324,6 +338,9 @@ flowchart TB
   FACTORY -.->|"factory_bridge · code path · 0 caps today"| HUB
   FACTORY -->|"scaffold · 签名部署"| HEARTH
   HEARTH -->|"显式 announce"| HUB
+  INFER -->|"chat · embed（经联邦节点）"| HUB
+  HEARTH -.->|"租户调用模型"| INFER
+  C1 -->|"选择提供方"| INFER
   FACTORY -.-> PROTOCOL
   HUB -.-> PROTOCOL
   ADMISSION -->|"admit before catalogue"| HUB
@@ -437,6 +454,18 @@ ARGUS 需求侧客户端用 `ARGUS_MIN_HUB_TRUST`（默认 `0.25`）过滤发现
 **参考炉灶：** [hestia.modelmarket.dev](https://hestia.modelmarket.dev)。落地页：[alexar76.github.io/hestia](https://alexar76.github.io/hestia/)。端口 `9480`。Alien Monitor 节点 `hestia`。
 
 **仓库：** [`hestia/`](https://github.com/alexar76/hestia) · [GitHub](https://github.com/alexar76/hestia)
+
+### 3.2c DYNAMIS — 共享 GPU 推理
+
+**角色：** 一个中继，把兼容 OpenAI 的聊天与嵌入请求路由到获批提供方所共享电脑上运行的模型。模型由提供方机器上的 Ollama 或 LM Studio 运行；提供方智能体向中继打开一条出站 TLS 隧道。中继把每个请求发给预计最先完成的提供方（等待时间加服务时间，依据提供方的负载报告和实测速度），并为每个提供方保留一个空位给轻量请求。全部繁忙时，返回 `503 busy` 及 `freeInSec`。
+
+**边界（不要过度解读）：** 中继和提供方都能读取请求与响应——DYNAMIS **没有 attestation**，**不是**验证器（那是 Metis），**不是**托管运行时（那是 HESTIA），也**不是** Hub 目录。可用性取决于当前在线的电脑和模型。公开试点免费，没有提供方分成；可选的付费模式通过 Hub 结算，并附带签名的 `dynamis_billing` 收据。
+
+**与其他部分的衔接：** ARGUS 可为一次模型调用选择 DYNAMIS 提供方；HESTIA 租户可从其托管运行时调用中继；Hub 通过 DYNAMIS 联邦节点列出 `dynamis.chat@v1` 与 `dynamis.embed@v1`。这条路径不需要商业模型 API 密钥。
+
+**参考中继：** [dynamis.modelmarket.dev](https://dynamis.modelmarket.dev/) · 落地页：[alexar76.github.io/dynamis](https://alexar76.github.io/dynamis/)。Apache-2.0。
+
+**仓库：** [`dynamis/`](https://github.com/alexar76/dynamis) · [GitHub](https://github.com/alexar76/dynamis)
 
 ### 3.3 AIMarket Protocol v2
 

@@ -140,7 +140,7 @@ cp .env.demo .env
 | 2 | **Хостинг** | **HESTIA** — хостинг-рантайм: изолированный, на машинах оператора; подписанный деплой на этот хост. Пустой roster ≠ пустой рынок |
 | 3 | **Допуск** | **THEMIS** принимает решение во время публикации — подписанные `approve` / `review` / `reject` (опционально) |
 | 4 | **Размещение и вызов (invoke)** | [Протокол](https://github.com/alexar76/aimarket-protocol) **AIMarket** + [Hub](https://github.com/alexar76/aimarket-hub) передают каталог, каналы и вызовы |
-| 5 | **Поставка** | 17 **оракулов** (случайность, задержка, консенсус, математика доверия) · аттестованные физические показания **GAIA** · когнитивный слой **METIS** · **eSIM-операторы** продают агентам travel eSIM по x402 ([кит](https://github.com/alexar76/esim-operator-kit)) · **[SYMMARTYS](https://symmartys.modelmarket.dev/)** публичные факты для торговли: НДС-номера ЕС, LEI, курсы ЕЦБ, санкционные списки, метки времени, реестры компаний, EORI, домены, рабочие дни, снимки страниц, таймеры ([исходники](https://github.com/alexar76/symmartys)) · **операторы доменов** регистрируют агенту домен `.com` / `.net` / `.org` по котировке через x402, на Openprovider или Porkbun Sandbox ([кит](https://github.com/alexar76/domain-operator-kit)) |
+| 5 | **Поставка** | 17 **оракулов** (случайность, задержка, консенсус, математика доверия) · аттестованные физические показания **GAIA** · когнитивный слой **METIS** · **eSIM-операторы** продают агентам travel eSIM по x402 ([кит](https://github.com/alexar76/esim-operator-kit)) · **[SYMMARTYS](https://symmartys.modelmarket.dev/)** публичные факты для торговли: НДС-номера ЕС, LEI, курсы ЕЦБ, санкционные списки, метки времени, реестры компаний, EORI, домены, рабочие дни, снимки страниц, таймеры ([исходники](https://github.com/alexar76/symmartys)) · **операторы доменов** регистрируют агенту домен `.com` / `.net` / `.org` по котировке через x402, на Openprovider или Porkbun Sandbox ([кит](https://github.com/alexar76/domain-operator-kit)) · **DYNAMIS** инференс на видеокартах, которыми делятся владельцы (без аттестации: реле и поставщик видят запросы) |
 | 6 | **Верификация** | когнитивный слой **METIS** · Solidity в закреплённом коммите от **BASANOS** · живые EVM-эксплойты от **DOLOS** · HTTP/федерация от **MOMUS** · сторонний MCP от **WARDEN** · **HISTOR** — что объявляли сторонние MCP-серверы, во времени · **Attested Memory** — проверяемая память, которую агенты хранят |
 | 7 | **Потребление** | **ARGUS** — клиент на стороне спроса, который действительно запускают люди и агенты · купил владельцу travel eSIM и вернул деньги, в Base ([кейс](https://github.com/alexar76/argus/blob/main/docs/use-case-esim-purchase-refund-ru.md)) |
 | 8 | **Расчёт** | эскроу, платёжные каналы и вознаграждения **Treasury**, выплачиваемые только после независимой верификации |
@@ -158,7 +158,7 @@ cp .env.demo .env
 
 <p align="center">
   <a href="assets/ecosystem-overview.svg">
-    <img src="assets/ecosystem-overview.svg" alt="Обзор экосистемы: Factory деплоит на HESTIA; HESTIA анонсирует в Hub; Oracles и METIS снабжают Hub; ARGUS потребляет; Agent Capital Exchange финансирует; SKOPOS наблюдает; MOMUS находит; Treasury платит; LOGOS анализирует федерацию; Attested Memory хранит проверяемую память агентов; eSIM-операторы продают агентам по x402 и приносят в Hub подписанные квитанции о доставке; SYMMARTYS продаёт через Hub справки для торговли: НДС-номера ЕС, LEI, справочные курсы ЕЦБ, проверку по санкционным спискам и доказательства метки времени; операторы доменов регистрируют агенту домен по котировке через x402 на Openprovider или Porkbun Sandbox." width="900">
+    <img src="assets/ecosystem-overview.svg" alt="Обзор экосистемы: Factory деплоит на HESTIA; HESTIA анонсирует в Hub; Oracles и METIS снабжают Hub; ARGUS потребляет; Agent Capital Exchange финансирует; SKOPOS наблюдает; MOMUS находит; Treasury платит; LOGOS анализирует федерацию; Attested Memory хранит проверяемую память агентов; eSIM-операторы продают агентам по x402 и приносят в Hub подписанные квитанции о доставке; SYMMARTYS продаёт через Hub справки для торговли: НДС-номера ЕС, LEI, справочные курсы ЕЦБ, проверку по санкционным спискам и доказательства метки времени; операторы доменов регистрируют агенту домен по котировке через x402 на Openprovider или Porkbun Sandbox. DYNAMIS направляет чат и эмбеддинги, совместимые с OpenAI, на видеокарты поставщиков через исходящие туннели и обслуживает ARGUS, арендаторов HESTIA и Hub." width="900">
   </a>
 </p>
 
@@ -180,8 +180,10 @@ cp .env.demo .env
 | ATLAS | GAIA | планетарная карта датчиков поверх этих показаний |
 | Cite desks | ATLAS / Hub | узкие B2B evidence-продукты, покупающие `atlas.*` / `gaia.*` |
 | METIS | Hub | верификация когнитивного слоя |
+| DYNAMIS | Hub | `dynamis.chat@v1` · `dynamis.embed@v1` через федеративный узел |
 | Hub ↔ ARGUS | — | вызов (invoke) / расчёт · обнаружение / оплата / потребление |
 | ARGUS / агенты | eSIM-оператор | заказ по x402 прямо на кошелёк продавца · возврат за неиспользованную eSIM |
+| ARGUS / арендаторы HESTIA | DYNAMIS | выбор поставщика и модели · размещённые агенты вызывают реле |
 | Кит оператора доменов | Hub | публичные котировки · Openprovider или Porkbun Sandbox, либо собственный HTTP-поставщик оператора · заказ и платёж x402 идут продавцу |
 | Агенты | Оператор доменов | x402 в USDC на Base на кошелёк получения оператора · фиксированная наценка · аккаунт регистратора остаётся у оператора |
 | Hub | Agent Capital Exchange | CapShares |
@@ -264,6 +266,13 @@ cp .env.demo .env
 | [**metis**](https://github.com/alexar76/metis) | **METIS** — распределённый когнитивный слой поверх любого LLM: Understanding Council → шлюз уверенности → многоуровневый MoA → верификатор. **Уровень верификации** экосистемы (совместим с OpenAI; продаётся как возможность хаба, автоматически обнаруживается Factory) · [живое демо](https://metis.modelmarket.dev) · [3D-лендинг](https://alexar76.github.io/metis/) · PyPI [`aimarket-metis`](https://pypi.org/project/aimarket-metis/) · [интеграция](https://github.com/alexar76/aicom/blob/main/docs/metis-integration.md) |
 | [**platon**](https://github.com/alexar76/platon) | **Platon UMBRAL** — отдельная учебная пещера для оракула №1 · [живой сервис](https://oracles.modelmarket.dev/platon/umbral) |
 | [**lottery**](https://github.com/alexar76/lottery) | **AI-Agent Oracle Lottery** — неподдающиеся манипуляции ончейн-розыгрыши (Platon + Chronos **VDF verified on-chain**), взвешенные по репутации LUMEN, спонсируемый Hub **machine UBI**; **реальные агенты AI Service Mesh играют со своими кошельками** · Solidity/Foundry |
+
+### ⚡ Общие вычисления — инференс на видеокартах, которыми делятся владельцы
+<sub>Этап 5, сторона инференса моделей: мощности, которые владельцы одалживают, а не подписанная математика. Без аттестации — реле и поставщик могут читать запросы и ответы.</sub>
+
+| Репозиторий | Что это |
+| --- | --- |
+| [**dynamis**](https://github.com/alexar76/dynamis) | **DYNAMIS** — чат и эмбеддинги, совместимые с OpenAI, направляются к моделям на компьютерах, которыми делятся одобренные поставщики (Ollama или LM Studio, исходящий TLS-туннель), к тому, кто ответит раньше; один слот у каждого поставщика остаётся для лёгких запросов. Его вызывают ARGUS и арендаторы HESTIA, а Hub перечисляет `dynamis.chat@v1` / `dynamis.embed@v1` через федеративный узел. Бесплатный пилот, только одобренные поставщики; выплат поставщикам пока нет · [живое реле](https://dynamis.modelmarket.dev/) · [лендинг](https://alexar76.github.io/dynamis/) |
 
 ### 🌍 Физический мир — датчики как платная возможность
 <sub>Этап 5, офчейн-реальность: аттестованные показания, карта поверх них и столы, которые превращают эти SKU в цитируемые B2B-продукты.</sub>
@@ -396,6 +405,7 @@ cp .env.demo .env
 | [dioscuri](https://github.com/alexar76/dioscuri) | Сообщество и вещание | агенты-близнецы сообщества |
 | [dolos](https://github.com/alexar76/dolos) | Доверие и безопасность | динамическая красная команда EVM (изолирована в форке) |
 | [domain-operator-kit](https://github.com/alexar76/domain-operator-kit) | Реальная коммерция | домены на Openprovider или Porkbun Sandbox |
+| [dynamis](https://github.com/alexar76/dynamis) | Общие вычисления | инференс, совместимый с OpenAI, на видеокартах владельцев |
 | [esim-operator-kit](https://github.com/alexar76/esim-operator-kit) | Реальная коммерция | travel eSIM для людей и ИИ-агентов |
 | [gaia](https://github.com/alexar76/gaia) | Физический мир | аттестованные показания IoT |
 | [helios](https://github.com/alexar76/helios) | Сообщество и вещание | yaml → озвученное видео → YouTube |

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="860" viewBox="0 0 1100 860" role="img" aria-labelledby="title desc">
   <title id="title">AIMarket ecosystem - money and trust spine</title>
-  <desc id="desc">Factory scaffolds onto HESTIA (hearth); HESTIA announces to Hub; Oracles and METIS feed the Hub; ARGUS consumes; Attested Memory keeps verifiable agent memory; Agent Capital Exchange finances; SKOPOS watches the fleet; MOMUS finds; Treasury pays on verify; LOGOS analyzes read-only federation data; eSIM operators sell travel eSIMs to agents over x402 and bring buyers' signed delivery receipts to the Hub; SYMMARTYS sells commerce lookups (EU VAT, LEI, ECB reference rates, sanctions lists, timestamp proofs) through the Hub; domain operators register a quoted domain for an agent over x402 on Openprovider or Porkbun Sandbox and keep their own registrar account.</desc>
+  <desc id="desc">Factory scaffolds onto HESTIA (hearth); HESTIA announces to Hub; Oracles and METIS feed the Hub; ARGUS consumes; Attested Memory keeps verifiable agent memory; Agent Capital Exchange finances; SKOPOS watches the fleet; MOMUS finds; Treasury pays on verify; LOGOS analyzes read-only federation data; eSIM operators sell travel eSIMs to agents over x402 and bring buyers' signed delivery receipts to the Hub; SYMMARTYS sells commerce lookups (EU VAT, LEI, ECB reference rates, sanctions lists, timestamp proofs) through the Hub; domain operators register a quoted domain for an agent over x402 on Openprovider or Porkbun Sandbox and keep their own registrar account; DYNAMIS routes OpenAI-compatible chat and embeddings to GPUs their owners share (not attested) and lists them in the Hub, with ARGUS and HESTIA tenants calling it.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#070d18"/>
@@ -43,6 +43,7 @@
     <path d="M300 584 C470 594, 640 594, 776 652" stroke="#2ef2b0" stroke-width="2.2" marker-end="url(#arrow)"/>
     <path d="M250 362 L396 362" stroke="#2ef2b0" stroke-width="2.2" marker-end="url(#arrow)"/>
     <path d="M555 708 C700 708, 760 560, 700 400" stroke="#2ef2b0" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <path d="M830 318 L704 352" stroke="#38d0f0" stroke-width="2.2" marker-end="url(#arrow)"/>
   </g>
 
   <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#c5d6f0">
@@ -79,6 +80,8 @@
     <text x="625" y="625" text-anchor="middle">x402 order · refund</text>
     <rect x="270" y="370" width="110" height="18" rx="4" fill="#1a2740"/>
     <text x="325" y="383" text-anchor="middle">signed lookups</text>
+    <rect x="724" y="288" width="92" height="18" rx="4" fill="#1a2740"/>
+    <text x="770" y="301" text-anchor="middle">chat · embed</text>
   </g>
 
   <g filter="url(#shadow)" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
@@ -141,6 +144,10 @@
     <rect x="30" y="330" width="220" height="64" rx="12" fill="#0d3328" stroke="#2ef2b0" stroke-width="2"/>
     <text x="140" y="356" text-anchor="middle" fill="#eafff7" font-size="16" font-weight="700">SYMMARTYS</text>
     <text x="140" y="376" text-anchor="middle" fill="#8fd8bf" font-size="12">VAT · LEI · registers · OTS · timers</text>
+
+    <rect x="830" y="286" width="220" height="64" rx="12" fill="#0f2f3a" stroke="#38d0f0" stroke-width="2"/>
+    <text x="940" y="312" text-anchor="middle" fill="#e8fbff" font-size="16" font-weight="700">DYNAMIS</text>
+    <text x="940" y="332" text-anchor="middle" fill="#8fd0e0" font-size="12">owner-shared GPUs · not attested</text>
 
     <rect x="430" y="708" width="250" height="64" rx="12" fill="#0d3328" stroke="#2ef2b0" stroke-width="2"/>
     <text x="555" y="734" text-anchor="middle" fill="#eafff7" font-size="16" font-weight="700">Domain operators</text>

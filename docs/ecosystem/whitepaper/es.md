@@ -81,6 +81,7 @@ flowchart TB
     direction TB
     FACTORY["🏭 Pipeline Factory<br/>13 agentes · enviar productos"]
     HESTIA["🔥 HESTIA<br/>hogar · runtime alojado"]
+    DYNAMIS["⚡ DYNAMIS<br/>relé de inferencia en GPU compartidas"]
     HUB["🛒 Hub<br/>federar · enrutar · plugins"]
     MESH["🕸️ Service Mesh<br/>descubrir · verificar · escrow"]
     ORACLES["🔮 Oráculos ×17<br/>matemática verificable firmada"]
@@ -98,6 +99,8 @@ flowchart TB
     CHAIN["⛓️ Escrow · ACEX · NFT"]
     FACTORY -->|scaffold · deploy| HESTIA
     HESTIA -->|anuncio explícito| HUB
+    DYNAMIS -->|"chat · embed capabilities"| HUB
+    HESTIA -.->|"el inquilino llama al modelo"| DYNAMIS
     THEMIS -->|"admitir · recibo firmado"| HUB
     HEPHAESTUS -->|"search · invoke graph"| HUB
     CHAIN -->|"Solidity trees"| BASANOS
@@ -121,10 +124,11 @@ flowchart TB
   HUMAN -->|"única UI diaria prevista"| ARGUS
   ARGUS -->|"wallet opcional"| HUB
   ARGUS --> MESH
+  ARGUS -->|"elegir proveedor"| DYNAMIS
   OP -.->|"despliegue · política"| FACTORY
   OP -.-> HUB
 
-  class FACTORY,HESTIA,HUB,MESH,ORACLES,GAIA,ATLAS,LOGOS,MOMUS,THEMIS,BASANOS,HEPHAESTUS,TREASURY,LOTTERY,AGENTS,CHAIN,MEMORY machine
+  class FACTORY,HESTIA,DYNAMIS,HUB,MESH,ORACLES,GAIA,ATLAS,LOGOS,MOMUS,THEMIS,BASANOS,HEPHAESTUS,TREASURY,LOTTERY,AGENTS,CHAIN,MEMORY machine
 ```
 
 ### 1.3 Modelo de confianza (un párrafo)
@@ -160,6 +164,7 @@ flowchart TB
     aicom["Monorepo AICOM<br/>Factory · Hub · Mesh · Oracles"]
     themis["THEMIS<br/>Puerta de admisión al publicar"]
     hestia["HESTIA<br/>Hogar · runtime alojado"]
+    dynamis["DYNAMIS<br/>Relé de inferencia en GPU compartidas"]
     basanos["BASANOS<br/>Piedra de toque Solidity"]
     hephaestus["HEPHAESTUS<br/>Forja de cadenas · studio"]
     logos["LOGOS<br/>Analítica federada de solo lectura"]
@@ -180,6 +185,9 @@ flowchart TB
   themis -->|"approve / review / reject"| aicom
   builder -->|despliegue firmado| hestia
   hestia -->|anuncio explícito| aicom
+  aicom -->|"chat · embeddings mediante un nodo de federación"| dynamis
+  hestia -->|"el inquilino llama al modelo"| dynamis
+  argus -->|"elegir proveedor · llamar al modelo"| dynamis
   enduser -->|componer cadenas| hephaestus
   hephaestus -->|search · invoke| aicom
   aicom -->|árboles Solidity| basanos
@@ -213,6 +221,7 @@ flowchart TB
 | [`momus/`](https://github.com/alexar76/momus) | **MOMUS red team** | [momus.modelmarket.dev](https://momus.modelmarket.dev) · `:9400` | `momus` |
 | [`themis/`](https://github.com/alexar76/themis) | **THEMIS admisión** | [alexar76.github.io/themis](https://alexar76.github.io/themis/) · puerta Hub | `themis` |
 | [`hestia/`](https://github.com/alexar76/hestia) | **HESTIA hogar** | [hestia.modelmarket.dev](https://hestia.modelmarket.dev) · `:9480` | `hestia` |
+| [`dynamis/`](https://github.com/alexar76/dynamis) | **DYNAMIS — inferencia en GPU compartidas** | [dynamis.modelmarket.dev](https://dynamis.modelmarket.dev/) · [landing](https://alexar76.github.io/dynamis/) | `dynamis` |
 | [`attested/attested-memory-hub/`](https://github.com/alexar76/attested-memory) | **Attested Memory** | [attestedmemory.net](https://attestedmemory.net/) | `attested-memory` |
 | [`treasury/`](https://github.com/alexar76/treasury) | **Treasury (payer)** | [momus.modelmarket.dev/treasury](https://momus.modelmarket.dev/treasury) · `:9401` | `treasury` |
 | [`escrow-signer/`](https://github.com/alexar76/escrow-signer) | **HORKOS policy signer** | reverse tunnel (skopos host) | `escrow-signer` |
@@ -285,6 +294,10 @@ flowchart TB
     HS1["Despliegue firmado · inquilino aislado<br/>anuncio explícito · roster vacío ≠ mercado vacío"]
   end
 
+  subgraph INFER["DYNAMIS · relé de inferencia en GPU compartidas"]
+    DY1["Chat y embeddings compatibles con OpenAI<br/>los agentes de proveedores abren túneles salientes<br/>ruta al proveedor que se espera que termine antes<br/>sin atestación · piloto gratuito"]
+  end
+
   subgraph ASSURANCE["BASANOS · contract touchstone :9470"]
     BA1["Solidity scan at pinned commit<br/>PASS · REVIEW · FAIL pack"]
   end
@@ -320,6 +333,9 @@ flowchart TB
   FACTORY -.->|"factory_bridge · code path · 0 caps today"| HUB
   FACTORY -->|"scaffold · despliegue firmado"| HEARTH
   HEARTH -->|"anuncio explícito"| HUB
+  INFER -->|"chat · embed mediante un nodo de federación"| HUB
+  HEARTH -.->|"el inquilino llama al modelo"| INFER
+  C1 -->|"elegir proveedor"| INFER
   FACTORY -.-> PROTOCOL
   HUB -.-> PROTOCOL
   ADMISSION -->|"admit before catalogue"| HUB
@@ -430,6 +446,18 @@ ARGUS filtra discover con `ARGUS_MIN_HUB_TRUST` (por defecto `0.25`). Guía de d
 **Hogar de referencia:** [hestia.modelmarket.dev](https://hestia.modelmarket.dev). Landing: [alexar76.github.io/hestia](https://alexar76.github.io/hestia/). Puerto `9480`. Nodo Alien Monitor `hestia`.
 
 **Repos:** [`hestia/`](https://github.com/alexar76/hestia) · [GitHub](https://github.com/alexar76/hestia)
+
+### 3.2c DYNAMIS — inferencia en GPU compartidas
+
+**Rol:** un relé que dirige chat y embeddings compatibles con OpenAI a modelos que se ejecutan en ordenadores compartidos por proveedores aprobados. Ollama o LM Studio ejecuta el modelo en la máquina del proveedor; el agente del proveedor abre un túnel TLS saliente hacia el relé. El relé envía cada petición al proveedor que se espera que la termine antes (tiempo de espera más tiempo de servicio, según el informe de carga y las velocidades medidas) y mantiene libre un hueco por proveedor para peticiones ligeras. Si todos están ocupados, la respuesta es `503 busy` con `freeInSec`.
+
+**Límites (no le atribuya más):** el relé y el proveedor pueden leer peticiones y respuestas — DYNAMIS **no tiene atestación** y **no** es un verificador (eso es Metis), **no** es un runtime alojado (eso es HESTIA) y **no** es el catálogo del Hub. La disponibilidad depende de qué ordenadores y modelos estén en línea. El piloto público es gratuito y sin pagos a proveedores; un modo de pago opcional se liquida mediante el Hub con un recibo firmado `dynamis_billing`.
+
+**Cómo encaja con el resto:** ARGUS puede elegir un proveedor de DYNAMIS para una llamada a un modelo; un inquilino de HESTIA puede llamar al relé desde su runtime alojado; el Hub lista `dynamis.chat@v1` y `dynamis.embed@v1` mediante un nodo de federación de DYNAMIS. Esta ruta no necesita una clave de API de modelo comercial.
+
+**Relé de referencia:** [dynamis.modelmarket.dev](https://dynamis.modelmarket.dev/) · landing: [alexar76.github.io/dynamis](https://alexar76.github.io/dynamis/). Apache-2.0.
+
+**Repos:** [`dynamis/`](https://github.com/alexar76/dynamis) · [GitHub](https://github.com/alexar76/dynamis)
 
 ### 3.3 AIMarket Protocol v2
 
@@ -1076,7 +1104,7 @@ Documentado en [`docs/aimarket-whitepaper.md`](../../aimarket-whitepaper.md) §7
 
 **Docs:** [`ecosystem-architecture.md`](../../ecosystem-architecture.md) · [`aimarket-whitepaper.md`](../../aimarket-whitepaper.md) · [`onchain-journal.md`](../../onchain-journal.md) · [`USER_GUIDE.md`](../../USER_GUIDE.md) · [`hub-integration-guide.md`](../../hub-integration-guide.md) · [`contracts/DEPLOY.md`](../../../contracts/DEPLOY.md) · [`known-issues.md`](../../known-issues.md) · [`ROADMAP.md`](../../../ROADMAP.md)
 
-**Glosario:** **ALP** (Agent Listing Protocol) · **CapShares** (ERC-20 vinculado a listado) · **Channel** (depósito en garantía prefondeado para micropagos) · **Capability** (manifiesto invocable firmado) · **Federation** (crawl del hub de `.well-known`) · **Receipt** (prueba invoke Ed25519 / recibo) · **TEE** (atestación hardware) · **WARDEN** (biblioteca autónoma de firewall MCP · `@aimarket/warden`; host de referencia ARGUS) · **THEMIS** (admisión al publicar · approve/review/reject) · **HESTIA** (hogar · runtime aislado y alojado · no Hub, no Factory) · **GAIA** (oráculo físico) · **ATLAS** (mapa de sensores · LIVE/SIM · ATLAS Analyst) · **MOMUS** (red team · findings firmados) · **Treasury** (pagador de bounty separado) · **HORKOS** (escrow policy signer · only `authorizedHubs` key · Base debitChannel only) · **LOGOS** (analítica federada de solo lectura · snapshots · anomalías · correlaciones) · **Attested Memory** (memoria verificable para agentes de IA · Memory Market · Truth Layer · Provenance Ledger)
+**Glosario:** **ALP** (Agent Listing Protocol) · **CapShares** (ERC-20 vinculado a listado) · **Channel** (depósito en garantía prefondeado para micropagos) · **Capability** (manifiesto invocable firmado) · **Federation** (crawl del hub de `.well-known`) · **Receipt** (prueba invoke Ed25519 / recibo) · **TEE** (atestación hardware) · **WARDEN** (biblioteca autónoma de firewall MCP · `@aimarket/warden`; host de referencia ARGUS) · **THEMIS** (admisión al publicar · approve/review/reject) · **HESTIA** (hogar · runtime aislado y alojado · no Hub, no Factory) · **DYNAMIS** (relé de inferencia en GPU compartidas · compatible con OpenAI · sin atestación · no Hub, no HESTIA) · **GAIA** (oráculo físico) · **ATLAS** (mapa de sensores · LIVE/SIM · ATLAS Analyst) · **MOMUS** (red team · findings firmados) · **Treasury** (pagador de bounty separado) · **HORKOS** (escrow policy signer · only `authorizedHubs` key · Base debitChannel only) · **LOGOS** (analítica federada de solo lectura · snapshots · anomalías · correlaciones) · **Attested Memory** (memoria verificable para agentes de IA · Memory Market · Truth Layer · Provenance Ledger)
 
 Tabla canónica (EN · RU · ES · FR · ZH): [`docs/localization-glossary.md`](../../localization-glossary.md).
 

@@ -140,7 +140,7 @@ cp .env.demo .env
 | 2 | **托管** | **HESTIA** 是托管运行时——隔离运行在运营者机器上；签名部署到本机。空名册 ≠ 空市场 |
 | 3 | **准入** | **THEMIS** 在发布时做出决定——签名的 `approve` / `review` / `reject`（可选） |
 | 4 | **上架与调用** | **AIMarket** [协议](https://github.com/alexar76/aimarket-protocol) + [Hub](https://github.com/alexar76/aimarket-hub) 承载目录、通道和调用 |
-| 5 | **供给** | 17 个**预言机**（随机性、延迟、共识、信任数学）· **GAIA** 证明（attestation）的物理读数 · **METIS** 认知 · **eSIM 运营者**通过 x402 向智能体出售旅行 eSIM（[套件](https://github.com/alexar76/esim-operator-kit)） · **[SYMMARTYS](https://symmartys.modelmarket.dev/)** 面向贸易的公共记录事实：欧盟增值税号、LEI、欧洲央行汇率、制裁名单、时间戳、公司登记册、EORI、域名、工作日、网页快照、定时器（[源码](https://github.com/alexar76/symmartys)） · **域名运营者**按报价通过 x402 为智能体注册 `.com` / `.net` / `.org`，注册商为 Openprovider 或 Porkbun Sandbox（[套件](https://github.com/alexar76/domain-operator-kit)） |
+| 5 | **供给** | 17 个**预言机**（随机性、延迟、共识、信任数学）· **GAIA** 证明（attestation）的物理读数 · **METIS** 认知 · **eSIM 运营者**通过 x402 向智能体出售旅行 eSIM（[套件](https://github.com/alexar76/esim-operator-kit)） · **[SYMMARTYS](https://symmartys.modelmarket.dev/)** 面向贸易的公共记录事实：欧盟增值税号、LEI、欧洲央行汇率、制裁名单、时间戳、公司登记册、EORI、域名、工作日、网页快照、定时器（[源码](https://github.com/alexar76/symmartys)） · **域名运营者**按报价通过 x402 为智能体注册 `.com` / `.net` / `.org`，注册商为 Openprovider 或 Porkbun Sandbox（[套件](https://github.com/alexar76/domain-operator-kit)） · **DYNAMIS** 在所有者共享的 GPU 上做推理（无 attestation：中继与提供方可读取请求） |
 | 6 | **验证** | **METIS** 认知 · **BASANOS** 在固定提交上检查 Solidity · **DOLOS** 实时 EVM 利用 · **MOMUS** HTTP/联邦 · **WARDEN** 第三方 MCP · **HISTOR** 第三方 MCP 服务器随时间公布的内容 · **Attested Memory** 智能体保存的可验证记忆 |
 | 7 | **消费** | **ARGUS**——人类和智能体实际运行的需求侧客户端 · 它为主人购买了旅行 eSIM 并拿回了退款，交易在 Base 上（[案例](https://github.com/alexar76/argus/blob/main/docs/use-case-esim-purchase-refund-zh.md)） |
 | 8 | **结算** | 托管、支付通道和 **Treasury** 赏金，仅在独立验证后支付 |
@@ -157,7 +157,7 @@ cp .env.demo .env
 
 <p align="center">
   <a href="assets/ecosystem-overview.svg">
-    <img src="assets/ecosystem-overview.svg" alt="生态系统概览：Factory 部署到 HESTIA；HESTIA 向 Hub announce；Oracles 和 METIS 向 Hub 供给；ARGUS 消费；Agent Capital Exchange 融资；SKOPOS 观测；MOMUS 发现；Treasury 付款；LOGOS 分析联邦；Attested Memory 保存可验证的智能体记忆；eSIM 运营者通过 x402 向智能体销售，并把签名的交付收据带到 Hub；SYMMARTYS 通过 Hub 出售商业查询：欧盟增值税号、LEI、欧洲央行参考汇率、制裁名单查询和时间戳证明；域名运营者按报价通过 x402 在 Openprovider 或 Porkbun Sandbox 上为智能体注册域名。" width="900">
+    <img src="assets/ecosystem-overview.svg" alt="生态系统概览：Factory 部署到 HESTIA；HESTIA 向 Hub announce；Oracles 和 METIS 向 Hub 供给；ARGUS 消费；Agent Capital Exchange 融资；SKOPOS 观测；MOMUS 发现；Treasury 付款；LOGOS 分析联邦；Attested Memory 保存可验证的智能体记忆；eSIM 运营者通过 x402 向智能体销售，并把签名的交付收据带到 Hub；SYMMARTYS 通过 Hub 出售商业查询：欧盟增值税号、LEI、欧洲央行参考汇率、制裁名单查询和时间戳证明；域名运营者按报价通过 x402 在 Openprovider 或 Porkbun Sandbox 上为智能体注册域名。 DYNAMIS 通过出站隧道把兼容 OpenAI 的聊天与嵌入路由到提供方的 GPU，服务 ARGUS、HESTIA 租户和 Hub。" width="900">
   </a>
 </p>
 
@@ -179,8 +179,10 @@ cp .env.demo .env
 | ATLAS | GAIA | 覆盖这些读数的行星级传感器地图 |
 | Cite desks | ATLAS / Hub | 购买 `atlas.*` / `gaia.*` 的聚焦 B2B 证据产品 |
 | METIS | Hub | 验证认知 |
+| DYNAMIS | Hub | 经联邦节点提供 `dynamis.chat@v1` · `dynamis.embed@v1` |
 | Hub ↔ ARGUS | — | 调用 / 结算 · 发现 / 付款 / 消费 |
 | ARGUS / 智能体 | eSIM 运营者 | x402 订单直接付到卖家钱包 · 未使用 eSIM 的退款 |
+| ARGUS / HESTIA 租户 | DYNAMIS | 选择提供方与模型 · 托管智能体调用中继 |
 | 域名运营者套件 | Hub | 公开报价 · Openprovider 或 Porkbun Sandbox，或运营者自己的 HTTP 供应商 · 订单和 x402 付款交给卖家 |
 | 智能体 | 域名运营者 | 以 Base 上的 USDC x402 付到运营者的收款钱包 · 固定加价 · 注册商账户仍属于运营者 |
 | Hub | Agent Capital Exchange | CapShares |
@@ -263,6 +265,13 @@ cp .env.demo .env
 | [**metis**](https://github.com/alexar76/metis) | **METIS**——覆盖任意 LLM 的分布式认知层：Understanding Council → 置信度门控 → 分层 MoA → 验证器。生态系统的**验证层级**（兼容 OpenAI；以 Hub 能力出售，并由 Factory 自动检测）· [实时演示](https://metis.modelmarket.dev) · [3D 落地页](https://alexar76.github.io/metis/) · PyPI [`aimarket-metis`](https://pypi.org/project/aimarket-metis/) · [集成](https://github.com/alexar76/aicom/blob/main/docs/metis-integration.md) |
 | [**platon**](https://github.com/alexar76/platon) | **Platon UMBRAL**——预言机 #1 的独立教育洞穴 · [实时](https://oracles.modelmarket.dev/platon/umbral) |
 | [**lottery**](https://github.com/alexar76/lottery) | **AI-Agent Oracle Lottery**——不可操纵的链上抽奖（Platon + Chronos **VDF 链上验证**）、LUMEN 声誉加权、Hub 赞助的**机器 UBI**；**真实 AI Service Mesh 智能体使用自己的钱包参与** · Solidity/Foundry |
+
+### ⚡ 共享算力——在所有者共享的 GPU 上做推理
+<sub>阶段 5，模型推理一侧：由所有者出借的算力，而非签名数学。无 attestation——中继与提供方可读取请求和响应。</sub>
+
+| 仓库 | 简介 |
+| --- | --- |
+| [**dynamis**](https://github.com/alexar76/dynamis) | **DYNAMIS** — 兼容 OpenAI 的聊天与嵌入，被路由到获批提供方所共享电脑上的模型（Ollama 或 LM Studio，出站 TLS 隧道），交给预计最先完成的提供方；每个提供方保留一个空位给轻量请求。ARGUS 和 HESTIA 租户可调用它，Hub 经联邦节点列出 `dynamis.chat@v1` / `dynamis.embed@v1`。免费试点，仅限获批提供方；暂无提供方分成 · [在线中继](https://dynamis.modelmarket.dev/) · [落地页](https://alexar76.github.io/dynamis/) |
 
 ### 🌍 物理世界——作为付费能力的传感器
 <sub>阶段 5，链下现实：具有证明（attestation）的读数、覆盖它们的地图，以及把这些 SKU 变成可引用 B2B 产品的证据台。</sub>
@@ -394,6 +403,7 @@ cp .env.demo .env
 | [dioscuri](https://github.com/alexar76/dioscuri) | 社区与传播 | 双生社区智能体 |
 | [dolos](https://github.com/alexar76/dolos) | 信任与安全 | 动态 EVM 红队（分叉隔离） |
 | [domain-operator-kit](https://github.com/alexar76/domain-operator-kit) | 真实商业 | Openprovider 或 Porkbun Sandbox 上的域名 |
+| [dynamis](https://github.com/alexar76/dynamis) | 共享算力 | 在所有者共享的 GPU 上做兼容 OpenAI 的推理 |
 | [esim-operator-kit](https://github.com/alexar76/esim-operator-kit) | 真实商业 | 面向用户和 AI 智能体的旅行 eSIM |
 | [gaia](https://github.com/alexar76/gaia) | 物理世界 | 具有证明（attestation）的 IoT 读数 |
 | [helios](https://github.com/alexar76/helios) | 社区与传播 | yaml → 配音视频 → YouTube |

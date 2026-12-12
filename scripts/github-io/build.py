@@ -28,6 +28,7 @@ PROJECTS = [
     ('AICOM', 'build', 'https://magic-ai-factory.com/'),
     ('AIMarket', 'trade', 'https://modelmarket.dev/'),
     ('HESTIA', 'build', 'https://github.com/alexar76/hestia'),
+    ('DYNAMIS', 'build', 'https://github.com/alexar76/dynamis'),
     ('METIS', 'trust', 'https://metis.modelmarket.dev/'),
     ('AttestedMemory', 'trust', 'https://attestedmemory.net/'),
     ('WARDEN', 'trust', 'https://github.com/alexar76/warden'),
@@ -90,7 +91,7 @@ def render(locale, c, extra_action=''):
     roles = ''.join(f'<a class="role" href="{role_links[i]}"><span class="mono">0{i+1} / {e(role)}</span><h3>{e(name)}<span>↗</span></h3><p>{e(desc)}</p></a>' for i, (name, role, desc) in enumerate(c['roles']))
     steps = ''.join(f'<article><span class="step-no">0{i+1}</span><h3>{e(title)}</h3><p>{e(desc)}</p></article>' for i, (title, desc) in enumerate(c['steps']))
     filters = ''.join(f'<button type="button" data-filter="{key}" aria-pressed="{str(i == 0).lower()}">{e(c["filters"][i])}</button>' for i, key in enumerate(CATEGORIES))
-    projects = ''.join(f'<a class="project" data-category="{category}" href="{factory_entry if i == 0 else href}"><span class="project-symbol" aria-hidden="true">{["▧","↗","◇","✳","◎","⊞","⋈","◒","∿","◈","§"][i]}</span><span class="mono">{e(c["filters"][CATEGORIES.index(category)])}</span><h3>{e(name)}</h3><p>{e(c["descriptions"][i])}</p><span class="project-open">{e(c["open"])} <b>↗</b></span></a>' for i, (name, category, href) in enumerate(PROJECTS))
+    projects = ''.join(f'<a class="project" data-category="{category}" href="{factory_entry if i == 0 else href}"><span class="project-symbol" aria-hidden="true">{["▧","↗","◇","⌬","✳","◎","⊞","⋈","◒","∿","◈","§"][i]}</span><span class="mono">{e(c["filters"][CATEGORIES.index(category)])}</span><h3>{e(name)}</h3><p>{e(c["descriptions"][i])}</p><span class="project-open">{e(c["open"])} <b>↗</b></span></a>' for i, (name, category, href) in enumerate(PROJECTS))
     def door(i, q, name, desc, cta):
         href = DOORS[i][1] or f"{FACTORY_LANDING}{locale_path(locale)}"
         return (f'<a class="door" href="{href}"><span class="door-q">{e(q)}</span><span class="door-name">{e(name)}</span>'

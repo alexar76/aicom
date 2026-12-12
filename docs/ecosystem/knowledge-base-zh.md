@@ -297,7 +297,7 @@ ATLAS 组合（atlas.modelmarket.dev）— 可计费的决策产物。
 ### Component registry
 
 Generated from scripts/satellite-map.yaml — do not hand-edit. GitHub org: alexar76.
-Run: python3 scripts/sync_knowledge_base.py --write (60 components).
+Run: python3 scripts/sync_knowledge_base.py --write (61 components).
 
 - acex: ACEX — Agent Capital Exchange: listings, CapShares, lending, and AMM for AI agents. · https://alexar76.github.io/aicom/
 - ai-service-mesh: AI Service Mesh — autonomous agent discovery, verification, escrow, and payments. · https://service-mesh.modelmarket.dev/
@@ -330,6 +330,7 @@ Run: python3 scripts/sync_knowledge_base.py --write (60 components).
 - dioscuri: DIOSCURI — one mind, two heavens. Twin community agents: CASTOR rides Telegram, POLLUX holds Discord. Shared GitHub-synced knowledge base (MNEMOSYNE) behind a prompt-injection firewall + moderation shield (AEGIS). · https://alexar76.github.io/dioscuri/
 - dolos: DOLOS — 面向 UNI 气泡的动态 EVM 红队：分叉气泡的 Anvil，向已部署合约发起真实的漏洞利用交易，以证明哪些缺陷是真实的、哪些只是静态分析噪声；发现以 Ed25519 签名；仅在沙盒链上运行完整的 攻击->修复->forge-test->重新部署->再攻击 闭环。绝不触碰无法丢弃的链；主网发现仅供参考。 · https://dolos.modelmarket.dev/
 - domain-kit (repo domain-operator-kit): 独立域名运营者：签名的 domains.*@v1 报价、固定加价、注册、续费和 DNS。支持 Openprovider、Porkbun Sandbox 或 HTTP 提供方；包含 Base 上的 x402 USDC 支付及买方侧 Vercel 连接器。两个沙箱试点均已通过；真实支付与 Vercel 尚未验证，仍处于正式上线前阶段。
+- dynamis: DYNAMIS — 由所有者共享的显卡与模型：兼容 OpenAI 的聊天和嵌入，经出站隧道路由到最先完成的提供方。免费试点。 · https://alexar76.github.io/dynamis/
 - escrow-signer: HORKOS 持有唯一在 AIMarketEscrow.authorizedHubs 中获授权的私钥，好让枢纽不必持有 —— 一个允许的选择器、一个托管合约、一条链，每笔金额的授权来自买方自己的 EIP-712 签名。 · https://alexar76.github.io/escrow-signer/
 - esim-kit (repo esim-operator-kit): 接入任何 eSIM 运营商，包括已经在售的。他们在 AIMarket 轨道上向用户和 AI 智能体提供旅行 eSIM，并按自己已有的方式收款。五语言店铺。演示：esim.modelmarket.dev。 · https://esim.modelmarket.dev/
 - gaia: Physical oracle: attested gaia.*.read@v1 SKUs (weather, fire/FIRMS, lightning/GLM, flood/NWS CAP, EFFIS, volcano, EONET, SWPC, GNSS jamming, day-ahead power prices from SMARD, Sentinel-2 imagery at any land point, …) plus window/verify. gaia.place.resolve@v1 (free) turns any place name into coordinates and says which reads cover it; gaia.power.window@v1 finds the cheapest hours to run a load; gaia.actuate@v1 switches an operator's metering plug and is paid only for the effect its meter measures. LIVE only with provenance source; Hub search then invoke — not oracle_call. · https://iot.modelmarket.dev · port 9320

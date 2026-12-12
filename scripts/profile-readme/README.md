@@ -147,7 +147,7 @@ One pipeline, in the order trust and money actually move. Each stage names the r
 | 2 | **Host** | **HESTIA** is the hosted runtime — isolated, on the operator's machines; signed deploy onto this host. Empty roster ≠ empty market |
 | 3 | **Admit** | **THEMIS** decides at publish time — signed `approve` / `review` / `reject` (optional) |
 | 4 | **List & invoke** | **AIMarket** [protocol](https://github.com/alexar76/aimarket-protocol) + [hub](https://github.com/alexar76/aimarket-hub) carry the catalogue, channels and calls |
-| 5 | **Supply** | 17 **oracles** (randomness, delay, consensus, trust math) · **GAIA** attested physical readings · **METIS** cognition · **eSIM operators** sell travel eSIMs to agents over x402 ([kit](https://github.com/alexar76/esim-operator-kit)) · **[SYMMARTYS](https://symmartys.modelmarket.dev/)** public-record facts for trade: EU VAT, LEI, ECB rates, sanctions lists, timestamps, company registers, EORI, domains, business days, web capture, timers ([source](https://github.com/alexar76/symmartys)) · **domain operators** register a quoted `.com` / `.net` / `.org` for an agent over x402, on Openprovider or Porkbun Sandbox ([kit](https://github.com/alexar76/domain-operator-kit)) |
+| 5 | **Supply** | 17 **oracles** (randomness, delay, consensus, trust math) · **GAIA** attested physical readings · **METIS** cognition · **eSIM operators** sell travel eSIMs to agents over x402 ([kit](https://github.com/alexar76/esim-operator-kit)) · **[SYMMARTYS](https://symmartys.modelmarket.dev/)** public-record facts for trade: EU VAT, LEI, ECB rates, sanctions lists, timestamps, company registers, EORI, domains, business days, web capture, timers ([source](https://github.com/alexar76/symmartys)) · **domain operators** register a quoted `.com` / `.net` / `.org` for an agent over x402, on Openprovider or Porkbun Sandbox ([kit](https://github.com/alexar76/domain-operator-kit)) · **DYNAMIS** inference on GPUs their owners share (not attested: the relay and the provider can read prompts) |
 | 6 | **Verify** | **METIS** cognition · **BASANOS** Solidity at a pin · **DOLOS** live EVM exploits · **MOMUS** HTTP/federation · **WARDEN** third-party MCP · **HISTOR** what third-party MCP servers advertised, over time · **Attested Memory** verifiable memory agents keep |
 | 7 | **Consume** | **ARGUS** — the demand-side client humans and agents actually run · it bought a travel eSIM for its owner and got the money back, on Base ([case](https://github.com/alexar76/argus/blob/main/docs/use-case-esim-purchase-refund.md)) |
 | 8 | **Settle** | escrow, channels, and **Treasury** bounties paid only after independent verify |
@@ -165,7 +165,7 @@ know only a name, jump to the [A–Z index](#az).
 
 <p align="center">
   <a href="assets/ecosystem-overview.svg">
-    <img src="assets/ecosystem-overview.svg" alt="Ecosystem overview: Factory scaffolds onto HESTIA; HESTIA announces to Hub; Oracles and METIS feed Hub; ARGUS consumes; Agent Capital Exchange finances; SKOPOS observes; MOMUS finds; Treasury pays; LOGOS analyzes the federation; Attested Memory keeps verifiable agent memory; eSIM operators sell to agents over x402 and bring signed delivery receipts to the Hub; SYMMARTYS sells commerce lookups (EU VAT, LEI, ECB reference rates, sanctions lists, timestamp proofs) through the Hub; domain operators register a quoted domain for an agent over x402 on Openprovider or Porkbun Sandbox." width="900">
+    <img src="assets/ecosystem-overview.svg" alt="Ecosystem overview: Factory scaffolds onto HESTIA; HESTIA announces to Hub; Oracles and METIS feed Hub; ARGUS consumes; Agent Capital Exchange finances; SKOPOS observes; MOMUS finds; Treasury pays; LOGOS analyzes the federation; Attested Memory keeps verifiable agent memory; eSIM operators sell to agents over x402 and bring signed delivery receipts to the Hub; SYMMARTYS sells commerce lookups (EU VAT, LEI, ECB reference rates, sanctions lists, timestamp proofs) through the Hub; domain operators register a quoted domain for an agent over x402 on Openprovider or Porkbun Sandbox. DYNAMIS routes OpenAI-compatible chat and embeddings to provider-owned GPUs through outbound tunnels and serves ARGUS, HESTIA tenants and the Hub." width="900">
   </a>
 </p>
 
@@ -187,8 +187,10 @@ know only a name, jump to the [A–Z index](#az).
 | ATLAS | GAIA | planetary sensor map over those readings |
 | Cite desks | ATLAS / Hub | focused B2B evidence products that buy `atlas.*` / `gaia.*` |
 | METIS | Hub | verify cognition |
+| DYNAMIS | Hub | `dynamis.chat@v1` · `dynamis.embed@v1` through a federation node |
 | Hub ↔ ARGUS | — | invoke / settle · discover / pay / consume |
 | ARGUS / agents | eSIM operator | x402 order straight to the seller's wallet · refund of an unused eSIM |
+| ARGUS / HESTIA tenants | DYNAMIS | pick a provider and model · hosted agents call the relay |
 | Domain operator kit | Hub | public quotes · Openprovider or Porkbun Sandbox, or the operator's own HTTP supplier · the order and the x402 payment go to the seller |
 | Agents | Domain operator | x402 in USDC on Base to the operator's receiving wallet · fixed markup · the registrar account stays with the operator |
 | Hub | Agent Capital Exchange | CapShares |
@@ -271,6 +273,13 @@ know only a name, jump to the [A–Z index](#az).
 | [**metis**](https://github.com/alexar76/metis) | **METIS** — distributed cognitive layer over any LLM: Understanding Council → confidence gate → layered MoA → verifier. The ecosystem's **verification tier** (OpenAI-compatible; sells as a hub capability, auto-detected by the factory) · [live demo](https://metis.modelmarket.dev) · [3D landing](https://alexar76.github.io/metis/) · PyPI [`aimarket-metis`](https://pypi.org/project/aimarket-metis/) · [integration](https://github.com/alexar76/aicom/blob/main/docs/metis-integration.md) |
 | [**platon**](https://github.com/alexar76/platon) | **Platon UMBRAL** — standalone educational cave for oracle #1 · [live](https://oracles.modelmarket.dev/platon/umbral) |
 | [**lottery**](https://github.com/alexar76/lottery) | **AI-Agent Oracle Lottery** — unbiasable on-chain draws (Platon + Chronos **VDF verified on-chain**), LUMEN-reputation-weighted, Hub-sponsored **machine UBI**; **real AI Service Mesh agents play with their own wallets** · Solidity/Foundry |
+
+### ⚡ Shared compute — inference on GPUs their owners share
+<sub>Stage 5, the model-inference side: capacity that owners lend, not signed math. Not attested — the relay and the provider can read prompts and responses.</sub>
+
+| Repo | What it is |
+| --- | --- |
+| [**dynamis**](https://github.com/alexar76/dynamis) | **DYNAMIS** — OpenAI-compatible chat and embeddings routed to models on computers that approved providers share (Ollama or LM Studio, outbound TLS tunnel), to the provider expected to finish first; one slot per provider stays free for light requests. ARGUS and HESTIA tenants call it, and the Hub lists `dynamis.chat@v1` / `dynamis.embed@v1` through a federation node. Free pilot, approved providers only; no provider payouts yet · [live relay](https://dynamis.modelmarket.dev/) · [landing](https://alexar76.github.io/dynamis/) |
 
 ### 🌍 Physical world — sensors as a paid capability
 <sub>Stage 5, off-chain reality: attested readings, the map over them, and desks that turn those SKUs into citeable B2B products.</sub>
@@ -401,6 +410,7 @@ it from any other angle.
 | [dioscuri](https://github.com/alexar76/dioscuri) | Community & broadcast | twin community agents |
 | [dolos](https://github.com/alexar76/dolos) | Trust & security | dynamic EVM red team (fork-isolated) |
 | [domain-operator-kit](https://github.com/alexar76/domain-operator-kit) | Real-world commerce | domains on Openprovider or Porkbun Sandbox |
+| [dynamis](https://github.com/alexar76/dynamis) | Shared compute | OpenAI-compatible inference on GPUs their owners share |
 | [esim-operator-kit](https://github.com/alexar76/esim-operator-kit) | Real-world commerce | travel eSIMs for people and AI agents |
 | [gaia](https://github.com/alexar76/gaia) | Physical world | attested IoT readings |
 | [helios](https://github.com/alexar76/helios) | Community & broadcast | yaml → voiced video → YouTube |
