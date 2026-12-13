@@ -1,0 +1,53 @@
+[
+  {
+    "api": {
+      "discovery": true,
+      "health": {
+        "devices": 1155,
+        "sim_control": false,
+        "status": "ok",
+        "version": "0.6.0"
+      },
+      "keys": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+      "pq": true,
+      "toolhash": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+      "tools": 79
+    },
+    "cache_complete": true,
+    "cache_stations": 1975,
+    "compose_services": 1,
+    "package_count": 58,
+    "rollback_checked": true,
+    "settings_match": true,
+    "target": "attested/gaia-gaia-backend-1",
+    "utc": "2026-12-13T21:25:07Z",
+    "verified": true
+  },
+  {
+    "api": {
+      "history": true,
+      "hybrid_verified": true,
+      "keys_unchanged": true,
+      "layers": 71,
+      "map": true,
+      "products": 17
+    },
+    "compose_services": 1,
+    "health": {
+      "cached_readings": 861,
+      "ok": true,
+      "poll_count": 29,
+      "poll_errors": 0,
+      "stale": false,
+      "stations": 1162,
+      "status": "ok",
+      "version": "0.5.2"
+    },
+    "package_count": 31,
+    "pip_check": true,
+    "rollback_checked": true,
+    "target": "factory/atlas-atlas-1",
+    "utc": "2026-12-13T21:25:10Z",
+    "verified": true
+  }
+]

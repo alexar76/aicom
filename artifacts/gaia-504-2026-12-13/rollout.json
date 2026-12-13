@@ -1,0 +1,201 @@
+{
+  "checks": {
+    "api": {
+      "discovery": true,
+      "health": {
+        "devices": 1155,
+        "sim_control": false,
+        "status": "ok",
+        "version": "0.6.0"
+      },
+      "keys": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+      "pq": true,
+      "toolhash": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+      "tools": 79
+    },
+    "call_log_advanced": true,
+    "database_quick_check": true,
+    "device_files_unchanged": 2311,
+    "old_stopped": true,
+    "oom": false,
+    "original_diff": 0,
+    "original_exit": 137,
+    "rollback_verified": true,
+    "schema_unchanged": true,
+    "utc": "2026-12-13T21:17:00Z",
+    "verified": true
+  },
+  "public_warmup": [
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:13:00Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:13:04Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:13:09Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:13:13Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:13:17Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:13:22Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:13:26Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:13:31Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:13:35Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:13:40Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:13:44Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:13:48Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:13:53Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:13:57Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:14:02Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:14:06Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:14:10Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:14:15Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:14:19Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:14:24Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:14:28Z"
+    },
+    {
+      "error": 502,
+      "utc": "2026-12-13T21:14:32Z"
+    },
+    {
+      "devices": 1155,
+      "status": "ok",
+      "utc": "2026-12-13T21:14:37Z",
+      "version": "0.6.0"
+    }
+  ],
+  "rollback": {
+    "active_writers": 1,
+    "api": {
+      "discovery": true,
+      "health": {
+        "devices": 1155,
+        "sim_control": false,
+        "status": "ok",
+        "version": "0.6.0"
+      },
+      "keys": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+      "pq": true,
+      "toolhash": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+      "tools": 79
+    },
+    "backups_preserved": true,
+    "compose_labels": 0,
+    "compose_services": 1,
+    "copy_id": "4aa1847b599079bdc02069b99a5fd1008ee78b0c6cd6208b694e656d2a1c6687",
+    "copy_name": "gaia-gaia-backend-1-security-prev-504-20261213",
+    "copy_state": "created",
+    "hybrid_verified": true,
+    "image": "sha256:8aa056c321ba170cd02d4343b9eca3f02df267231bc0b95f93c4a0e396bb0989",
+    "layers": 60,
+    "matching_files": 155,
+    "old_id": "f63650c84baf777cd92d8e73c575fe76e19dd443d359fdb2f8a32addc28abadc",
+    "old_image": "sha256:c40ec0574437d6dfd015335997db387cb0cb605e32c8b8ebdad6ba7b1ae92874",
+    "original_image_retained": true,
+    "original_retained": false,
+    "pin_verified": true,
+    "restarts": 0,
+    "running_id": "6cfc9112bfbbcf5f78b86b9c63ad818be8c6ea51e926c1749fde149bc496f898",
+    "running_image": "sha256:aa4c62673ed599d9b954407e4fb572ce3f04babd7cf048af87045f6e1f6a97da",
+    "settings_equal": true,
+    "utc": "2026-12-13T21:17:27Z",
+    "verified": true,
+    "volume_preserved": true
+  },
+  "rollout": {
+    "active_writers": 1,
+    "api": {
+      "discovery": true,
+      "health": {
+        "devices": 1155,
+        "sim_control": false,
+        "status": "ok",
+        "version": "0.6.0"
+      },
+      "keys": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+      "pq": true,
+      "toolhash": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+      "tools": 79
+    },
+    "copy": "4aa1847b599079bdc02069b99a5fd1008ee78b0c6cd6208b694e656d2a1c6687",
+    "detached_labels": 0,
+    "env_match": true,
+    "files": 156,
+    "hybrid_verified": true,
+    "id": "6cfc9112bfbbcf5f78b86b9c63ad818be8c6ea51e926c1749fde149bc496f898",
+    "image": "sha256:aa4c62673ed599d9b954407e4fb572ce3f04babd7cf048af87045f6e1f6a97da",
+    "main": "97c6f3bb5014770e6e656ea170a44639b0d6ee30",
+    "old_exit": 137,
+    "old_id": "f63650c84baf777cd92d8e73c575fe76e19dd443d359fdb2f8a32addc28abadc",
+    "old_image": "sha256:c40ec0574437d6dfd015335997db387cb0cb605e32c8b8ebdad6ba7b1ae92874",
+    "original_files": 155,
+    "original_layers": 60,
+    "packages": 58,
+    "pin": true,
+    "previous": "gaia-gaia-backend-1-security-prev-504-20261213",
+    "ready_after_s": 155.87,
+    "restarts": 0,
+    "rollback": "sha256:8aa056c321ba170cd02d4343b9eca3f02df267231bc0b95f93c4a0e396bb0989",
+    "settings_match": true,
+    "uptime_start": "2026-12-13T21:12:32.919841542Z",
+    "utc": "2026-12-13T21:14:41Z",
+    "verified": true
+  }
+}

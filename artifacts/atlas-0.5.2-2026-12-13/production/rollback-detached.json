@@ -1,0 +1,160 @@
+{
+  "checked_before": {
+    "base": "sha256:8759e20fc9683191c69d40edf8bd346f190d9fd9fdc17cb5d9c1a47c6714d886",
+    "compose_labels": 0,
+    "config_equal": true,
+    "copy": "3227ec8070bf9fe66f069cc6fe39d96c5bd277a263bd0deefe2e6dcf6d82658f",
+    "data_volume_equal": true,
+    "files": 156,
+    "health": {
+      "cached_readings": 241,
+      "ok": true,
+      "poll_count": 4,
+      "poll_errors": 0,
+      "stale": false,
+      "stations": 1162,
+      "status": "ok",
+      "version": "0.5.2"
+    },
+    "image": "sha256:55458cff11c998473350aa49801d016f0bba56c36b36ab672997335222484beb",
+    "layers": 57,
+    "original": "cbb4d2bd3ff730692fe254b17ce26621a46982c02a47d794093a65df46c3d94c",
+    "removed_labels": 12,
+    "tag": "atlas052-rollback-20261213:0.5.1",
+    "temporary": "atlas-atlas-1-security-prev-1797194181438781754-detached",
+    "utc": "2026-12-13T20:51:06Z",
+    "verified": true
+  },
+  "external": {
+    "assets": {
+      "/assets/atlas.css": {
+        "bytes": 29695,
+        "matches_main": true,
+        "sha256": "01d8025b94c98127c4897e517a406847fd2b029683344660143806685159271c"
+      },
+      "/assets/atlas.js": {
+        "bytes": 68085,
+        "matches_main": true,
+        "sha256": "d470a594dfd7ef518b62f41fbd97f765ec7067a9cd7b215076da147aeb85f867"
+      },
+      "/assets/map-lib.js": {
+        "bytes": 40738,
+        "matches_main": true,
+        "sha256": "36b04edbc7238baba5929626f05baef6fe50259008a956f5f3b16cc360c84920"
+      },
+      "/assets/radar-history.js": {
+        "bytes": 9959,
+        "matches_main": true,
+        "sha256": "abf99a4d92a515bd0947159832c9315b1d63186661e40a2007e20b2e16aa8239"
+      }
+    },
+    "checked_utc": "2026-12-13T20:57:49.814753+00:00",
+    "health": {
+      "cached_readings": 513,
+      "poll_count": 5,
+      "poll_errors": 0,
+      "stale": false,
+      "stations": 1162,
+      "status": "ok",
+      "version": "0.5.2"
+    },
+    "identity": {
+      "capabilities": 17,
+      "ed25519_verified": true,
+      "ids_sha256": "35f9769bb963eec89343bdb7bc97bbd5d5505bd550a6af668895234c6dfe2a6c",
+      "key_pair_sha256": "dad90c69cff0af05992e1e0cddfb277aaec4451b23ef47b39615395b7d87f908",
+      "ml_dsa_65_verified": true,
+      "tools_sha256": "06ea9ca2a1cd88636e8172c35f26c16c26554d1b810bdb8ec5cb28042fc98296"
+    },
+    "ktlx": {
+      "gap_ms": 1260000,
+      "historical_fixture_verified": true,
+      "samples": 6
+    },
+    "manifest_checked_at": "2026-12-13T20:57:50+00:00",
+    "monitor": {
+      "live": 1157,
+      "online": 513,
+      "station_count": 1162
+    },
+    "ok": true,
+    "origin": "https://atlas.modelmarket.dev",
+    "payment_sha256": "6866fa688d9d463d58a9b41c88179e47a0d44ca29bef9e96ec487c2e9942b5c0",
+    "phase": "after",
+    "responses": {
+      "/": 200,
+      "/.well-known/ai-market.json": 200,
+      "/ai-market/v2/manifest": 200,
+      "/api/v1/monitor": 200,
+      "/api/v1/products": 200,
+      "/api/v1/radar/status-history": 200,
+      "/api/v1/radar/status-timeline": 200,
+      "/api/v1/snapshot": 200,
+      "/assets/atlas.css": 200,
+      "/assets/atlas.js": 200,
+      "/assets/map-lib.js": 200,
+      "/assets/radar-history.js": 200,
+      "/health": 200
+    },
+    "snapshot": {
+      "autobahn": true,
+      "layers": 71,
+      "online": 513,
+      "stations": 1162,
+      "syke": 12,
+      "trafikverket": true
+    }
+  },
+  "result": {
+    "active_on_data_volume": 1,
+    "backups_preserved": true,
+    "checks": {
+      "earliest_radar_preserved": true,
+      "existing_accounts_retained": true,
+      "history": true,
+      "hybrid_verified": true,
+      "keys_unchanged": true,
+      "layers": 71,
+      "map": true,
+      "original_db_files": 4,
+      "products": 17,
+      "radar_after": 1665110,
+      "radar_before": 1664952,
+      "schema_unchanged": true
+    },
+    "compose_labels": 0,
+    "compose_services": 1,
+    "copy_id": "3227ec8070bf9fe66f069cc6fe39d96c5bd277a263bd0deefe2e6dcf6d82658f",
+    "copy_name": "atlas-atlas-1-security-prev-1797194181438781754",
+    "copy_state": "created",
+    "health": {
+      "cached_readings": 243,
+      "ok": true,
+      "poll_count": 4,
+      "poll_errors": 0,
+      "stale": false,
+      "stations": 1162,
+      "status": "ok",
+      "version": "0.5.2"
+    },
+    "image": "sha256:55458cff11c998473350aa49801d016f0bba56c36b36ab672997335222484beb",
+    "layers": 57,
+    "live_settings_verified": true,
+    "matching_files": 156,
+    "old_id": "cbb4d2bd3ff730692fe254b17ce26621a46982c02a47d794093a65df46c3d94c",
+    "original_changes_preserved": 0,
+    "original_image_retained": true,
+    "original_stopped_instance_removed": true,
+    "package_check": true,
+    "package_count": 31,
+    "release_overlay_verified": true,
+    "restarts": 0,
+    "rollback_tag": "atlas052-rollback-20261213:0.5.1",
+    "running_id": "713f854abb290b5fd294e9acbcddb4bae192e023454d0d4b1e0a2f76dad44f35",
+    "running_image": "sha256:73e099b60aa180f93460f128097a53e5be286f68b9962c2dd05aaa191a80ea60",
+    "source_image": "sha256:8759e20fc9683191c69d40edf8bd346f190d9fd9fdc17cb5d9c1a47c6714d886",
+    "utc": "2026-12-13T20:51:42Z",
+    "verified": true,
+    "volume_preserved": true
+  }
+}

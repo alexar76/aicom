@@ -1,0 +1,173 @@
+[
+  {
+    "age_ms": 40782,
+    "gnss-ga-01": {
+      "has_reading": false,
+      "layer": "gnss",
+      "mode": "live",
+      "online": false
+    },
+    "stale": false,
+    "stations": 1162,
+    "status": "ok",
+    "usdm-01": {
+      "has_reading": true,
+      "hotspot_count": 47,
+      "layer": "drought",
+      "mode": "live",
+      "online": true,
+      "reading_age_ms": 154538
+    },
+    "utc": "2026-12-13T21:24:26Z"
+  },
+  {
+    "age_ms": 11890,
+    "gnss-ga-01": {
+      "has_reading": false,
+      "layer": "gnss",
+      "mode": "live",
+      "online": false
+    },
+    "stale": false,
+    "stations": 1162,
+    "status": "ok",
+    "usdm-01": {
+      "has_reading": true,
+      "hotspot_count": 47,
+      "layer": "drought",
+      "mode": "live",
+      "online": true,
+      "reading_age_ms": 175838
+    },
+    "utc": "2026-12-13T21:24:48Z"
+  },
+  {
+    "age_ms": 33667,
+    "gnss-ga-01": {
+      "has_reading": false,
+      "layer": "gnss",
+      "mode": "live",
+      "online": false
+    },
+    "stale": false,
+    "stations": 1162,
+    "status": "ok",
+    "usdm-01": {
+      "has_reading": true,
+      "hotspot_count": 47,
+      "layer": "drought",
+      "mode": "live",
+      "online": true,
+      "reading_age_ms": 195339
+    },
+    "utc": "2026-12-13T21:25:10Z"
+  },
+  {
+    "age_ms": 11829,
+    "gnss-ga-01": {
+      "has_reading": false,
+      "layer": "gnss",
+      "mode": "live",
+      "online": false
+    },
+    "stale": false,
+    "stations": 1162,
+    "status": "ok",
+    "usdm-01": {
+      "has_reading": true,
+      "hotspot_count": 47,
+      "layer": "drought",
+      "mode": "live",
+      "online": true,
+      "reading_age_ms": 219867
+    },
+    "utc": "2026-12-13T21:25:31Z"
+  },
+  {
+    "age_ms": 33627,
+    "gnss-ga-01": {
+      "has_reading": false,
+      "layer": "gnss",
+      "mode": "live",
+      "online": false
+    },
+    "stale": false,
+    "stations": 1162,
+    "status": "ok",
+    "usdm-01": {
+      "has_reading": true,
+      "hotspot_count": 47,
+      "layer": "drought",
+      "mode": "live",
+      "online": true,
+      "reading_age_ms": 241837
+    },
+    "utc": "2026-12-13T21:25:53Z"
+  },
+  {
+    "age_ms": 55592,
+    "gnss-ga-01": {
+      "has_reading": false,
+      "layer": "gnss",
+      "mode": "live",
+      "online": false
+    },
+    "stale": false,
+    "stations": 1162,
+    "status": "ok",
+    "usdm-01": {
+      "has_reading": true,
+      "hotspot_count": 47,
+      "layer": "drought",
+      "mode": "live",
+      "online": true,
+      "reading_age_ms": 263808
+    },
+    "utc": "2026-12-13T21:26:15Z"
+  },
+  {
+    "age_ms": 19135,
+    "gnss-ga-01": {
+      "has_reading": false,
+      "layer": "gnss",
+      "mode": "live",
+      "online": false
+    },
+    "stale": false,
+    "stations": 1162,
+    "status": "ok",
+    "usdm-01": {
+      "has_reading": true,
+      "hotspot_count": 47,
+      "layer": "drought",
+      "mode": "live",
+      "online": true,
+      "reading_age_ms": 279655
+    },
+    "utc": "2026-12-13T21:26:37Z"
+  },
+  {
+    "age_ms": 40975,
+    "gnss-ga-01": {
+      "has_reading": true,
+      "hotspot_count": 1975,
+      "inventory_total": 1975,
+      "layer": "gnss",
+      "mode": "live",
+      "online": true,
+      "reading_age_ms": 1819
+    },
+    "stale": false,
+    "stations": 1162,
+    "status": "ok",
+    "usdm-01": {
+      "has_reading": true,
+      "hotspot_count": 47,
+      "layer": "drought",
+      "mode": "live",
+      "online": true,
+      "reading_age_ms": 307601
+    },
+    "utc": "2026-12-13T21:27:00Z"
+  }
+]

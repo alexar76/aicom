@@ -1,0 +1,112 @@
+{
+  "atlas": {
+    "age_ms": 62769,
+    "compose_services": 1,
+    "docker": "healthy",
+    "gaia_invoke": {
+      "200": 671
+    },
+    "health": {
+      "cached_readings": 861,
+      "ok": true,
+      "poll_count": 31,
+      "poll_errors": 0,
+      "stale": false,
+      "stations": 1162,
+      "status": "ok",
+      "version": "0.5.2"
+    },
+    "incoming": {
+      "200": 277,
+      "404": 89
+    },
+    "original_running_id": true,
+    "restarts": 0,
+    "rollback_stopped": true,
+    "since": "2026-12-13T21:14:41Z",
+    "utc": "2026-12-13T21:27:20Z"
+  },
+  "gaia": {
+    "api": {
+      "discovery": true,
+      "health": {
+        "devices": 1155,
+        "sim_control": false,
+        "status": "ok",
+        "version": "0.6.0"
+      },
+      "keys": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+      "pq": true,
+      "toolhash": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+      "tools": 79
+    },
+    "cache": {
+      "mtime": "2026-12-13T21:23:29Z",
+      "present": true,
+      "stations": 1975
+    },
+    "details": [
+      {
+        "end": "2026-12-13T21:15:41Z",
+        "http": 200,
+        "latency_ms": 4015,
+        "nginx_header_timeout_at": null,
+        "reason": "ConnectError",
+        "result": "failed",
+        "start": "2026-12-13T21:15:37Z",
+        "subject": "gnss-ga-01"
+      },
+      {
+        "end": "2026-12-13T21:16:13Z",
+        "http": 200,
+        "latency_ms": 8001,
+        "nginx_header_timeout_at": null,
+        "reason": "catalog refresh still in progress",
+        "result": "failed",
+        "start": "2026-12-13T21:16:05Z",
+        "subject": "usdm-01"
+      },
+      {
+        "end": "2026-12-13T21:21:31Z",
+        "http": 200,
+        "latency_ms": 8001,
+        "nginx_header_timeout_at": null,
+        "reason": "catalog refresh still in progress",
+        "result": "failed",
+        "start": "2026-12-13T21:21:23Z",
+        "subject": "gnss-ga-01"
+      },
+      {
+        "end": "2026-12-13T21:21:51Z",
+        "http": 200,
+        "latency_ms": 95,
+        "nginx_header_timeout_at": null,
+        "reason": "",
+        "result": "ok",
+        "start": "2026-12-13T21:21:51Z",
+        "subject": "usdm-01"
+      },
+      {
+        "end": "2026-12-13T21:26:57Z",
+        "http": 200,
+        "latency_ms": 112,
+        "nginx_header_timeout_at": null,
+        "reason": "",
+        "result": "ok",
+        "start": "2026-12-13T21:26:56Z",
+        "subject": "gnss-ga-01"
+      }
+    ],
+    "invoke_completed": 679,
+    "matched": 0,
+    "nginx_timed_out": 0,
+    "nginx_utc": [],
+    "observed": "2026-12-13T21:27:18Z",
+    "over_60s": 0,
+    "paid_tier": 669,
+    "restarts": 0,
+    "since": "2026-12-13T21:14:41Z",
+    "until": "2026-12-13T21:27:18Z",
+    "window": "after"
+  }
+}

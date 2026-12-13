@@ -1,0 +1,224 @@
+{
+  "api": {
+    "discovery": true,
+    "health": {
+      "devices": 1155,
+      "sim_control": false,
+      "status": "ok",
+      "version": "0.6.0"
+    },
+    "keys": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+    "pq": true,
+    "toolhash": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+    "tools": 79
+  },
+  "atlas": {
+    "age_ms": 161109,
+    "health": {
+      "cached_readings": 252,
+      "ok": true,
+      "poll_count": 4,
+      "poll_errors": 0,
+      "stale": true,
+      "stations": 1162,
+      "status": "ok",
+      "version": "0.5.2"
+    },
+    "incoming": {
+      "200": 429,
+      "404": 115
+    },
+    "outgoing": {
+      "200": 459,
+      "504": 10
+    },
+    "timestamps_match": true
+  },
+  "cache": {
+    "present": false
+  },
+  "details": [
+    {
+      "end": "2026-12-13T20:37:52Z",
+      "http": 200,
+      "latency_ms": 64582,
+      "nginx_header_timeout_at": null,
+      "reason": "upstream body too large",
+      "result": "failed",
+      "start": "2026-12-13T20:36:47Z",
+      "subject": "gnss-ga-01"
+    },
+    {
+      "end": "2026-12-13T20:38:15Z",
+      "http": 200,
+      "latency_ms": 46221,
+      "nginx_header_timeout_at": null,
+      "reason": "upstream body too large",
+      "result": "failed",
+      "start": "2026-12-13T20:37:29Z",
+      "subject": "gnss-ga-01"
+    },
+    {
+      "end": "2026-12-13T20:45:51Z",
+      "http": 200,
+      "latency_ms": 64822,
+      "nginx_header_timeout_at": "2026-12-13T20:45:46Z",
+      "reason": "ReadTimeout",
+      "result": "failed",
+      "start": "2026-12-13T20:44:46Z",
+      "subject": "gnss-ga-01"
+    },
+    {
+      "end": "2026-12-13T20:46:00Z",
+      "http": 200,
+      "latency_ms": 598099,
+      "nginx_header_timeout_at": null,
+      "reason": "USDM state statistics empty",
+      "result": "failed",
+      "start": "2026-12-13T20:36:02Z",
+      "subject": "usdm-01"
+    },
+    {
+      "end": "2026-12-13T20:47:00Z",
+      "http": 200,
+      "latency_ms": 70668,
+      "nginx_header_timeout_at": "2026-12-13T20:46:49Z",
+      "reason": "upstream body too large",
+      "result": "failed",
+      "start": "2026-12-13T20:45:49Z",
+      "subject": "gnss-ga-01"
+    },
+    {
+      "end": "2026-12-13T20:47:34Z",
+      "http": 200,
+      "latency_ms": 618957,
+      "nginx_header_timeout_at": null,
+      "reason": "USDM state statistics empty",
+      "result": "failed",
+      "start": "2026-12-13T20:37:16Z",
+      "subject": "usdm-01"
+    },
+    {
+      "end": "2026-12-13T20:47:36Z",
+      "http": 200,
+      "latency_ms": 606537,
+      "nginx_header_timeout_at": "2026-12-13T20:38:30Z",
+      "reason": "USDM state statistics empty",
+      "result": "failed",
+      "start": "2026-12-13T20:37:30Z",
+      "subject": "usdm-01"
+    },
+    {
+      "end": "2026-12-13T20:47:58Z",
+      "http": 200,
+      "latency_ms": 60760,
+      "nginx_header_timeout_at": "2026-12-13T20:47:57Z",
+      "reason": "ReadTimeout",
+      "result": "failed",
+      "start": "2026-12-13T20:46:57Z",
+      "subject": "gnss-ga-01"
+    },
+    {
+      "end": "2026-12-13T20:48:42Z",
+      "http": 200,
+      "latency_ms": 606215,
+      "nginx_header_timeout_at": "2026-12-13T20:39:36Z",
+      "reason": "USDM state statistics empty",
+      "result": "failed",
+      "start": "2026-12-13T20:38:36Z",
+      "subject": "usdm-01"
+    },
+    {
+      "end": "2026-12-13T20:48:59Z",
+      "http": 200,
+      "latency_ms": 47058,
+      "nginx_header_timeout_at": null,
+      "reason": "upstream body too large",
+      "result": "failed",
+      "start": "2026-12-13T20:48:12Z",
+      "subject": "gnss-ga-01"
+    },
+    {
+      "end": "2026-12-13T20:49:52Z",
+      "http": 200,
+      "latency_ms": 610410,
+      "nginx_header_timeout_at": "2026-12-13T20:40:42Z",
+      "reason": "USDM state statistics empty",
+      "result": "failed",
+      "start": "2026-12-13T20:39:42Z",
+      "subject": "usdm-01"
+    },
+    {
+      "end": "2026-12-13T20:51:04Z",
+      "http": 200,
+      "latency_ms": 610254,
+      "nginx_header_timeout_at": "2026-12-13T20:41:54Z",
+      "reason": "USDM state statistics empty",
+      "result": "failed",
+      "start": "2026-12-13T20:40:54Z",
+      "subject": "usdm-01"
+    },
+    {
+      "end": "2026-12-13T20:52:24Z",
+      "http": 200,
+      "latency_ms": 609465,
+      "nginx_header_timeout_at": "2026-12-13T20:43:14Z",
+      "reason": "USDM state statistics empty",
+      "result": "failed",
+      "start": "2026-12-13T20:42:14Z",
+      "subject": "usdm-01"
+    },
+    {
+      "end": "2026-12-13T20:53:36Z",
+      "http": 200,
+      "latency_ms": 601929,
+      "nginx_header_timeout_at": "2026-12-13T20:44:34Z",
+      "reason": "USDM state statistics empty",
+      "result": "failed",
+      "start": "2026-12-13T20:43:34Z",
+      "subject": "usdm-01"
+    },
+    {
+      "end": "2026-12-13T21:00:40Z",
+      "http": 200,
+      "latency_ms": 602155,
+      "nginx_header_timeout_at": "2026-12-13T20:51:38Z",
+      "reason": "USDM state statistics empty",
+      "result": "failed",
+      "start": "2026-12-13T20:50:38Z",
+      "subject": "usdm-01"
+    },
+    {
+      "end": "2026-12-13T21:01:36Z",
+      "http": 200,
+      "latency_ms": 595713,
+      "nginx_header_timeout_at": null,
+      "reason": "USDM state statistics empty",
+      "result": "failed",
+      "start": "2026-12-13T20:51:41Z",
+      "subject": "usdm-01"
+    }
+  ],
+  "invoke_completed": 450,
+  "matched": 10,
+  "nginx_timed_out": 10,
+  "nginx_utc": [
+    "2026-12-13T20:38:30Z",
+    "2026-12-13T20:39:36Z",
+    "2026-12-13T20:40:42Z",
+    "2026-12-13T20:41:54Z",
+    "2026-12-13T20:43:14Z",
+    "2026-12-13T20:44:34Z",
+    "2026-12-13T20:45:46Z",
+    "2026-12-13T20:46:49Z",
+    "2026-12-13T20:47:57Z",
+    "2026-12-13T20:51:38Z"
+  ],
+  "observed": "2026-12-13T21:10:20Z",
+  "over_60s": 8,
+  "paid_tier": 436,
+  "restarts": 2,
+  "since": "2026-12-13T20:37:00Z",
+  "until": "2026-12-13T20:52:21Z",
+  "window": "before"
+}

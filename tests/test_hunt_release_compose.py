@@ -10,6 +10,9 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1] / "signal-hunt"
 
+# The trimmed GitHub factory tree does not carry the signal-hunt satellite.
+pytestmark = pytest.mark.skipif(not ROOT.is_dir(), reason="signal-hunt satellite not present in this tree")
+
 
 def test_hunt_release_overrides_host_build_and_preserves_every_other_setting(tmp_path):
     if not shutil.which("docker") or subprocess.run(["docker", "compose", "version"], capture_output=True).returncode:
