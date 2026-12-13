@@ -18,8 +18,6 @@ pyyaml==6.0.2
 python-dotenv==1.2.2
 structlog==24.4.0
 httpx==0.27.2
-# 3.11.6 clears PYSEC-2026-107 / GHSA-hx9q-6w63-j58v.
-orjson==3.11.6
 # 5.29.6 clears PYSEC-2026-1805 (ParseDict recursion DoS in protobuf 4.x).
 protobuf>=5.29.6,<7
 

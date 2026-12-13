@@ -24,6 +24,7 @@ __all__ = [
     "config_yaml_path",
     "config_fragments_dir",
     "deep_merge",
+    "format_config_read_error",
     "load_merged_config",
 ]
 
@@ -129,11 +130,24 @@ def load_merged_config(primary: str | Path | None = None, *, strict: bool = Fals
     return copy.deepcopy(merged)
 
 
+def format_config_read_error(path: Path, exc: Exception) -> str:
+    """Keep location metadata only. PyYAML errors can quote lines containing secrets."""
+    detail = f"{path}: {type(exc).__name__}"
+    mark = getattr(exc, "problem_mark", None)
+    if mark is not None:
+        detail += f" at line {mark.line + 1}, column {mark.column + 1}"
+    elif isinstance(exc, UnicodeDecodeError):
+        detail += f" at byte {exc.start}"
+    elif isinstance(exc, OSError) and exc.errno is not None:
+        detail += f" (errno {exc.errno})"
+    return detail.replace("\n", " ").replace("\r", " ")
+
+
 def _read_mapping(path: Path, problems: list[str]) -> dict[str, Any]:
     try:
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, yaml.YAMLError) as exc:
-        problems.append(f"{path}: {type(exc).__name__}: {exc}".replace("\n", " "))
+        problems.append(format_config_read_error(path, exc))
         return {}
     if data is None:
         return {}

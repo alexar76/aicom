@@ -1,0 +1,26 @@
+{
+  "spec": "addon-declaration/0.2",
+  "name": "dev.modelmarket/emporion",
+  "version": "1.0.8",
+  "toolSetDigest": {
+    "spec": "mcp-tool-set-digest/1",
+    "contract": "sha256-9eGQGVy2v1itSkYn+Io9W89ZRe5UiQhOECJQKkMs/so=",
+    "extras": "sha256-eLuLSJrRzmCnPnuEH7nCOuzUAIiFjdyia/3EqxLJDTA="
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://modelmarket.dev/tools/mcp/emporion"
+    }
+  ],
+  "contact": "mailto:qwezzy721@gmail.com",
+  "issuedAt": "2026-12-12T18:35:54Z",
+  "expiresAt": "2027-06-10T18:35:54Z",
+  "key": {
+    "method": "http",
+    "domain": "modelmarket.dev",
+    "alg": "ed25519",
+    "id": "sha256:caff01d70193e8c6bd7e2eefd007705f5a6a0e29a48b479d5eec0a21f1ffffa2"
+  },
+  "signature": "OLbpYU1hQEAsUuhjO1B759/kVu+seYXzV57pj1vb9NHY02IY05VjSpGli9C5awHcY/lBW55So+qR09OFLr9/Cg=="
+}

@@ -195,7 +195,26 @@ fi
 # always refused. A private-key header, or the same basename anywhere else, still fails.
 allow_known_public_pem() {
   local f="$1"
-  local header
+  local header rel
+  # dynamis ships its public release-verification key and AMD's public SEV-SNP root
+  # certificates (the relay's attestation pins and the agent's release check read them;
+  # the satellite CI fails without them). Exact paths relative to the dynamis clone
+  # root; the header must be a public key / certificate and no private block may appear.
+  rel="${f#"${clone%/}"/}"
+  case "$rel" in
+    clients/agent/release-public.pem)
+      header="$(head -n 1 "$f" | tr -d '\r')"
+      [[ "$header" == "-----BEGIN PUBLIC KEY-----" ]] || return 1
+      grep -q 'PRIVATE KEY' "$f" && return 1
+      return 0
+      ;;
+    server/dynamis_server/attest_roots/amd-Genoa.pem|server/dynamis_server/attest_roots/amd-Milan.pem|server/dynamis_server/attest_roots/amd-Turin.pem)
+      header="$(head -n 1 "$f" | tr -d '\r')"
+      [[ "$header" == "-----BEGIN CERTIFICATE-----" ]] || return 1
+      grep -q 'PRIVATE KEY' "$f" && return 1
+      return 0
+      ;;
+  esac
   [[ "$(basename "$f")" == "quality-public-key.pem" ]] || return 1
   case "$f" in
     */momus/targets/quality-public-key.pem|*/scripts/quality-public-key.pem|*/scanner/quality/quality-public-key.pem) ;;

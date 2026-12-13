@@ -1,0 +1,165 @@
+{
+  "checked_utc": "2026-12-13T16:03:56+00:00",
+  "install_sets": {
+    "api": {
+      "active_dependency_edges": 1,
+      "base_requirements": {
+        "typing-extensions": "4.16.0"
+      },
+      "inventory_targets": [
+        "admin/oracles-chronos-1",
+        "admin/oracles-oracle-family-1",
+        "competing/hestia-hestia-1",
+        "competing/hestia-hestia-runner-1",
+        "factory/symmartys"
+      ],
+      "packages": [
+        "opentelemetry-api"
+      ]
+    },
+    "factory": {
+      "active_dependency_edges": 20,
+      "base_requirements": {
+        "googleapis-common-protos": "1.75.0",
+        "protobuf": "5.29.6",
+        "requests": "2.34.2",
+        "typing-extensions": "4.16.0"
+      },
+      "inventory_targets": [
+        "factory/aicom-app-1"
+      ],
+      "packages": [
+        "opentelemetry-api",
+        "opentelemetry-exporter-http-transport",
+        "opentelemetry-exporter-otlp-common",
+        "opentelemetry-exporter-otlp-proto-common",
+        "opentelemetry-exporter-otlp-proto-http",
+        "opentelemetry-proto",
+        "opentelemetry-sdk",
+        "opentelemetry-semantic-conventions"
+      ]
+    },
+    "helios": {
+      "active_dependency_edges": 1,
+      "base_requirements": {
+        "typing-extensions": "4.16.0"
+      },
+      "inventory_targets": [
+        "attested/helios",
+        "attested/helios-worker"
+      ],
+      "packages": [
+        "oauthlib",
+        "opentelemetry-api"
+      ]
+    }
+  },
+  "runtime_snapshot_sha256": "8cbb0550cdb756a6a17f4b6e7422be28b0f1481a1fb903fa5e3905a58bd64772",
+  "scope": "Per-target METADATA requirements were checked against the supplied package inventory and selected replacements. The HTTP transport requests extra is active. None requires importlib-metadata. No running image was changed or tested by this step.",
+  "sha256sums_sha256": "ca1134c64b219b7165545b684071583b79d0fa4aa101d17f584a1dcf9d8b7a8d",
+  "verified": {
+    "archive_crc_and_record": true,
+    "hestia_uv_lock_api_hash": true,
+    "pure_python_tag": "py3-none-any",
+    "pypi_metadata_sha256_when_published": true,
+    "pypi_sha256_and_size": true,
+    "python_requires_checked": [
+      "3.11",
+      "3.12"
+    ],
+    "wheel_code_executed": false,
+    "wheel_count": 9
+  },
+  "wheels": {
+    "oauthlib": {
+      "bytes": 161934,
+      "filename": "oauthlib-4.0.1-py3-none-any.whl",
+      "metadata_sha256": "aad753269efedcf37f8d906e9aa427da1274bf082e3359eda40b785b215509f7",
+      "pypi_source": "https://pypi.org/pypi/oauthlib/4.0.1/json",
+      "record_entries": 80,
+      "requires_python": ">=3.9",
+      "sha256": "498a298876e996301950a5b053d12c31628bb7b895db03666430c69ce182eb61",
+      "version": "4.0.1"
+    },
+    "opentelemetry-api": {
+      "bytes": 60335,
+      "filename": "opentelemetry_api-1.45.2-py3-none-any.whl",
+      "metadata_sha256": "aa93f63be0d6d1f662966e67b22a77c0d9966752e3a32ad87c1347f595cea7cb",
+      "pypi_source": "https://pypi.org/pypi/opentelemetry-api/1.45.2/json",
+      "record_entries": 47,
+      "requires_python": ">=3.10",
+      "sha256": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34",
+      "version": "1.45.2"
+    },
+    "opentelemetry-exporter-http-transport": {
+      "bytes": 12154,
+      "filename": "opentelemetry_exporter_http_transport-0.66b2-py3-none-any.whl",
+      "metadata_sha256": "bbe51271b2b8e4cc2178f091ca5d5044f0590ab335555e4f8bcc68a1594574fe",
+      "pypi_source": "https://pypi.org/pypi/opentelemetry-exporter-http-transport/0.66b2/json",
+      "record_entries": 11,
+      "requires_python": ">=3.10",
+      "sha256": "fd5f5b490c099acda1cd7b909d5e8981436bf18cc8c6098d302d114c271720e9",
+      "version": "0.66b2"
+    },
+    "opentelemetry-exporter-otlp-common": {
+      "bytes": 12385,
+      "filename": "opentelemetry_exporter_otlp_common-0.66b2-py3-none-any.whl",
+      "metadata_sha256": "e977b62c748863cb42a221a8c152abaa40e0a36c95d03ca6c4d274dd45580171",
+      "pypi_source": "https://pypi.org/pypi/opentelemetry-exporter-otlp-common/0.66b2/json",
+      "record_entries": 10,
+      "requires_python": ">=3.10",
+      "sha256": "ace86efb75489f925f1ef809856ae5f0c7db534e4afdc624530222228b1236a5",
+      "version": "0.66b2"
+    },
+    "opentelemetry-exporter-otlp-proto-common": {
+      "bytes": 15392,
+      "filename": "opentelemetry_exporter_otlp_proto_common-1.45.2-py3-none-any.whl",
+      "metadata_sha256": "483d6be95d4a96b9073cda38989612b93d632ae212d679cd29577e6223a4964b",
+      "pypi_source": "https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-common/1.45.2/json",
+      "record_entries": 14,
+      "requires_python": ">=3.10",
+      "sha256": "af483b24217028892f017096731b794b196b785025d2e6808874720fd0b05a80",
+      "version": "1.45.2"
+    },
+    "opentelemetry-exporter-otlp-proto-http": {
+      "bytes": 22180,
+      "filename": "opentelemetry_exporter_otlp_proto_http-1.45.2-py3-none-any.whl",
+      "metadata_sha256": "4dd7b27bb38dc23dd7de70e2d8e9135c8a1dbcabda501a554b7fc45f2d27374c",
+      "pypi_source": "https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.45.2/json",
+      "record_entries": 13,
+      "requires_python": ">=3.10",
+      "sha256": "6e4d025138829d0ee57946930c2ccad6491ad4d92a958e9c7eea69278fe60cfc",
+      "version": "1.45.2"
+    },
+    "opentelemetry-proto": {
+      "bytes": 72484,
+      "filename": "opentelemetry_proto-1.45.2-py3-none-any.whl",
+      "metadata_sha256": "8bfa21831b88bfb307b8ccd9ce54359ab1954796cdaa9d167fb1177669c0bf97",
+      "pypi_source": "https://pypi.org/pypi/opentelemetry-proto/1.45.2/json",
+      "record_entries": 44,
+      "requires_python": ">=3.10",
+      "sha256": "03a7ca1b43f89fd5b965d5975902bb2515c0c86e2428b456836e9a6149c6235a",
+      "version": "1.45.2"
+    },
+    "opentelemetry-sdk": {
+      "bytes": 141756,
+      "filename": "opentelemetry_sdk-1.45.2-py3-none-any.whl",
+      "metadata_sha256": "97f0b558caae567c607dc5b53fc755deb2d0e305fe08093bb8d6c59ed55aa3e4",
+      "pypi_source": "https://pypi.org/pypi/opentelemetry-sdk/1.45.2/json",
+      "record_entries": 70,
+      "requires_python": ">=3.10",
+      "sha256": "ff974ea70ee4f1d51e2ec152db37c2b626c7bf82bb3f7d86114fd8704e7199c6",
+      "version": "1.45.2"
+    },
+    "opentelemetry-semantic-conventions": {
+      "bytes": 206280,
+      "filename": "opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl",
+      "metadata_sha256": "7e443b23ebb345b06a7be96db4803ae81ac7ec8995e37f6814d0f2006b8e6447",
+      "pypi_source": "https://pypi.org/pypi/opentelemetry-semantic-conventions/0.66b2/json",
+      "record_entries": 132,
+      "requires_python": ">=3.10",
+      "sha256": "4cbe61e5f9275d57ab31708446e7938ef4291ebbe6a7fca6f7a629c5acae87d8",
+      "version": "0.66b2"
+    }
+  }
+}

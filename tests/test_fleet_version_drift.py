@@ -74,6 +74,15 @@ def test_packaging_and_runtime_versions_are_read_from_different_files(mod):
         assert not probe.runtime_source.endswith("pyproject.toml"), probe.cid
 
 
+def test_metis_health_uses_the_package_version(mod):
+    source = "metis/metis/__init__.py"
+    if not (ROOT / source).is_file():
+        pytest.skip("metis/ absent (factory trimmed tree)")
+    row = mod.collect(["metis"], offline=True)["components"][0]
+    assert row["runtime_version"] and row["runtime_version"] == mod.runtime_version(source)
+    assert "LITERAL" not in row["note"]
+
+
 def test_coherence_separates_tree_disagreement_from_fleet_drift(mod):
     assert mod.coherence("3.3.0", "3.2.1")[0] == "incoherent"
     assert mod.coherence("0.1.0", "0.1.0")[0] == "coherent"
@@ -159,22 +168,20 @@ def test_every_probe_url_is_an_https_literal_in_the_registry(mod):
         assert f'"{probe.url}"' in source, f"{probe.cid}: url is not a literal in the registry"
 
 
-def test_redirects_may_change_neither_host_nor_scheme(mod):
-    """The handler is built per fetch, so exercise it the way urllib would."""
-    import urllib.request
-
+def test_redirects_may_change_neither_host_nor_scheme(mod, monkeypatch):
+    """Capture the per-fetch handler without sending a request."""
     captured = {}
-    real_build = urllib.request.build_opener
+
+    class OfflineOpener:
+        def open(self, *args, **kwargs):
+            raise OSError("offline")
 
     def spy(handler_cls):
         captured["handler"] = handler_cls
-        return real_build(handler_cls)
+        return OfflineOpener()
 
-    mod.urllib.request.build_opener = spy
-    try:
-        mod._fetch_json("https://example.invalid/nothing", timeout=0.01)
-    finally:
-        mod.urllib.request.build_opener = real_build
+    monkeypatch.setattr(mod.urllib.request, "build_opener", spy)
+    mod._fetch_json("https://example.invalid/nothing", timeout=0.01)
 
     handler = captured["handler"]()
     for bad in ("https://evil.example/x", "http://example.invalid/x", "file:///etc/passwd"):
@@ -301,6 +308,60 @@ def test_every_hub_probe_carries_a_pin(mod):
             assert probe.pinned_key, probe.cid
 
 
+@pytest.mark.parametrize("signature", [None, "invalid", ["invalid"], {"public_key": "OTHER", "pq_value": "x"}])
+def test_failed_signature_discards_all_version_claims(mod, monkeypatch, signature):
+    body = {"hub_version": "1.2.3", "signature": signature}
+    monkeypatch.setattr(mod, "_fetch_json", lambda url: (body, ""))
+    probe = next(p for p in mod.FLEET if p.cid == "hub-apex")
+    obs = mod.observe(probe)
+    assert obs["authority"] == "signed/UNVERIFIED"
+    assert obs["detail"]
+    assert obs["served"] is None
+    assert not obs.get("pq")
+
+
+@pytest.mark.parametrize("claim", ["2.0.0", "1.0.0", "3.0.0", None])
+def test_unverified_manifest_is_always_a_finding_without_rollout_advice(mod, monkeypatch, claim):
+    monkeypatch.setattr(mod, "packaging_version", lambda _: ("test-dist", "2.0.0"))
+    monkeypatch.setattr(mod, "runtime_version", lambda _: "2.0.0")
+    monkeypatch.setattr(mod, "observe", lambda _: {
+        "served": claim, "authority": "signed/UNVERIFIED", "pq": True, "detail": "signer key does not match the pin",
+    })
+    report = mod.collect(["hub-apex"])
+    row = report["components"][0]
+    assert row["drift"] == "unverified"
+    assert row["served_version"] is None and not row["pq_signed"]
+    assert not row["recipe"]
+    advisory = mod.render(report, advisory=True)
+    assert "unverified" in advisory and "does not match the pin" in advisory
+    assert "update:" not in advisory and "scripts/deploy_hub.sh" not in advisory
+    assert mod.main(["--component", "hub-apex", "--advisory"]) == 1
+
+
+def test_valid_signature_keeps_comparison_and_behind_advice(mod, monkeypatch):
+    monkeypatch.setattr(mod, "packaging_version", lambda _: ("test-dist", "2.0.0"))
+    monkeypatch.setattr(mod, "runtime_version", lambda _: "2.0.0")
+    monkeypatch.setattr(mod, "_verify_signed", lambda *_: (True, ""))
+    body = {"hub_version": "1.0.0", "signature": {"pq_value": "x"}}
+    monkeypatch.setattr(mod, "_fetch_json", lambda url: (body, ""))
+    report = mod.collect(["hub-apex"])
+    row = report["components"][0]
+    assert row["drift"] == "behind" and row["pq_signed"]
+    assert "scripts/deploy_hub.sh" in mod.render(report, advisory=True)
+    body["hub_version"] = "2.0.0"
+    assert mod.main(["--component", "hub-apex", "--advisory"]) == 0
+
+
+@pytest.mark.parametrize(("claim", "state"), [("3.0.0", "AHEAD"), ("unreadable", "suspect")])
+def test_only_a_behind_version_gets_rollout_advice(mod, monkeypatch, claim, state):
+    monkeypatch.setattr(mod, "packaging_version", lambda _: ("test-dist", "2.0.0"))
+    monkeypatch.setattr(mod, "runtime_version", lambda _: "2.0.0")
+    monkeypatch.setattr(mod, "observe", lambda _: {"served": claim, "authority": "signed"})
+    advisory = mod.render(mod.collect(["hub-apex"]), advisory=True)
+    assert state in advisory
+    assert "update:" not in advisory and "scripts/deploy_hub.sh" not in advisory
+
+
 # ── the level model ──────────────────────────────────────────────────────────────────────────
 
 
@@ -329,7 +390,7 @@ def test_offline_mode_makes_no_request(mod, monkeypatch):
     monkeypatch.setattr(mod, "_fetch_json", boom)
     report = mod.collect(offline=True)
     assert report["components"]
-    assert all(r["authority"] == "not probed" for r in report["components"])
+    assert all(r["authority"] == "not probed" and r["drift"] == "unknown" for r in report["components"])
 
 
 def test_exit_status_gates_on_findings(mod, monkeypatch):

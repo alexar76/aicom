@@ -144,12 +144,28 @@ def test_satellite_export_includes_provenance():
     assert "aimarket-hub/plugins/aimarket-provenance" in paths
 
 
+def test_local_connection_profiles_are_ignored_by_git(tmp_path):
+    import subprocess
+
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    (tmp_path / ".gitignore").write_bytes((ROOT / ".gitignore").read_bytes())
+    profiles = ["sample-mnemosyne-reality.json", "sample-mnemosyne-vless.txt"]
+    result = subprocess.run(
+        ["git", "-C", str(tmp_path), "-c", "core.excludesFile=/dev/null", "check-ignore",
+         "--stdin"], input="\n".join([*profiles, "mnemosyne-example.json"]) + "\n",
+        capture_output=True, text=True,
+    )
+    assert result.stdout.splitlines() == profiles
+
+
 def test_factory_rsync_omits_internal_evidence_and_keeps_public_content(tmp_path):
     import subprocess
 
     source = tmp_path / "source"
     target = tmp_path / "export"
     reports = (
+        "sample-mnemosyne-reality.json",
+        "sample-mnemosyne-vless.txt",
         "docs/growth/publication-2026-10-25/launchgate/article.published.md",
         "artifacts/external-signals-2026-11-09/audience/youtube-public-shorts-summary.json",
         "artifacts/youtube-reshoot-audit-future/frames/preview.jpg",
@@ -201,6 +217,8 @@ def test_factory_rsync_omits_internal_evidence_and_keeps_public_content(tmp_path
 
 def test_reused_factory_tree_removes_old_internal_glob_matches(tmp_path):
     internal = (
+        "sample-mnemosyne-reality.json",
+        "sample-mnemosyne-vless.txt",
         "docs/growth/publication-2026-10-25/launchgate/article.published.md",
         "artifacts/external-signals-2026-11-09/audience/youtube-public-shorts-summary.json",
         "artifacts/youtube-reshoot-audit-future/frames/preview.jpg",

@@ -2826,3 +2826,38 @@ def test_a_differing_door_reaches_the_owner_as_one_page_and_one_recovery(monkeyp
     text = alert.format_message([C(name, False, "x")], [name], [], False, host="h", hub="https://modelmarket.dev",
                                 when="t", lang="ru", state=state, now=NOW)
     assert "MCP-дверь dev.modelmarket/mcp-security больше не сходится со своим подписанным заявлением" in text
+
+
+def _backlog(monkeypatch, overdue, scheduled=63787, at=NOW, history=None, answer=None):
+    body = {"remotePolling": {"scheduled": scheduled, "overdue": overdue, "lastGapMeanSeconds": 109811.5}}
+    monkeypatch.setattr(alert, "_get", lambda url, timeout, headers=None: answer or (200, body, ""))
+    checks, note = alert.probe_histor_backlog(alert.DEFAULT_HISTOR_STATS, now=at, history=history)
+    return checks[0], note
+
+
+def test_histor_falling_behind_pages_after_two_hours_and_tells_the_door_checks(monkeypatch):
+    """2026-12-13: 46,642 of 63,787 remote reads overdue, and the alerts named our doors instead of HISTOR."""
+    history: dict = {}
+    first, note = _backlog(monkeypatch, 46642, history=history)
+    assert first.ok and "46,642 of 63,787 remote reads overdue (73%)" in first.detail and "pages after 2 h" in first.detail
+    assert "may be stale" in note
+    held, _ = _backlog(monkeypatch, 46000, at=NOW + 2 * 3600, history=history)
+    assert not held.ok and held.detail.endswith("for 2.0 h")
+    caught_up, note = _backlog(monkeypatch, 442, at=NOW + 4 * 3600, history=history)
+    assert caught_up.ok and note == "" and history == {}
+    assert not _backlog(monkeypatch, 20000)[0].ok          # no alert state: at once
+    assert _backlog(monkeypatch, 12000)[0].ok               # 19 %: keeping pace
+    unreadable, note = _backlog(monkeypatch, 0, answer=(502, None, "HTTP 502"))
+    assert not unreadable.ok and note == ""
+
+
+def test_a_differing_door_says_histor_is_behind_when_it_is(monkeypatch):
+    name = "door_matches_statement[dev.modelmarket/mcp-security]"
+    index = _declared_index(differing="mcp-security")
+    monkeypatch.setattr(alert, "_get", lambda url, timeout, headers=None: (200, index, ""))
+    checks = {c.name: c for c in alert.probe_declared_doors(
+        alert.DEFAULT_DECLARED, list(alert.DEFAULT_DECLARED_NAMES), now=NOW,
+        stale_note="HISTOR is behind: 46,642 remote reads overdue, so this read may be stale")}
+    assert not checks[name].ok
+    assert checks[name].detail.startswith("HISTOR is behind: 46,642 remote reads overdue, so this read may be stale "
+                                          "(check histor_remote_keeps_pace first); statement 1.0.4 declares")

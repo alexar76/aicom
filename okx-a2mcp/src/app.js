@@ -4,6 +4,7 @@ import { failure, paramsOf } from "./a2mcp.js";
 import { buildServices, callerIdFor, WARDEN_VERSION } from "./services.js";
 import { hearthServices } from "./hearth.js";
 import { hubServices } from "./hub.js";
+import { partnerServices } from "./partners.js";
 import { openapiDocument, priceOf, wellKnownManifest } from "./x402.js";
 import { mountTools } from "./web/routes.js";
 import { mountReview } from "./web/review.js";
@@ -144,6 +145,8 @@ export function createApp({
                                    warmCounter: warmToolCounter });
   // Paid-only twins of the hub's capabilities, when the gateway has a hub account (src/hub.js).
   for (const s of hubServices({ hubUrl, apiKey: hubApiKey, fetchImpl })) services.set(s.id, s);
+  // Partner jobs the caller pays the provider for (src/partners.js): quotes only, no money here.
+  for (const s of partnerServices({ fetchImpl, timeoutMs, now })) services.set(s.id, s);
   for (const s of hearthServices({ hearthUrl, apiKey: hearthApiKey, sellerUrl: publicUrl, fetchImpl,
                                    freePerMinute: freeHearthPerMinute, now })) services.set(s.id, s);
   const allow = rateLimiter(perMinute, now);

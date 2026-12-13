@@ -13,6 +13,7 @@ import re
 from pathlib import Path
 
 import pytest
+import yaml
 
 from web.backend.services.ai_market_protocol import on_chain as factory_claims
 
@@ -110,8 +111,8 @@ def test_the_registry_defaults_to_where_the_factory_writes_it():
     deploy_path = ROOT / ".gitea" / "workflows" / "deploy.yml"
     if not deploy_path.is_file():
         pytest.skip(".gitea/workflows/deploy.yml absent (factory trim)")
-    deploy = deploy_path.read_text(encoding="utf-8")
-    dest = re.search(r"DEST=(\S+)", deploy).group(1)
+    deploy = yaml.safe_load(deploy_path.read_text(encoding="utf-8"))
+    dest = deploy["jobs"]["deploy"]["env"]["DEST"]
     assert default.group(1) == f"{dest}/data/" + "/".join(factory_claims._SHARED_CLAIMS_SUBPATH)
 
 

@@ -173,6 +173,80 @@ def test_the_tools_section_starts_when_it_is_first_known_and_is_not_back_filled(
     assert doc["tools"]["since"] and doc["tools"]["checks"]["mcp-diff"]["answered"] == 1
 
 
+def test_blog_histor_tracks_real_form_submissions_from_tagged_arrivals(tmp_path):
+    browser = "Mozilla/5.0 (Macintosh) Chrome/131 Safari/537.36"
+    other = "203.0.113.9"
+    first, second = ex.BLOG_HISTOR_SOURCES
+    page, api = ex.BLOG_HISTOR_PAGE, ex.BLOG_HISTOR_API
+    state = fresh()
+    state["blog_histor"] = {"since": "2026-10-06T00:00:00Z", "since_ts": START}
+    log = tmp_path / "access.log"
+    log.write_text("".join([
+        line(method="GET", path=f"{page}?from={first}", status=200, ua=browser),
+        line(method="GET", path=f"{page}?from={first}", status=304, ua=browser),
+        line(method="GET", path=f"{page}?from={second}", status=200, ua=browser),
+        line(method="GET", path=f"{page}?from={first}", status=200, ua=browser, ip=other),
+        line(method="GET", path=f"{page}?from={first}", status=200, ua="Mozilla/5.0 Googlebot"),
+        line(method="GET", path=f"{page}?from={first}", status=200, ua=browser, ip="127.0.0.1"),
+        line(method="HEAD", path=f"{page}?from={first}", status=200, ua=browser),
+        line(path=api, status=200, ua=browser),  # sample or untagged check
+        line(path=f"{api}?from={first}&from={second}", status=200, ua=browser),
+        line(path=f"{api}?from={first}", status=200, ua=browser, ip="203.0.113.10"),
+        line(path=f"{api}?from={first}", status=429, ua=browser),
+        line(path=f"{api}?from={first}", status=200, ua=browser),
+        line(path=f"{api}?from={first}", status=200, ua=browser),
+        line(path=f"{api}?from={first}", status=502, ua=browser, ip=other),
+    ]))
+    ex.read_log(state, str(log), OWN, START)
+    stats = ex.public(state, [], START + 60)["blog_histor"]
+    assert stats["sources"] == {
+        first: {"arrivals": 3, "submissions": 4, "answers": 2, "visitors": 2,
+                "visitors_who_submitted": 2, "visitors_who_got_an_answer": 1},
+        second: {"arrivals": 1, "submissions": 0, "answers": 0, "visitors": 1,
+                 "visitors_who_submitted": 0, "visitors_who_got_an_answer": 0},
+    }
+    assert other not in json.dumps(state)
+    assert all(visitor not in json.dumps(stats)
+               for row in state["blog_histor"]["sources"].values() for visitor in row["visitors"])
+
+
+def test_github_redirects_count_browser_clicks_per_repository_and_source(tmp_path):
+    browser = "Mozilla/5.0 (Macintosh) Chrome/131 Safari/537.36"
+    warden, histor = "/go/warden-github", "/go/histor-github"
+    state = fresh()
+    state["github_outbound"] = {"since": "2026-10-06T00:00:00Z", "since_ts": START}
+    log = tmp_path / "access.log"
+    log.write_text("".join([
+        line(method="GET", path=f"{warden}?from=x", status=302, ua=browser),
+        line(method="GET", path=f"{warden}?from=x", status=302, ua=browser),
+        line(method="GET", path=f"{warden}?from=blog-description-edits", status=302, ua=browser),
+        line(method="GET", path=f"{histor}?from=blog-observer-comparison", status=302, ua=browser),
+        line(method="GET", path=f"{histor}?from=bluesky", status=302, ua=browser),
+        line(method="GET", path=f"{histor}?from=bluesky", status=302, ua=browser, ip="203.0.113.9"),
+        line(method="GET", path=f"{warden}?from=x", status=302, ua="Mozilla/5.0 Twitterbot/1.0"),
+        line(method="GET", path=f"{histor}?from=bluesky", status=302, ua="Mozilla/5.0 Cardyb"),
+        line(method="GET", path=f"{warden}?from=x", status=302, ua=browser, ip="127.0.0.1"),
+        line(method="HEAD", path=f"{warden}?from=x", status=302, ua=browser),
+        line(method="GET", path=f"{warden}?from=x", status=404, ua=browser),
+        line(method="GET", path=f"{warden}?from=x&from=", status=302, ua=browser),
+        line(method="GET", path=f"{histor}?from=blog-description-edits", status=302, ua=browser),
+        line(method="GET", path=f"{histor}?from=unknown", status=302, ua=browser),
+    ]))
+    ex.read_log(state, str(log), OWN, START)
+    assert ex.read_log(state, str(log), OWN, START) == 0
+    stats = ex.public(state, [], START + 60)["github_outbound"]
+    assert stats["repos"] == {
+        "warden": {"blog-description-edits": {"redirects": 1, "visitors": 1},
+                   "x": {"redirects": 2, "visitors": 1}, "bluesky": {"redirects": 0, "visitors": 0}},
+        "histor": {"blog-observer-comparison": {"redirects": 1, "visitors": 1},
+                   "x": {"redirects": 0, "visitors": 0}, "bluesky": {"redirects": 2, "visitors": 2}},
+    }
+    assert "203.0.113.9" not in json.dumps(state)
+    assert not any(visitor in json.dumps(stats)
+                   for by_source in state["github_outbound"]["repos"].values()
+                   for row in by_source.values() for visitor in row["visitors"])
+
+
 def test_gateway_mcp_counters_are_typed_and_published_under_tools():
     raw = ex.gateway_mcp_counters({"started": "x", "counters": {
         "weather:initialize": {"claude": 2, "bad": "7"}, "weather:tools/call:weather_now:ok": {"claude": 1},

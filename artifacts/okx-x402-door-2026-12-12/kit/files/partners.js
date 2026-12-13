@@ -1,0 +1,126 @@
+// Partner services an agent pays for itself. This gateway asks the provider for a quote and hands
+// the agent the exact request to pay and replay; the payment goes from the agent's wallet to the
+// provider. Nothing here signs, holds or forwards money, and no partner call is ever charged to the
+// gateway.
+import { failure, inputRequired, ok } from "./a2mcp.js";
+
+// ── transcribe-quote ─────────────────────────────────────────────────────────────────────
+// Speech is Cheap transcribes prerecorded audio and video at a public URL, paid per job over x402
+// v2 in USDC on Base (https://docs.speechischeap.com/x402-v2.md): POST the job, get 402 with the
+// price and a purchase_id in the resource URL, pay, replay until a job id comes back, then GET the
+// job for free. ModelMarket and Speech is Cheap run a pilot from 2026-12-09 to 2026-12-23 UTC: a
+// purchase counts as ours when its initial unsigned quote request carries X-ModelMarket-Pilot: 1.
+// The quote below is that request, so an agent that pays it is counted; after the pilot the header
+// is no longer sent.
+
+export const SIC_ENDPOINT = "https://api.speechischeap.com/v2/x402/jobs/";
+export const SIC_JOB_URL = "https://api.speechischeap.com/v2/jobs/";
+export const SIC_DOCS = "https://docs.speechischeap.com/x402-v2.md";
+export const SIC_PILOT_HEADER = "X-ModelMarket-Pilot";
+export const SIC_PILOT_UNTIL = Date.parse("2026-12-23T00:00:00Z");
+const BASE = "eip155:8453";
+const USDC_BASE = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913";
+const LANGUAGE_RE = /^[a-z]{2,3}(?:-[a-z0-9]{2,8})?$/;
+const PROVIDER_TEXT = 300;
+
+/** The x402 v2 quote of a 402 answer: the PAYMENT-REQUIRED header (base64 JSON) or, failing that, the body. */
+export function quoteOf(headerValue, body) {
+  if (headerValue) {
+    try { return JSON.parse(Buffer.from(String(headerValue), "base64").toString("utf8")); } catch { /* the body below */ }
+  }
+  return body && typeof body === "object" ? body : null;
+}
+
+/** A public http(s) URL without credentials, or null. Only its form is checked: this gateway never fetches it. */
+function mediaUrl(value) {
+  if (typeof value !== "string" || !value.trim() || value.length > 2048) return null;
+  let u;
+  try { u = new URL(value.trim()); } catch { return null; }
+  if ((u.protocol !== "https:" && u.protocol !== "http:") || u.username || u.password) return null;
+  return u.toString();
+}
+
+export function transcribeQuote({ fetchImpl, timeoutMs = 12_000, now = () => Date.now() }) {
+  const service = {
+    id: "transcribe-quote",
+    methods: ["POST"],
+    fields: [
+      { name: "input_url", type: "string", required: true,
+        description: "public http(s) URL of the audio or video file, without credentials, e.g. https://example.com/talk.mp3" },
+      { name: "input_duration", type: "number", required: true,
+        description: "the file's length in seconds, 6 to 86400; it sets the price, and a longer file fails with a full refund" },
+      { name: "language", type: "string", required: false,
+        description: "lowercase language code such as en or de; leave out to detect it per segment" },
+    ],
+  };
+  service.handle = async (params) => {
+    if (params.input_url === undefined && params.input_duration === undefined) {
+      return [200, inputRequired(service, "send input_url (a public URL of the file) and input_duration (its length in seconds)")];
+    }
+    const url = mediaUrl(params.input_url);
+    if (!url) return [400, failure(service, "bad_input_url", "input_url must be a public http(s) URL of the file, without a user name or password")];
+    const seconds = Number(params.input_duration);
+    if (!Number.isFinite(seconds) || seconds < 6 || seconds > 86_400) {
+      return [400, failure(service, "bad_input_duration", "input_duration is the file's length in seconds, 6 to 86400 (ffprobe prints it)")];
+    }
+    const language = params.language === undefined || params.language === "" ? null : String(params.language).trim().toLowerCase();
+    if (language !== null && (language.length > 16 || !LANGUAGE_RE.test(language))) {
+      return [400, failure(service, "bad_language", "language is a lowercase code such as en, or leave it out")];
+    }
+    const body = { input_url: url, input_duration: seconds, ...(language ? { language } : {}) };
+    const pilot = now() < SIC_PILOT_UNTIL;
+    const headers = { "content-type": "application/json", "user-agent": "okx-a2mcp/0.1 (+https://modelmarket.dev)",
+                      ...(pilot ? { [SIC_PILOT_HEADER]: "1" } : {}) };
+    let res;
+    try {
+      res = await fetchImpl(SIC_ENDPOINT, { method: "POST", headers, body: JSON.stringify(body), signal: AbortSignal.timeout(timeoutMs) });
+    } catch {
+      return [502, failure(service, "upstream_unreachable", "Speech is Cheap did not answer; try again")];
+    }
+    let answer = null;
+    try { answer = await res.json(); } catch { /* no body */ }
+    if (res.status !== 402) {
+      const said = typeof answer?.error === "string" ? answer.error.slice(0, PROVIDER_TEXT) : "";
+      if (res.status >= 400 && res.status < 500) {
+        return [400, failure(service, "provider_refused_input", `Speech is Cheap refused the job${said ? `: ${said}` : ""}`)];
+      }
+      return [502, failure(service, "upstream_error", `Speech is Cheap answered ${res.status} instead of a quote`)];
+    }
+    const quote = quoteOf(res.headers.get("payment-required"), answer);
+    const offer = Array.isArray(quote?.accepts)
+      ? quote.accepts.find((a) => a?.network === BASE && String(a?.asset || "").toLowerCase() === USDC_BASE) : null;
+    const resource = typeof quote?.resource?.url === "string" ? quote.resource.url : "";
+    const amount = /^\d{1,12}$/.test(String(offer?.amount ?? "")) ? String(offer.amount) : "";
+    if (!offer || !amount || !resource.startsWith(SIC_ENDPOINT) || typeof offer.payTo !== "string") {
+      return [502, failure(service, "upstream_error", "Speech is Cheap's quote was not a USDC-on-Base x402 v2 offer")];
+    }
+    const validFor = Number.isInteger(offer.maxTimeoutSeconds) ? offer.maxTimeoutSeconds : 300;
+    const sendHeaders = { "content-type": "application/json", ...(pilot ? { [SIC_PILOT_HEADER]: "1" } : {}) };
+    return [200, ok(service, {
+      provider: "Speech is Cheap",
+      job: "transcription of a prerecorded audio or video file at a public URL",
+      price: {
+        usd: Number(amount) / 1e6, amount_atomic: amount, asset: "USDC", network: `${BASE} (Base)`, pay_to: offer.payTo,
+        quoted_at: new Date(now()).toISOString(), valid_for_seconds: validFor,
+        rate: "the provider's pay-as-you-go rate: $0.002 per audio minute, $0.01 at least",
+      },
+      pay_and_run: {
+        method: "POST", url: resource, headers: sendHeaders, body,
+        steps: [
+          `Pay this quote within ${validFor} s from your own wallet with an x402 v2 client (exact scheme, USDC on Base): send the same body to url with the proof in a PAYMENT-SIGNATURE header. An expired quote: call this tool again.`,
+          "The first paid answer is usually 202 without a job id while the payment confirms: send the same request and proof again until it has an id. A replay never charges twice.",
+          `Read the transcript for free: GET ${SIC_JOB_URL}<id> until its status is COMPLETED.`,
+        ],
+      },
+      payment: "goes from your wallet to Speech is Cheap; ModelMarket takes no payment and holds no funds",
+      refunds: "the provider refunds failed jobs and unused time to the paying wallet",
+      docs: SIC_DOCS,
+      ...(pilot ? { attribution: `This quote carries ${SIC_PILOT_HEADER}: 1, ModelMarket's pilot tag with Speech is Cheap until 2026-12-23 UTC. Keep the header on the paid request.` } : {}),
+    })];
+  };
+  return service;
+}
+
+export function partnerServices(opts) {
+  return [transcribeQuote(opts)];
+}

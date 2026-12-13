@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.modelmarket/domains",
+  "title": "Domain availability and quotes (demo)",
+  "description": "Is a .com/.net/.org name free, and a signed one-year quote. Demo seller, orders refused. Free.",
+  "repository": {
+    "url": "https://github.com/alexar76/domain-operator-kit",
+    "source": "github"
+  },
+  "version": "1.0.2",
+  "websiteUrl": "https://modelmarket.dev/tools/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://modelmarket.dev/tools/mcp/domains"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "addonDeclaration": {
+        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/domains/by-hash/dda2613a4232b19e8c294f2210245b46225a4c754fb6957ecb566ebd0d982fc6.json",
+        "hash": "sha256:dda2613a4232b19e8c294f2210245b46225a4c754fb6957ecb566ebd0d982fc6"
+      }
+    }
+  }
+}

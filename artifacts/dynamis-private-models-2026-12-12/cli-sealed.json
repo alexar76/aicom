@@ -1,0 +1,35 @@
+{
+  "status": 200,
+  "provider": "pc21907da26da1a8d0e7e",
+  "tier": "provider-visible",
+  "answer": {
+    "id": "chatcmpl-d5b6jyjei58ew7l6xe12j",
+    "object": "chat.completion",
+    "created": 1797070077,
+    "model": "qwen2.5-0.5b-instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Paris.",
+          "reasoning_content": "",
+          "tool_calls": []
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 38,
+      "completion_tokens": 3,
+      "total_tokens": 41,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "stats": {},
+    "system_fingerprint": "qwen2.5-0.5b-instruct"
+  },
+  "seconds": 0.62
+}

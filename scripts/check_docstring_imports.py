@@ -18,6 +18,8 @@ _REPO_ROOT = Path(__file__).resolve().parents[1]
 _SKIP_DIRS = {
     ".git",
     ".claude",  # agent worktrees / transient checkouts, not first-party source
+    ".kilo",
+    ".tmp",
     ".venv",
     ".test-venv",
     "venv",
@@ -106,6 +108,9 @@ def iter_python_files(root: Path):
             dirs[:] = []
             continue
         dirs[:] = [name for name in dirs if name not in _SKIP_DIRS]
+        # Audit evidence sometimes includes uv's extracted dependency cache.
+        if Path(directory).name in {"uv", "uv-cache"}:
+            dirs[:] = [name for name in dirs if name != "archive-v0"]
         for name in files:
             if name.endswith(".py"):
                 yield Path(directory) / name

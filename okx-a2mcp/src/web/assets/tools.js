@@ -55,6 +55,7 @@
   var result = document.getElementById("result");
   var runBtn = document.getElementById("run");
   var note = document.getElementById("example-note");
+  var source = TOOL === "histor-check" ? new URLSearchParams(window.location.search).get("from") : null;
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function field(name) { return form.elements.namedItem(name); }
@@ -512,7 +513,12 @@
     runBtn.disabled = true;
     runBtn.textContent = UI.running;
     result.setAttribute("aria-busy", "true");
-    fetch(D.api, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    // Attribute custom inputs only. Loading the built-in example also runs the form.
+    var api = D.api;
+    if (/^blog-(description-edits|observer-comparison)$/.test(source) && body.endpoint !== D.example.query) {
+      api += "?from=" + source;
+    }
+    fetch(api, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
       .then(function (res) {
         return res.json().catch(function () { return null; }).then(function (json) { return { status: res.status, json: json }; });
       })

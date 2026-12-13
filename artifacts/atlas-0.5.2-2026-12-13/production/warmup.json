@@ -1,0 +1,132 @@
+{
+  "first_fresh_after_stale": {
+    "cached_readings": 114,
+    "ok": true,
+    "poll_count": 2,
+    "poll_errors": 0,
+    "stale": false,
+    "stations": 1162,
+    "status": "ok",
+    "utc": "2026-12-13T20:44:46+00:00",
+    "version": "0.5.2"
+  },
+  "first_healthy": {
+    "cached_readings": 43,
+    "poll_count": 1,
+    "poll_errors": 0,
+    "stale": false,
+    "stations": 1162,
+    "status": "ok",
+    "version": "0.5.2"
+  },
+  "first_healthy_utc": "2026-12-13T20:37:22.531631+00:00",
+  "first_stale": {
+    "cached_readings": 78,
+    "ok": true,
+    "poll_count": 1,
+    "poll_errors": 0,
+    "stale": true,
+    "stations": 1162,
+    "status": "ok",
+    "utc": "2026-12-13T20:39:26+00:00",
+    "version": "0.5.2"
+  },
+  "fresh_public_recheck": "2026-12-13T20:44:47.051245+00:00",
+  "gaia_504_evidence": {
+    "age_ms": 365199,
+    "before": {
+      "last_gaia_ok": "2026-12-13T20:36:26Z",
+      "lines": 1400,
+      "responses": {
+        "gaia_invoke": {
+          "200": 903,
+          "504": 11
+        },
+        "incoming": {
+          "200": 341,
+          "404": 140
+        },
+        "other": {},
+        "other_client": {}
+      },
+      "upstream_504_utc": [
+        "2026-12-13T20:20:06Z",
+        "2026-12-13T20:22:10Z",
+        "2026-12-13T20:23:16Z",
+        "2026-12-13T20:24:23Z",
+        "2026-12-13T20:25:36Z",
+        "2026-12-13T20:26:58Z",
+        "2026-12-13T20:28:19Z",
+        "2026-12-13T20:29:59Z",
+        "2026-12-13T20:31:02Z",
+        "2026-12-13T20:34:51Z",
+        "2026-12-13T20:35:56Z"
+      ]
+    },
+    "docker": "healthy",
+    "health": {
+      "cached_readings": 113,
+      "ok": true,
+      "poll_count": 1,
+      "poll_errors": 0,
+      "stale": true,
+      "stations": 1162,
+      "status": "ok",
+      "version": "0.5.2"
+    },
+    "http_statuses": {
+      "200": 385,
+      "404": 50,
+      "504": 5
+    },
+    "lines": 446,
+    "log_counts": {
+      " 500 Internal Server Error": 0,
+      "Application startup failed": 0,
+      "ERROR:": 0,
+      "ImportError": 0,
+      "ModuleNotFoundError": 0,
+      "TimeoutError": 0,
+      "Traceback (most recent call last)": 0,
+      "WARNING:": 0,
+      "fleet poll failed": 0,
+      "sqlite3.OperationalError": 0
+    },
+    "now": {
+      "last_gaia_ok": "2026-12-13T20:40:13Z",
+      "lines": 446,
+      "responses": {
+        "gaia_invoke": {
+          "200": 169,
+          "504": 5
+        },
+        "incoming": {
+          "200": 216,
+          "404": 50
+        },
+        "other": {},
+        "other_client": {}
+      },
+      "upstream_504_utc": [
+        "2026-12-13T20:38:30Z",
+        "2026-12-13T20:39:36Z",
+        "2026-12-13T20:40:42Z",
+        "2026-12-13T20:41:54Z",
+        "2026-12-13T20:43:14Z"
+      ]
+    },
+    "restarts": 0,
+    "utc": "2026-12-13T20:43:23Z"
+  },
+  "last_health": {
+    "cached_readings": 114,
+    "poll_count": 2,
+    "poll_errors": 0,
+    "stale": false,
+    "stations": 1162,
+    "status": "ok",
+    "version": "0.5.2"
+  },
+  "observations": 39,
+  "phase": "warmup"
+}

@@ -225,6 +225,9 @@ desktop-products/
 # Host-local WireGuard/pfctl killswitch (laptop VPN ops; private endpoint IPs).
 # Never commit; factory rsync also excludes killswitch-*.sh in aicom_publish_config.
 /killswitch-*.sh
+# Local connection profiles can include client credentials and server details.
+*-mnemosyne-reality.json
+*-mnemosyne-vless.txt
 
 # ── Flutter desktop-integrations (generated) ─────────────────────────────────
 desktop-integrations/**/.dart_tool/

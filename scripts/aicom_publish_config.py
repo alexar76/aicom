@@ -19,6 +19,8 @@ except ImportError:
 
 MAP_PATH = Path(__file__).resolve().parent / "satellite-map.yaml"
 
+LOCAL_CONNECTION_PROFILES = ("*-mnemosyne-reality.json", "*-mnemosyne-vless.txt")
+
 DEFAULT_RSYNC_EXCLUDES = [
     ".git",
     ".claude",
@@ -64,6 +66,7 @@ DEFAULT_RSYNC_EXCLUDES = [
     ".env",
     ".env.*",
     ".mirror-forbidden-hosts*",  # local scan policy and backups contain private infrastructure addresses
+    *LOCAL_CONNECTION_PROFILES,
     # Per-service env files cut from .env by scripts/security/service_env.py. They hold the
     # same secrets, and neither pattern above matches them (the basename is factory.env).
     "deploy/env",
@@ -352,6 +355,17 @@ FACTORY_LOCAL_EXCLUDES = [
     # work/ is the default kit path; work-*/ covers named sessions (e.g. work-sym106).
     "artifacts/addon-declarations-*/work/*.sig",
     "artifacts/addon-declarations-*/work-*/*.sig",
+    # Router-wording/name/category declaration kits use decl-work/ for the same raw
+    # 64-byte Ed25519 signatures (factory gate 2026-12-13). Statements and inputs
+    # publish; the binary .sig files stay on Gitea.
+    "artifacts/router-*/decl-work/*.sig",
+    # Dynamis 0.2.1 release checksum signature: 384-byte binary blob that trips the
+    # raw-key-shape guard (factory gate 2026-12-13). SHA256SUMS and README publish.
+    "artifacts/dynamis-agent-0.2.1-release-2026-12-12/SHA256SUMS.sig",
+    # Dynamis stage-3 rollout notes and PQ-TLS nginx fleet scripts name private hosts
+    # (factory gate 2026-12-13). Gitea keeps the trees.
+    "artifacts/dynamis-stage3-2026-12-13",
+    "artifacts/fleet-pq-tls-2026-12-12",
     # HISTOR xcheck protocol kit embeds private host/IP (factory gate 2026-12-04).
     # Gitea keeps the tree; trimmed factory must not.
     "artifacts/histor-xcheck-protocol-*",
@@ -548,6 +562,7 @@ FACTORY_LOCAL_EXCLUDES = [
     "killswitch-*.sh",
     "killswitch-on.sh",
     "killswitch-off.sh",
+    *LOCAL_CONNECTION_PROFILES,
     "data/logos",
 ]
 
@@ -802,6 +817,17 @@ def purge_factory_local_paths(tree: Path) -> list[str]:
 
 SATELLITE_PUBLIC_FILES = {".env.example", "quality-public-key.pem", "_signing_key_storage.py"}
 
+# Exact public verification material that a satellite must ship (paths relative to the
+# satellite root). verify_mirror_secrets.sh re-checks path, header and absence of private blocks.
+SATELLITE_PUBLIC_PATHS = {
+    "dynamis": {
+        "clients/agent/release-public.pem",
+        "server/dynamis_server/attest_roots/amd-Genoa.pem",
+        "server/dynamis_server/attest_roots/amd-Milan.pem",
+        "server/dynamis_server/attest_roots/amd-Turin.pem",
+    },
+}
+
 
 def satellite_exclude_paths(satellite_id: str) -> list[str]:
     for satellite in _load_map().get("satellites", []):
@@ -857,6 +883,8 @@ def purge_satellite_paths(tree: Path, satellite_id: str) -> list[str]:
             if satellite_id == "warden" and rel == ".github/workflows/publish-mcp-registry.yml":
                 continue
             if name in SATELLITE_PUBLIC_FILES and not path.is_dir():
+                continue
+            if rel in SATELLITE_PUBLIC_PATHS.get(satellite_id, ()) and path.is_file():
                 continue
             if not any(pattern.search(rel) for pattern in patterns):
                 continue

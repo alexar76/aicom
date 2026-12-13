@@ -1,0 +1,49 @@
+{
+  "chronos": {
+    "health": "https://oracles.modelmarket.dev/chronos/api/health",
+    "http": 200,
+    "keypair_matches": true,
+    "ok": true,
+    "signed": true,
+    "tools": 2,
+    "url": "https://oracles.modelmarket.dev/chronos",
+    "utc": "2026-12-13T16:17:11+00:00"
+  },
+  "factory": {
+    "health": "https://magic-ai-factory.com/api/health",
+    "http": 200,
+    "ok": true,
+    "url": "https://magic-ai-factory.com",
+    "utc": "2026-12-13T16:17:11+00:00"
+  },
+  "family": {
+    "health": "https://oracles.modelmarket.dev/family/api/health",
+    "http": 200,
+    "keypair_matches": true,
+    "ok": true,
+    "signed": true,
+    "tools": 42,
+    "url": "https://oracles.modelmarket.dev/family",
+    "utc": "2026-12-13T16:17:11+00:00"
+  },
+  "hearth": {
+    "health": "https://hestia.modelmarket.dev/health",
+    "http": 200,
+    "keypair_matches": true,
+    "ok": true,
+    "signed": true,
+    "tools": 46,
+    "url": "https://hestia.modelmarket.dev",
+    "utc": "2026-12-13T16:17:11+00:00"
+  },
+  "sym": {
+    "health": "https://symmartys.modelmarket.dev/health",
+    "http": 200,
+    "keypair_matches": true,
+    "ok": true,
+    "signed": true,
+    "tools": 18,
+    "url": "https://symmartys.modelmarket.dev",
+    "utc": "2026-12-13T16:17:11+00:00"
+  }
+}

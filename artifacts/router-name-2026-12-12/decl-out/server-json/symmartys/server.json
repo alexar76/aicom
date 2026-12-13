@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.modelmarket/symmartys",
+  "title": "SYMMARTYS — compliance checks from public registers",
+  "description": "Compliance and KYB checks: sanctions screening, EU VAT and EORI, company and LEI lookup. Free.",
+  "repository": {
+    "url": "https://github.com/alexar76/symmartys",
+    "source": "github"
+  },
+  "version": "1.0.9",
+  "websiteUrl": "https://modelmarket.dev/tools/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://modelmarket.dev/tools/mcp/symmartys"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "addonDeclaration": {
+        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/symmartys/by-hash/ce3df289385fcb884ed6a836a74b8ac344c0c2f7d7294192347317e3a66d8bc3.json",
+        "hash": "sha256:ce3df289385fcb884ed6a836a74b8ac344c0c2f7d7294192347317e3a66d8bc3"
+      }
+    }
+  }
+}

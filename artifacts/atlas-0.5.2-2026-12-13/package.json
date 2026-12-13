@@ -1,0 +1,89 @@
+{
+  "changed_payload_vs_production_051": [
+    "atlas/__init__.py"
+  ],
+  "changed_payload_vs_pypi_051": [
+    "atlas/__init__.py",
+    "atlas/credits.py"
+  ],
+  "cli_help": [
+    "atlas",
+    "atlas-serve"
+  ],
+  "commit": "6b7900ffbb67caee551adc6842298ab06cf12594",
+  "compatible_dependencies": true,
+  "files": {
+    "aimarket_atlas-0.5.2-py3-none-any.whl": {
+      "bytes": 867486,
+      "sha256": "b8bb976943139c081b175228c7f6273db045ccbdf7075bb781257e04bfe1a7d8"
+    },
+    "aimarket_atlas-0.5.2.tar.gz": {
+      "bytes": 12642161,
+      "sha256": "d142c3790a09cdbe4092a596219e539a3e3d85ad84c3a238ab9a3b8c4fd98e66"
+    }
+  },
+  "name": "aimarket-atlas",
+  "record_entries": 95,
+  "sdist_files": 269,
+  "sdist_git_files": 261,
+  "smoke": {
+    "hybrid_verified": true,
+    "installed_from_wheel": true,
+    "offline_asgi_200": [
+      "/",
+      "/health",
+      "/api/v1/snapshot",
+      "/api/v1/products",
+      "/.well-known/ai-market.json",
+      "/ai-market/v2/manifest",
+      "/assets/atlas.js",
+      "/assets/atlas.css"
+    ],
+    "old_new_disabled_keys_checked": true,
+    "orjson_absent": true,
+    "products": 17,
+    "python": "3.12.13",
+    "runtime_distributions": 30,
+    "unmodified_legacy_digest": true,
+    "version": "0.5.2"
+  },
+  "tests": {
+    "atlas_sorted_compact_json_sha256": "fabdaaebd46e3b65934f68da9905ab17c7ca0d05af21990bb567daaf42d46890",
+    "combined": {
+      "passed": 813,
+      "skipped": 1
+    },
+    "frontend": {
+      "identical_files": 35,
+      "js_syntax_ok": 8,
+      "node": "v22.22.1"
+    },
+    "modules": 60,
+    "remaining_skips": [
+      "tests.test_credits_rail::test_a_free_sku_is_never_charged_even_with_a_credited_key"
+    ],
+    "versions": {
+      "PyYAML": "6.0.3",
+      "cryptography": "50.0.2",
+      "dilithium-py": "1.4.0",
+      "fastapi": "0.162.0",
+      "h3": "4.5.0",
+      "httpx": "0.28.1",
+      "jsonschema": "4.26.0",
+      "opentelemetry-api": "1.45.2",
+      "pydantic": "2.13.5",
+      "pydantic-settings": "2.15.0",
+      "pytest": "9.1.1",
+      "pytest-asyncio": "1.4.0",
+      "python": "3.11.15",
+      "starlette": "1.10.0",
+      "uvicorn": "0.52.4"
+    }
+  },
+  "twine_strict": true,
+  "upload_performed": false,
+  "version": "0.5.2",
+  "vulnetix_code_delta": [],
+  "wheel_modules_and_data": 89,
+  "wheel_sdist_metadata_consistent": true
+}

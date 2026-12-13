@@ -219,6 +219,8 @@ def _walk_error(exc: OSError) -> None:
 
 def _export_path_findings(rel: str, digest: str) -> list[Finding]:
     findings = []
+    if rel.lower().endswith(("-mnemosyne-reality.json", "-mnemosyne-vless.txt")):
+        findings.append(Finding(rel, "private-connection-profile", digest))
     if Path(rel).name == "_signing_key_storage.py":
         trusted = Path(__file__).resolve().parents[1] / "security" / "signing_key_storage.py"
         if digest != _fingerprint(trusted.read_bytes()):

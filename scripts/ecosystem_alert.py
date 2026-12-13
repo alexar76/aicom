@@ -148,6 +148,12 @@ DEFAULT_DECLARED_NAMES = (
 # version at its next hourly read of the registry: on 2026-12-07 its page agreed 63 minutes after the publish.
 # Two hours cover a release; a difference that lasts longer is a door nobody wrote a statement for.
 DECLARED_GRACE_S = 2 * 3600
+# HISTOR reads each remote MCP server every six hours. On 2026-12-13 it had fallen behind for two days (46,642 of
+# 63,787 reads overdue) and our own doors showed as not matching their statements on stale reads: the alerts named
+# the doors, not HISTOR. A queue with more than a fifth of its reads overdue for two hours is HISTOR falling behind.
+DEFAULT_HISTOR_STATS = "https://histor.modelmarket.dev/api/v1/stats"
+HISTOR_BACKLOG_RATIO = 0.2
+HISTOR_BACKLOG_GRACE_S = 2 * 3600
 # Every server's nightly backup lands on the PingBlip host, which publishes when each
 # repository last took a commit — readable from this host's address only (deploy/backup/).
 DEFAULT_BACKUP = "https://pingblip.com/.aicom/backup-status.json"
@@ -971,8 +977,44 @@ def _short_digest(value: Any) -> str:
     return text[:18] + "…" if len(text) > 18 else text or "nothing"
 
 
+def probe_histor_backlog(url: str, timeout: float = 20.0, now: float | None = None,
+                         history: dict[str, Any] | None = None) -> tuple[list[Check], str]:
+    """Does HISTOR keep pace with its remote reads? Returns the check and, while it is behind, a note for the door
+    checks: a door that seems to differ may only be a read days old. Fails when more than HISTOR_BACKLOG_RATIO of the
+    scheduled reads are overdue for HISTOR_BACKLOG_GRACE_S (with ``history``; at once without it)."""
+    now = time.time() if now is None else now
+    status, body, err = _get(url, timeout)
+    rp = body.get("remotePolling") if isinstance(body, dict) else None
+    if status != 200 or not isinstance(rp, dict):
+        return [Check("histor_remote_keeps_pace", False, f"{url} -> {err or status}")], ""
+    try:
+        scheduled, overdue = int(rp.get("scheduled") or 0), int(rp.get("overdue") or 0)
+        mean_gap = float(rp.get("lastGapMeanSeconds") or 0)
+    except (TypeError, ValueError):
+        return [Check("histor_remote_keeps_pace", False, f"{url}: remotePolling is not numeric")], ""
+    ratio = overdue / scheduled if scheduled else 0.0
+    detail = (f"{overdue:,} of {scheduled:,} remote reads overdue ({ratio:.0%}), mean gap at the last read "
+              f"{mean_gap / 3600:.1f} h")
+    if ratio <= HISTOR_BACKLOG_RATIO:
+        if history is not None:
+            history.pop("since", None)
+        return [Check("histor_remote_keeps_pace", True, detail)], ""
+    note = f"HISTOR is behind: {overdue:,} remote reads overdue, so this read may be stale"
+    if history is None:
+        return [Check("histor_remote_keeps_pace", False, detail)], note
+    try:
+        since = float(history.setdefault("since", now))
+    except (TypeError, ValueError):  # a damaged state file must not stop the alerter
+        since = history["since"] = now
+    held = now - since
+    ok = held < HISTOR_BACKLOG_GRACE_S
+    tail = (f"; for {held / 60:.0f} min, pages after {HISTOR_BACKLOG_GRACE_S // 3600} h" if ok
+            else f"; for {held / 3600:.1f} h")
+    return [Check("histor_remote_keeps_pace", ok, detail + tail)], note
+
+
 def probe_declared_doors(url: str, names: list[str], timeout: float = 20.0, now: float | None = None,
-                         history: dict[str, Any] | None = None) -> list[Check]:
+                         history: dict[str, Any] | None = None, stale_note: str = "") -> list[Check]:
     """Does each MCP door of ours still serve the tool list its signed statement declares?
 
     On 2026-12-07 at 05:16 UTC the gateway was rolled with a rewritten warden_scan description and no new
@@ -1020,6 +1062,8 @@ def probe_declared_doors(url: str, names: list[str], timeout: float = 20.0, now:
         else:
             detail = ("not among the signed statements HISTOR could verify: the statement no longer verifies "
                       "or is not served, or the entry left the registry")
+        if stale_note:
+            detail = f"{stale_note} (check histor_remote_keeps_pace first); {detail}"
         if history is None:
             checks.append(door(False, detail))
             continue
@@ -1864,6 +1908,10 @@ _EN: dict[str, tuple[str, str, str]] = {
         "HISTOR's list of signed tool-set statements cannot be read",
         "HISTOR's list of signed tool-set statements can be read again",
         "nobody would see one of our MCP doors serving another tool list than its signed statement declares"),
+    "histor_remote_keeps_pace": (
+        "HISTOR has fallen behind with its remote reads", "HISTOR keeps pace with its remote reads again",
+        "its reads of remote MCP servers, ours included, grow old: door-vs-statement checks may report stale reads "
+        "(see /api/v1/stats remotePolling; records artifacts/histor-0145-2026-12-13, histor-0146-2026-12-13)"),
     "door_matches_statement": (
         "MCP door {t} no longer matches its signed statement", "MCP door {t} matches its signed statement again",
         "on HISTOR's public /declared page our own entry differs or is gone (the evidence says which); a door that "
@@ -2173,6 +2221,11 @@ _RU: dict[str, tuple[str, str, str]] = {
     "declared_index_published": (
         "список подписанных заявлений в HISTOR не читается", "список подписанных заявлений в HISTOR снова читается",
         "никто не заметит, если одна из наших MCP-дверей начнёт отдавать не тот список инструментов, что в её заявлении"),
+    "histor_remote_keeps_pace": (
+        "HISTOR отстаёт с чтением удалённых серверов", "HISTOR снова успевает читать удалённые серверы",
+        "его чтения удалённых MCP-серверов, включая наши, стареют: проверки «дверь против заявления» могут "
+        "сравнивать со старым чтением (см. /api/v1/stats remotePolling; записи artifacts/histor-0145-2026-12-13, "
+        "histor-0146-2026-12-13)"),
     "door_matches_statement": (
         "MCP-дверь {t} больше не сходится со своим подписанным заявлением",
         "MCP-дверь {t} снова сходится со своим подписанным заявлением",
@@ -2745,6 +2798,7 @@ def collect(mode: str, *, hub: str, signer: str, status_url: str, settlement_url
             remediation_url: str = "", hestia_guard_url: str = "",
             declared_url: str = "", declared_names: list[str] | None = None,
             declared_history: dict[str, Any] | None = None,
+            histor_stats_url: str = "", histor_backlog_history: dict[str, Any] | None = None,
             deposit_hubs: list[str] | None = None,
             backup_url: str = "", backup_hosts: list[str] | None = None,
             fleet_url: str = "", fleet_token: str = "", fleet_hosts: list[str] | None = None,
@@ -2806,10 +2860,14 @@ def collect(mode: str, *, hub: str, signer: str, status_url: str, settlement_url
         checks += probe_remediation_loop(remediation_url, timeout)
     if hestia_guard_url.strip():
         checks += probe_hestia_guard(hestia_guard_url, timeout)
+    stale_note = ""
+    if histor_stats_url.strip():
+        backlog, stale_note = probe_histor_backlog(histor_stats_url, timeout, history=histor_backlog_history)
+        checks += backlog
     if declared_url.strip():
         checks += probe_declared_doors(
             declared_url, declared_names if declared_names is not None else declared_names_from_env(),
-            timeout, history=declared_history)
+            timeout, history=declared_history, stale_note=stale_note)
     # Named one by one by the owner, like the uptime URLs, so not filtered by the scope: Attested and
     # Independent stay outside it as ecosystems (2026-09-24, 2026-10-04), yet the Independent node's
     # watcher read nothing from 2026-10-08 to 10-21 while this probe skipped it. Asked on 2026-10-22
@@ -2896,6 +2954,7 @@ def _run(args: argparse.Namespace) -> int:
     remediation_url = os.environ.get("AICOM_ALERT_REMEDIATION_URL", DEFAULT_REMEDIATION)
     hestia_guard_url = os.environ.get("AICOM_ALERT_HESTIA_GUARD_URL", "")
     declared_url = os.environ.get("AICOM_ALERT_DECLARED_URL", DEFAULT_DECLARED)
+    histor_stats_url = os.environ.get("AICOM_ALERT_HISTOR_STATS_URL", DEFAULT_HISTOR_STATS)
     deposit_hubs = [h.strip() for h in os.environ.get("AICOM_ALERT_DEPOSIT_HUBS", DEFAULT_DEPOSIT_HUBS).split(",")
                     if h.strip()]
     backup_url = os.environ.get("AICOM_ALERT_BACKUP_URL", DEFAULT_BACKUP)
@@ -2943,6 +3002,7 @@ def _run(args: argparse.Namespace) -> int:
                      uni_chain_url=uni_chain_url, quality_url=quality_url,
                      remediation_url=remediation_url, hestia_guard_url=hestia_guard_url,
                      declared_url=declared_url, declared_history=state.setdefault("declared_differs", {}),
+                     histor_stats_url=histor_stats_url, histor_backlog_history=state.setdefault("histor_backlog", {}),
                      deposit_hubs=deposit_hubs,
                      backup_url=backup_url, backup_hosts=backup_hosts,
                      fleet_url=fleet_url, fleet_token=fleet_token, fleet_hosts=fleet_hosts,

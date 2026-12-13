@@ -60,7 +60,7 @@ OSV_VULN = "https://api.osv.dev/v1/vulns/"
 SKIP_DIRS = {
     "node_modules", ".git", ".next", ".venv", "venv", "dist", "build",
     "__pycache__", ".mypy_cache", ".pytest_cache", "out", ".turbo",
-    ".claude", ".tmp", "target", "artifacts",
+    ".claude", ".kilo", ".tmp", "target", "artifacts",
 }
 # Kept as a compatibility attribute; publication boundaries never exclude first-party code.
 INDEPENDENT: set[str] = set()
@@ -273,7 +273,7 @@ def npm_manifest_packages(manifest: Path) -> set[tuple[str, str, str]]:
 
 
 def go_packages(manifest: Path) -> set[tuple[str, str, str]]:
-    """Check the declared stdlib minimum and pinned direct/indirect modules."""
+    """Check the language floor, explicit build toolchain and pinned modules."""
     try:
         lines = manifest.read_text().splitlines()
     except OSError as exc:
@@ -282,7 +282,15 @@ def go_packages(manifest: Path) -> set[tuple[str, str, str]]:
     in_require = False
     for line in lines:
         line = line.split("//", 1)[0].strip()
-        if line.startswith("go "):
+        if line.startswith(("toolchain ", "toolchain\t")):
+            toolchain = line.split(maxsplit=1)[1]
+            if toolchain == "default":
+                continue  # no specific version requested
+            if not re.fullmatch(r"go\d+\.\d+(?:\.\d+)?(?:rc\d+|beta\d+)?", toolchain):
+                raise IncompleteScan(f"cannot parse Go toolchain in {manifest}")
+            found.add(("Go", "stdlib", toolchain[2:]))
+            found.add(("Go", "toolchain", toolchain[2:]))
+        elif line.startswith(("go ", "go\t")):
             version = line.split()[1]
             if not re.fullmatch(r"\d+\.\d+(?:\.\d+)?", version):
                 raise IncompleteScan(f"cannot parse Go version in {manifest}")
@@ -350,15 +358,22 @@ def osv_batch(packages: list[tuple[str, str, str]]) -> dict[tuple[str, str, str]
         )
         try:
             with urllib.request.urlopen(req, timeout=120) as fh:
-                results = json.loads(fh.read()).get("results", [])
+                payload = json.loads(fh.read())
         except (urllib.error.URLError, TimeoutError, ValueError) as exc:
             raise IncompleteScan(f"OSV query failed; {len(chunk)} packages unchecked") from exc
+        results = payload.get("results") if isinstance(payload, dict) else None
         if not isinstance(results, list) or len(results) != len(chunk):
             raise IncompleteScan("OSV returned an incomplete batch")
         for key, result in zip(chunk, results):
             if not isinstance(result, dict) or result.get("next_page_token"):
                 raise IncompleteScan("OSV returned an invalid or paginated result")
-            ids = [v["id"] for v in (result.get("vulns") or [])]
+            vulns = result.get("vulns", [])
+            if not isinstance(vulns, list) or any(
+                not isinstance(v, dict) or not isinstance(v.get("id"), str) or not v["id"].strip()
+                for v in vulns
+            ):
+                raise IncompleteScan("OSV returned invalid vulnerability identifiers")
+            ids = [v["id"] for v in vulns]
             if ids:
                 hits[key] = ids
         print(f"  queried {min(start + len(chunk), len(packages))}/{len(packages)}", file=sys.stderr)

@@ -1,0 +1,96 @@
+{
+  "checked_utc": "2026-12-13T20:36:02+00:00",
+  "coverage": {
+    "distinct_name_version_pairs": 31,
+    "distinct_names": 31,
+    "installed_instances": 31,
+    "targets": 1
+  },
+  "feeds": {
+    "osv": {
+      "counts": {
+        "advisory_instance_matches": 0,
+        "matched_name_version_pairs": 0,
+        "matched_package_instances": 0,
+        "matched_targets": 0,
+        "names_with_feed_records": 16,
+        "prior_backport_matches_confirmed_by_module_checks": 0,
+        "unique_record_ids": 0,
+        "unresolved_pairs": 0
+      },
+      "matches": [],
+      "source": {
+        "active_records_with_pypi": 26632,
+        "bytes": 38690800,
+        "cached_archive_sha256_reverified": true,
+        "checked": "Sun, 13 Dec 2026 20:32:27 GMT",
+        "generation": "1797158921409081",
+        "index_sha256": "164cf1b5466c08b51b1c4e3d8e4bd27fc012fb98a6689ba1559696cd9d0945b0",
+        "last_record_modified": "2026-12-13T10:45:03.296651347Z",
+        "modified": "Sun, 13 Dec 2026 10:48:41 GMT",
+        "origin_md5_verified": true,
+        "pypi_names": 13843,
+        "records": 27278,
+        "sha256": "dbb5d8cad9bf892a8b790ed74e616af16b0b8eabd95b6fa21646a0995905eeb2",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip",
+        "withdrawn_ignored": 646,
+        "zip_crc_verified": true
+      },
+      "unresolved": []
+    },
+    "vulnesis": {
+      "counts": {
+        "advisory_instance_matches": 0,
+        "matched_name_version_pairs": 0,
+        "matched_package_instances": 0,
+        "matched_targets": 0,
+        "names_with_feed_records": 1,
+        "prior_backport_matches_confirmed_by_module_checks": 0,
+        "unique_record_ids": 0,
+        "unresolved_pairs": 0
+      },
+      "matches": [],
+      "source": {
+        "active_records_with_pypi": 2909,
+        "checked": "2026-12-13T20:33:35+00:00",
+        "git_commit": "3b9d4a393d8fd154767fc4e49cf9b754d2941ef5",
+        "index_sha256": "dfb17bcfdc6b2334940d6e763597614c5104fbe4d960f154b8f5b4f38e4bcbdf",
+        "last_record_modified": "2026-12-13T18:16:02Z",
+        "modified": "2026-12-13T18:52:01Z",
+        "pypi_names": 2569,
+        "records": 63629,
+        "sha256": "cfed88e5c0f45795645860bea1ada8be56eb4751b164809ea6b410905c135e3f",
+        "url": "https://github.com/Vulnesis/advisory-database/tree/3b9d4a393d8fd154767fc4e49cf9b754d2941ef5",
+        "withdrawn_ignored": 15525
+      },
+      "unresolved": []
+    }
+  },
+  "history": {
+    "sha256": "ddf7802f182ee69b3de0e07991949b5044105630668ffbaa620233af9a607b6d",
+    "source": "artifacts/security-audit-2026-12-07/vulnetix-live.json"
+  },
+  "input_sha256": "5d4c8a669c13db757c0d684772d3b4dd4bb55bfd1d8468ac7ab1e8cecc789ab0",
+  "limits": [
+    "Public OSV PyPI and Vulnesis OSV archives only. No private feed, OS inventory, source reachability or exploitability assessment.",
+    "Version matches remain visible when a backport was previously verified. Module status comes from the supplied fingerprint comparisons for 7 December, not a new code review.",
+    "A package name without a record is counted as checked. Git-only ranges are not evaluated."
+  ],
+  "method": {
+    "inventory_hash": "SHA-256 of compact UTF-8 JSON with sorted normalized package names as keys and observed versions as values.",
+    "name": "PEP 503",
+    "packaging": "26.3",
+    "scanner_sha256": "954407edb8cd8dbac5e547e6de45e347f707304a48ec4189ae3f9be2a02f3993",
+    "version": "PEP 440, explicit versions and affected intervals, excluding withdrawn records"
+  },
+  "targets": {
+    "factory/atlas-atlas-1": {
+      "all_expected_modules_match": null,
+      "canonical_inventory_sha256": "d3b2ac1e48c6423da04947eb12361e4b498ae9d0a07d17ea05824a89fb9986fe",
+      "historical_module_count": 0,
+      "installed": 31,
+      "reported_module_checks": 0,
+      "utc": "2026-12-13T20:35:43Z"
+    }
+  }
+}

@@ -40,6 +40,23 @@ def test_strict_load_raises_on_invalid_yaml(no_fragments):
         load_merged_config(primary, strict=True)
 
 
+@pytest.mark.parametrize("fragment", [False, True])
+def test_config_diagnostics_omit_yaml_source_and_values(no_fragments, caplog, fragment):
+    primary = no_fragments / "config.yaml"
+    broken = no_fragments / "no-fragments" / "10-provider.yaml" if fragment else primary
+    broken.write_text("provider:\n  api_key: [synthetic-key-canary}\n", encoding="utf-8")
+    with caplog.at_level(logging.WARNING, logger="core.config_merge"):
+        assert load_merged_config(primary) == {}
+    with pytest.raises(ConfigLoadError) as error:
+        load_merged_config(primary, strict=True)  # Cached diagnostics must also be safe.
+    for diagnostic in (caplog.text, str(error.value)):
+        assert "synthetic-key-canary" not in diagnostic
+        assert "api_key" not in diagnostic
+        assert str(broken) in diagnostic
+        assert "ParserError" in diagnostic
+        assert "line 2, column " in diagnostic
+
+
 def test_strict_load_raises_on_a_non_mapping_and_a_broken_fragment(tmp_path, monkeypatch):
     frags = tmp_path / "fragments"
     frags.mkdir()

@@ -1,0 +1,150 @@
+{
+  "all_checks_passed": true,
+  "archive_code_executed": false,
+  "archives_byte_equal_to_reference": false,
+  "checked_at_utc": "2026-12-13T20:35:03.652063+00:00",
+  "files": [
+    {
+      "byte_equal_to_atlas_dist": true,
+      "byte_equal_to_reference": false,
+      "filename": "aimarket_atlas-0.5.2-py3-none-any.whl",
+      "reference_sha256": "b8bb976943139c081b175228c7f6273db045ccbdf7075bb781257e04bfe1a7d8",
+      "reference_verified_against_sha256sums": true,
+      "sha256": "29f7c3c13328453bcefd4e011321938e86f0549846d4689ec01df9e13104521a",
+      "size": 867488,
+      "upload_time_iso_8601": "2026-12-13T20:05:29.684945Z",
+      "url": "https://files.pythonhosted.org/packages/2a/46/7158afdaf5e1188da4802a948d97645d65e867b5820faa8266e2e7eab521/aimarket_atlas-0.5.2-py3-none-any.whl",
+      "verified_against_pypi": true,
+      "yanked": false
+    },
+    {
+      "byte_equal_to_atlas_dist": true,
+      "byte_equal_to_reference": false,
+      "filename": "aimarket_atlas-0.5.2.tar.gz",
+      "reference_sha256": "d142c3790a09cdbe4092a596219e539a3e3d85ad84c3a238ab9a3b8c4fd98e66",
+      "reference_verified_against_sha256sums": true,
+      "sha256": "2e1ebc27c0484f34930b3d97696b6cfc246da76b40a6cc5e17b20b042b3124ad",
+      "size": 12646891,
+      "upload_time_iso_8601": "2026-12-13T20:05:33.525211Z",
+      "url": "https://files.pythonhosted.org/packages/9d/7d/cb4193a673a02f2b5c0362f432f537788924b6262aaee50ba024e3117d59/aimarket_atlas-0.5.2.tar.gz",
+      "verified_against_pypi": true,
+      "yanked": false
+    }
+  ],
+  "local_directory": "atlas/dist",
+  "main_commit": "6b7900ffbb67caee551adc6842298ab06cf12594",
+  "main_files_checked_against_git_blob_ids": 273,
+  "manifest_hash_method": "SHA256 of compact sorted JSON mapping relative member paths to SHA256 hex digests",
+  "package_payload_identical": true,
+  "project": "aimarket-atlas",
+  "pypi_json_url": "https://pypi.org/pypi/aimarket-atlas/0.5.2/json",
+  "reference_directory": ".tmp/atlas052-20261213/dist",
+  "reference_sha256sums": "artifacts/atlas-0.5.2-2026-12-13/SHA256SUMS",
+  "sdist": {
+    "comparison": {
+      "changed": [],
+      "only_in_published": [],
+      "only_in_reference": []
+    },
+    "generated_files": [
+      "PKG-INFO",
+      "aimarket_atlas.egg-info/PKG-INFO",
+      "aimarket_atlas.egg-info/SOURCES.txt",
+      "aimarket_atlas.egg-info/dependency_links.txt",
+      "aimarket_atlas.egg-info/entry_points.txt",
+      "aimarket_atlas.egg-info/requires.txt",
+      "aimarket_atlas.egg-info/top_level.txt",
+      "setup.cfg"
+    ],
+    "main_files_outside_sdist_manifest": [
+      ".dockerignore",
+      ".github/workflows/ci.yml",
+      ".github/workflows/pages.yml",
+      ".github/workflows/release.yml",
+      ".gitignore",
+      "Dockerfile",
+      "backend/requirements-dev.txt",
+      "backend/requirements.txt",
+      "data/.gitkeep",
+      "docker-compose.local.yml",
+      "docker-compose.yml",
+      "scripts/atlas_legend.py"
+    ],
+    "member_order_unchanged": true,
+    "members_identical_after_normalizing_timestamps": true,
+    "pax_changed_fields": [
+      "mtime"
+    ],
+    "published": {
+      "all_file_hash_manifest_sha256": "1c27525d5e408b648f317a5cb1bc2ecf0fc4359db0d998f668edf119e2c314e0",
+      "all_headers_and_padding_verified": true,
+      "directories": 27,
+      "files": 269,
+      "generated_files_validated": 8,
+      "gzip_mtime_utc": "2026-12-13T20:05:25+00:00",
+      "main_files_equal": 261,
+      "tar_normalized_mtime_sha256": "9bffcc98f4ce84a4a218c293cb1416d35b6f0505df4a7a8ca3059dcceefe9e86"
+    },
+    "reference": {
+      "all_file_hash_manifest_sha256": "1c27525d5e408b648f317a5cb1bc2ecf0fc4359db0d998f668edf119e2c314e0",
+      "all_headers_and_padding_verified": true,
+      "directories": 27,
+      "files": 269,
+      "generated_files_validated": 8,
+      "gzip_mtime_utc": "2026-12-13T19:18:23+00:00",
+      "main_files_equal": 261,
+      "tar_normalized_mtime_sha256": "9bffcc98f4ce84a4a218c293cb1416d35b6f0505df4a7a8ca3059dcceefe9e86"
+    },
+    "tar_header_changed_counts": {
+      "mtime": 296,
+      "pax_headers": 296
+    }
+  },
+  "version": "0.5.2",
+  "wheel": {
+    "comparison": {
+      "changed": [
+        "aimarket_atlas-0.5.2.dist-info/RECORD",
+        "aimarket_atlas-0.5.2.dist-info/WHEEL"
+      ],
+      "only_in_published": [],
+      "only_in_reference": []
+    },
+    "member_order_unchanged": true,
+    "only_WHEEL_text_change": "Generator: setuptools (83.0.0) -> setuptools (84.2.1)",
+    "only_record_change": {
+      "length_bytes": 91,
+      "path": "aimarket_atlas-0.5.2.dist-info/WHEEL",
+      "published_digest": "sha256=mOdXR9C3wMVov7cSY8PY-XCzo3SmmWCHvGQr5csJoao",
+      "reference_digest": "sha256=K260EYznzXsJYBQGqmI8VTxEdiZYNvDZwW9cBh9-_MA"
+    },
+    "published": {
+      "files": 95,
+      "generator_setuptools": "84.2.1",
+      "license_equal_to_main": true,
+      "metadata_entrypoints_dependencies_readme_match_main": true,
+      "package_files_equal_to_main": 89,
+      "package_manifest_sha256": "96cafe38d851d8d47f174281501e30b437c66e07743713bc8a2e5cdb300dfe5e",
+      "record_digests_and_lengths_validated": 94,
+      "record_rows": 95,
+      "record_self_row_empty": true
+    },
+    "reference": {
+      "files": 95,
+      "generator_setuptools": "83.0.0",
+      "license_equal_to_main": true,
+      "metadata_entrypoints_dependencies_readme_match_main": true,
+      "package_files_equal_to_main": 89,
+      "package_manifest_sha256": "96cafe38d851d8d47f174281501e30b437c66e07743713bc8a2e5cdb300dfe5e",
+      "record_digests_and_lengths_validated": 94,
+      "record_rows": 95,
+      "record_self_row_empty": true
+    },
+    "zip_member_header_changed_counts": {
+      "CRC": 2,
+      "compress_size": 2,
+      "date_time": 95,
+      "header_offset": 3
+    }
+  }
+}

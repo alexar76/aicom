@@ -8,7 +8,7 @@ from typing import Any
 
 import yaml
 
-from core.config_merge import load_merged_config
+from core.config_merge import ConfigLoadError, format_config_read_error, load_merged_config
 from core.json_state import write_text_atomic
 from core.paths import config_path, state_dir
 
@@ -42,17 +42,25 @@ def ensure_primary_config_overlay() -> None:
 
 
 def patch_primary_overlay(updates: dict[str, Any]) -> None:
-    """Merge flat dot-notation keys into the primary YAML overlay and refresh JSON mirror."""
+    """Apply dot-notation updates only if the existing overlay is safe to merge."""
     path = config_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
     data: dict[str, Any] = {}
-    if path.is_file():
-        try:
-            loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
-            if isinstance(loaded, dict):
-                data = loaded
-        except (OSError, yaml.YAMLError) as exc:
-            logger.warning("Could not read config overlay %s: %s", path, exc)
+    try:
+        if path.exists() or path.is_symlink():
+            if not path.is_file():
+                raise ConfigLoadError(f"Cannot patch {path}: expected a regular file") from None
+            text = path.read_text(encoding="utf-8")
+            loaded = yaml.safe_load(text)
+            if loaded is None:
+                # Empty documents and explicit null both decode as None.
+                node = yaml.compose(text, Loader=yaml.SafeLoader)
+                if node is None or node.value == "":
+                    loaded = {}
+            if not isinstance(loaded, dict):
+                raise ConfigLoadError(f"Cannot patch {path}: expected a mapping") from None
+            data = loaded
+    except (OSError, ValueError, OverflowError, yaml.YAMLError) as exc:
+        raise ConfigLoadError(f"Cannot patch {format_config_read_error(path, exc)}") from None
 
     for key, value in updates.items():
         parts = key.split(".")
@@ -65,6 +73,7 @@ def patch_primary_overlay(updates: dict[str, Any]) -> None:
             target = child
         target[parts[-1]] = value
 
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         yaml.dump(data, default_flow_style=False, allow_unicode=True),
         encoding="utf-8",

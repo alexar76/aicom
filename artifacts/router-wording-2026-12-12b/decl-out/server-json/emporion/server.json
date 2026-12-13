@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.modelmarket/emporion",
+  "title": "EMPORION — business facts from public registers",
+  "description": "EU VAT and EORI checks, sanctions screening, company and LEI lookup, ECB rates. Free, no key.",
+  "version": "1.0.8",
+  "websiteUrl": "https://modelmarket.dev/tools/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://modelmarket.dev/tools/mcp/emporion"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "addonDeclaration": {
+        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/emporion/by-hash/c60a6aae61ffff84feac6e66e61ba5084b99b3bfd54663e33b31db11abf86ea5.json",
+        "hash": "sha256:c60a6aae61ffff84feac6e66e61ba5084b99b3bfd54663e33b31db11abf86ea5"
+      }
+    }
+  }
+}

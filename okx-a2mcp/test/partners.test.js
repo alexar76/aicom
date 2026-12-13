@@ -1,0 +1,130 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createApp } from "../src/app.js";
+import { SIC_ENDPOINT, SIC_PILOT_HEADER, transcribeQuote } from "../src/partners.js";
+
+const PAY_TO = "0x615ee83c7369491f369bc3e92e562da6f7ad99f1";
+const RESOURCE = `${SIC_ENDPOINT}?purchase_id=2d391532-526a-42fc-88b4-51ddb06e87ec`;
+
+/** Speech is Cheap's 402 as it answered on 2026-12-12: the quote in PAYMENT-REQUIRED and in the body. */
+function quoteAnswer({ amount = "10000", network = "eip155:8453", inHeader = true } = {}) {
+  const quote = {
+    x402Version: 2,
+    resource: { url: RESOURCE, serviceName: "Speech is Cheap" },
+    accepts: [{ scheme: "exact", network, asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", amount, payTo: PAY_TO,
+                maxTimeoutSeconds: 300, extra: { name: "USD Coin", version: "2" } }],
+  };
+  const headers = { "content-type": "application/json" };
+  if (inHeader) headers["payment-required"] = Buffer.from(JSON.stringify(quote)).toString("base64");
+  return new Response(JSON.stringify(inHeader ? {} : quote), { status: 402, headers });
+}
+
+function provider(answer = () => quoteAnswer()) {
+  const calls = [];
+  const fetchImpl = async (url, init = {}) => {
+    calls.push({ url: String(url), method: init.method, headers: init.headers, body: init.body ? JSON.parse(init.body) : null });
+    if (String(url) === SIC_ENDPOINT) return answer();
+    return new Response("{}", { status: 404 });
+  };
+  return { calls, fetchImpl };
+}
+
+const PILOT = Date.parse("2026-12-12T10:00:00Z");
+const AFTER = Date.parse("2026-12-23T00:00:00Z");
+
+test("a quote: one tagged request to the provider, and the exact request to pay back to the agent", async () => {
+  const p = provider();
+  const s = transcribeQuote({ fetchImpl: p.fetchImpl, now: () => PILOT });
+  const [status, body] = await s.handle({ input_url: "https://cdn.speechischeap.com/shap-grok-25s.mp3", input_duration: 25, language: "EN" });
+  assert.equal(status, 200);
+  assert.equal(p.calls.length, 1);
+  assert.equal(p.calls[0].method, "POST");
+  assert.equal(p.calls[0].headers[SIC_PILOT_HEADER], "1");
+  assert.deepEqual(p.calls[0].body, { input_url: "https://cdn.speechischeap.com/shap-grok-25s.mp3", input_duration: 25, language: "en" });
+  assert.equal(body.status, "ok");
+  assert.deepEqual([body.price.usd, body.price.amount_atomic, body.price.pay_to, body.price.valid_for_seconds], [0.01, "10000", PAY_TO, 300]);
+  assert.equal(body.pay_and_run.url, RESOURCE, "the replay goes to the quote's own resource, which names the purchase");
+  assert.equal(body.pay_and_run.headers[SIC_PILOT_HEADER], "1");
+  assert.deepEqual(body.pay_and_run.body, p.calls[0].body);
+  assert.match(body.payment, /holds no funds/);
+  assert.match(body.attribution, /2026-12-23/);
+});
+
+test("after the pilot no tag is sent or offered", async () => {
+  const p = provider();
+  const [status, body] = await transcribeQuote({ fetchImpl: p.fetchImpl, now: () => AFTER })
+    .handle({ input_url: "https://example.com/a.mp3", input_duration: 60 });
+  assert.equal(status, 200);
+  assert.equal(p.calls[0].headers[SIC_PILOT_HEADER], undefined);
+  assert.equal(body.pay_and_run.headers[SIC_PILOT_HEADER], undefined);
+  assert.equal(body.attribution, undefined);
+});
+
+test("the quote is read from the body when the header is missing", async () => {
+  const p = provider(() => quoteAnswer({ inHeader: false, amount: "20000" }));
+  const [status, body] = await transcribeQuote({ fetchImpl: p.fetchImpl, now: () => PILOT })
+    .handle({ input_url: "https://example.com/a.mp3", input_duration: 600 });
+  assert.equal(status, 200);
+  assert.equal(body.price.usd, 0.02);
+});
+
+test("bad input is refused before the provider is asked", async () => {
+  const p = provider();
+  const s = transcribeQuote({ fetchImpl: p.fetchImpl, now: () => PILOT });
+  assert.equal((await s.handle({}))[1].status, "input_required");
+  for (const [params, code] of [
+    [{ input_url: "ftp://example.com/a.mp3", input_duration: 60 }, "bad_input_url"],
+    [{ input_url: "https://user:pw@example.com/a.mp3", input_duration: 60 }, "bad_input_url"],
+    [{ input_url: "not a url", input_duration: 60 }, "bad_input_url"],
+    [{ input_url: "https://example.com/a.mp3", input_duration: 5 }, "bad_input_duration"],
+    [{ input_url: "https://example.com/a.mp3", input_duration: 90_000 }, "bad_input_duration"],
+    [{ input_url: "https://example.com/a.mp3", input_duration: "long" }, "bad_input_duration"],
+    [{ input_url: "https://example.com/a.mp3", input_duration: 60, language: "English please" }, "bad_language"],
+  ]) {
+    const [status, body] = await s.handle(params);
+    assert.equal(status, 400, code);
+    assert.equal(body.error, code);
+  }
+  assert.equal(p.calls.length, 0);
+});
+
+test("a provider refusal, an outage or an offer we cannot read is said plainly", async () => {
+  const refuse = provider(() => new Response(JSON.stringify({ error: "input_url is not reachable" }), { status: 400 }));
+  let [status, body] = await transcribeQuote({ fetchImpl: refuse.fetchImpl, now: () => PILOT })
+    .handle({ input_url: "https://example.com/a.mp3", input_duration: 60 });
+  assert.deepEqual([status, body.error], [400, "provider_refused_input"]);
+  assert.match(body.message, /not reachable/);
+
+  const down = { fetchImpl: async () => { throw new TypeError("fetch failed"); } };
+  [status, body] = await transcribeQuote({ ...down, now: () => PILOT }).handle({ input_url: "https://example.com/a.mp3", input_duration: 60 });
+  assert.deepEqual([status, body.error], [502, "upstream_unreachable"]);
+
+  const odd = provider(() => quoteAnswer({ network: "eip155:1" }));
+  [status, body] = await transcribeQuote({ fetchImpl: odd.fetchImpl, now: () => PILOT }).handle({ input_url: "https://example.com/a.mp3", input_duration: 60 });
+  assert.deepEqual([status, body.error], [502, "upstream_error"]);
+});
+
+test("the x402 door lists transcribe_audio, fills aliases, and counts the call", async () => {
+  const p = provider();
+  const app = createApp({ publicUrl: "https://modelmarket.dev", fetchImpl: p.fetchImpl, now: () => PILOT });
+  const server = await new Promise((resolve) => { const s = app.listen(0, "127.0.0.1", () => resolve(s)); });
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const rpc = async (method, params) => (await fetch(`${base}/tools/mcp/x402`, { method: "POST",
+    headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) })).json();
+  try {
+    const tools = (await rpc("tools/list")).result.tools;
+    assert.deepEqual(tools.map((t) => t.name), ["transcribe_audio"]);
+    assert.deepEqual(tools[0].inputSchema.required, ["input_url", "input_duration"]);
+    const out = await rpc("tools/call", { name: "transcribe_audio", arguments: { url: "https://example.com/talk.mp3", duration: 120 } });
+    assert.equal(out.result.isError, false);
+    assert.equal(out.result.structuredContent.pay_and_run.url, RESOURCE);
+    assert.deepEqual(p.calls[0].body, { input_url: "https://example.com/talk.mp3", input_duration: 120 });
+    const counters = await (await fetch(`${base}/tools/mcp/_counters`)).json();
+    assert.deepEqual(counters.counters["x402:tools/call:transcribe_audio:ok"], { node: 1 });
+    assert.deepEqual(counters.counters["x402:tools/alias:transcribe_audio:ok"], { node: 1 });
+    const docs = await (await fetch(`${base}/tools/mcp`)).text();
+    assert.match(docs, /tools\/mcp\/x402/);
+    const privacy = await (await fetch(`${base}/tools/privacy`)).text();
+    assert.match(privacy, /Speech is Cheap/);
+  } finally { await new Promise((r) => server.close(r)); }
+});
