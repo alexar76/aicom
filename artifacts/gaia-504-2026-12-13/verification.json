@@ -1,0 +1,183 @@
+{
+  "atlas": {
+    "atlas": "0.5.2",
+    "changes_sha256": {
+      "atlas/atlas/aggregator.py": "f1cdd9bf2c346fc3ca26cf4f82fcfefcacca9fb1ae3cde783d1037f2355da642",
+      "atlas/atlas/fleet.py": "3fb15fc36e036ee592cb837117e75ab26c0a43d229d2a3c488d310fc2d42dacf",
+      "atlas/atlas/formatters.py": "30fe8021000cd66d5973077044ef52e24439feff100616fe746b5e3908e87b60",
+      "atlas/atlas/layer_counts.py": "d72813c59284ba733cafdf5f88d54943edf1c48d4ec13d229f884b3e4482e08a",
+      "atlas/atlas/readings.py": "35819f177cabfb3c23563d873a299e98e4ee27d8b335a13ade613f3b112e27e1",
+      "atlas/tests/test_fleet_poll_budget.py": "c45cc92ca3961ae3377dc97da5cc4a88702173f782791bac62c9ff8c0300b8cd"
+    },
+    "combined": {
+      "passed": 820,
+      "skipped": 1
+    },
+    "failures": [],
+    "gaia_and_oracle_core_from_base": true,
+    "isolated": true,
+    "modules": 61,
+    "orjson_import_disabled": true,
+    "python_socket_connect_disabled": true,
+    "regression_failures_before": [
+      "tests.test_fleet_poll_budget::test_repeat_poll_publishes_fast_events_during_one_slow_retry",
+      "tests.test_fleet_poll_budget::test_miss_does_not_make_an_old_reading_younger[True]",
+      "tests.test_fleet_poll_budget::test_miss_does_not_make_an_old_reading_younger[False]",
+      "tests.test_fleet_poll_budget::test_gaia_stale_cache_survives_map_expansion_and_detail[gnss-ga-01]",
+      "tests.test_fleet_poll_budget::test_gaia_stale_cache_survives_map_expansion_and_detail[usdm-01]",
+      "tests.test_fleet_poll_budget::test_stale_cold_start_without_usable_age_is_not_labelled_fresh"
+    ],
+    "regression_tests": {
+      "tests.test_fleet_poll_budget::test_cache_hints_are_scoped_to_the_two_relays": "passed",
+      "tests.test_fleet_poll_budget::test_gaia_stale_cache_survives_map_expansion_and_detail[gnss-ga-01]": "passed",
+      "tests.test_fleet_poll_budget::test_gaia_stale_cache_survives_map_expansion_and_detail[usdm-01]": "passed",
+      "tests.test_fleet_poll_budget::test_miss_does_not_make_an_old_reading_younger[False]": "passed",
+      "tests.test_fleet_poll_budget::test_miss_does_not_make_an_old_reading_younger[True]": "passed",
+      "tests.test_fleet_poll_budget::test_repeat_poll_publishes_fast_events_during_one_slow_retry": "passed",
+      "tests.test_fleet_poll_budget::test_stale_cold_start_without_usable_age_is_not_labelled_fresh": "passed"
+    },
+    "remaining_skips": [
+      "tests.test_credits_rail::test_a_free_sku_is_never_charged_even_with_a_credited_key"
+    ],
+    "shards": 6,
+    "source_commit": "58f079a6ae021de478e1fcfe37910ddf28a346dc",
+    "ui_detail_and_layer_presentation_node_stub": [
+      {
+        "id": "gnss-ga-01",
+        "legend": "layer.countKind.stations · layer.status.stale",
+        "popup_fresh": false,
+        "popup_stale": true,
+        "status": "stale relay cache · 3700s old"
+      },
+      {
+        "id": "gnss-station:ga:TEST",
+        "legend": "layer.countKind.stations · layer.status.stale",
+        "popup_fresh": false,
+        "popup_stale": true,
+        "status": "stale relay cache · 3700s old"
+      },
+      {
+        "id": "usdm-01",
+        "legend": "layer.countKind.observations · layer.status.stale",
+        "popup_fresh": false,
+        "popup_stale": true,
+        "status": "stale relay cache · 3700s old"
+      },
+      {
+        "id": "drought-st-CA",
+        "legend": "layer.countKind.observations · layer.status.stale",
+        "popup_fresh": false,
+        "popup_stale": true,
+        "status": "stale relay cache · 3700s old"
+      }
+    ],
+    "versions": {
+      "PyYAML": "6.0.3",
+      "cryptography": "50.0.2",
+      "dilithium-py": "1.4.0",
+      "fastapi": "0.162.0",
+      "h3": "4.5.0",
+      "httpx": "0.28.1",
+      "jsonschema": "4.26.0",
+      "opentelemetry-api": "1.45.2",
+      "pydantic": "2.13.5",
+      "pydantic-settings": "2.15.0",
+      "pytest": "9.1.1",
+      "pytest-asyncio": "1.4.0",
+      "python": "3.11.15",
+      "starlette": "1.10.0",
+      "uvicorn": "0.52.4"
+    }
+  },
+  "build_checks": {
+    "container_tests": 36,
+    "fixed_otel_accepted": true,
+    "old_otel_rejected": true
+  },
+  "final_gaia": {
+    "including_hub_and_atlas": 129,
+    "overlapping_runs": true,
+    "source": "df71ffc05",
+    "targeted": 49
+  },
+  "gaia_before_coordinate_order_correction": [
+    {
+      "passed": 184,
+      "skipped": 1,
+      "skips": [
+        "SKIPPED [1] tests/test_hub_trial_readers.py:30: could not import 'aimarket_hub': No module named 'aimarket_hub'"
+      ]
+    },
+    {
+      "passed": 214,
+      "skipped": 1,
+      "skips": [
+        "SKIPPED [1] tests/test_live_p12_lv.py:161: live probe offline (stale upstream expected): lv-wx-riga-01: upstream unreachable (ConnectError)"
+      ]
+    },
+    {
+      "passed": 196,
+      "skipped": 1,
+      "skips": [
+        "SKIPPED [1] tests/test_live_p11.py:363: atlas catalog not in this tree"
+      ]
+    },
+    {
+      "passed": 151,
+      "skipped": 2,
+      "skips": [
+        "SKIPPED [1] tests/test_actuation_hub_e2e.py:36: could not import 'aimarket_hub': No module named 'aimarket_hub'",
+        "SKIPPED [1] tests/test_live_p12.py:514: atlas catalog not in this tree"
+      ]
+    },
+    {
+      "passed": 162,
+      "skipped": 1,
+      "skips": [
+        "SKIPPED [1] tests/test_live_p12_cz.py:134: live probe offline: cz-wx-praha-01: upstream unreachable (ConnectError)"
+      ]
+    },
+    {
+      "passed": 190,
+      "skipped": 3,
+      "skips": [
+        "SKIPPED [1] tests/test_hub_e2e.py:32: could not import 'aimarket_hub': No module named 'aimarket_hub'",
+        "SKIPPED [1] tests/test_verifier_envelope.py:28: could not import 'aimarket_hub': No module named 'aimarket_hub'",
+        "SKIPPED [1] tests/test_mqtt_feeder.py:143: could not import 'aimarket_hub': No module named 'aimarket_hub'"
+      ]
+    }
+  ],
+  "gnss_candidate_live_source": {
+    "elapsed": 108.04,
+    "ranges": true,
+    "signature": true,
+    "usable": 1975
+  },
+  "page_after": {
+    "elapsed": 5.69,
+    "page": {
+      "number": 0,
+      "size": 100,
+      "totalElements": 2029,
+      "totalPages": 21
+    },
+    "ranges": true,
+    "usable": 94
+  },
+  "page_before": {
+    "elapsed": 5.77,
+    "page": {
+      "number": 0,
+      "size": 100,
+      "totalElements": 2029,
+      "totalPages": 21
+    },
+    "ranges": true,
+    "usable": 15
+  },
+  "usdm_outage_two_attempts": {
+    "after": 3,
+    "before": 100,
+    "transport": "mock"
+  }
+}

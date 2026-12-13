@@ -1,0 +1,112 @@
+{
+  "backup": {
+    "checked_databases": 1,
+    "files": 2318,
+    "id": "f63650c84baf777cd92d8e73c575fe76e19dd443d359fdb2f8a32addc28abadc",
+    "overlay": "ef38116f525a67487a29556d99be5808ffed90ec9f33929df4508c1bf319f355",
+    "utc": "2026-12-13T21:02:53Z",
+    "verified": true
+  },
+  "compared_to": "18ce81ac3^",
+  "extras": [
+    "gaia/gaia/._app.py",
+    "gaia/gaia/._capabilities.py",
+    "gaia/gaia/._devices",
+    "gaia/gaia/._fleet.py",
+    "gaia/gaia/._plausibility.py",
+    "gaia/gaia/._source_policy.py",
+    "gaia/gaia/actuation.py.before-audit-20261016",
+    "gaia/gaia/devices/.__live_base.py",
+    "gaia/gaia/devices/.__policy.py",
+    "gaia/gaia/devices/._base.py",
+    "gaia/gaia/devices/._live.py",
+    "gaia/gaia/devices/._live_aoml_drifters.py",
+    "gaia/gaia/devices/._live_arso_hydro.py",
+    "gaia/gaia/devices/._live_bfs_odl.py",
+    "gaia/gaia/devices/._live_chmi_hydro.py",
+    "gaia/gaia/devices/._live_eccc_smoke.py",
+    "gaia/gaia/devices/._live_entur.py",
+    "gaia/gaia/devices/._live_fmi_marine.py",
+    "gaia/gaia/devices/._live_geonet_coastal.py",
+    "gaia/gaia/devices/._live_groundwater.py",
+    "gaia/gaia/devices/._live_hubeau_groundwater.py",
+    "gaia/gaia/devices/._live_kartverket_tide.py",
+    "gaia/gaia/devices/._live_ndw.py",
+    "gaia/gaia/devices/._live_noaa_airgap.py",
+    "gaia/gaia/devices/._live_p0.py",
+    "gaia/gaia/devices/._live_p1.py",
+    "gaia/gaia/devices/._live_p6.py",
+    "gaia/gaia/devices/._live_rtfi.py",
+    "gaia/gaia/devices/._live_smhi_ocean.py",
+    "gaia/gaia/devices/._live_snotel.py",
+    "gaia/gaia/devices/._live_swpc_drap.py",
+    "gaia/gaia/devices/._live_toronto.py",
+    "gaia/gaia/devices/._live_transport_events.py",
+    "gaia/gaia/devices/._live_ukpn.py",
+    "gaia/gaia/devices/._live_water_ext.py",
+    "gaia/gaia/devices/._live_wave_hazards.py",
+    "gaia/gaia/devices/._live_wave_infra.py",
+    "gaia/gaia/devices/._live_wave_stations.py"
+  ],
+  "first_page": {
+    "elapsed": 5.69,
+    "page": {
+      "number": 0,
+      "size": 100,
+      "totalElements": 2029,
+      "totalPages": 21
+    },
+    "ranges": true,
+    "usable": 94
+  },
+  "image": {
+    "candidate": {
+      "files": 156,
+      "import_ok": true,
+      "packages": 58,
+      "patched": true,
+      "pip_check": true,
+      "pip_hash": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    "image": "sha256:aa4c62673ed599d9b954407e4fb572ce3f04babd7cf048af87045f6e1f6a97da",
+    "labels_removed": 12,
+    "main": "97c6f3bb5014770e6e656ea170a44639b0d6ee30",
+    "previous": {
+      "files": 155,
+      "import_ok": true,
+      "packages": 58,
+      "patched": false,
+      "pip_check": true,
+      "pip_hash": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    "rollback": "sha256:8aa056c321ba170cd02d4343b9eca3f02df267231bc0b95f93c4a0e396bb0989",
+    "tag": "gaia504-97c6f3bb5:gaia-gaia-backend-1",
+    "utc": "2026-12-13T21:07:48Z",
+    "verified": true
+  },
+  "matches": 109,
+  "touched": {
+    "_catalog_refresh.py": {
+      "installed": "cb9545e5dc6e611a00375caaaeba4556f06be188c43296fb763f9577887d1e60",
+      "previous": null
+    },
+    "gnss.py": {
+      "installed": "455ba01db95ba66952c8859b1dbecaf71795f3e190286b24fcb5282f4e5ae5cf",
+      "previous": "5e39a9b7208ea47c6534a2dc22db9d192a0805b944f8a91d7ab7e5167f0fa074"
+    },
+    "live_p5.py": {
+      "installed": "298968e97eec7dbd1c475d378376a9d552313b137f38919af3f06a045e1dfd92",
+      "previous": "49d4edcbd5e4d3ba9978cf89d8029b92f254982ec6b8fe702486aa01d0698ec5"
+    }
+  },
+  "unrelated_differences": [
+    "oracles/core/oracle_core/app.py",
+    "oracles/core/oracle_core/price_gate.py",
+    "oracles/core/oracle_core/protocol.py",
+    "gaia/gaia/devices/_policy.py",
+    "gaia/gaia/devices/extra_sensors.py",
+    "gaia/gaia/devices/om_mesh.py",
+    "gaia/gaia/devices/sc_mesh.py",
+    "gaia/gaia/payer_identity.py"
+  ]
+}

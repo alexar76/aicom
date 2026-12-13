@@ -1,0 +1,38 @@
+{
+  "candidate": {
+    "active_container_unchanged": true,
+    "base": "sha256:aa4c62673ed599d9b954407e4fb572ce3f04babd7cf048af87045f6e1f6a97da",
+    "change": {
+      "opentelemetry-api": [
+        "1.45.1",
+        "1.45.2"
+      ]
+    },
+    "image": "sha256:cb1b887e37d431e67235bf18fdd6efdcb908ff9b3fa7ad6ab7595c0531cccae0",
+    "main": "2abee34e9",
+    "smoke": {
+      "files": 156,
+      "import_ok": true,
+      "packages": 58,
+      "patched": true,
+      "pip_check": true,
+      "pip_hash": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    "tag": "gaia504-otel-2abee34e9:gaia-gaia-backend-1",
+    "tracecontext_sha256": "473a216560d73fb5e3008991e2b6a744eb3ffba133db6d8bffdb4818fcae4d12",
+    "utc": "2026-12-13T21:21:22Z",
+    "verified": true,
+    "wheel_sha256": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34"
+  },
+  "production_otel": {
+    "matches_fixed": false,
+    "package": "opentelemetry-api",
+    "required_by": [
+      "fastapi",
+      "starlette"
+    ],
+    "sha256": "ac6fbcf1610a51ebf9d9161e42e9e98d4e22a50552c57bb37596a62963e00776",
+    "utc": "2026-12-13T21:18:37Z",
+    "version": "1.45.1"
+  }
+}
