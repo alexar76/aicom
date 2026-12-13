@@ -36,16 +36,27 @@ const unpaid = (description) => description.replace(/\s*A [^.]*\bcosts nothing\.
 // VAT number", "look up a company LEI" or "sanctions screening of a name", and the tools chosen
 // began with the task and its plain terms where ours began with a question. Same facts as the
 // manifest's text (symmartys-tools.json keeps that as read); a tool not named here keeps it.
+// 2026-12-12: lei_lookup and sanctions_screen open with the task label agents type ("LEI lookup",
+// "Sanctions screening") and say who owns an entity / whether a name or wallet is sanctioned up
+// front; across eight phrasings each, neither tool was listed by the router before
+// (artifacts/glimind-router-2026-12-04/readings, *-phrasings8.json). An hour later the router
+// picked sanctions_screen for "is this person on a sanctions list". Same treatment the same evening
+// for company_lookup, business_days, company_verify, check_server, warden_scan, histor_check and
+// domain_quote, none of which it listed for any of four phrasings (*-visibility.json). Twelve hours
+// later histor_check held and domain_quote did not. Round 3 (2026-12-13) leads the five still at zero
+// with the facet that is both asked for and answered differently from the tools the router picks:
+// market calendars, four registers in one tool, cross-checked records, no connection to the server,
+// an allow/block verdict with a threat list (*-round3-*.json).
 const SYMMARTYS_DESCRIPTIONS = {
   vat_check: "Validate an EU VAT number (VAT ID) with VIES, the European Commission's VAT Information Exchange System, which asks the member state's registry: valid or not today, the registered name and address, and the time of the check. Pass requester_vat (your own EU VAT number) to get VIES's consultation number, official proof of the check in your name.",
-  sanctions_screen: "Screen a name (a person, company, vessel or aircraft) or a crypto wallet address against public sanctions lists: OFAC SDN (with about 500 digital-currency addresses), the EU and UK lists, and UN designations through them, each hit with its UN number. Name matches are scored and ranked; every answer names each list's date and SHA-256. A lookup, not a compliance determination.",
-  company_lookup: "Look up a company in its national business register by registration number or by name: Norway (Brønnøysund), France (SIRENE/RNE), Czech Republic (ARES), Finland (PRH). Returns whether it is active, its legal name, status, legal form, founding date, address and VAT number where published, plus the register's own fields.",
-  lei_lookup: "Look up a Legal Entity Identifier (LEI) in GLEIF's public register, or find a company's LEI by its legal name (ranked candidates). Returns the legal name, jurisdiction, legal form, status, addresses, registration and renewal dates, and the direct and ultimate parent entities. LEI check digits are verified before asking. GLEIF data is CC0.",
+  sanctions_screen: "Sanctions screening (KYC/AML) of a person, company, vessel or aircraft name, or of a crypto wallet address: is it on OFAC's SDN list (with about 500 digital-currency addresses), the EU or UK sanctions lists, or a UN designation they carry (each hit with its UN number)? Name matches are scored and ranked; every answer names each list's date and SHA-256. A lookup, not a compliance determination.",
+  company_lookup: "Is this Czech, Finnish, Norwegian or French company active? One tool for four national business registers: Czech Republic (ARES, IČO), Finland (PRH, Y-tunnus), Norway (Brønnøysund, organisation number) and France (SIRENE/RNE, SIREN), by registration number or by name. Returns its legal name, status, legal form, founding date, address and VAT number where published, plus the register's own fields.",
+  lei_lookup: "LEI lookup in GLEIF's public register: find a company's Legal Entity Identifier (LEI) by its legal name (ranked candidates), or look up an LEI code to see the legal entity and who owns it, its direct and ultimate parent entities. Returns the legal name, jurisdiction, legal form, status, addresses, and registration and renewal dates. LEI check digits are verified before asking. GLEIF data is CC0.",
   fx_rate: "Convert an amount or get the exchange rate between two currencies from the European Central Bank's euro reference rates, for any date since 1999 (the latest ECB day on or before it, named in the answer). Cross rates go through the euro in Decimal; an amount is rounded to the currency's minor units. A reference rate, not a dealing rate.",
-  business_days: "Check whether a date is a business day or a public holiday in a country (or one of its regions) or on a market (TARGET2, NYSE, LSE…): the holiday's name, the next and previous business day, a date plus N business days, the business days between two dates, or a year's list of holidays. Offline, from python-holidays.",
+  business_days: "Is the stock exchange or TARGET2 open on this date? Market holiday calendars (TARGET2, NYSE, LSE…) as well as the public holidays of a country or one of its regions: whether a date is a business day, the holiday's name, the next or previous working day, a date plus N business days, the business days between two dates, or a year's list of public holidays. Offline, from python-holidays.",
   eori_check: "Validate an EORI number (Economic Operators Registration and Identification) for EU customs with the European Commission's EOS service, up to 10 numbers per call: valid or not, with the name and address where the operator agreed to their publication.",
   domain_rdap: "Look up who registered a domain and when (RDAP, the successor of WHOIS), from the TLD's own registry found through IANA's bootstrap: creation, update and expiry dates, age in days, registrar, status, nameservers and DNSSEC. Or registered: false.",
-  company_verify: "Verify a company (a supplier, customer or other counterparty) in one call from whatever identifies it: an LEI, an EU VAT number, a register number with its country, a name or a domain (or any one as `query`). Asks GLEIF, VIES, the national register (NO, FR, CZ, FI), the OFAC, EU and UK sanctions lists and the domain's registry; one answer feeds the next (the register number an LEI or a VAT number carries); says where they agree and where not. Verdict confirmed, attention, candidates, not_found or inconclusive, with every source's evidence. A lookup in public records, not a compliance determination.",
+  company_verify: "Do a company's records agree? Cross-check a supplier, customer or other counterparty across GLEIF, VIES, its national register (NO, FR, CZ, FI), the OFAC, EU and UK sanctions lists and its domain's registry in one call, and see where they agree and where not: a KYB check before you pay or onboard it, from whatever identifies it: an LEI, an EU VAT number, a register number with its country, a name or a domain (or any one as `query`). One answer feeds the next (the register number an LEI or a VAT number carries). Verdict confirmed, attention, candidates, not_found or inconclusive, with every source's evidence. A lookup in public records, not a compliance determination.",
 };
 
 // The provider's schema leaves these parameters without a description (12 in six tools, Glimind's
@@ -194,7 +205,7 @@ export const PROFILES = {
         build: (p) => (typeof p.domain === "string" && p.domain.trim() && p.domain.length <= 253 ? { domain: p.domain.trim().toLowerCase() } : null),
         need: "send domain, an exact .com, .net or .org name such as example.com",
         aliases: { domain: ["name", "domain_name", "query", "q", "url"] },
-        description: "Check whether an exact .com, .net or .org domain is available and get a signed one-year quote: supplier cost, the seller's fixed markup and the total in USDC. Availability is read from the registry's RDAP and is not a reservation. Demo seller: prices are illustrative and register/renew are refused with demo_mode.",
+        description: "Check domain availability: is an exact .com, .net or .org domain free to register, and what would one year cost? Returns a signed one-year quote: supplier cost, the seller's fixed markup and the total in USDC. Availability is read from the registry's RDAP and is not a reservation. Demo seller: prices are illustrative and register/renew are refused with demo_mode.",
         inputSchema: { type: "object", required: ["domain"], properties: {
           domain: { type: "string", maxLength: 253, description: "An exact registrable domain, e.g. example.com", examples: ["example.com"] } } } },
     ],
@@ -206,18 +217,18 @@ export const PROFILES = {
     tools: [
       { name: "check_server", title: "Check an MCP server by its address", kind: "service", service: "check-server",
         aliases: { server: SERVER_ALIASES },
-        description: "Check an MCP server before you connect it or trust its tools, starting from its address. Give its https URL, npm:<package>, pypi:<package> or registry name and get what HISTOR, a public log of MCP tool sets, has recorded: how many tools it lists and what they cost a model in tokens, since when the tool set has not changed and how often it did, and what the pattern scan matched. HISTOR answers from its own reads and sends nothing to the address you name. A server it has no record of is answered as such, with what to do next.",
+        description: "Check an MCP server without connecting to it, before you install, connect or trust it: give its https URL, npm:<package>, pypi:<package> or registry name and get what HISTOR, a public log of MCP tool sets, has recorded: how many tools it lists and what they cost a model in tokens, since when the tool set has not changed and how often it did, and what the pattern scan matched. HISTOR answers from its own reads and sends nothing to the address you name. A server it has no record of is answered as such, with what to do next.",
         inputSchema: { type: "object", required: ["server"], properties: {
           server: { type: "string", maxLength: 2048, description: "https URL of the MCP server, npm:<package>, pypi:<package>, or its registry name such as io.github.owner/server",
                     examples: ["https://mcp.example.com/mcp", "npm:@playwright/mcp"] } } } },
       { name: "warden_scan", title: "Scan tool definitions (WARDEN)", kind: "service", service: "warden-scan",
-        description: "Pass the target MCP server's result.tools array from its tools/list response as the tools argument. Send 1–500 complete tool definition objects, each with a non-empty name. Include the optional server.name and server.url when known for the threat-list check. WARDEN scans the submitted definitions with static rules and a built-in threat list. It returns an allow or block verdict with the rule and severity of each finding. Quoted matches are omitted.",
+        description: "Allow or block an MCP server's tools before your agent uses them: WARDEN scans their definitions for prompt injection, tool poisoning, exfiltration and credential theft, and checks the server's name and URL against a threat list. Pass the target MCP server's result.tools array from its tools/list response as the tools argument. Send 1–500 complete tool definition objects, each with a non-empty name. Include the optional server.name and server.url when known for the threat-list check. WARDEN scans the submitted definitions with static rules and a built-in threat list. It returns an allow or block verdict with the rule and severity of each finding. Quoted matches are omitted.",
         inputSchema: { type: "object", required: ["tools"], properties: {
           tools: { type: "array", items: { type: "object" }, description: "The server's tools/list result: [{name, description, inputSchema, ...}]" },
           server: { type: "object", description: "Optional {name, url} to label the verdict" } } } },
       { name: "histor_check", title: "Server history (HISTOR)", kind: "service", service: "histor-check",
         aliases: { endpoint: ["url", "server_url", "mcp_url"], name: ["server_name", "registry_name"] },
-        description: "Look up an MCP server in HISTOR, a public append-only log of MCP tool sets: when its tool set was first pinned, how often it changed, and what the pattern scan found. HISTOR answers from its own observations and never contacts the server.",
+        description: "Has this MCP server changed its tools since you approved them? Look it up in HISTOR, a public append-only log of MCP tool sets: when its tool set was first pinned, how often it changed (a silent change is how a rug pull shows), and what the pattern scan found. HISTOR answers from its own observations and never contacts the server.",
         inputSchema: { type: "object", properties: {
           endpoint: { type: "string", description: "https URL of the MCP server" },
           name: { type: "string", description: "Or its registry name, e.g. io.github.owner/server" },
@@ -262,6 +273,28 @@ PROFILES.dev = {
         kind: { type: "string", enum: ["remote", "package", "any"], default: "any",
                 description: "remote: an https endpoint; package: npm or PyPI, run locally" } } } },
     PROFILES.security.tools.find((t) => t.name === "check_server"),
+  ],
+};
+
+// Partner jobs an agent pays for itself over x402 (src/partners.js). The tool is free and gets the
+// provider's quote; the job is paid by the caller's wallet straight to the provider, never through
+// this gateway. Started 2026-12-12 with Speech is Cheap during the transcription pilot (2026-12-09 to
+// 2026-12-23 UTC). Each call sends one quote request to the provider, so the limits are lower.
+PROFILES.x402 = {
+  title: "Paid jobs an agent pays itself over x402 (transcription)",
+  description: "Transcribe a recorded audio or video file at a public URL with Speech is Cheap, paid per job from your own wallet in USDC on Base: this server gets the provider's quote ($0.002 per audio minute, one cent at least) and returns the exact request to pay and replay with an x402 v2 client. No account or API key. The tool is free; the job's payment goes to the provider, and this server holds no funds.",
+  perMinute: 10, perDay: 300,
+  tools: [
+    { name: "transcribe_audio", title: "Transcribe an audio or video file (Speech is Cheap, x402)", kind: "service", service: "transcribe-quote",
+      aliases: { input_url: ["url", "audio_url", "file_url", "media_url", "video_url", "source"],
+                 input_duration: ["duration", "duration_seconds", "seconds", "length"], language: ["lang", "language_code"] },
+      description: "Transcribe a recorded audio or video file to text (speech-to-text, 100 languages) from its public URL, paid per job from your own wallet with no account or API key. Give the URL and the file's length in seconds; get Speech is Cheap's x402 quote (USDC on Base, $0.002 per audio minute, one cent at least, valid 300 s) and the exact request to pay and replay with an x402 v2 client, then read the transcript for free by job id. Failed jobs and unused time are refunded to the paying wallet. This tool pays nothing and holds no funds.",
+      inputSchema: { type: "object", required: ["input_url", "input_duration"], properties: {
+        input_url: { type: "string", maxLength: 2048, description: "public http(s) URL of the audio or video file, without credentials",
+                     examples: ["https://cdn.speechischeap.com/shap-grok-25s.mp3"] },
+        input_duration: { type: "number", minimum: 6, maximum: 86400, description: "the file's length in seconds; it sets the price, and a longer file fails with a full refund",
+                          examples: [25] },
+        language: { type: "string", maxLength: 16, description: "lowercase language code such as en or de; leave out to detect it per segment" } } } },
   ],
 };
 

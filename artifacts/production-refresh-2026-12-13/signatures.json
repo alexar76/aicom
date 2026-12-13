@@ -1,0 +1,38 @@
+{
+  "admin/oracles-chronos-1": {
+    "capabilities_sha256": "ce9fdceddb9d53d48dbd83a18a19bde782f0493e874bb45ea1e12373f40cbd02",
+    "count": 2,
+    "ed25519_and_ml_dsa_65_verified": true,
+    "key_pair_sha256": "499016a654d3dd05e726b0c4db0280d3dc1a55a1554d60a280261983b0d16971",
+    "pre_roll_keys_match": true,
+    "scope": "manifest via host loopback",
+    "utc": "2026-12-13T16:14:02+00:00"
+  },
+  "admin/oracles-oracle-family-1": {
+    "capabilities_sha256": "1e29ba88b920fe434adc0cc21c2f1b953d3f3cdbca3e11e42a33c53bfa51a0af",
+    "count": 42,
+    "ed25519_and_ml_dsa_65_verified": true,
+    "key_pair_sha256": "409a3e8b89859e5873ec64c9ffc7cf9e78299ab71890b56b81ded28bdf80e886",
+    "pre_roll_keys_match": true,
+    "scope": "manifest via host loopback",
+    "utc": "2026-12-13T16:14:03+00:00"
+  },
+  "competing/hestia-hestia-1": {
+    "capabilities_sha256": "33e40fb32f76f72ef86eaa91cb79fb85dd0762d69d23ac752008a9c0f036efb4",
+    "count": 46,
+    "ed25519_and_ml_dsa_65_verified": true,
+    "key_pair_sha256": "883e73a2e11cd85c3662ea9b2943826fa8718cb47630c131794ebcf5c7765519",
+    "pre_roll_keys_match": true,
+    "scope": "manifest via host loopback",
+    "utc": "2026-12-13T16:14:02+00:00"
+  },
+  "factory/symmartys": {
+    "capabilities_sha256": "a6108c629051d80c093d9a37e0f924fb46de01372b8aa8c33c7a946781be2ebd",
+    "count": 18,
+    "ed25519_and_ml_dsa_65_verified": true,
+    "key_pair_sha256": "ddcb8fbfac589194939c97b768a1c91f536323191a0fc284d7093b7b8ad7845c",
+    "pre_roll_keys_match": true,
+    "scope": "manifest via host loopback",
+    "utc": "2026-12-13T16:14:02+00:00"
+  }
+}

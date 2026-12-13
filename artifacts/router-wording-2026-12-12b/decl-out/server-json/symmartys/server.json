@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.modelmarket/symmartys",
+  "title": "SYMMARTYS — business facts from public registers",
+  "description": "One counterparty card from an LEI, VAT or register number; VAT, sanctions, ECB rates. Free.",
+  "repository": {
+    "url": "https://github.com/alexar76/symmartys",
+    "source": "github"
+  },
+  "version": "1.0.8",
+  "websiteUrl": "https://modelmarket.dev/tools/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://modelmarket.dev/tools/mcp/symmartys"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "addonDeclaration": {
+        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/symmartys/by-hash/65b5cb0ed0dc77c4943fbf34981c95afa9b89eeac9c48e8875dae60df773198a.json",
+        "hash": "sha256:65b5cb0ed0dc77c4943fbf34981c95afa9b89eeac9c48e8875dae60df773198a"
+      }
+    }
+  }
+}

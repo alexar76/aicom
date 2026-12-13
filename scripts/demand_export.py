@@ -28,6 +28,9 @@ number is since the test began, our own traffic left out, callers counted, never
   - ``hubs``: the operator funnel — hubs run by someone else that crawled the apex with a public
     address, that wait in its queue, what the admission assay said about them, and how many are
     admitted. Counts only, from the hub's peers / federation_inbound / peer_assays tables.
+  - ``blog_histor``: per-article arrivals, custom form submissions and answers from HISTOR.
+    Approximate visitors are deduplicated by a salted IP and user-agent hash, kept in state only.
+  - ``github_outbound``: tagged browser redirects to WARDEN and HISTOR on GitHub, by source.
 
 Our own traffic is the fleet's and the owner's addresses (AICOM_OWN_IPS). The log is read
 incrementally (offset and inode kept in AICOM_DEMAND_EXPORT_STATE); a rotation is followed into
@@ -50,6 +53,7 @@ import time
 import urllib.request
 from datetime import UTC, datetime
 from typing import Any
+from urllib.parse import parse_qs
 
 START = "2026-10-05T14:00:00Z"
 CAPABILITIES = (
@@ -61,6 +65,13 @@ CAPABILITIES = (
 # owner's address is personal data.
 DEFAULT_OWN_IPS = ("127.0.0.1", "::1")
 DISCOVERY = ("/x402/openapi.json", "/.well-known/x402", "/x402/well-known.json")
+BLOG_HISTOR_PAGE = "/tools/histor-check"
+BLOG_HISTOR_API = "/tools/api/histor-check"
+BLOG_HISTOR_SOURCES = ("blog-description-edits", "blog-observer-comparison")
+GITHUB_REDIRECTS = {
+    "/go/warden-github": ("warden", ("blog-description-edits", "x", "bluesky")),
+    "/go/histor-github": ("histor", ("blog-observer-comparison", "x", "bluesky")),
+}
 _COMBINED = re.compile(
     r'^(?P<ip>\S+) \S+ \S+ \[(?P<time>[^\]]+)\] "(?P<method>[A-Z]+) (?P<path>\S+)[^"]*" '
     r'(?P<status>\d{3}) \S+ "[^"]*" "(?P<ua>[^"]*)"')
@@ -104,9 +115,20 @@ def parse_log_line(line: str) -> dict[str, Any] | None:
         at = datetime.strptime(m.group("time"), "%d/%b/%Y:%H:%M:%S %z").timestamp()
     except ValueError:
         return None
-    return {"ip": m.group("ip"), "at": at, "method": m.group("method"),
-            "path": m.group("path").split("?", 1)[0], "status": int(m.group("status")),
-            "ua": m.group("ua")}
+    path, _, query = m.group("path").partition("?")
+    hit = {"ip": m.group("ip"), "at": at, "method": m.group("method"),
+           "path": path, "status": int(m.group("status")), "ua": m.group("ua")}
+    if query and (path in (BLOG_HISTOR_PAGE, BLOG_HISTOR_API) or path in GITHUB_REDIRECTS):
+        sources = parse_qs(query, keep_blank_values=True).get("from", [])
+        if len(sources) == 1:
+            source = sources[0]
+            if path in GITHUB_REDIRECTS:
+                repo, allowed = GITHUB_REDIRECTS[path]
+                if source in allowed:
+                    hit.update(github_repo=repo, github_source=source)
+            elif source in BLOG_HISTOR_SOURCES:
+                hit["blog_source"] = source
+    return hit
 
 
 def fold_x402(state: dict[str, Any], hit: dict[str, Any], own_ips: set[str], start: float) -> None:
@@ -139,7 +161,7 @@ def fold_x402(state: dict[str, Any], hit: dict[str, Any], own_ips: set[str], sta
 
 
 _TOOL_PAGE = re.compile(r"^/tools/(?:(?P<lang>ru|es|fr|zh)/)?(?P<page>[a-z0-9-]*)$")
-_CRAWLER = re.compile(r"bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|curl|wget|python|go-http|node",
+_CRAWLER = re.compile(r"bot|crawl|spider|slurp|preview|cardyb|headless|lighthouse|facebookexternalhit|curl|wget|python|go-http|node",
                       re.IGNORECASE)
 
 
@@ -181,6 +203,42 @@ def fold_tools(state: dict[str, Any], hit: dict[str, Any], own_ips: set[str], sa
         row["crawlers"] += 1
 
 
+def fold_blog_histor(state: dict[str, Any], hit: dict[str, Any], own_ips: set[str], salt: str) -> None:
+    source = hit.get("blog_source")
+    ua = hit["ua"]
+    if not source or hit["at"] < state["since_ts"] or hit["ip"] in own_ips:
+        return
+    if "mozilla" not in ua.lower() or _CRAWLER.search(ua):
+        return
+    visitor = hashlib.sha256(f"{salt}\0blog-histor\0{hit['ip']}\0{ua}".encode()).hexdigest()[:24]
+    rows = state.setdefault("sources", {})
+    if hit["path"] == BLOG_HISTOR_PAGE and hit["method"] == "GET" and hit["status"] in (200, 304):
+        row = rows.setdefault(source, {"arrivals": 0, "submissions": 0, "answers": 0, "visitors": {}})
+        row["arrivals"] += 1
+        row["visitors"].setdefault(visitor, 0)
+    elif hit["path"] == BLOG_HISTOR_API and hit["method"] == "POST":
+        row = rows.get(source)
+        if row is None or visitor not in row["visitors"]:
+            return
+        row["submissions"] += 1
+        if hit["status"] == 200:
+            row["answers"] += 1
+        row["visitors"][visitor] = max(row["visitors"][visitor], 2 if hit["status"] == 200 else 1)
+
+
+def fold_github_outbound(state: dict[str, Any], hit: dict[str, Any], own_ips: set[str], salt: str) -> None:
+    if hit["method"] != "GET" or hit["status"] != 302 or hit["at"] < state["since_ts"] or hit["ip"] in own_ips:
+        return
+    ua = hit["ua"]
+    if "mozilla" not in ua.lower() or _CRAWLER.search(ua):
+        return
+    visitor = hashlib.sha256(f"{salt}\0github-outbound\0{hit['ip']}\0{ua}".encode()).hexdigest()[:24]
+    by_repo = state.setdefault("repos", {}).setdefault(hit["github_repo"], {})
+    row = by_repo.setdefault(hit["github_source"], {"redirects": 0, "visitors": {}})
+    row["redirects"] += 1
+    row["visitors"][visitor] = True
+
+
 def read_log(state: dict[str, Any], path: str, own_ips: set[str], start: float) -> int:
     """Fold every new line of the access log (and of its rotated copy) into state."""
     cursor = state.setdefault("cursor", {})
@@ -206,14 +264,20 @@ def read_log(state: dict[str, Any], path: str, own_ips: set[str], start: float) 
             for raw in fh:
                 lines += 1
                 # Most of this host's log is other sites; only these lines need parsing.
-                if b"/x402/" not in raw and b"/.well-known/x402" not in raw and b"/tools/" not in raw:
+                if (b"/x402/" not in raw and b"/.well-known/x402" not in raw
+                        and b"/tools/" not in raw and b"/go/" not in raw):
                     continue
                 hit = parse_log_line(raw.decode("utf-8", "replace"))
                 if not hit:
                     continue
-                if hit["path"].startswith("/tools/"):
+                if hit["path"] in GITHUB_REDIRECTS:
+                    if "github_outbound" in state and "github_source" in hit:
+                        fold_github_outbound(state["github_outbound"], hit, own_ips, state["x402"]["salt"])
+                elif hit["path"].startswith("/tools/"):
                     if "tools" in state:
                         fold_tools(state["tools"], hit, own_ips, state["x402"]["salt"])
+                    if "blog_histor" in state and "blog_source" in hit:
+                        fold_blog_histor(state["blog_histor"], hit, own_ips, state["x402"]["salt"])
                 else:
                     fold_x402(state["x402"], hit, own_ips, start)
             end = fh.tell()
@@ -339,12 +403,45 @@ def public(state: dict[str, Any], calls: list[dict[str, str]], now: float,
                  "langs": r["langs"]} for p, r in sorted(tools.get("pages", {}).items())}
     checks = {t: {k: v for k, v in r.items() if k != "callers"} | {"callers": len(r["callers"])}
               for t, r in sorted(tools.get("checks", {}).items())}
+    blog = state.get("blog_histor", {})
+    blog_sources = {}
+    for source in BLOG_HISTOR_SOURCES:
+        row = blog.get("sources", {}).get(source, {})
+        visitors = row.get("visitors", {})
+        blog_sources[source] = {
+            "arrivals": row.get("arrivals", 0), "submissions": row.get("submissions", 0),
+            "answers": row.get("answers", 0), "visitors": len(visitors),
+            "visitors_who_submitted": sum(stage >= 1 for stage in visitors.values()),
+            "visitors_who_got_an_answer": sum(stage == 2 for stage in visitors.values()),
+        }
+    outbound = state.get("github_outbound", {})
+    outbound_repos = {}
+    for repo, sources in GITHUB_REDIRECTS.values():
+        rows = outbound.get("repos", {}).get(repo, {})
+        outbound_repos[repo] = {}
+        for source in sources:
+            row = rows.get(source, {})
+            outbound_repos[repo][source] = {
+                "redirects": row.get("redirects", 0), "visitors": len(row.get("visitors", {})),
+            }
     return {
         "generated_at": datetime.fromtimestamp(now, UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "since": START,
         "x402": {"routes": routes, "discovery": state["x402"].get("discovery", {})},
         "tools": {"since": tools.get("since", ""), "pages": pages, "checks": checks,
                   "mcp": {k: v for k, v in sorted(tools_mcp.items())}},
+        "blog_histor": {
+            "since": blog.get("since"), "sources": blog_sources,
+            "notes": "Visitors are estimates from IP and user agent, per article link. Known crawlers, "
+                     "operator addresses and built-in examples are excluded. Submissions require a prior "
+                     "tagged arrival and answers count HTTP 200, including unobserved servers.",
+        },
+        "github_outbound": {
+            "since": outbound.get("since"), "repos": outbound_repos,
+            "notes": "Counts tagged browser redirects issued by modelmarket.dev. Visitors are estimated "
+                     "per repository and source from IP and user agent. Known crawlers and operator addresses "
+                     "are excluded. GitHub measures the destination page independently.",
+        },
         "mcp": state["mcp"].get("total", {}),
         "invocations": calls,
         "hubs": hub_funnel or {},
@@ -375,9 +472,11 @@ def main(argv: list[str] | None = None) -> int:
         state = {}
     state.setdefault("x402", {}).setdefault("salt", secrets.token_hex(16))
     state.setdefault("mcp", {})
-    if "tools" not in state:
-        now = time.time()
-        state["tools"] = {"since": datetime.fromtimestamp(now, UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), "since_ts": now}
+    now = time.time()
+    since = datetime.fromtimestamp(now, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    state.setdefault("tools", {"since": since, "since_ts": now})
+    state.setdefault("blog_histor", {"since": since, "since_ts": now})
+    state.setdefault("github_outbound", {"since": since, "since_ts": now})
     read_log(state, args.log, own_ips, _start_ts())
     try:
         req = urllib.request.Request(args.metrics, headers={"User-Agent": "aicom-demand-export/2"})

@@ -69,6 +69,21 @@ def test_quoted_lowercase_private_key_fields_are_detected_without_values(tmp_pat
     assert secret not in result.stdout + result.stderr
 
 
+@pytest.mark.parametrize("name", ["sample-mnemosyne-reality.json", "sample-mnemosyne-vless.txt"])
+def test_connection_profile_refused_in_export_and_index(tmp_path, name):
+    (tmp_path / name).write_text("synthetic-profile")
+    _git(tmp_path, "init", "-q")
+    _git(tmp_path, "add", name)
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), "--git-index", str(tmp_path)], text=True, capture_output=True,
+    )
+    assert result.returncode == 1
+    assert {row["kind"] for row in json.loads(result.stdout)["structured_secret_findings"]} == {
+        "private-connection-profile", "index-private-connection-profile"
+    }
+    assert "synthetic-profile" not in result.stdout + result.stderr
+
+
 def test_real_raw_keypair_and_named_private_seed_are_detected(tmp_path):
     (tmp_path / "innocuous_blob").write_bytes(_pair())
     (tmp_path / "private_seed.bin").write_bytes(bytes(range(32)))

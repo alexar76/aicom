@@ -87,6 +87,17 @@ def test_truncated_or_paginated_batch_fails_gate(scan, monkeypatch, tmp_path, ba
     assert gate(scan, monkeypatch, write(tmp_path, DJANGO)) == 2
 
 
+@pytest.mark.parametrize("batch", [
+    [], {"results": [{"vulns": None}]}, {"results": [{"vulns": {}}]},
+    {"results": [{"vulns": [{}]}]}, {"results": [{"vulns": [{"id": ""}]}]},
+])
+def test_invalid_osv_payload_is_incomplete(scan, monkeypatch, tmp_path, batch, capsys):
+    calls = osv(monkeypatch, batch=batch)
+    assert gate(scan, monkeypatch, write(tmp_path, DJANGO)) == 2
+    assert len(calls) == 1
+    assert "OK:" not in capsys.readouterr().out
+
+
 def test_unavailable_advisory_fails_gate(scan, monkeypatch, tmp_path, capsys):
     osv(monkeypatch, batch=HIT, advisories={})
     assert gate(scan, monkeypatch, write(tmp_path, DJANGO)) == 2
@@ -255,6 +266,20 @@ def test_upstream_checkouts_are_skipped_only_on_a_bare_run(scan, tmp_path):
     explicit, _ = scan.collect(tmp_path / "hub", respect_independent=False)
     assert bare == {("PyPI", "b", "1.0")}
     assert explicit == {("PyPI", "a", "1.0"), ("PyPI", "b", "1.0")}
+
+
+def test_local_editor_state_cannot_disrupt_audit_of_current_tree(scan, tmp_path):
+    write(tmp_path, {**DJANGO, ".kilo/worktrees/other/pyproject.toml": "broken = ["})
+    assert scan.collect(tmp_path)[0] == {("PyPI", "django", "2.2.0")}
+    with pytest.raises(scan.IncompleteScan):
+        scan.collect(tmp_path / ".kilo/worktrees/other", respect_independent=False)
+
+
+def test_go_toolchain_is_checked_in_addition_to_compatibility_floor(scan, tmp_path):
+    write(tmp_path, {"go.mod": "module example.invalid/test\ngo 1.22\ntoolchain go1.27.5\n"})
+    assert scan.collect(tmp_path)[0] == {
+        ("Go", "stdlib", "1.22"), ("Go", "stdlib", "1.27.5"), ("Go", "toolchain", "1.27.5"),
+    }
 
 
 def test_bare_scan_includes_independently_released_products(scan, monkeypatch, tmp_path):

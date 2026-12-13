@@ -8,7 +8,7 @@ against the FLEET. Nothing looked at it.
 THE FIRST MEASUREMENT SAID "SIX OF SEVEN COMPONENTS ARE BEHIND". IT WAS WRONG.
 ------------------------------------------------------------------------------
 It compared the packaging version (``pyproject.toml``) against the version the service reports on
-the wire. Those are different numbers in this tree:
+the wire. These were the numbers at the time of that first measurement:
 
     component      pyproject   __version__   /health serves
     aimarket-hub   3.3.0       3.2.1         3.2.1
@@ -20,7 +20,7 @@ the wire. Those are different numbers in this tree:
     basanos        0.1.0       0.1.0         0.1.0   <- the only coherent one
 
 Every "behind" row was that conflation. Compared like with like — the tree's RUNTIME version
-against what the fleet serves — there is currently no deployment drift at all.
+against what the fleet served — the first measurement showed no deployment drift.
 
 So the real defect is worse than being behind: **a component declares more than one version, and
 nothing says which one is authoritative.** ``aimarket-hub`` alone declares five (pyproject 3.3.0,
@@ -62,6 +62,7 @@ preconditions. The observations differ in authority:
               ``signer_public_key`` equal to ``signature.public_key``, so a consumer that takes
               the key out of the response verifies the document against itself — which is the
               entire reason the pins are in the tree and not read from the wire.
+``signed/UNVERIFIED``  Verification failed. Discard the claims and report the failure.
 ``unsigned``  A satellite's ``/health`` states a version with no signature at all. A hint, never
               authority, and labelled so the difference stays visible.
 
@@ -76,7 +77,7 @@ Usage:
     python3 scripts/verify_fleet_version_drift.py --offline      # coherence only, no network
     python3 scripts/verify_fleet_version_drift.py --component hub-apex
 
-Exit status is 1 when anything is incoherent or drifted, so the alerter and CI can gate on it.
+Exit status is 1 for incoherence, drift, suspect versions or failed signature checks.
 """
 
 from __future__ import annotations
@@ -179,10 +180,9 @@ FLEET: tuple[Probe, ...] = (
     Probe("logos", "logos/pyproject.toml", "logos/logos/__init__.py",
           "https://logos.modelmarket.dev", "health",
           recipe="scripts/deploy_logos.sh"),
-    Probe("metis", "metis/pyproject.toml", "metis/metis/api/app.py",
+    Probe("metis", "metis/pyproject.toml", "metis/metis/__init__.py",
           "https://metis.modelmarket.dev", "health",
-          recipe="scripts/deploy_cognition.sh",
-          note="/health serves a version LITERAL in api/app.py, tied to neither declared version"),
+          recipe="scripts/deploy_cognition.sh"),
     Probe("gaia", "gaia/pyproject.toml", "gaia/gaia/__init__.py",
           "https://iot.modelmarket.dev", "health",
           recipe="scripts/deploy_gaia.sh"),
@@ -208,8 +208,7 @@ def packaging_version(rel: str) -> tuple[str | None, str | None]:
 def runtime_version(rel: str) -> str | None:
     """The version the RUNNING service reports, read from the file it actually reads.
 
-    Prefers `__version__`; falls back to a `"version": "x.y.z"` literal, because at least one
-    component (metis) serves a hardcoded string from its API module instead of a constant.
+    Prefer `__version__` and support legacy `"version": "x.y.z"` literals.
     """
     path = ROOT / rel
     if not path.is_file():
@@ -276,17 +275,18 @@ def _verify_signed(body: dict[str, Any], pinned_key: str) -> tuple[bool, str]:
     """Verify a whole-document signature against the PIN. Keyless — no Signer is constructed."""
     if not pinned_key:
         return False, "no pin in the registry"
+    signature = body.get("signature")
+    if not isinstance(signature, dict):
+        return False, "missing or malformed manifest signature"
+    presented = signature.get("public_key", "")
+    if presented and presented != pinned_key:
+        return False, "signer key does not match the pin"
     try:
         sys.path.insert(0, str(ROOT / "aimarket-hub"))
         from aimarket_hub.signing import Signer
     except Exception as exc:                    # pragma: no cover - environment dependent
         return False, f"hub signing unavailable ({type(exc).__name__})"
 
-    presented = (body.get("signature") or {}).get("public_key", "")
-    if presented and presented != pinned_key:
-        # Deliberately distinct from "bad signature": the document is correctly signed by SOMEONE
-        # ELSE, which is a key-rotation or an impersonation, not corruption.
-        return False, "signer key does not match the pin"
     try:
         ok = Signer.verify_object_signature(body, pinned_key)
     except Exception as exc:
@@ -301,10 +301,10 @@ def observe(p: Probe) -> dict[str, Any]:
         if body is None:
             return {"served": None, "authority": "unreachable", "detail": reason}
         verified, why = _verify_signed(body, p.pinned_key)
-        return {"served": body.get("hub_version"),
-                "authority": "signed" if verified else "signed/UNVERIFIED",
-                "detail": why,
-                "pq": bool((body.get("signature") or {}).get("pq_value"))}
+        if not verified:
+            return {"served": None, "authority": "signed/UNVERIFIED", "detail": why}
+        return {"served": body.get("hub_version"), "authority": "signed", "detail": "",
+                "pq": bool(body["signature"].get("pq_value"))}
 
     body, reason = _fetch_json(f"{p.url}/health")
     if body is None:
@@ -372,22 +372,25 @@ def collect(components: list[str] | None = None, *, offline: bool = False) -> di
             dstate, dwhy = "unknown", "not probed"
         else:
             obs = observe(p)
-            dstate, dwhy = drift(runtime, obs.get("served"))
+            if obs["authority"] == "signed/UNVERIFIED":
+                dstate, dwhy = "unverified", obs.get("detail") or "manifest signature verification failed"
+            else:
+                dstate, dwhy = drift(runtime, obs.get("served"))
 
         rows.append({
             "component": p.cid,
             "distribution": dist,
             "packaging_version": pkg,
             "runtime_version": runtime,
-            "served_version": obs.get("served") if dstate != "suspect" else None,
+            "served_version": None if dstate in ("suspect", "unverified") else obs.get("served"),
             "authority": obs["authority"],
             "coherence": coh,
             "coherence_reason": coh_why,
             "drift": dstate,
             "drift_reason": dwhy or obs.get("detail", ""),
-            "recipe": p.recipe,
+            "recipe": "" if dstate == "unverified" else p.recipe,
             "note": p.note,
-            "pq_signed": obs.get("pq", False),
+            "pq_signed": dstate != "unverified" and obs.get("pq", False),
         })
     return {"tree_revision": tree_revision(), "components": rows}
 
@@ -395,12 +398,13 @@ def collect(components: list[str] | None = None, *, offline: bool = False) -> di
 # ── output ───────────────────────────────────────────────────────────────────────────────────
 
 _C = {"coherent": GREEN, "incoherent": RED, "match": GREEN, "behind": RED,
-      "AHEAD": YELLOW, "suspect": YELLOW, "unknown": DIM}
+      "AHEAD": YELLOW, "suspect": YELLOW, "unverified": RED, "unknown": DIM}
+_DRIFT_FINDINGS = ("behind", "AHEAD", "suspect", "unverified")
 
 
 def _findings(report: dict[str, Any]) -> list[dict[str, Any]]:
     return [r for r in report["components"]
-            if r["coherence"] == "incoherent" or r["drift"] in ("behind", "AHEAD", "suspect")]
+            if r["coherence"] == "incoherent" or r["drift"] in _DRIFT_FINDINGS]
 
 
 def render(report: dict[str, Any], *, advisory: bool) -> str:
@@ -415,10 +419,13 @@ def render(report: dict[str, Any], *, advisory: bool) -> str:
                            f"{r['coherence_reason']}")
                 out.append(f"    {CYAN}fix:{OFF} make one of them authoritative; a fleet "
                            f"comparison means nothing until then")
-            if r["drift"] in ("behind", "AHEAD", "suspect"):
+            if r["drift"] in _DRIFT_FINDINGS:
                 out.append(f"{_C[r['drift']]}{r['component']}{OFF}: {r['drift']} — "
                            f"{r['drift_reason']}")
-                out.append(f"    {CYAN}update:{OFF} {r['recipe']}")
+                if r["drift"] == "unverified":
+                    out.append("    Check the manifest signature and pinned key before comparing versions.")
+                elif r["drift"] == "behind":
+                    out.append(f"    {CYAN}update:{OFF} {r['recipe']}")
             if r["note"]:
                 out.append(f"    {DIM}{r['note']}{OFF}")
         return "\n".join(out)
@@ -438,10 +445,11 @@ def render(report: dict[str, Any], *, advisory: bool) -> str:
             + (f"  {DIM}{r['drift_reason']}{OFF}" if r["drift_reason"] else ""))
     incoherent = sum(1 for r in report["components"] if r["coherence"] == "incoherent")
     drifted = sum(1 for r in report["components"] if r["drift"] in ("behind", "AHEAD"))
+    unverified = sum(1 for r in report["components"] if r["drift"] == "unverified")
     unsigned = sum(1 for r in report["components"] if r["authority"] == "unsigned")
     out.append("")
     out.append(f"{incoherent} component(s) disagree with themselves about their own version; "
-               f"{drifted} drifted; {unsigned} report a version with no signature at all.")
+               f"{drifted} drifted; {unverified} failed verification; {unsigned} report unsigned versions.")
     if incoherent:
         out.append(f"{DIM}A drift number is only as trustworthy as the coherence column beside "
                    f"it: where the tree states two versions, 'match' merely means the fleet "

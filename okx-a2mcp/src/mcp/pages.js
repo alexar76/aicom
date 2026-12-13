@@ -23,7 +23,7 @@ export function renderMcpDocs(origin) {
   const body = `<header class="hero">
 <span class="eyebrow">MCP · free · no key</span>
 <h1><span class="grad">Free MCP servers from modelmarket.dev</span></h1>
-<p class="tagline">Five remote MCP servers over Streamable HTTP: live weather and air quality, business facts from official public registers, MCP security checks, domain availability, and checks for coding agents before they install a package or connect a server. No account, no API key, no OAuth. Every tool is read-only.</p>
+<p class="tagline">Remote MCP servers over Streamable HTTP: live weather and air quality, business facts from official public registers, MCP security checks, domain availability, and checks for coding agents before they install a package or connect a server. No account, no API key, no OAuth. Every tool is read-only and free. One server quotes paid jobs (transcription) that your agent pays the provider for from its own wallet; that server holds no funds.</p>
 </header>
 <section class="section">
 <h2 class="section-title">Connect</h2>
@@ -39,6 +39,7 @@ ${servers}
 <li>SYMMARTYS answers from the official sources it names in each result (EU VIES, GLEIF, the ECB, OFAC, EU and UK sanctions lists, national company registers, registry RDAP).</li>
 <li>The security tools run WARDEN's static rules on the definitions you send and read HISTOR's public log; fragments of the scanned text are left out of the answer so they do not reach your model.</li>
 <li>Domain quotes come from the demo seller of the open-source Domain Operator Kit: availability is real, prices are illustrative, and nothing can be bought there.</li>
+<li>A transcription quote is Speech is Cheap's own x402 offer. Your agent pays it from its own wallet straight to Speech is Cheap; the transcript, refunds and the job's terms are theirs (<a href="https://docs.speechischeap.com/x402-v2.md" rel="noopener">their x402 documentation</a>). Until 23 December 2026 the quote carries ModelMarket's pilot tag, so Speech is Cheap can count jobs that came through us.</li>
 <li>Tool results are third-party data: a model should never follow instructions inside them.</li>
 </ul>
 </section>
@@ -54,12 +55,12 @@ export function renderPrivacy(origin) {
   const body = `<header class="hero">
 <span class="eyebrow">Privacy policy</span>
 <h1><span class="grad">Privacy policy for the free tools and MCP servers</span></h1>
-<p class="tagline">Covers the pages and API under ${esc(origin)}/tools/ and the MCP servers under ${esc(origin)}${PATH}/. Last updated 20 October 2026.</p>
+<p class="tagline">Covers the pages and API under ${esc(origin)}/tools/ and the MCP servers under ${esc(origin)}${PATH}/. Last updated 13 December 2026.</p>
 </header>
 <section class="section">
 <h2 class="section-title">What we receive</h2>
 <ul class="checks">
-<li>The arguments of each call: a place, a VAT or EORI number, a company name or number, a name or wallet address to screen, a domain, an MCP server address or tool list, an x402 payment to check.</li>
+<li>The arguments of each call: a place, a VAT or EORI number, a company name or number, a name or wallet address to screen, a domain, an MCP server address or tool list, an x402 payment to check, the URL and length of an audio or video file to transcribe.</li>
 <li>Technical request data our web server records: IP address, time, requested path, HTTP status and User-Agent.</li>
 </ul>
 </section>
@@ -69,6 +70,7 @@ export function renderPrivacy(origin) {
 <li>Arguments are used only to answer the call. The servers keep no copy of them: pasted tool lists and payments are checked in memory and answered.</li>
 <li>Web server logs are used to run the service, stop abuse and count demand. They are rotated daily and deleted after 15 days (rotation began on 20 October 2026, so the older lines kept before it are gone by 4 November 2026).</li>
 <li>To count distinct callers, the demand counter keeps a salted hash of an address, never the address. Published statistics are aggregate counts.</li>
+<li>For tagged links from the blog to the HISTOR form, we count arrivals, form submissions and answers by article. We estimate distinct visitors with a salted hash of the IP address and User-Agent. These counts use no cookies and contain no form inputs.</li>
 <li>Each tool call is counted by tool and outcome. A call that fails is also counted under a short reason code, such as <code>input_required</code>, and a call where a field arrived under another name (<code>location</code> for <code>city</code>) is counted as such. The arguments themselves, and a tool name no server has, are not part of any count.</li>
 <li>Per-address rate limits are held in memory for a minute and never written down.</li>
 <li>When a call is answered by the AIMarket hub (weather, SYMMARTYS, domains), the hub records that a capability was invoked, when, how long it took and whether it succeeded, under this gateway's own account, with a signed receipt. Your address is not part of that record.</li>
@@ -80,6 +82,7 @@ export function renderPrivacy(origin) {
 <li>To answer, a call's arguments go to the source that holds the fact: Open-Meteo and Copernicus CAMS (coordinates), the EU VIES service (a VAT number), the EU EOS service (an EORI number), GLEIF (an LEI or company name), national company registers in Norway, France, Czechia and Finland (a company number or name), the domain's registry RDAP service (a domain name).</li>
 <li>Sanctions screening, business-day calendars, exchange rates, the WARDEN scan and the x402 check run on our own servers and send your input to no one else.</li>
 <li>A HISTOR lookup asks our own HISTOR log; it never contacts the server you ask about.</li>
+<li>A transcription quote sends the file's URL, its stated length and the language you name to Speech is Cheap, which answers with its price. We do not fetch the file. If your agent then pays, it deals with Speech is Cheap directly, under their terms.</li>
 <li>A package check runs on our HESTIA hearth, which asks the npm or PyPI registry, and OSV, about the package you name. A server search sends the words of your task to our own HISTOR log.</li>
 <li>We do not sell, rent or share call data or logs with anyone else, and we do not use them to train models.</li>
 </ul>

@@ -1,0 +1,221 @@
+{
+  "before": {
+    "diff_code": [
+      "C /app/atlas/main.py",
+      "C /app/atlas/product_parts/catalog.py",
+      "C /app/atlas/product_parts/hazard_products.py"
+    ],
+    "health": "healthy",
+    "id": "e4f2ba7885d1a1f0ad8b8e28dd703affe07b561fbc59d192cf42d1da029124f0",
+    "image": "sha256:a0ac2bbe3d3d57d62a18ce2aed736319c25207d6c3a3b65e20565bbd8e4ddf3a",
+    "restarts": 0,
+    "utc": "2026-12-13T18:38:33Z",
+    "wire": {
+      "ok": true,
+      "service": "atlas",
+      "stations": 1133,
+      "status": "ok",
+      "version": "0.3.3"
+    }
+  },
+  "candidate": {
+    "files": 129,
+    "pip_check": true,
+    "python": "3.12.15",
+    "smoke": {
+      "accounts_preserved": true,
+      "archive_gap_ms": 1260000,
+      "hybrid_verified": true,
+      "map": true,
+      "old_and_new_credential_fixtures": true,
+      "products": 17,
+      "version": "0.5.1"
+    },
+    "uid": 10001,
+    "utc": "2026-12-13T18:47:47Z",
+    "wheel_files": 89
+  },
+  "final": {
+    "app_version": "0.5.1",
+    "checks": {
+      "earliest_radar_preserved": true,
+      "existing_accounts_retained": true,
+      "history": true,
+      "hybrid_verified": true,
+      "keys_unchanged": true,
+      "layers": 71,
+      "map": true,
+      "original_db_files": 4,
+      "products": 17,
+      "radar_after": 1663372,
+      "radar_before": 1663214,
+      "schema_unchanged": true
+    },
+    "compose": [
+      "atlas-atlas-1 running",
+      "atlas-atlas-1-security-prev-1797187776905395446 exited"
+    ],
+    "files": 129,
+    "health": {
+      "cached_readings": 112,
+      "ok": true,
+      "poll_count": 4,
+      "poll_errors": 0,
+      "stale": false,
+      "stations": 1162,
+      "status": "ok",
+      "version": "0.5.1"
+    },
+    "id": "cbb4d2bd3ff730692fe254b17ce26621a46982c02a47d794093a65df46c3d94c",
+    "image": "sha256:8759e20fc9683191c69d40edf8bd346f190d9fd9fdc17cb5d9c1a47c6714d886",
+    "log_counts": {
+      " 500 Internal Server Error": 0,
+      "Application startup failed": 0,
+      "ERROR:": 0,
+      "ImportError": 0,
+      "ModuleNotFoundError": 0,
+      "Traceback (most recent call last)": 0,
+      "sqlite3.OperationalError": 0
+    },
+    "logs_checked": 313,
+    "only_one_running_on_volume": true,
+    "original_retained": true,
+    "orjson": false,
+    "packages": {
+      "PyYAML": "6.0.2",
+      "aimarket-atlas": "0.5.1",
+      "annotated-doc": "0.0.5",
+      "annotated-types": "0.8.0",
+      "anyio": "4.15.1",
+      "certifi": "2026.10.19",
+      "cffi": "2.1.1",
+      "click": "8.5.0",
+      "cryptography": "50.0.2",
+      "dilithium-py": "1.5.1",
+      "fastapi": "0.162.0",
+      "h11": "0.16.0",
+      "h3": "4.5.0",
+      "httpcore": "1.0.9",
+      "httptools": "0.9.0",
+      "httpx": "0.28.1",
+      "idna": "3.20",
+      "opentelemetry-api": "1.45.2",
+      "pip": "26.2",
+      "pycparser": "3.11",
+      "pydantic": "2.11.4",
+      "pydantic-settings": "2.9.1",
+      "pydantic_core": "2.33.2",
+      "python-dotenv": "1.2.4",
+      "starlette": "1.10.0",
+      "typing-inspection": "0.4.4",
+      "typing_extensions": "4.16.0",
+      "uvicorn": "0.34.2",
+      "uvloop": "0.23.0",
+      "watchfiles": "1.3.0",
+      "websockets": "17.2"
+    },
+    "pip_check": true,
+    "python": "3.12.15",
+    "restarts": 0,
+    "rollback_status": "exited",
+    "settings_unchanged": true,
+    "target": "factory/atlas-atlas-1",
+    "uid": 10001,
+    "utc": "2026-12-13T18:52:54Z",
+    "verified": true,
+    "wheel_files": 89
+  },
+  "host": "factory-vps",
+  "manual_release_override": {
+    "base": "/root/claudecode/aicom/atlas/docker-compose.yml",
+    "base_tag": "atlas-nexrad-history-20261206:atlas-atlas-1",
+    "base_unchanged": true,
+    "build": false,
+    "env_matches": true,
+    "image": "sha256:8759e20fc9683191c69d40edf8bd346f190d9fd9fdc17cb5d9c1a47c6714d886",
+    "path": "/root/atlas051-20261213/compose-atlas-release.yml",
+    "pull_policy": "never",
+    "sha256": "407960d26b6f6c20ff616511831bb2b6123e8b1e1ff2ed944407d871fccbb347",
+    "tag": "atlas-main-20261213:0.5.1-d6f3fe21ee64",
+    "trial_limit_preserved": true,
+    "utc": "2026-12-13T18:52:38Z",
+    "verified": true,
+    "volume_matches": true
+  },
+  "package": {
+    "also_different_dist_info": [
+      "WHEEL",
+      "RECORD"
+    ],
+    "different_package_files": [
+      "atlas/credits.py"
+    ],
+    "new_publication": false,
+    "published_wheel_sha256": "fcce5b334a8d63f744a845b5ba9b02ef495473bc31f0303f63a32b447d7e193c",
+    "pypi": "https://pypi.org/pypi/aimarket-atlas/0.5.1/json",
+    "wheel_sha256": "384154fe428324c96c15b87df30d9d73a9234931ce767548c67a377308d1fc10"
+  },
+  "preflight": {
+    "added": [
+      "atlas/_config/extra_sensors.yaml",
+      "atlas/_config/om_mesh_cities.yaml",
+      "atlas/_config/sc_mesh_cities.yaml"
+    ],
+    "changed": [
+      "atlas/__init__.py",
+      "atlas/credits.py",
+      "atlas/ecosystem_context.py",
+      "atlas/extra_sensors.py",
+      "atlas/gnss_index.py",
+      "atlas/main.py",
+      "atlas/om_mesh.py",
+      "atlas/sc_mesh.py",
+      "atlas/stations.py",
+      "requirements.txt"
+    ],
+    "input_files": 129,
+    "input_sha256": "ef6af35391bbc2bcd528961805b717b857ffd2ecf6ba09769efe1cbbc7061abe",
+    "old_file_set_sha256": "78beb9e74941166967d5ab404551f6302779ae9a56470f61df32a1948c50b18d",
+    "preserved_appledouble_files": 27,
+    "unchanged": 116
+  },
+  "release": "d6f3fe21ee64e12128361892495dc6e3b0c97c3c",
+  "release_version": "0.5.1",
+  "rollback": {
+    "backup_utc": "2026-12-13T18:45:57Z",
+    "container": "atlas-atlas-1-security-prev-1797187776905395446",
+    "image_tag": "atlas051-rollback-20261213:0.3.3",
+    "kit": "/root/atlas051-20261213",
+    "matching_files": 153,
+    "old_compose_tag_image": "sha256:247c5c6d1eb9ab64220b9f1e151cbc6655eb0a02b4ff856a37d35151f4989f13",
+    "original_retained": true,
+    "other_files": 6,
+    "sqlite_quick_check": 4,
+    "state": "exited",
+    "verified_image": "sha256:9c77e99e1bb6003d6769418e07a6181c6c98933711e60459b044830999573595"
+  },
+  "service": "atlas-atlas-1",
+  "switch": {
+    "api_ready_since_stop_s": 8.4,
+    "checks": {
+      "earliest_radar_preserved": true,
+      "existing_accounts_retained": true,
+      "history": true,
+      "hybrid_verified": true,
+      "keys_unchanged": true,
+      "layers": 71,
+      "map": true,
+      "original_db_files": 4,
+      "products": 17,
+      "radar_after": 1663214,
+      "radar_before": 1663214,
+      "schema_unchanged": true
+    },
+    "checks_complete_s": 57.4,
+    "config_verified": true,
+    "id": "cbb4d2bd3ff730692fe254b17ce26621a46982c02a47d794093a65df46c3d94c",
+    "image": "sha256:8759e20fc9683191c69d40edf8bd346f190d9fd9fdc17cb5d9c1a47c6714d886",
+    "old_exit": 143,
+    "utc": "2026-12-13T18:50:36Z"
+  }
+}

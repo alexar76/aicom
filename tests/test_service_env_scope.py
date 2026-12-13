@@ -457,11 +457,11 @@ SCANNED = ["factory", "frontend", "hub", "atlas", "alien-monitor"]
     ("factory", {"STRIPE_SECRET_KEY", "VERCEL_TOKEN", "BASE_RPC_URL", "TOGETHER_API_KEY",
                  "METIS_URL", "POSTGRES_PASSWORD", "AIFACTORY_PROD", "AIMARKET_DEPOSIT_CLAIMS_DIR"}),
     ("frontend", {"AIFACTORY_ENABLE_HSTS", "AIFACTORY_FRONTEND_CSP", "INTERNAL_API_URL"}),
-    ("hub", {"DATABASE_URL", "AIFACTORY_PAYMENT_MIN_CONFIRMATIONS", "BASE_RPC_URL",
+    ("hub", {"DATABASE_URL", "AIFACTORY_ENV", "AIFACTORY_PAYMENT_MIN_CONFIRMATIONS", "BASE_RPC_URL",
              "AIFACTORY_PAYMENT_RPC_BASE", "METIS_URL", "METIS_API_KEY", "OPENROUTER_API_KEY"}),
     ("atlas", {"ATLAS_OPERATOR_TOKEN", "ATLAS_SIGNING_SEED_B64", "ATLAS_CREDITS_ENABLED",
                "DEEPSEEK_API_KEY", "AIFACTORY_PROD"}),
-    ("alien-monitor", {"ALIEN_API_TOKEN"}),
+    ("alien-monitor", {"ALIEN_API_TOKEN", "AIFACTORY_ENV", "DYNAMIS_URL"}),
 ])
 def test_the_scan_sees_what_the_service_reads(service, known):
     names, _ = service_reads(service)
@@ -514,6 +514,19 @@ def test_rollout_leaves_image_owned_variables_to_the_new_image():
         kept = [e.split("=", 1)[0] for e in service_env.filtered(service, old_env)]
         assert not {"PATH", "PYTHON_VERSION", "PYTHON_SHA256", "GPG_KEY", "LANG", "HOSTNAME"} & set(kept), (service, kept)
     assert service_env.filtered("hub", old_env) == ["AIMARKET_HUB_NAME=x"]
+
+
+def test_production_tag_and_catalogue_settings_survive_only_where_used():
+    tag = "AIFACTORY_ENV=production"
+    endpoint = "DYNAMIS_URL=https://status.invalid"
+    bound = "AIMARKET_FEDERATED_MAX_UNVERIFIED_S=3600"
+    pilot = "AIMARKET_HALOWERK_OCR_PILOT=1"
+    settings = [tag, endpoint, bound, pilot]
+    assert service_env.filtered("hub", settings) == [tag, bound, pilot]
+    assert service_env.filtered("factory", settings) == [tag, bound]
+    assert service_env.filtered("alien-monitor", settings) == [tag, endpoint]
+    for service in ("frontend", "atlas", "grafana"):
+        assert service_env.filtered(service, settings) == []
 
 
 # ── ...and nothing that belongs to someone else ─────────────────────────────────────────
@@ -722,6 +735,18 @@ def test_generated_env_files_never_enter_a_build_context(path):
     "examples/n8n-order-check/.runtime/n8n/state.json",
     "lottery/alien-monitor/frontend/package-lock.json",
     "data/config/admin.json", "data/config/admin_users.json", "data/config/model_providers.yaml",
+    "sample-mnemosyne-reality.json", "sample-mnemosyne-vless.txt", "killswitch-test.sh",
+    "scripts/.mirror-forbidden-hosts.bak", "scripts/delivery-survey/buy.jsonl",
+    ".tmp-import/private.json", "satellite/private_product_git/product.json",
+    "contracts/solana/keys/dev.json", "aimarket-hub/examples/hello-capability/provider_key",
+    "aimarket-hub/examples/subcontract-capability/daily_spend.json",
+    ".docker/config.json", ".pypirc", ".netrc", "satellite/.npmrc", "satellite/.npmrc.bak",
+    "satellite/signer.key_mldsa", "satellite/hub_signing_key_mldsa", "satellite/oracle_vrf_sk",
+    "satellite/session_secret", "satellite/dataset_salt", "satellite/id_ed25519", "satellite/id_rsa",
+    "satellite/server.pem", "satellite/tls.p12", "satellite/identity.pfx",
+    "satellite/desk.db", "satellite/desk.db-wal", "satellite/ledger.sqlite", "satellite/ledger.sqlite-shm",
+    "satellite/skopos.sqlite3-wal", "satellite/skopos.sqlite3-journal", "satellite/data/.env.example",
+    "warden/docs/data/.env", "warden/docs/data/private.key", "warden/docs/data/run/.ssh/id_ed25519",
 ])
 def test_host_evidence_and_legacy_copies_never_enter_build_context(path):
     assert _dockerignore_excludes(path), f"host-only {path} would be baked into the image"
@@ -730,7 +755,10 @@ def test_host_evidence_and_legacy_copies_never_enter_build_context(path):
 @pytest.mark.parametrize("path", [
     ".env.example", "satellite/.env.example", "security/vendor/deepmerge-safe/index.js", "web/backend/main.py",
     "data/config/model_providers.example.yaml", "contracts/evm/lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
-    "warden/docs/data/measurements.json",
+    "warden/docs/data/measurements.json", "warden/.npmrc", "warden/scripts/quality-public-key.pem",
+    "dynamis/server/dynamis_server/attest_roots/amd-Milan.pem", "dynamis/clients/agent/release-public.pem",
+    "histor/scanner/quality/quality-public-key.pem", "momus/momus/targets/quality-public-key.pem",
+    "aimarket-hub/aimarket_hub/_signing_key_storage.py",
 ])
 def test_required_runtime_source_stays_in_build_context(path):
     assert not _dockerignore_excludes(path)

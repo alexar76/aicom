@@ -1,0 +1,33 @@
+{
+ "at": "2026-12-12T10:07:36Z",
+ "plain_owner_path": {
+  "status": 200,
+  "seconds": 0.59,
+  "provider": "pc21907da26da1a8d0e7e",
+  "model": "qwen2.5-0.5b-instruct",
+  "answer": "DYNAMIS store model is fine."
+ },
+ "sealed_end_to_end": {
+  "status": 200,
+  "seconds": 0.38,
+  "privacyHeader": "provider-visible",
+  "tier": "provider-visible",
+  "kid": "da44332eea859c70",
+  "plaintextVisibleInEnvelope": false,
+  "innerStatus": 200,
+  "answer": "violet-heron-42",
+  "ciphertextBytes": 852
+ },
+ "sealed_replay": {
+  "status": 400,
+  "body": "{\"detail\":\"this sealed request was already served\",\"error\":\"sealed_refused\"}"
+ },
+ "market_confidential_request": {
+  "status": 503,
+  "body": "{\"detail\":\"Public inference is unavailable until paid inference is configured.\"}"
+ },
+ "public_without_token": {
+  "status": 503,
+  "body": "{\"detail\":\"Public inference is unavailable until paid inference is configured.\"}"
+ }
+}

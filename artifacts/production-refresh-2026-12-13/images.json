@@ -1,0 +1,445 @@
+{
+  "description": "Dependency-only rebuild per running image. Versions were taken from main constraints and requirements. Existing application files including older source manifests are retained to preserve host-specific behavior. No release of unrelated code, migration or OS packages.",
+  "images": [
+    {
+      "base": "sha256:4c9e54d1d3d37500ffed4832a18d999dfc2dcbd76f44f36bb5a4bd459fb1fa4a",
+      "canonical_dockerfile_sha256": "99580fe7dc5b734e82ca1e3dca239ff0753e62bcf1031a985a678d2c466141dd",
+      "checked_package_files": 305,
+      "code_files_compared": {
+        "core/config_merge.py": {
+          "before_sha256": "83614e0dc2f75edc818d743028c583cba2fee7523cc92102d5a9289186552a05",
+          "identical": false,
+          "main_file": "core/config_merge.py",
+          "main_sha256": "2b72f2cde56a2d2a1ee4b81fc49c7711dd081a61e2e07ab3cbe97dcdc926d4f9"
+        },
+        "core/config_overlay.py": {
+          "before_sha256": "76400bb86eb6442d1b140fdd355e64c4afb1e20144cdf3a3b07038dbea6431b9",
+          "identical": false,
+          "main_file": "core/config_overlay.py",
+          "main_sha256": "f53fe908b65fbf7d60d13a04404d55d7e985f68acde4ce6a0ff8b8e3c743a599"
+        },
+        "core/logging_utils.py": {
+          "before_sha256": "ee1aebeda8b0f5e31f9c0e1c0bb9a56315d1a867d7978d95a7b5d35356457d09",
+          "identical": false,
+          "main_file": "core/logging_utils.py",
+          "main_sha256": "13bebe05bca1a0f35de77a39698a5910a43e02086c56c8e79b5daefb32532bd6"
+        },
+        "core/paths.py": {
+          "before_sha256": "0dc71abcefd0739ab2ee4379ad2f859ecef16331dd30c4138f4bed3834cb762c",
+          "identical": true,
+          "main_file": "core/paths.py",
+          "main_sha256": "0dc71abcefd0739ab2ee4379ad2f859ecef16331dd30c4138f4bed3834cb762c"
+        },
+        "entrypoint.sh": {
+          "before_sha256": "03345e07e6c28d773d3632a36d2c0f1a798ae742319d3b4ab865127a4229420a",
+          "identical": true,
+          "main_file": "entrypoint.sh",
+          "main_sha256": "03345e07e6c28d773d3632a36d2c0f1a798ae742319d3b4ab865127a4229420a"
+        },
+        "requirements.txt": {
+          "before_sha256": "08f81de16ea34e5e056b40507d5791838cfda6e34fea1968fbe0fe6eca2162fe",
+          "identical": false,
+          "main_file": "requirements.txt",
+          "main_sha256": "a127d05a9eb88e925606f9e5576fef28656d3784d537742cdff87a9cc5537682"
+        },
+        "scripts/security/service_env.py": {
+          "before_sha256": "58dff2ce056ad7caede4094b0283c4efef67e1a32968f71ceec376e5909884d7",
+          "identical": false,
+          "main_file": "scripts/security/service_env.py",
+          "main_sha256": "d6c45b4ec9b5e28cd235d6e7fc1df923a81692cf7250f948a94c37399074f346"
+        },
+        "web/backend/main.py": {
+          "before_sha256": "101e635796abd5258fddbc3ca37866563d85a4c7c9ce88c9536af49987769160",
+          "identical": false,
+          "main_file": "web/backend/main.py",
+          "main_sha256": "70dec818646a9f3178a2ac6be7c2f5f99f37e999b87c89d81cd76962ad6f697d"
+        }
+      },
+      "constraints_sha256": "ab153095bbf7a07354abc0e7c61ce637bbafa6416b109535cb7dd7860364f0d1",
+      "delta": {
+        "opentelemetry-api": [
+          "1.45.1",
+          "1.45.2"
+        ],
+        "opentelemetry-exporter-http-transport": [
+          "0.66b1",
+          "0.66b2"
+        ],
+        "opentelemetry-exporter-otlp-common": [
+          "0.66b1",
+          "0.66b2"
+        ],
+        "opentelemetry-exporter-otlp-proto-common": [
+          "1.45.1",
+          "1.45.2"
+        ],
+        "opentelemetry-exporter-otlp-proto-http": [
+          "1.45.1",
+          "1.45.2"
+        ],
+        "opentelemetry-proto": [
+          "1.45.1",
+          "1.45.2"
+        ],
+        "opentelemetry-sdk": [
+          "1.45.1",
+          "1.45.2"
+        ],
+        "opentelemetry-semantic-conventions": [
+          "0.66b1",
+          "0.66b2"
+        ],
+        "orjson": [
+          "3.11.6",
+          null
+        ]
+      },
+      "image": "sha256:c6a0610ef511ee187b8101f093af7f1091e3f0db3feb46d16dbc0b3ad3e698e9",
+      "isolated": true,
+      "module_checks": {},
+      "package_groups_prior_sha256": {
+        "opentelemetry-api": "e9e2103af2c8c1bafe341c91483983bfb9fae73d421360ae10649709ec3a2c34",
+        "opentelemetry-exporter-http-transport": "6a2834163077c68f29a55660388222897ba025589fb16937a0ffa11c2e73dd95",
+        "opentelemetry-exporter-otlp-common": "eb37987449646862f2a34c993f52b2e691f021eddd167df9be90d10528c94f64",
+        "opentelemetry-exporter-otlp-proto-common": "274054f1134e63778890ba9c11342e91b372490a032b422df97c367e2dfb1c3e",
+        "opentelemetry-exporter-otlp-proto-http": "df2caa4d9f219a163e4c35e0775cfbdcf8fb7de8588d7c752443c61ddd132098",
+        "opentelemetry-proto": "8f826c98cf45e1ed1cb9f18bbf659807078db04baa14fd8fe5251511e6106032",
+        "opentelemetry-sdk": "c7f036a29d8fc0f0c2a43ab97b38400dc82a5afdbd7716216a14f53143de8e56",
+        "opentelemetry-semantic-conventions": "f401849a4cc9fccf2db2a5be9b502f204f0ce55eae54068968d5e67bea304076",
+        "orjson": "37a32134027642b149abaa71e4ab477f640b2b1cac541c59b17d72059095776b"
+      },
+      "pip_check": true,
+      "smoke": true,
+      "source": "requirements.txt",
+      "source_sha256": "a127d05a9eb88e925606f9e5576fef28656d3784d537742cdff87a9cc5537682",
+      "target": "factory/aicom-app-1",
+      "wheel_sha256": {
+        "constraints.txt": "ab153095bbf7a07354abc0e7c61ce637bbafa6416b109535cb7dd7860364f0d1",
+        "opentelemetry_api-1.45.2-py3-none-any.whl": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34",
+        "opentelemetry_exporter_http_transport-0.66b2-py3-none-any.whl": "fd5f5b490c099acda1cd7b909d5e8981436bf18cc8c6098d302d114c271720e9",
+        "opentelemetry_exporter_otlp_common-0.66b2-py3-none-any.whl": "ace86efb75489f925f1ef809856ae5f0c7db534e4afdc624530222228b1236a5",
+        "opentelemetry_exporter_otlp_proto_common-1.45.2-py3-none-any.whl": "af483b24217028892f017096731b794b196b785025d2e6808874720fd0b05a80",
+        "opentelemetry_exporter_otlp_proto_http-1.45.2-py3-none-any.whl": "6e4d025138829d0ee57946930c2ccad6491ad4d92a958e9c7eea69278fe60cfc",
+        "opentelemetry_proto-1.45.2-py3-none-any.whl": "03a7ca1b43f89fd5b965d5975902bb2515c0c86e2428b456836e9a6149c6235a",
+        "opentelemetry_sdk-1.45.2-py3-none-any.whl": "ff974ea70ee4f1d51e2ec152db37c2b626c7bf82bb3f7d86114fd8704e7199c6",
+        "opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl": "4cbe61e5f9275d57ab31708446e7938ef4291ebbe6a7fca6f7a629c5acae87d8"
+      }
+    },
+    {
+      "base": "sha256:3bdb5ad9d1cfa4e7c074101032f4c2fab28795c332d86d208ff483331d4f9778",
+      "canonical_dockerfile_sha256": "4cfac1453f9bb8d5dd51622a40d42e58aa4669fbcff6f3cb794c231317226290",
+      "checked_package_files": 42,
+      "code_files_compared": {
+        "core/oracle_core/app.py": {
+          "before_sha256": "ba17272775e04d3537a70d16b03799141e2525b7913b3010dc8688f1618da1d8",
+          "identical": false,
+          "main_file": "oracles/core/oracle_core/app.py",
+          "main_sha256": "b2638284c44f586416ccebd5cdfc8b847b7b9eacbd27a8a3c8cd5912472bc45c"
+        },
+        "core/oracle_core/tiers.py": {
+          "before_sha256": "3cf2ae59e7e885b26b141114f75f5e7f8388bee8bd4cf404da400e69890246d9",
+          "identical": true,
+          "main_file": "oracles/core/oracle_core/tiers.py",
+          "main_sha256": "3cf2ae59e7e885b26b141114f75f5e7f8388bee8bd4cf404da400e69890246d9"
+        },
+        "core/pyproject.toml": {
+          "before_sha256": "3d51db6d9c6dcb57cb02fd43c117280eb0a36ca1d9ef5eab1d244e7983d51d3c",
+          "identical": false,
+          "main_file": "oracles/core/pyproject.toml",
+          "main_sha256": "3801e8b3d28ae596602d62d3a4afed4fe4c0659cf2feb4e6dd9ff8d6db626325"
+        }
+      },
+      "constraints_sha256": "d66121a890c48f982e25204ed74e8d96763cc2203060a2be961017a07075a920",
+      "delta": {
+        "opentelemetry-api": [
+          "1.45.1",
+          "1.45.2"
+        ]
+      },
+      "image": "sha256:7ae68d20f4a4c9e2513877a3d0c778a9501c02b827bd1e7c7855ebad9bacd8e2",
+      "isolated": true,
+      "module_checks": {
+        "emporion.capture": "identical"
+      },
+      "package_groups_prior_sha256": {
+        "opentelemetry-api": "8d913cb71172ffb63bd1560c93b06bec380bc17bd5e95ebc61998506ce2cd2b2"
+      },
+      "pip_check": true,
+      "smoke": true,
+      "source": "oracles/core/constraints.txt",
+      "source_sha256": "d66121a890c48f982e25204ed74e8d96763cc2203060a2be961017a07075a920",
+      "target": "factory/symmartys",
+      "wheel_sha256": {
+        "constraints.txt": "d66121a890c48f982e25204ed74e8d96763cc2203060a2be961017a07075a920",
+        "opentelemetry_api-1.45.2-py3-none-any.whl": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34"
+      }
+    },
+    {
+      "base": "sha256:b98d12177eb6cbbbc77ff15a5883b293c24953e1b59d94c2d0ff3931220b9423",
+      "canonical_dockerfile_sha256": "d1a38a6127da02fffacb711bd8ccbea7c1f4b2fac0b6de9be5cbf48fb9dae59e",
+      "checked_package_files": 42,
+      "code_files_compared": {
+        "pyproject.toml": {
+          "before_sha256": "d5e4cde86abc9b28e5337b164d6b367631b34c7cdefe2368b150a3a7ed12582f",
+          "identical": false,
+          "main_file": "hestia/pyproject.toml",
+          "main_sha256": "0bdca4353b754daf2a1850fd14b5b4906cddf71e0dfb98cf3ca2b99c704e2f4c"
+        }
+      },
+      "constraints_sha256": "48c5f9a61a7305fd53ccb3daec93b73f2e25c9a23adb43e40da237335d2fcaac",
+      "delta": {
+        "opentelemetry-api": [
+          "1.45.1",
+          "1.45.2"
+        ]
+      },
+      "image": "sha256:8543fee19816a2ca790be86320b2b6f3aeadb8a2cd153c482bc10b4002ecd731",
+      "isolated": true,
+      "module_checks": {
+        "hestia.domains": "identical"
+      },
+      "package_groups_prior_sha256": {
+        "opentelemetry-api": "15a47499bba29573bf2e4728676d16c5139069ba9729fcbe642754c9748b3d16"
+      },
+      "pip_check": true,
+      "smoke": true,
+      "source": "hestia/constraints.txt",
+      "source_sha256": "48c5f9a61a7305fd53ccb3daec93b73f2e25c9a23adb43e40da237335d2fcaac",
+      "target": "competing/hestia-hestia-1",
+      "wheel_sha256": {
+        "constraints.txt": "48c5f9a61a7305fd53ccb3daec93b73f2e25c9a23adb43e40da237335d2fcaac",
+        "opentelemetry_api-1.45.2-py3-none-any.whl": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34"
+      }
+    },
+    {
+      "base": "sha256:a6e92a87b097de4d0deb57f75b544393019fae822c77bca287c6132a1a6525bf",
+      "canonical_dockerfile_sha256": "d1a38a6127da02fffacb711bd8ccbea7c1f4b2fac0b6de9be5cbf48fb9dae59e",
+      "checked_package_files": 42,
+      "code_files_compared": {
+        "pyproject.toml": {
+          "before_sha256": "d5e4cde86abc9b28e5337b164d6b367631b34c7cdefe2368b150a3a7ed12582f",
+          "identical": false,
+          "main_file": "hestia/pyproject.toml",
+          "main_sha256": "0bdca4353b754daf2a1850fd14b5b4906cddf71e0dfb98cf3ca2b99c704e2f4c"
+        }
+      },
+      "constraints_sha256": "48c5f9a61a7305fd53ccb3daec93b73f2e25c9a23adb43e40da237335d2fcaac",
+      "delta": {
+        "opentelemetry-api": [
+          "1.45.1",
+          "1.45.2"
+        ]
+      },
+      "image": "sha256:1aefd8d03db5ddbda9297727a23d22c7414eb3e8408ead5d7985e357f16acb75",
+      "isolated": true,
+      "module_checks": {
+        "hestia.domains": "identical"
+      },
+      "package_groups_prior_sha256": {
+        "opentelemetry-api": "15a47499bba29573bf2e4728676d16c5139069ba9729fcbe642754c9748b3d16"
+      },
+      "pip_check": true,
+      "smoke": true,
+      "source": "hestia/constraints.txt",
+      "source_sha256": "48c5f9a61a7305fd53ccb3daec93b73f2e25c9a23adb43e40da237335d2fcaac",
+      "target": "competing/hestia-hestia-runner-1",
+      "wheel_sha256": {
+        "constraints.txt": "48c5f9a61a7305fd53ccb3daec93b73f2e25c9a23adb43e40da237335d2fcaac",
+        "opentelemetry_api-1.45.2-py3-none-any.whl": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34"
+      }
+    },
+    {
+      "base": "sha256:1e93c38a85d37f6c0acee3a131a55f34e2ff7f2e43067c814d4f9ddcb638a52c",
+      "canonical_dockerfile_sha256": "424025a474bd4f5cc788a940d1e35b59aec092f1315ece89cf629d3f2b8757e8",
+      "checked_package_files": 117,
+      "code_files_compared": {
+        "pyproject.toml": {
+          "before_sha256": "6021bd734ca76088a26c6b9de05e425d06705d8310f9fbf8e0232783f5ae418a",
+          "identical": false,
+          "main_file": "helios/pyproject.toml",
+          "main_sha256": "5b55299156656aac856cfb14182e0b5d4c0a7dd1574844082b3d3983ec12cc5e"
+        }
+      },
+      "constraints_sha256": "2bd241e15d6f3a8031b6b3ba3b6f0d079e9a9ce2eeab801020a10e06e534494f",
+      "delta": {
+        "oauthlib": [
+          "4.0.0",
+          "4.0.1"
+        ],
+        "opentelemetry-api": [
+          "1.45.1",
+          "1.45.2"
+        ]
+      },
+      "image": "sha256:569452442f33df1f211a7d17e1735dfc9a226891cc1e108cddecdb5b8c50d5d7",
+      "isolated": true,
+      "module_checks": {
+        "helios.ingest": "identical",
+        "helios.queue": "identical",
+        "helios.worker": "identical",
+        "helios.youtube.upload": "identical"
+      },
+      "package_groups_prior_sha256": {
+        "oauthlib": "bef7b7c857efc542e10d4e04048f5cb576627bfd726c3261f80a28dc187d0f73",
+        "opentelemetry-api": "e60ed8c81ba514f1631fac47641bbcabcf2f114673b75a04bf7a7beeb51814b6"
+      },
+      "pip_check": true,
+      "smoke": true,
+      "source": "helios/constraints.txt",
+      "source_sha256": "2bd241e15d6f3a8031b6b3ba3b6f0d079e9a9ce2eeab801020a10e06e534494f",
+      "target": "attested/helios",
+      "wheel_sha256": {
+        "constraints.txt": "2bd241e15d6f3a8031b6b3ba3b6f0d079e9a9ce2eeab801020a10e06e534494f",
+        "oauthlib-4.0.1-py3-none-any.whl": "498a298876e996301950a5b053d12c31628bb7b895db03666430c69ce182eb61",
+        "opentelemetry_api-1.45.2-py3-none-any.whl": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34"
+      }
+    },
+    {
+      "base": "sha256:ccfd4190ad5f8897ba21e1c3cfff20db00650d02bc7dc9bcf5352fdea1b3adad",
+      "canonical_dockerfile_sha256": "424025a474bd4f5cc788a940d1e35b59aec092f1315ece89cf629d3f2b8757e8",
+      "checked_package_files": 117,
+      "code_files_compared": {
+        "pyproject.toml": {
+          "before_sha256": "6021bd734ca76088a26c6b9de05e425d06705d8310f9fbf8e0232783f5ae418a",
+          "identical": false,
+          "main_file": "helios/pyproject.toml",
+          "main_sha256": "5b55299156656aac856cfb14182e0b5d4c0a7dd1574844082b3d3983ec12cc5e"
+        }
+      },
+      "constraints_sha256": "2bd241e15d6f3a8031b6b3ba3b6f0d079e9a9ce2eeab801020a10e06e534494f",
+      "delta": {
+        "oauthlib": [
+          "4.0.0",
+          "4.0.1"
+        ],
+        "opentelemetry-api": [
+          "1.45.1",
+          "1.45.2"
+        ]
+      },
+      "image": "sha256:09ffffe97a15089c60c9d7820785f23e3346d9d88b37906fb575fa22a2c9870a",
+      "isolated": true,
+      "module_checks": {
+        "helios.ingest": "identical",
+        "helios.queue": "identical",
+        "helios.worker": "identical",
+        "helios.youtube.upload": "identical"
+      },
+      "package_groups_prior_sha256": {
+        "oauthlib": "bef7b7c857efc542e10d4e04048f5cb576627bfd726c3261f80a28dc187d0f73",
+        "opentelemetry-api": "e60ed8c81ba514f1631fac47641bbcabcf2f114673b75a04bf7a7beeb51814b6"
+      },
+      "pip_check": true,
+      "smoke": true,
+      "source": "helios/constraints.txt",
+      "source_sha256": "2bd241e15d6f3a8031b6b3ba3b6f0d079e9a9ce2eeab801020a10e06e534494f",
+      "target": "attested/helios-worker",
+      "wheel_sha256": {
+        "constraints.txt": "2bd241e15d6f3a8031b6b3ba3b6f0d079e9a9ce2eeab801020a10e06e534494f",
+        "oauthlib-4.0.1-py3-none-any.whl": "498a298876e996301950a5b053d12c31628bb7b895db03666430c69ce182eb61",
+        "opentelemetry_api-1.45.2-py3-none-any.whl": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34"
+      }
+    },
+    {
+      "base": "sha256:dab1f2e08a2e90c34a02c2bff8d6b4eb03c3a932318e19c12b284d028cc77e3c",
+      "canonical_dockerfile_sha256": "4cfac1453f9bb8d5dd51622a40d42e58aa4669fbcff6f3cb794c231317226290",
+      "checked_package_files": 42,
+      "code_files_compared": {
+        "core/oracle_core/app.py": {
+          "before_sha256": "ba17272775e04d3537a70d16b03799141e2525b7913b3010dc8688f1618da1d8",
+          "identical": false,
+          "main_file": "oracles/core/oracle_core/app.py",
+          "main_sha256": "b2638284c44f586416ccebd5cdfc8b847b7b9eacbd27a8a3c8cd5912472bc45c"
+        },
+        "core/oracle_core/tiers.py": {
+          "before_sha256": "3cf2ae59e7e885b26b141114f75f5e7f8388bee8bd4cf404da400e69890246d9",
+          "identical": true,
+          "main_file": "oracles/core/oracle_core/tiers.py",
+          "main_sha256": "3cf2ae59e7e885b26b141114f75f5e7f8388bee8bd4cf404da400e69890246d9"
+        },
+        "core/pyproject.toml": {
+          "before_sha256": "df633a58160c7f507eb0e899737a109f1a5c7cd458a6eacaa9120ba53f8cd674",
+          "identical": false,
+          "main_file": "oracles/core/pyproject.toml",
+          "main_sha256": "3801e8b3d28ae596602d62d3a4afed4fe4c0659cf2feb4e6dd9ff8d6db626325"
+        }
+      },
+      "constraints_sha256": "d66121a890c48f982e25204ed74e8d96763cc2203060a2be961017a07075a920",
+      "delta": {
+        "opentelemetry-api": [
+          "1.45.1",
+          "1.45.2"
+        ]
+      },
+      "image": "sha256:a68724e0d0734b886035a99f35d89bc2fba6e891a4ee77a23f973139ec6c6519",
+      "isolated": true,
+      "module_checks": {
+        "oracle_core.app": "identical",
+        "oracle_core.tiers": "identical"
+      },
+      "package_groups_prior_sha256": {
+        "opentelemetry-api": "8d913cb71172ffb63bd1560c93b06bec380bc17bd5e95ebc61998506ce2cd2b2"
+      },
+      "pip_check": true,
+      "smoke": true,
+      "source": "oracles/core/constraints.txt",
+      "source_sha256": "d66121a890c48f982e25204ed74e8d96763cc2203060a2be961017a07075a920",
+      "target": "admin/oracles-chronos-1",
+      "wheel_sha256": {
+        "constraints.txt": "d66121a890c48f982e25204ed74e8d96763cc2203060a2be961017a07075a920",
+        "opentelemetry_api-1.45.2-py3-none-any.whl": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34"
+      }
+    },
+    {
+      "base": "sha256:ad4e44bdcf0139333941f3b6750fdfc5526e2d96f4a877fe7533e9edee5e6d91",
+      "canonical_dockerfile_sha256": "4cfac1453f9bb8d5dd51622a40d42e58aa4669fbcff6f3cb794c231317226290",
+      "checked_package_files": 42,
+      "code_files_compared": {
+        "core/oracle_core/app.py": {
+          "before_sha256": "ba17272775e04d3537a70d16b03799141e2525b7913b3010dc8688f1618da1d8",
+          "identical": false,
+          "main_file": "oracles/core/oracle_core/app.py",
+          "main_sha256": "b2638284c44f586416ccebd5cdfc8b847b7b9eacbd27a8a3c8cd5912472bc45c"
+        },
+        "core/oracle_core/tiers.py": {
+          "before_sha256": "3cf2ae59e7e885b26b141114f75f5e7f8388bee8bd4cf404da400e69890246d9",
+          "identical": true,
+          "main_file": "oracles/core/oracle_core/tiers.py",
+          "main_sha256": "3cf2ae59e7e885b26b141114f75f5e7f8388bee8bd4cf404da400e69890246d9"
+        },
+        "core/pyproject.toml": {
+          "before_sha256": "df633a58160c7f507eb0e899737a109f1a5c7cd458a6eacaa9120ba53f8cd674",
+          "identical": false,
+          "main_file": "oracles/core/pyproject.toml",
+          "main_sha256": "3801e8b3d28ae596602d62d3a4afed4fe4c0659cf2feb4e6dd9ff8d6db626325"
+        }
+      },
+      "constraints_sha256": "d66121a890c48f982e25204ed74e8d96763cc2203060a2be961017a07075a920",
+      "delta": {
+        "opentelemetry-api": [
+          "1.45.1",
+          "1.45.2"
+        ]
+      },
+      "image": "sha256:647bf3c065a347a3b6be963c135d949b705ce0b225319d92df6a29393d17a07e",
+      "isolated": true,
+      "module_checks": {
+        "oracle_core.app": "identical",
+        "oracle_core.tiers": "identical"
+      },
+      "package_groups_prior_sha256": {
+        "opentelemetry-api": "8d913cb71172ffb63bd1560c93b06bec380bc17bd5e95ebc61998506ce2cd2b2"
+      },
+      "pip_check": true,
+      "smoke": true,
+      "source": "oracles/core/constraints.txt",
+      "source_sha256": "d66121a890c48f982e25204ed74e8d96763cc2203060a2be961017a07075a920",
+      "target": "admin/oracles-oracle-family-1",
+      "wheel_sha256": {
+        "constraints.txt": "d66121a890c48f982e25204ed74e8d96763cc2203060a2be961017a07075a920",
+        "opentelemetry_api-1.45.2-py3-none-any.whl": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34"
+      }
+    }
+  ],
+  "main": "a2264e918b036015c3ff72a6f28450e3005cc1d1"
+}

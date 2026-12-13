@@ -1,0 +1,332 @@
+{
+  "checked_utc": "2026-12-13T16:13:56+00:00",
+  "coverage": {
+    "distinct_name_version_pairs": 223,
+    "distinct_names": 194,
+    "installed_instances": 430,
+    "targets": 8
+  },
+  "feeds": {
+    "osv": {
+      "counts": {
+        "advisory_instance_matches": 0,
+        "matched_name_version_pairs": 0,
+        "matched_package_instances": 0,
+        "matched_targets": 0,
+        "names_with_feed_records": 51,
+        "prior_backport_matches_confirmed_by_module_checks": 0,
+        "unique_record_ids": 0,
+        "unresolved_pairs": 0
+      },
+      "matches": [],
+      "source": {
+        "active_records_with_pypi": 26632,
+        "bytes": 38690800,
+        "checked": "Sun, 13 Dec 2026 16:02:37 GMT",
+        "generation": "1797158921409081",
+        "index_sha256": "164cf1b5466c08b51b1c4e3d8e4bd27fc012fb98a6689ba1559696cd9d0945b0",
+        "last_record_modified": "2026-12-13T10:45:03.296651347Z",
+        "modified": "Sun, 13 Dec 2026 10:48:41 GMT",
+        "origin_md5_verified": true,
+        "pypi_names": 13843,
+        "records": 27278,
+        "sha256": "dbb5d8cad9bf892a8b790ed74e616af16b0b8eabd95b6fa21646a0995905eeb2",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip",
+        "withdrawn_ignored": 646,
+        "zip_crc_verified": true
+      },
+      "unresolved": []
+    },
+    "vulnesis": {
+      "counts": {
+        "advisory_instance_matches": 9,
+        "matched_name_version_pairs": 4,
+        "matched_package_instances": 7,
+        "matched_targets": 7,
+        "names_with_feed_records": 5,
+        "prior_backport_matches_confirmed_by_module_checks": 9,
+        "unique_record_ids": 5,
+        "unresolved_pairs": 0
+      },
+      "matches": [
+        {
+          "affected_intervals": [
+            [
+              {
+                "introduced": "0.4.0"
+              },
+              {
+                "fixed": "0.4.2"
+              }
+            ]
+          ],
+          "aliases": [],
+          "assessment_20261207": "verified_backport",
+          "expected_modules_match": true,
+          "explicit_version": false,
+          "id": "GCVE-110-VULN-PYPI-2026-000589",
+          "package": "aimarket-emporion",
+          "target": "factory/symmartys",
+          "version": "0.4.1"
+        },
+        {
+          "affected_intervals": [
+            [
+              {
+                "introduced": "0.1.0"
+              },
+              {
+                "fixed": "0.1.3"
+              }
+            ]
+          ],
+          "aliases": [],
+          "assessment_20261207": "verified_backport",
+          "expected_modules_match": true,
+          "explicit_version": false,
+          "id": "GCVE-110-VULN-PYPI-2026-000635",
+          "package": "aimarket-hestia",
+          "target": "competing/hestia-hestia-1",
+          "version": "0.1.2"
+        },
+        {
+          "affected_intervals": [
+            [
+              {
+                "introduced": "0.1.0"
+              },
+              {
+                "fixed": "0.1.3"
+              }
+            ]
+          ],
+          "aliases": [],
+          "assessment_20261207": "verified_backport",
+          "expected_modules_match": true,
+          "explicit_version": false,
+          "id": "GCVE-110-VULN-PYPI-2026-000635",
+          "package": "aimarket-hestia",
+          "target": "competing/hestia-hestia-runner-1",
+          "version": "0.1.2"
+        },
+        {
+          "affected_intervals": [
+            [
+              {
+                "introduced": "0.2.0"
+              },
+              {
+                "fixed": "0.6.2"
+              }
+            ]
+          ],
+          "aliases": [],
+          "assessment_20261207": "verified_backport",
+          "expected_modules_match": true,
+          "explicit_version": false,
+          "id": "GCVE-110-VULN-PYPI-2026-000632",
+          "package": "aimarket-oracle-core",
+          "target": "admin/oracles-chronos-1",
+          "version": "0.6.1"
+        },
+        {
+          "affected_intervals": [
+            [
+              {
+                "introduced": "0.2.0"
+              },
+              {
+                "fixed": "0.6.2"
+              }
+            ]
+          ],
+          "aliases": [],
+          "assessment_20261207": "verified_backport",
+          "expected_modules_match": true,
+          "explicit_version": false,
+          "id": "GCVE-110-VULN-PYPI-2026-000632",
+          "package": "aimarket-oracle-core",
+          "target": "admin/oracles-oracle-family-1",
+          "version": "0.6.1"
+        },
+        {
+          "affected_intervals": [
+            [
+              {
+                "introduced": "0.2.0"
+              },
+              {
+                "fixed": "0.6.3"
+              }
+            ]
+          ],
+          "aliases": [],
+          "assessment_20261207": "verified_backport",
+          "expected_modules_match": true,
+          "explicit_version": false,
+          "id": "GCVE-110-VULN-PYPI-2026-000637",
+          "package": "aimarket-oracle-core",
+          "target": "admin/oracles-chronos-1",
+          "version": "0.6.1"
+        },
+        {
+          "affected_intervals": [
+            [
+              {
+                "introduced": "0.2.0"
+              },
+              {
+                "fixed": "0.6.3"
+              }
+            ]
+          ],
+          "aliases": [],
+          "assessment_20261207": "verified_backport",
+          "expected_modules_match": true,
+          "explicit_version": false,
+          "id": "GCVE-110-VULN-PYPI-2026-000637",
+          "package": "aimarket-oracle-core",
+          "target": "admin/oracles-oracle-family-1",
+          "version": "0.6.1"
+        },
+        {
+          "affected_intervals": [
+            [
+              {
+                "introduced": "0.1.0"
+              },
+              {
+                "fixed": "0.2.1"
+              }
+            ]
+          ],
+          "aliases": [],
+          "assessment_20261207": "verified_backport",
+          "expected_modules_match": true,
+          "explicit_version": false,
+          "id": "GCVE-110-PYPI-2026-021897",
+          "package": "helios-broadcast",
+          "target": "attested/helios",
+          "version": "0.2.0"
+        },
+        {
+          "affected_intervals": [
+            [
+              {
+                "introduced": "0.1.0"
+              },
+              {
+                "fixed": "0.2.1"
+              }
+            ]
+          ],
+          "aliases": [],
+          "assessment_20261207": "verified_backport",
+          "expected_modules_match": true,
+          "explicit_version": false,
+          "id": "GCVE-110-PYPI-2026-021897",
+          "package": "helios-broadcast",
+          "target": "attested/helios-worker",
+          "version": "0.2.0"
+        }
+      ],
+      "source": {
+        "active_records_with_pypi": 2903,
+        "checked": "2026-12-13T16:03:42+00:00",
+        "git_commit": "5ae028abcc5787df5f25d7f3f288faf48952b567",
+        "index_sha256": "c01ab86c63b75691020cd06a023da60e977099a887821c81f675fcaad86e307f",
+        "last_record_modified": "2026-12-13T12:05:11Z",
+        "modified": "2026-12-13T15:54:25Z",
+        "pypi_names": 2563,
+        "records": 63610,
+        "sha256": "604a7bf74d863409c097c05cd0db8a1bb20983eb87d93b2c244860c115fc24d9",
+        "url": "https://github.com/Vulnesis/advisory-database/tree/5ae028abcc5787df5f25d7f3f288faf48952b567",
+        "withdrawn_ignored": 15525
+      },
+      "unresolved": []
+    }
+  },
+  "history": {
+    "sha256": "ddf7802f182ee69b3de0e07991949b5044105630668ffbaa620233af9a607b6d",
+    "source": "artifacts/security-audit-2026-12-07/vulnetix-live.json"
+  },
+  "input_sha256": "1618b6d22a881011d6109f8d123368715fb21cfd8de8a5f06c7a343b58efe4b4",
+  "limits": [
+    "Public OSV PyPI and Vulnesis OSV archives only. No private feed, OS inventory, source reachability or exploitability assessment.",
+    "Version matches remain visible when a backport was previously verified. Module status comes from the supplied fingerprint comparisons for 7 December, not a new code review.",
+    "A package name without a record is counted as checked. Git-only ranges are not evaluated."
+  ],
+  "method": {
+    "inventory_hash": "SHA-256 of compact UTF-8 JSON with sorted normalized package names as keys and observed versions as values.",
+    "name": "PEP 503",
+    "packaging": "26.3",
+    "scanner_sha256": "954407edb8cd8dbac5e547e6de45e347f707304a48ec4189ae3f9be2a02f3993",
+    "version": "PEP 440, explicit versions and affected intervals, excluding withdrawn records"
+  },
+  "targets": {
+    "admin/oracles-chronos-1": {
+      "all_expected_modules_match": true,
+      "canonical_inventory_sha256": "c0359572185e1145d9b71b8a7118dbf624256ad53ed961253484dcf59abec1b1",
+      "historical_module_count": 2,
+      "installed": 33,
+      "reported_module_checks": 2,
+      "utc": "2026-12-13T16:11:48Z"
+    },
+    "admin/oracles-oracle-family-1": {
+      "all_expected_modules_match": true,
+      "canonical_inventory_sha256": "97c588cc95ab7b4ea103c401ecf49e13f1b84489942cecb24249b2392915f51c",
+      "historical_module_count": 2,
+      "installed": 50,
+      "reported_module_checks": 2,
+      "utc": "2026-12-13T16:12:08Z"
+    },
+    "attested/helios": {
+      "all_expected_modules_match": true,
+      "canonical_inventory_sha256": "8aee78c8a31af4fc1ef5afa49a933fce7396c7d04fc0c8685e08747c82d65e2f",
+      "historical_module_count": 4,
+      "installed": 50,
+      "reported_module_checks": 4,
+      "utc": "2026-12-13T16:11:53Z"
+    },
+    "attested/helios-worker": {
+      "all_expected_modules_match": true,
+      "canonical_inventory_sha256": "438fad83d0de1961f153db40e5634f86146676fb05012127450de2db40e87cc2",
+      "historical_module_count": 4,
+      "installed": 50,
+      "reported_module_checks": 4,
+      "utc": "2026-12-13T16:12:09Z"
+    },
+    "competing/hestia-hestia-1": {
+      "all_expected_modules_match": true,
+      "canonical_inventory_sha256": "adde009dbf973a735308cc520244350566bd894e9358ec307878efd18853223f",
+      "historical_module_count": 1,
+      "installed": 27,
+      "reported_module_checks": 1,
+      "utc": "2026-12-13T16:13:37Z"
+    },
+    "competing/hestia-hestia-runner-1": {
+      "all_expected_modules_match": true,
+      "canonical_inventory_sha256": "adde009dbf973a735308cc520244350566bd894e9358ec307878efd18853223f",
+      "historical_module_count": 1,
+      "installed": 27,
+      "reported_module_checks": 1,
+      "utc": "2026-12-13T16:13:02Z"
+    },
+    "factory/aicom-app-1": {
+      "all_expected_modules_match": null,
+      "canonical_inventory_sha256": "9ba8e0ad7372f3bc4774b897a055393efe58c2d63b603e7ea37e1f48bda185e3",
+      "historical_module_count": 0,
+      "installed": 150,
+      "reported_module_checks": 0,
+      "utc": "2026-12-13T16:13:06Z"
+    },
+    "factory/symmartys": {
+      "all_expected_modules_match": true,
+      "canonical_inventory_sha256": "3a00acac245cb952545376e22c24c636df4dafa9fa18b0a6ee26dbcd8f193d4c",
+      "historical_module_count": 1,
+      "installed": 43,
+      "reported_module_checks": 1,
+      "utc": "2026-12-13T16:12:20Z"
+    }
+  }
+}

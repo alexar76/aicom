@@ -1,0 +1,26 @@
+{
+  "spec": "addon-declaration/0.2",
+  "name": "dev.modelmarket/symmartys",
+  "version": "1.0.10",
+  "toolSetDigest": {
+    "spec": "mcp-tool-set-digest/1",
+    "contract": "sha256-4hq+TdbHqr1S/obsT/1a4g7w02sZkHbpMJ1T/LfKahs=",
+    "extras": "sha256-eLuLSJrRzmCnPnuEH7nCOuzUAIiFjdyia/3EqxLJDTA="
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://modelmarket.dev/tools/mcp/symmartys"
+    }
+  ],
+  "contact": "mailto:qwezzy721@gmail.com",
+  "issuedAt": "2026-12-13T07:12:56Z",
+  "expiresAt": "2027-06-11T07:12:56Z",
+  "key": {
+    "method": "http",
+    "domain": "modelmarket.dev",
+    "alg": "ed25519",
+    "id": "sha256:caff01d70193e8c6bd7e2eefd007705f5a6a0e29a48b479d5eec0a21f1ffffa2"
+  },
+  "signature": "zknsvXQf5OO7L68QJXq3IDMvrymvkVdf/c3LG+oQaNgqfiVs5nMqp3gHymjqiNQfiGCPp/MwJtGGyiTZwqEsDA=="
+}

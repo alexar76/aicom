@@ -1,0 +1,839 @@
+{
+  "cpu_platform": "existing image per host",
+  "log_scope": "Last 500 lines per replacement container at verification, counts of selected startup errors only.",
+  "main": "a2264e918b036015c3ff72a6f28450e3005cc1d1",
+  "restart": "Docker unless-stopped for all eight. Stock Compose files are unchanged. Service release overrides must be explicitly selected when composing a new stack.",
+  "retention": "Each previous image is tagged separately. Each prior container was replaced with a verified stopped clone without Compose ownership. No volumes removed. Backups and exact Docker settings remain on their originating hosts.",
+  "rollout": "2026-12-13",
+  "scope": "Eight service containers on four hosts, dependency layer only. Durations include service checks, not a downtime estimate.",
+  "services": [
+    {
+      "base_user": "10001:10001",
+      "checks_utc": "2026-12-13T16:16:38Z",
+      "elapsed_with_checks_s": 21.2,
+      "env_mounts_runtime_policy_verified": true,
+      "installed_files_against_wheels": 305,
+      "log_summary": {
+        "fatal": 0,
+        "module_errors": 0,
+        "startup_failed": 0,
+        "tracebacks": 0,
+        "worker_errors": 0
+      },
+      "manual_release_override": {
+        "automatic": false,
+        "base_has_build": true,
+        "base_selects_release": false,
+        "compose_project": "aicom",
+        "path": "/root/aicom-refresh8-20261213/compose-factory-release.yml",
+        "service": "app",
+        "sha256": "9376d4b18d12a8c71938668d3f252375e6fad64c518601a30d270fdcfc3be776",
+        "verified": true
+      },
+      "new_container": "bc772850bf8271ef7c9843e929e9fddb36e46f5db65124720391efe500d01b5b",
+      "new_image": "sha256:c6a0610ef511ee187b8101f093af7f1091e3f0db3feb46d16dbc0b3ad3e698e9",
+      "old_container": "e84faeffcac738ecfcfc5f3b91c93f002ca16690a05ccf58957a500695d25b3f",
+      "old_image": "sha256:4c9e54d1d3d37500ffed4832a18d999dfc2dcbd76f44f36bb5a4bd459fb1fa4a",
+      "pip_check": true,
+      "postflight": {
+        "fields": {
+          "service": "ai-factory-backend",
+          "status": "ok",
+          "version": "2.1.0"
+        },
+        "frontend": 200,
+        "health": "healthy",
+        "http": 200,
+        "restarts": 0,
+        "running": true,
+        "runtime": {
+          "backend": "sqlite",
+          "config_overlay": false,
+          "pipeline_bytes": 209092608,
+          "role": "all"
+        }
+      },
+      "preflight": {
+        "fields": {
+          "service": "ai-factory-backend",
+          "status": "ok",
+          "version": "2.1.0"
+        },
+        "frontend": 200,
+        "health": "healthy",
+        "http": 200,
+        "restarts": 0,
+        "running": true,
+        "runtime": {
+          "backend": "sqlite",
+          "config_overlay": false,
+          "pipeline_bytes": 209092608,
+          "role": "all"
+        }
+      },
+      "previous_tag": "refresh8-base-20261213:factory",
+      "restart_count": 0,
+      "rollback": {
+        "clone": "2acacc215b16f8303cae0c07700462e7c68ac6c3d0089beebac51fa60390496a",
+        "compose_ownership_removed": true,
+        "name": "aicom-app-1-security-prev-1797178363644013773",
+        "old_container_exit": 1,
+        "old_container_oom": false,
+        "other_compose_containers_preserved": 7,
+        "verified": true,
+        "volumes_preserved": true
+      },
+      "rollout_utc": "2026-12-13T16:13:06Z",
+      "service": "factory/aicom-app-1",
+      "smoke": true,
+      "snapshots": {
+        "settings": "/root/security-rollbacks/aicom-app-1-1797178363644013773",
+        "state": {
+          "folder": "/root/aicom-refresh8-20261213/state-factory-1797178188644897749",
+          "kind": "factory",
+          "sqlite": [
+            {
+              "bytes": 209092608,
+              "copy": "16.sqlite",
+              "name": "pipeline.db",
+              "quick_check": "ok",
+              "sha256": "8ddfd952eb35f29d30ba59c3655f7cf5fe9b8f882213a4104e0d1d318a16b1a6"
+            },
+            {
+              "bytes": 53248,
+              "copy": "26.sqlite",
+              "name": "procurement.sqlite3",
+              "quick_check": "ok",
+              "sha256": "9aa41188eaba40438295ab3bbdae50ee66fe9d039ae0968f651d0a0b1ca3e474"
+            },
+            {
+              "bytes": 131072,
+              "copy": "57.sqlite",
+              "name": "security_store.db",
+              "quick_check": "ok",
+              "sha256": "b2bb133934521fbdd7ca137f386c4022e9a3ba392094b6bad4cf028bd80f0434"
+            }
+          ],
+          "target": "factory/aicom-app-1",
+          "utc": "2026-12-13T16:09:48Z"
+        }
+      },
+      "tag": "refresh8-20261213:factory"
+    },
+    {
+      "base_user": "10001:10001",
+      "checks_utc": "2026-12-13T16:16:40Z",
+      "elapsed_with_checks_s": 15.3,
+      "env_mounts_runtime_policy_verified": true,
+      "installed_files_against_wheels": 42,
+      "log_summary": {
+        "fatal": 0,
+        "module_errors": 0,
+        "startup_failed": 0,
+        "tracebacks": 0,
+        "worker_errors": 0
+      },
+      "manual_release_override": {
+        "automatic": false,
+        "base_has_build": true,
+        "base_selects_release": false,
+        "compose_project": "symmartys",
+        "path": "/root/aicom-refresh8-20261213/compose-sym-release.yml",
+        "service": "symmartys",
+        "sha256": "0344058611214d69399dca71c16f17bb38136bb062de1face6428fa8d7848240",
+        "verified": true
+      },
+      "new_container": "a3ded24df37241369bdc22737817c1c840316de9a9b738dd43bae3a083226a1a",
+      "new_image": "sha256:7ae68d20f4a4c9e2513877a3d0c778a9501c02b827bd1e7c7855ebad9bacd8e2",
+      "old_container": "4da27aeb4c89f51da057d9693f18386dd130c72d02a793b94ecb3a1cd6f947db",
+      "old_image": "sha256:3bdb5ad9d1cfa4e7c074101032f4c2fab28795c332d86d208ff483331d4f9778",
+      "pip_check": true,
+      "postflight": {
+        "fields": {
+          "service": "symmartys",
+          "status": "ok",
+          "version": "0.6.2"
+        },
+        "health": "healthy",
+        "http": 200,
+        "manifest": {
+          "base_sha256": "d271c82b532de54028a698094bbb4d2437c53d863aa5dd166c89b47966f4b923",
+          "capabilities": 18,
+          "ids": 18,
+          "ids_sha256": "a6108c629051d80c093d9a37e0f924fb46de01372b8aa8c33c7a946781be2ebd",
+          "platon": 0,
+          "pq": true,
+          "signer": true,
+          "signer_sha256": "ddcb8fbfac589194939c97b768a1c91f536323191a0fc284d7093b7b8ad7845c"
+        },
+        "restarts": 0,
+        "running": true,
+        "sanctions": [
+          "EU",
+          "OFAC-SDN",
+          "UK"
+        ],
+        "timer": 0
+      },
+      "preflight": {
+        "fields": {
+          "service": "symmartys",
+          "status": "ok",
+          "version": "0.6.2"
+        },
+        "health": "healthy",
+        "http": 200,
+        "manifest": {
+          "base_sha256": "d271c82b532de54028a698094bbb4d2437c53d863aa5dd166c89b47966f4b923",
+          "capabilities": 18,
+          "ids": 18,
+          "ids_sha256": "a6108c629051d80c093d9a37e0f924fb46de01372b8aa8c33c7a946781be2ebd",
+          "platon": 0,
+          "pq": true,
+          "signer": true,
+          "signer_sha256": "ddcb8fbfac589194939c97b768a1c91f536323191a0fc284d7093b7b8ad7845c"
+        },
+        "restarts": 0,
+        "running": true,
+        "sanctions": [
+          "EU",
+          "OFAC-SDN",
+          "UK"
+        ],
+        "timer": 0
+      },
+      "previous_tag": "refresh8-base-20261213:sym",
+      "restart_count": 0,
+      "rollback": {
+        "clone": "50a49ec6e699634f237f61b8299d81c097caa9e2f13f5231b1f17f83e77aa9a8",
+        "compose_ownership_removed": true,
+        "name": "symmartys-security-prev-1797178324473098908",
+        "old_container_exit": 0,
+        "old_container_oom": false,
+        "other_compose_containers_preserved": 0,
+        "verified": true,
+        "volumes_preserved": true
+      },
+      "rollout_utc": "2026-12-13T16:12:20Z",
+      "service": "factory/symmartys",
+      "smoke": true,
+      "snapshots": {
+        "settings": "/root/security-rollbacks/symmartys-1797178324473098908",
+        "state": {
+          "folder": "/root/aicom-refresh8-20261213/state-sym-1797178190385346947",
+          "kind": "sym",
+          "sqlite": [
+            {
+              "bytes": 679936,
+              "copy": "5.sqlite",
+              "name": "oracle.sqlite",
+              "quick_check": "ok",
+              "sha256": "fda2599a95f6d4c68a379fa400f721aa881edfe611674a7f0b8daa50673402f5"
+            },
+            {
+              "bytes": 16384,
+              "copy": "8.sqlite",
+              "name": "timers.sqlite",
+              "quick_check": "ok",
+              "sha256": "ecac7b0308a4531b966e4ba7da9c8a696896bce1c0ef7197d8041d2241693bfa"
+            }
+          ],
+          "target": "factory/symmartys",
+          "utc": "2026-12-13T16:09:50Z"
+        }
+      },
+      "tag": "refresh8-20261213:sym"
+    },
+    {
+      "base_user": "65532:65532",
+      "checks_utc": "2026-12-13T16:16:35Z",
+      "elapsed_with_checks_s": 8.4,
+      "env_mounts_runtime_policy_verified": true,
+      "installed_files_against_wheels": 42,
+      "log_summary": {
+        "fatal": 0,
+        "module_errors": 0,
+        "startup_failed": 0,
+        "tracebacks": 0,
+        "worker_errors": 0
+      },
+      "manual_release_override": {
+        "automatic": false,
+        "base_has_build": true,
+        "base_selects_release": false,
+        "compose_project": "hestia",
+        "path": "/root/aicom-refresh8-20261213/compose-hearth-release.yml",
+        "service": "hestia",
+        "sha256": "ca11e538879bc032f4886d61f087e65d41ffc40fc58e430967ab0a769aa0f163",
+        "verified": true
+      },
+      "new_container": "d27630b7be6bf0fe3cde7424b81087c7d36cf8fb1cad61f6b02c2e751b2c9010",
+      "new_image": "sha256:8543fee19816a2ca790be86320b2b6f3aeadb8a2cd153c482bc10b4002ecd731",
+      "old_container": "d7005d0788f8dfcaaf13e5cddfa7ba99736813da6d39251ca53ff837ab015ae9",
+      "old_image": "sha256:b98d12177eb6cbbbc77ff15a5883b293c24953e1b59d94c2d0ff3931220b9423",
+      "pip_check": true,
+      "postflight": {
+        "fields": {
+          "ledger": "postgresql",
+          "ok": true,
+          "payments": "on",
+          "profile": "dev",
+          "runtime": "wasm",
+          "service": "hestia",
+          "tenants": 43,
+          "version": "0.2.0"
+        },
+        "handlers": {
+          "digest": "869fa1a91836d0ea402d1edfb29944f81a1fee3b660e5d0bc25dad8466fcb0ed",
+          "owners": 5,
+          "running": 40
+        },
+        "health": "healthy",
+        "http": 200,
+        "manifest": {
+          "base_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "capabilities": 46,
+          "ids": 46,
+          "ids_sha256": "33e40fb32f76f72ef86eaa91cb79fb85dd0762d69d23ac752008a9c0f036efb4",
+          "platon": 0,
+          "pq": true,
+          "signer": true,
+          "signer_sha256": "883e73a2e11cd85c3662ea9b2943826fa8718cb47630c131794ebcf5c7765519"
+        },
+        "restarts": 0,
+        "runner_probe": true,
+        "running": true
+      },
+      "preflight": {
+        "fields": {
+          "ledger": "postgresql",
+          "ok": true,
+          "payments": "on",
+          "profile": "dev",
+          "runtime": "wasm",
+          "service": "hestia",
+          "tenants": 43,
+          "version": "0.2.0"
+        },
+        "handlers": {
+          "digest": "869fa1a91836d0ea402d1edfb29944f81a1fee3b660e5d0bc25dad8466fcb0ed",
+          "owners": 5,
+          "running": 40
+        },
+        "health": "healthy",
+        "http": 200,
+        "manifest": {
+          "base_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "capabilities": 46,
+          "ids": 46,
+          "ids_sha256": "33e40fb32f76f72ef86eaa91cb79fb85dd0762d69d23ac752008a9c0f036efb4",
+          "platon": 0,
+          "pq": true,
+          "signer": true,
+          "signer_sha256": "883e73a2e11cd85c3662ea9b2943826fa8718cb47630c131794ebcf5c7765519"
+        },
+        "restarts": 0,
+        "runner_probe": true,
+        "running": true
+      },
+      "previous_tag": "refresh8-base-20261213:hearth",
+      "restart_count": 0,
+      "rollback": {
+        "clone": "97602bfa6c8d3b870a4c77db4c4c8f0697126c85be089aacb84ce7728f77803e",
+        "compose_ownership_removed": true,
+        "name": "hestia-hestia-1-security-prev-1797178408475866396",
+        "old_container_exit": 0,
+        "old_container_oom": false,
+        "other_compose_containers_preserved": 0,
+        "verified": true,
+        "volumes_preserved": true
+      },
+      "rollout_utc": "2026-12-13T16:13:37Z",
+      "service": "competing/hestia-hestia-1",
+      "smoke": true,
+      "snapshots": {
+        "settings": "/root/security-rollbacks/hestia-hestia-1-1797178408475866396",
+        "state": {
+          "folder": "/root/aicom-refresh8-20261213/state-hearth-1797178188397288383",
+          "kind": "hearth",
+          "ledger": {
+            "bytes": 41996,
+            "sha256": "c5d3b49b38e53c92ed37a4e392c7095de342f397418dcb3cd3e3b8016d599a8c",
+            "tables": 9,
+            "verified_read": true
+          },
+          "sqlite": [
+            {
+              "bytes": 12288,
+              "copy": "1.sqlite",
+              "name": "hestia.db",
+              "quick_check": "ok",
+              "sha256": "34c599865adaf4237bfad761719ee461fed84ed6155900d9febcc00fe70d52c0"
+            }
+          ],
+          "target": "competing/hestia-hestia-1",
+          "utc": "2026-12-13T16:09:48Z"
+        }
+      },
+      "tag": "refresh8-20261213:hearth"
+    },
+    {
+      "base_user": "65532:65532",
+      "checks_utc": "2026-12-13T16:16:36Z",
+      "elapsed_with_checks_s": 57.9,
+      "env_mounts_runtime_policy_verified": true,
+      "installed_files_against_wheels": 42,
+      "log_summary": {
+        "fatal": 0,
+        "module_errors": 0,
+        "startup_failed": 0,
+        "tracebacks": 0,
+        "worker_errors": 0
+      },
+      "manual_release_override": {
+        "automatic": false,
+        "base_has_build": true,
+        "base_selects_release": false,
+        "compose_project": "hestia",
+        "path": "/root/aicom-refresh8-20261213/compose-runner-release.yml",
+        "service": "hestia-runner",
+        "sha256": "8c248a98a90fa3692f615245768c62157408f1eda3a7cb44a1cb246f14e716a2",
+        "verified": true
+      },
+      "new_container": "3759edba2cf5ff08d427bad5e07b147733fd638708c540a3baa331e4a46b3870",
+      "new_image": "sha256:1aefd8d03db5ddbda9297727a23d22c7414eb3e8408ead5d7985e357f16acb75",
+      "old_container": "0938dfbdc56f8d89bde2371200288e53564d350780974805677cce543ce6b063",
+      "old_image": "sha256:a6e92a87b097de4d0deb57f75b544393019fae822c77bca287c6132a1a6525bf",
+      "pip_check": true,
+      "postflight": {
+        "health": "healthy",
+        "restarts": 0,
+        "runner_probe": true,
+        "running": true
+      },
+      "preflight": {
+        "health": "healthy",
+        "restarts": 0,
+        "runner_probe": true,
+        "running": true
+      },
+      "previous_tag": "refresh8-base-20261213:runner",
+      "restart_count": 0,
+      "rollback": {
+        "clone": "0890d15d350fef0f2a956e1c60310d9a0c9e0e02d9bf0702ba89b6f956d0b4a2",
+        "compose_ownership_removed": true,
+        "name": "hestia-hestia-runner-1-security-prev-1797178323573564182",
+        "old_container_exit": 137,
+        "old_container_oom": false,
+        "other_compose_containers_preserved": 0,
+        "verified": true,
+        "volumes_preserved": true
+      },
+      "rollout_utc": "2026-12-13T16:13:02Z",
+      "service": "competing/hestia-hestia-runner-1",
+      "smoke": true,
+      "snapshots": {
+        "settings": "/root/security-rollbacks/hestia-hestia-runner-1-1797178323573564182",
+        "state": {
+          "folder": "/root/aicom-refresh8-20261213/state-runner-1797178188971769711",
+          "kind": "runner",
+          "sqlite": [],
+          "stateless": true,
+          "target": "competing/hestia-hestia-runner-1",
+          "utc": "2026-12-13T16:09:48Z"
+        }
+      },
+      "tag": "refresh8-20261213:runner"
+    },
+    {
+      "base_user": "helios",
+      "checks_utc": "2026-12-13T16:16:36Z",
+      "elapsed_with_checks_s": 8.6,
+      "env_mounts_runtime_policy_verified": true,
+      "installed_files_against_wheels": 117,
+      "log_summary": {
+        "fatal": 0,
+        "module_errors": 0,
+        "startup_failed": 0,
+        "tracebacks": 0,
+        "worker_errors": 0
+      },
+      "manual_release_override": {
+        "automatic": false,
+        "base_has_build": true,
+        "base_selects_release": false,
+        "compose_project": "helios",
+        "path": "/root/aicom-refresh8-20261213/compose-helios-release.yml",
+        "service": "helios",
+        "sha256": "fd1781819a94b7981aa2c38adb1c26c0322c0fba32f24350f20b92c8c60ea0e8",
+        "verified": true
+      },
+      "new_container": "d27307c27ae88cea98a4e5f3f9dab2677bc2397b0de2a185d17b99b37f771ea1",
+      "new_image": "sha256:569452442f33df1f211a7d17e1735dfc9a226891cc1e108cddecdb5b8c50d5d7",
+      "old_container": "eef24aded065236fd8c4d653a1f34ed6474ca7651c3542f2f5cd8bc94b11f0fc",
+      "old_image": "sha256:1e93c38a85d37f6c0acee3a131a55f34e2ff7f2e43067c814d4f9ddcb638a52c",
+      "pip_check": true,
+      "postflight": {
+        "fields": {
+          "dryRun": false,
+          "max_uploads_per_day": 9,
+          "ok": true,
+          "queue_pending": 0,
+          "uploaded_today": 0,
+          "version": "0.2.1"
+        },
+        "health": "healthy",
+        "http": 200,
+        "queue": {
+          "busy": 0,
+          "inbox": 0,
+          "jobs": 80,
+          "lock": false,
+          "pending": 0
+        },
+        "restarts": 0,
+        "running": true
+      },
+      "preflight": {
+        "fields": {
+          "dryRun": false,
+          "max_uploads_per_day": 9,
+          "ok": true,
+          "queue_pending": 0,
+          "uploaded_today": 0,
+          "version": "0.2.1"
+        },
+        "health": "healthy",
+        "http": 200,
+        "queue": {
+          "busy": 0,
+          "inbox": 0,
+          "jobs": 80,
+          "lock": false,
+          "pending": 0
+        },
+        "restarts": 0,
+        "running": true
+      },
+      "previous_tag": "refresh8-base-20261213:helios",
+      "restart_count": 0,
+      "rollback": {
+        "clone": "309a2a537bd63cc58593104fd14b06fa66bcd9a71bf10540d64501b16f43d0e4",
+        "compose_ownership_removed": true,
+        "name": "helios-security-prev-1797178304292415619",
+        "old_container_exit": 143,
+        "old_container_oom": false,
+        "other_compose_containers_preserved": 0,
+        "verified": true,
+        "volumes_preserved": true
+      },
+      "rollout_utc": "2026-12-13T16:11:53Z",
+      "service": "attested/helios",
+      "smoke": true,
+      "snapshots": {
+        "settings": "/root/security-rollbacks/helios-1797178304292415619",
+        "state": {
+          "folder": "/root/aicom-refresh8-20261213/state-helios-1797178188912342502",
+          "kind": "helios",
+          "queue": {
+            "bytes": 128909,
+            "sha256": "bce8ae4b2dcd73d6d8bb124de8f094b0d85982eec3de29e6eb2ac1dde3534b76"
+          },
+          "sqlite": [],
+          "target": "attested/helios",
+          "utc": "2026-12-13T16:09:48Z"
+        }
+      },
+      "tag": "refresh8-20261213:helios"
+    },
+    {
+      "base_user": "helios",
+      "checks_utc": "2026-12-13T16:16:38Z",
+      "elapsed_with_checks_s": 4.9,
+      "env_mounts_runtime_policy_verified": true,
+      "installed_files_against_wheels": 117,
+      "log_summary": {
+        "fatal": 0,
+        "module_errors": 0,
+        "startup_failed": 0,
+        "tracebacks": 0,
+        "worker_errors": 0
+      },
+      "manual_release_override": {
+        "automatic": false,
+        "base_has_build": true,
+        "base_selects_release": false,
+        "compose_project": "helios",
+        "path": "/root/aicom-refresh8-20261213/compose-worker-release.yml",
+        "service": "helios-worker",
+        "sha256": "5219203acfdfb6f96764cd2af2695ca50fb89616e37435ae1ec962ccb3424570",
+        "verified": true
+      },
+      "new_container": "24fafce5d10cc3059ecaf90b744be30d128c3656b22f06451a76f446f68b7528",
+      "new_image": "sha256:09ffffe97a15089c60c9d7820785f23e3346d9d88b37906fb575fa22a2c9870a",
+      "old_container": "402a84f43e25419112e0d0ff171c99d06a2878a00e048379b6c5549a0e3cacdd",
+      "old_image": "sha256:ccfd4190ad5f8897ba21e1c3cfff20db00650d02bc7dc9bcf5352fdea1b3adad",
+      "pip_check": true,
+      "postflight": {
+        "busy": false,
+        "health": null,
+        "queue": {
+          "busy": 0,
+          "inbox": 0,
+          "jobs": 80,
+          "lock": false,
+          "pending": 0
+        },
+        "restarts": 0,
+        "running": true,
+        "sleep": true
+      },
+      "preflight": {
+        "busy": false,
+        "health": null,
+        "queue": {
+          "busy": 0,
+          "inbox": 0,
+          "jobs": 80,
+          "lock": false,
+          "pending": 0
+        },
+        "restarts": 0,
+        "running": true,
+        "sleep": true
+      },
+      "previous_tag": "refresh8-base-20261213:worker",
+      "restart_count": 0,
+      "rollback": {
+        "clone": "71a035dd6361cb28e4e2999157d6b7930a5a6ceb9d742e040162540898348a27",
+        "compose_ownership_removed": true,
+        "name": "helios-worker-security-prev-1797178324019415870",
+        "old_container_exit": 143,
+        "old_container_oom": false,
+        "other_compose_containers_preserved": 0,
+        "verified": true,
+        "volumes_preserved": true
+      },
+      "rollout_utc": "2026-12-13T16:12:09Z",
+      "service": "attested/helios-worker",
+      "smoke": true,
+      "snapshots": {
+        "settings": "/root/security-rollbacks/helios-worker-1797178324019415870",
+        "state": {
+          "folder": "/root/aicom-refresh8-20261213/state-worker-1797178188954115136",
+          "kind": "worker",
+          "queue": {
+            "bytes": 128909,
+            "sha256": "bce8ae4b2dcd73d6d8bb124de8f094b0d85982eec3de29e6eb2ac1dde3534b76"
+          },
+          "sqlite": [],
+          "target": "attested/helios-worker",
+          "utc": "2026-12-13T16:09:48Z"
+        }
+      },
+      "tag": "refresh8-20261213:worker"
+    },
+    {
+      "base_user": "10001:10001",
+      "checks_utc": "2026-12-13T16:16:33Z",
+      "elapsed_with_checks_s": 4.5,
+      "env_mounts_runtime_policy_verified": true,
+      "installed_files_against_wheels": 42,
+      "log_summary": {
+        "fatal": 0,
+        "module_errors": 0,
+        "startup_failed": 0,
+        "tracebacks": 0,
+        "worker_errors": 0
+      },
+      "manual_release_override": {
+        "automatic": false,
+        "base_has_build": true,
+        "base_selects_release": false,
+        "compose_project": "oracles",
+        "path": "/root/aicom-refresh8-20261213/compose-chronos-release.yml",
+        "service": "chronos",
+        "sha256": "6fee34ce0275a9a5d563358f6f94a77a1a2e3e7e8ad62d1220c981c217932765",
+        "verified": true
+      },
+      "new_container": "18d8ea1e4bd93de1c2c93210d5925adb1469375d9408bf8618d891bd7908bce6",
+      "new_image": "sha256:a68724e0d0734b886035a99f35d89bc2fba6e891a4ee77a23f973139ec6c6519",
+      "old_container": "1b2119bd4d84c990a199462892b92881415f9944f9559c31299271b067079b97",
+      "old_image": "sha256:dab1f2e08a2e90c34a02c2bff8d6b4eb03c3a932318e19c12b284d028cc77e3c",
+      "pip_check": true,
+      "postflight": {
+        "fields": {
+          "status": "ok"
+        },
+        "health": null,
+        "http": 200,
+        "manifest": {
+          "base_sha256": "c83b1592b6dae505f578394d7f7771cf89bae8b7313bc87a6bc7bacf4ee09459",
+          "capabilities": 2,
+          "ids": 2,
+          "ids_sha256": "ce9fdceddb9d53d48dbd83a18a19bde782f0493e874bb45ea1e12373f40cbd02",
+          "platon": 0,
+          "pq": true,
+          "signer": true,
+          "signer_sha256": "499016a654d3dd05e726b0c4db0280d3dc1a55a1554d60a280261983b0d16971"
+        },
+        "restarts": 0,
+        "running": true
+      },
+      "preflight": {
+        "fields": {
+          "status": "ok"
+        },
+        "health": null,
+        "http": 200,
+        "manifest": {
+          "base_sha256": "c83b1592b6dae505f578394d7f7771cf89bae8b7313bc87a6bc7bacf4ee09459",
+          "capabilities": 2,
+          "ids": 2,
+          "ids_sha256": "ce9fdceddb9d53d48dbd83a18a19bde782f0493e874bb45ea1e12373f40cbd02",
+          "platon": 0,
+          "pq": true,
+          "signer": true,
+          "signer_sha256": "499016a654d3dd05e726b0c4db0280d3dc1a55a1554d60a280261983b0d16971"
+        },
+        "restarts": 0,
+        "running": true
+      },
+      "previous_tag": "refresh8-base-20261213:chronos",
+      "restart_count": 0,
+      "rollback": {
+        "clone": "0eddac3608ea51962ed20b75bdcdd2ac69299299be6ab19545f7b3dbf06b1dba",
+        "compose_ownership_removed": true,
+        "name": "oracles-chronos-1-security-prev-1797178303139616486",
+        "old_container_exit": 0,
+        "old_container_oom": false,
+        "other_compose_containers_preserved": 0,
+        "verified": true,
+        "volumes_preserved": true
+      },
+      "rollout_utc": "2026-12-13T16:11:48Z",
+      "service": "admin/oracles-chronos-1",
+      "smoke": true,
+      "snapshots": {
+        "settings": "/root/security-rollbacks/oracles-chronos-1-1797178303139616486",
+        "state": {
+          "folder": "/root/aicom-refresh8-20261213/state-chronos-1797178188101180153",
+          "kind": "chronos",
+          "sqlite": [
+            {
+              "bytes": 20480,
+              "copy": "3.sqlite",
+              "name": "oracle.sqlite",
+              "quick_check": "ok",
+              "sha256": "d2234902d335c94a49cad37ee2522d6840393d613e7cd482167408a35ee9c17c"
+            }
+          ],
+          "target": "admin/oracles-chronos-1",
+          "utc": "2026-12-13T16:09:48Z"
+        }
+      },
+      "tag": "refresh8-20261213:chronos"
+    },
+    {
+      "base_user": "10001:10001",
+      "checks_utc": "2026-12-13T16:16:34Z",
+      "elapsed_with_checks_s": 4.5,
+      "env_mounts_runtime_policy_verified": true,
+      "installed_files_against_wheels": 42,
+      "log_summary": {
+        "fatal": 0,
+        "module_errors": 0,
+        "startup_failed": 0,
+        "tracebacks": 0,
+        "worker_errors": 0
+      },
+      "manual_release_override": {
+        "automatic": false,
+        "base_has_build": true,
+        "base_selects_release": false,
+        "compose_project": "oracles",
+        "path": "/root/aicom-refresh8-20261213/compose-family-release.yml",
+        "service": "oracle-family",
+        "sha256": "c238f6baf8ec23f798f14a9ffb4fa9261cb77b207e0a1efc3ab2c7ab4a97f503",
+        "verified": true
+      },
+      "new_container": "737a4ab48984e2afc3e85b53561450bf9afe64fa7aff9bf7e7dbfc6090062a13",
+      "new_image": "sha256:647bf3c065a347a3b6be963c135d949b705ce0b225319d92df6a29393d17a07e",
+      "old_container": "f4bbe1416d492fce2d40d0914df0b8f6838e8ad4e18e6042343772fbdec2e9da",
+      "old_image": "sha256:ad4e44bdcf0139333941f3b6750fdfc5526e2d96f4a877fe7533e9edee5e6d91",
+      "pip_check": true,
+      "postflight": {
+        "fields": {
+          "status": "ok"
+        },
+        "health": null,
+        "http": 200,
+        "manifest": {
+          "base_sha256": "e71679ae374e8489a2aaa51737b3c6921c14630c42f9a1665f87eba155902889",
+          "capabilities": 42,
+          "ids": 42,
+          "ids_sha256": "1e29ba88b920fe434adc0cc21c2f1b953d3f3cdbca3e11e42a33c53bfa51a0af",
+          "platon": 11,
+          "pq": true,
+          "signer": true,
+          "signer_sha256": "409a3e8b89859e5873ec64c9ffc7cf9e78299ab71890b56b81ded28bdf80e886"
+        },
+        "restarts": 0,
+        "running": true
+      },
+      "preflight": {
+        "fields": {
+          "status": "ok"
+        },
+        "health": null,
+        "http": 200,
+        "manifest": {
+          "base_sha256": "e71679ae374e8489a2aaa51737b3c6921c14630c42f9a1665f87eba155902889",
+          "capabilities": 42,
+          "ids": 42,
+          "ids_sha256": "1e29ba88b920fe434adc0cc21c2f1b953d3f3cdbca3e11e42a33c53bfa51a0af",
+          "platon": 11,
+          "pq": true,
+          "signer": true,
+          "signer_sha256": "409a3e8b89859e5873ec64c9ffc7cf9e78299ab71890b56b81ded28bdf80e886"
+        },
+        "restarts": 0,
+        "running": true
+      },
+      "previous_tag": "refresh8-base-20261213:family",
+      "restart_count": 0,
+      "rollback": {
+        "clone": "9b89ad63f0dd540553929c38e4b5e51fecfd3c7f8f0a93331644d3301dd3c972",
+        "compose_ownership_removed": true,
+        "name": "oracles-oracle-family-1-security-prev-1797178322956235066",
+        "old_container_exit": 0,
+        "old_container_oom": false,
+        "other_compose_containers_preserved": 0,
+        "verified": true,
+        "volumes_preserved": true
+      },
+      "rollout_utc": "2026-12-13T16:12:08Z",
+      "service": "admin/oracles-oracle-family-1",
+      "smoke": true,
+      "snapshots": {
+        "settings": "/root/security-rollbacks/oracles-oracle-family-1-1797178322956235066",
+        "state": {
+          "folder": "/root/aicom-refresh8-20261213/state-family-1797178188151353751",
+          "kind": "family",
+          "sqlite": [
+            {
+              "bytes": 9936896,
+              "copy": "1.sqlite",
+              "name": "oracle.sqlite",
+              "quick_check": "ok",
+              "sha256": "35695357b3c5ae9e7ef52ae8ddf8281cd330bb976ac02a7604b674a63636ecf7"
+            }
+          ],
+          "target": "admin/oracles-oracle-family-1",
+          "utc": "2026-12-13T16:09:48Z"
+        }
+      },
+      "tag": "refresh8-20261213:family"
+    }
+  ]
+}

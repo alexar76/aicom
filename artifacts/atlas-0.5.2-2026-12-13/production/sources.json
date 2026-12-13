@@ -1,0 +1,176 @@
+{
+  "checked_utc": "2026-12-13T20:37:34+00:00",
+  "dependency_pairs": 3168,
+  "dependency_sources_sha256": "fb9e052b70533b56fa0e3356de7c4eb0b74906b6917d50b29d5c1b25a3a652ac",
+  "distinct_combined_pairs": 3333,
+  "excluded_directories": [
+    ".claude",
+    ".git",
+    ".kilo",
+    ".mypy_cache",
+    ".next",
+    ".pytest_cache",
+    ".tmp",
+    ".turbo",
+    ".upstreams",
+    ".venv",
+    "__pycache__",
+    "artifacts",
+    "build",
+    "dist",
+    "docs",
+    "node_modules",
+    "out",
+    "output",
+    "research",
+    "target",
+    "venv"
+  ],
+  "limits": [
+    "Declared versions and locks only. Resolver choices, Git ranges, host packages and reachability are outside this source check. Runtime inventories are separate.",
+    "Local Rust backport assessments refer to artifacts/security-audit-2026-12-13/osv.json. Go language minima with newer toolchains are counted separately."
+  ],
+  "main": "6ac819a6d94b69611484b50417195d1624d3c9cb",
+  "manifest_count": 300,
+  "manifest_set_sha256": "f6a83c61af01bf5a6d4ebb2b86fd62e8dffdb402c2ae14a85e38477c57151a6f",
+  "manifests": {
+    "Cargo.lock": 6,
+    "Cargo.toml": 17,
+    "go.mod": 7,
+    "package-lock.json": 45,
+    "package.json": 78,
+    "pubspec.lock": 11,
+    "pyproject.toml": 95,
+    "requirements*": 24,
+    "uv.lock": 17
+  },
+  "method": "Read-only main inventory of exact dependency versions and local project versions. PyPI PEP 440, semantic versions for Go, Pub, npm and crates.io. Public OSV ZIP and Vulnesis OSV archives checked locally with withdrawn records excluded.",
+  "osv": {
+    "dependency_matches": [],
+    "feeds": {
+      "Go": {
+        "bytes": 13356624,
+        "checked": "Sun, 13 Dec 2026 20:36:33 GMT",
+        "generation": "1797029316438620",
+        "modified": "Fri, 11 Dec 2026 22:48:36 GMT",
+        "origin_md5_verified": true,
+        "records": 10228,
+        "sha256": "0eb4fdaa70505f5175d5ad945a04bf4e5fe827fb249e33ecf12acf15d477f924",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/Go/all.zip",
+        "withdrawn_ignored": 187
+      },
+      "Pub": {
+        "bytes": 25896,
+        "checked": "Sun, 13 Dec 2026 19:43:15 GMT",
+        "generation": "1792096383969034",
+        "modified": "Thu, 15 Oct 2026 20:33:04 GMT",
+        "origin_md5_verified": true,
+        "records": 14,
+        "sha256": "e19f6fa83938e3b5e203086a99ea97da4a676cf645521c137f20ca352701e815",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/Pub/all.zip",
+        "withdrawn_ignored": 2
+      },
+      "PyPI": {
+        "bytes": 38690800,
+        "checked": "Sun, 13 Dec 2026 20:32:27 GMT",
+        "generation": "1797158921409081",
+        "modified": "Sun, 13 Dec 2026 10:48:41 GMT",
+        "origin_md5_verified": true,
+        "records": 27278,
+        "sha256": "dbb5d8cad9bf892a8b790ed74e616af16b0b8eabd95b6fa21646a0995905eeb2",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip",
+        "withdrawn_ignored": 646
+      },
+      "crates.io": {
+        "bytes": 4117851,
+        "checked": "Sun, 13 Dec 2026 19:41:23 GMT",
+        "generation": "1797028417831050",
+        "modified": "Fri, 11 Dec 2026 22:33:37 GMT",
+        "origin_md5_verified": true,
+        "records": 3306,
+        "sha256": "d4f0b8b84bc87b9370a546ff3545217a7019dca597660ebec3f5d52a23a677ea",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/crates.io/all.zip",
+        "withdrawn_ignored": 129
+      },
+      "npm": {
+        "bytes": 224276209,
+        "checked": "Sun, 13 Dec 2026 20:36:33 GMT",
+        "generation": "1797186830407401",
+        "modified": "Sun, 13 Dec 2026 18:33:50 GMT",
+        "origin_md5_verified": true,
+        "records": 234366,
+        "sha256": "ada2ea57544d40664f9b6ea55d7e5ab7114d0d1c65110b9f3655e6d273e63ff6",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip",
+        "withdrawn_ignored": 755
+      }
+    },
+    "language_minimum_only": [
+      {
+        "source_record_count": 95,
+        "sources": [
+          "mcp-tool-set-digest/implementations/go/go.mod",
+          "mcp-tool-set-digest/scripts/vkey/go/go.mod"
+        ],
+        "toolchain": "1.27.5",
+        "version": "1.21"
+      },
+      {
+        "source_record_count": 88,
+        "sources": [
+          "dynamis/clients/agent/go.mod",
+          "dynamis/clients/store-sign/go.mod"
+        ],
+        "toolchain": "1.27.5",
+        "version": "1.22"
+      }
+    ],
+    "local_project_matches": [
+      {
+        "ecosystem": "crates.io",
+        "ids": [
+          "RUSTSEC-2026-0620"
+        ],
+        "package": "curve25519-dalek",
+        "prior_review": "Local source backport verified from cached upstream archives. Both Solana lockfiles select the local patch.",
+        "sources": [
+          "security/vendor-rust/curve25519-dalek/Cargo.toml"
+        ],
+        "version": "4.1.3"
+      },
+      {
+        "ecosystem": "crates.io",
+        "ids": [
+          "GHSA-wrw7-89jp-8q8g",
+          "RUSTSEC-2024-0429"
+        ],
+        "package": "glib",
+        "prior_review": "Both copies preserve the upstream version and carry the documented mutable out-pointer backport. The affected source files are identical.",
+        "sources": [
+          "packaging/templates/tauri_desktop/src-tauri/vendor/glib/Cargo.toml",
+          "security/vendor-rust/glib/Cargo.toml"
+        ],
+        "version": "0.18.5"
+      }
+    ],
+    "records": 275192
+  },
+  "project_sources_sha256": "bcffdfce6d331d0172143b9152067ff6c0ab647cdac5c45957102c9e3fb2664a",
+  "project_version_pairs": 177,
+  "vulnesis": {
+    "feed": {
+      "active_records_with_pypi": 2909,
+      "checked": "2026-12-13T20:33:35+00:00",
+      "git_commit": "3b9d4a393d8fd154767fc4e49cf9b754d2941ef5",
+      "index_sha256": "dfb17bcfdc6b2334940d6e763597614c5104fbe4d960f154b8f5b4f38e4bcbdf",
+      "last_record_modified": "2026-12-13T18:16:02Z",
+      "modified": "2026-12-13T18:52:01Z",
+      "pypi_names": 2569,
+      "records": 63629,
+      "sha256": "cfed88e5c0f45795645860bea1ada8be56eb4751b164809ea6b410905c135e3f",
+      "url": "https://github.com/Vulnesis/advisory-database/tree/3b9d4a393d8fd154767fc4e49cf9b754d2941ef5",
+      "withdrawn_ignored": 15525
+    },
+    "matches": [],
+    "other_index_sha256": "ac021334b31718c0393dc413c6df9e22af55abcc62b9824e8cf45f92eba6dfdd"
+  }
+}

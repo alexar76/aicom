@@ -125,3 +125,14 @@ def test_the_scanner_prunes_dependency_directories_before_descending(tmp_path, m
 
     monkeypatch.setattr(os, "scandir", scan)
     assert list(guard.iter_python_files(tmp_path)) == [tmp_path / "first_party.py"]
+
+
+@pytest.mark.parametrize("cache", [".tmp", ".kilo", "evidence/cache/uv/archive-v0", "evidence/uv-cache/archive-v0"])
+def test_docstring_guard_ignores_local_checkouts_and_uv_cache(tmp_path, cache):
+    guard = importlib.import_module("scripts.check_docstring_imports")
+    cached = tmp_path / cache / "package"
+    cached.mkdir(parents=True)
+    (cached / "vendored.py").touch()
+    source = tmp_path / "source.py"
+    source.touch()
+    assert list(guard.iter_python_files(tmp_path)) == [source]

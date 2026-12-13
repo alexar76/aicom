@@ -237,6 +237,9 @@ _satellite_rsync() {
   local policy pat
   policy="$(python3 "$ROOT/scripts/aicom_publish_config.py" list-rsync-excludes)" || return 1
   local -a filters=(--include '.env.example' --include 'quality-public-key.pem' --include '_signing_key_storage.py')
+  # dynamis public verification material (release public key, AMD SEV-SNP root certs).
+  # Anchored to the dynamis export root; verify_mirror_secrets.sh checks header and path.
+  filters+=(--include '/clients/agent/release-public.pem' --include '/server/dynamis_server/attest_roots/amd-Genoa.pem' --include '/server/dynamis_server/attest_roots/amd-Milan.pem' --include '/server/dynamis_server/attest_roots/amd-Turin.pem')
   local count=0
   while IFS= read -r pat; do
     [[ -n "$pat" ]] || continue
