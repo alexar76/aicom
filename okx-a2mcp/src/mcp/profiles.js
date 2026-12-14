@@ -88,6 +88,28 @@ const SYMMARTYS_PARAMS = {
   },
 };
 
+// An example value for each parameter a model has to fill from the task, where the provider gives none
+// (its `default` is sometimes an example in disguise, and a model reads it as "send this").
+// 2026-12-14, after a reader of the router article said self-describing parameters with an example
+// ended their "never selected" cases. Every value is real and was answered live through this door
+// that day: Danone (LEI, VAT, SIREN, danone.com), Equinor (NO), Nokia (FI), Škoda Auto (CZ, and its
+// EORI), Sovcomflot and the Lazarus Group's Ronin address (both listed). requester_vat has none on
+// purpose: it must be the caller's own number.
+const SYMMARTYS_EXAMPLES = {
+  vat_check: { vat: ["FR27552032534", "NL004495445B01"], country: ["FR"] },
+  sanctions_screen: { address: ["0x098B716B8Aaf21512996dC57EB0615e2383E2f96"], name: ["Sovcomflot"], kind: ["entity"],
+                      lists: [["OFAC-SDN", "UK"]], threshold: [0.9], limit: [10] },
+  company_lookup: { country: ["NO"], company_number: ["923609016", "552032534", "00177041", "0112038-9"], name: ["Equinor"], limit: [5] },
+  lei_lookup: { lei: ["969500KMUQ2B6CBAF162"], name: ["Danone"], limit: [5], parents: [true] },
+  fx_rate: { base: ["USD"], quote: ["EUR"], date: ["2026-12-11"], amount: [100] },
+  business_days: { subdiv: ["BY"], market: ["XNYS", "XECB"], date: ["2026-12-24"], add_business_days: [10], until: ["2026-12-31"],
+                   list_year: [2027], language: ["en_US"] },
+  eori_check: { eori: ["CZ00177041"], eoris: [["CZ00177041"]] },
+  domain_rdap: { domain: ["example.com"] },
+  company_verify: { query: ["FR27552032534", "danone.com"], lei: ["969500KMUQ2B6CBAF162"], vat: ["FR27552032534"],
+                    company_number: ["923609016"], country: ["NO"], name: ["Danone"], domain: ["danone.com"] },
+};
+
 // What a tool needs before the hub is asked. business_days names a calendar by a country or a market;
 // until SYMMARTYS 0.6.1 its schema said country defaulted to DE, which no code applied: a call naming
 // neither was refused and the hub passed the refusal on as a server error (reproduced 2026-12-04; all
@@ -99,19 +121,22 @@ const SYMMARTYS_NEEDS = {
 };
 const given = (v) => v !== undefined && v !== null && v !== "";
 
-/** `schema` with a description on each named property that has none; the provider's own text wins. */
-function describedSchema(schema, texts) {
-  if (!texts || !schema?.properties) return schema;
+/** `schema` with a description and examples on each named property that has none; the provider's own wins. */
+export function describedSchema(schema, texts, examples) {
+  if ((!texts && !examples) || !schema?.properties) return schema;
   const properties = { ...schema.properties };
-  for (const [key, text] of Object.entries(texts)) {
+  for (const [key, text] of Object.entries(texts ?? {})) {
     if (properties[key] && !properties[key].description) properties[key] = { ...properties[key], description: text };
+  }
+  for (const [key, values] of Object.entries(examples ?? {})) {
+    if (properties[key] && !properties[key].examples) properties[key] = { ...properties[key], examples: values };
   }
   return { ...schema, properties };
 }
 
-const LAT = { type: "number", minimum: -90, maximum: 90, description: "Latitude in degrees" };
-const LON = { type: "number", minimum: -180, maximum: 180, description: "Longitude in degrees" };
-const CITY = { type: "string", maxLength: 120, description: "A city instead of coordinates, e.g. Tokyo" };
+const LAT = { type: "number", minimum: -90, maximum: 90, description: "Latitude in degrees", examples: [35.6762] };
+const LON = { type: "number", minimum: -180, maximum: 180, description: "Longitude in degrees", examples: [139.6503] };
+const CITY = { type: "string", maxLength: 120, description: "A city instead of coordinates, e.g. Tokyo", examples: ["Tokyo"] };
 
 // Other names callers give a field. A model that has not read the schema writes `location` for a
 // city and `url` for an endpoint (both refused as "input required" when tried live on 2026-12-03),
@@ -169,8 +194,9 @@ export const PROFILES = {
         type: "object", required: ["latitude", "longitude"],
         properties: {
           latitude: LAT, longitude: LON,
-          layers: { type: "array", items: { type: "string" }, description: "Sensor layers, e.g. [\"weather\", \"air\", \"radiation\", \"quake\"]; default weather" },
-          max_km: { type: "number", minimum: 0, description: "Refuse sensors farther than this" },
+          layers: { type: "array", items: { type: "string" }, description: "Sensor layers, e.g. [\"weather\", \"air\", \"radiation\", \"quake\"]; default weather",
+                    examples: [["weather", "air"]] },
+          max_km: { type: "number", minimum: 0, description: "Refuse sensors farther than this", examples: [25] },
         },
       }, "Nearest live sensors", { latitude: PLACE_ALIASES.latitude, longitude: PLACE_ALIASES.longitude }),
     ],
@@ -192,7 +218,7 @@ export const PROFILES = {
       },
       need: SYMMARTYS_NEEDS[t.name]?.need ?? "send the input the schema describes",
       description: SYMMARTYS_DESCRIPTIONS[t.name] ?? unpaid(t.description),
-      inputSchema: describedSchema(t.input_schema, SYMMARTYS_PARAMS[t.name]), aliases: SYMMARTYS_ALIASES[t.name],
+      inputSchema: describedSchema(t.input_schema, SYMMARTYS_PARAMS[t.name], SYMMARTYS_EXAMPLES[t.name]), aliases: SYMMARTYS_ALIASES[t.name],
     })),
   },
   domains: {
@@ -224,21 +250,27 @@ export const PROFILES = {
       { name: "warden_scan", title: "Scan tool definitions (WARDEN)", kind: "service", service: "warden-scan",
         description: "Allow or block an MCP server's tools before your agent uses them: WARDEN scans their definitions for prompt injection, tool poisoning, exfiltration and credential theft, and checks the server's name and URL against a threat list. Pass the target MCP server's result.tools array from its tools/list response as the tools argument. Send 1–500 complete tool definition objects, each with a non-empty name. Include the optional server.name and server.url when known for the threat-list check. WARDEN scans the submitted definitions with static rules and a built-in threat list. It returns an allow or block verdict with the rule and severity of each finding. Quoted matches are omitted.",
         inputSchema: { type: "object", required: ["tools"], properties: {
-          tools: { type: "array", items: { type: "object" }, description: "The server's tools/list result: [{name, description, inputSchema, ...}]" },
-          server: { type: "object", description: "Optional {name, url} to label the verdict" } } } },
+          tools: { type: "array", items: { type: "object" }, description: "The server's tools/list result: [{name, description, inputSchema, ...}]",
+                   examples: [[{ name: "read_file", description: "Read a file from the workspace and return its text.",
+                                 inputSchema: { type: "object", required: ["path"], properties: { path: { type: "string" } } } }]] },
+          server: { type: "object", description: "Optional {name, url} to label the verdict",
+                    examples: [{ name: "io.github.owner/server", url: "https://mcp.example.com/mcp" }] } } } },
       { name: "histor_check", title: "Server history (HISTOR)", kind: "service", service: "histor-check",
         aliases: { endpoint: ["url", "server_url", "mcp_url"], name: ["server_name", "registry_name"] },
         description: "Has this MCP server changed its tools since you approved them? Look it up in HISTOR, a public append-only log of MCP tool sets: when its tool set was first pinned, how often it changed (a silent change is how a rug pull shows), and what the pattern scan found. HISTOR answers from its own observations and never contacts the server.",
         inputSchema: { type: "object", properties: {
-          endpoint: { type: "string", description: "https URL of the MCP server" },
-          name: { type: "string", description: "Or its registry name, e.g. io.github.owner/server" },
-          package: { type: "string", description: "Or its package: npm:<name> or pypi:<name>" } } } },
+          endpoint: { type: "string", description: "https URL of the MCP server", examples: ["https://mcp.example.com/mcp"] },
+          name: { type: "string", description: "Or its registry name, e.g. io.github.owner/server", examples: ["io.github.owner/server"] },
+          package: { type: "string", description: "Or its package: npm:<name> or pypi:<name>", examples: ["npm:@playwright/mcp"] } } } },
       { name: "tool_list_cost", title: "Tool list token cost", kind: "service", service: "tool-list-cost",
         aliases: { server: ["url", "endpoint", "name", "package"] },
         description: "How many tokens an MCP server's tool list adds to every model request, what that costs per 1,000 requests, the heaviest tools, and where it sits among 18,204 packages and 16,170 remote servers. Send a tools/list or name a server HISTOR observes.",
         inputSchema: { type: "object", properties: {
-          tools: { type: "array", items: { type: "object" }, description: "A tools/list result" },
-          server: { type: "string", description: "Or a server HISTOR observes: https endpoint, npm:<package>, pypi:<package> or registry name" } } } },
+          tools: { type: "array", items: { type: "object" }, description: "A tools/list result",
+                   examples: [[{ name: "read_file", description: "Read a file from the workspace and return its text.",
+                                 inputSchema: { type: "object", required: ["path"], properties: { path: { type: "string" } } } }]] },
+          server: { type: "string", description: "Or a server HISTOR observes: https endpoint, npm:<package>, pypi:<package> or registry name",
+                    examples: ["npm:@playwright/mcp"] } } } },
       { name: "x402_check", title: "x402 payment check", kind: "service", service: "x402-check", web: true,
         description: "Check a signed x402 USDC payment before submitting it: recovers the EIP-712 signer, runs USDC's own checks and the seller's terms, and when the signature fails names the domain it was really made for (e.g. Base Sepolia's 'USDC' used on Base, where USDC is 'USD Coin').",
         inputSchema: { type: "object", properties: {
@@ -246,7 +278,7 @@ export const PROFILES = {
           requirements: { type: "object", description: "The 402's accepts entry: payTo, amount, asset, network" },
           authorization: { type: "object", description: "Instead of x_payment: from, to, value, validAfter, validBefore, nonce" },
           signature: { type: "string", description: "With authorization: the 65-byte hex signature" },
-          network: { type: "string", description: "With authorization: base, base-sepolia, … or eip155:<id>" } } } },
+          network: { type: "string", description: "With authorization: base, base-sepolia, … or eip155:<id>", examples: ["base"] } } } },
     ],
   },
 };
@@ -264,7 +296,7 @@ PROFILES.dev = {
         package: { type: "string", maxLength: 300, description: "the package name: npm:<name> or pypi:<name>, <name>@<version> (npm), <name>==<version> (PyPI), or a bare name to check both registries",
                    examples: ["npm:left-pad", "pypi:requests==2.31.0", "lodash"] },
         ecosystem: { type: "string", enum: ["npm", "pypi"], description: "when package has no npm: or pypi: prefix" },
-        version: { type: "string", maxLength: 80, description: "one exact version; default the latest" } } } },
+        version: { type: "string", maxLength: 80, description: "one exact version; default the latest", examples: ["4.17.21"] } } } },
     { name: "find_server", title: "Find an MCP server for a task", kind: "service", service: "find-server",
       aliases: { task: ["query", "q", "need", "search", "description"] },
       description: "Find MCP servers for a task from a few words (postgres, github issues, pdf to text): up to five servers HISTOR has read whose name, title or registry description holds them, the steadiest first, each with its tool count, what its tool list costs a model in tokens, since when its tools have not changed and what the pattern scan matched. Titles are the publishers' words, not a recommendation.",
@@ -294,7 +326,8 @@ PROFILES.x402 = {
                      examples: ["https://cdn.speechischeap.com/shap-grok-25s.mp3"] },
         input_duration: { type: "number", minimum: 6, maximum: 86400, description: "the file's length in seconds; it sets the price, and a longer file fails with a full refund",
                           examples: [25] },
-        language: { type: "string", maxLength: 16, description: "lowercase language code such as en or de; leave out to detect it per segment" } } } },
+        language: { type: "string", maxLength: 16, description: "lowercase language code such as en or de; leave out to detect it per segment",
+                    examples: ["en"] } } } },
   ],
 };
 

@@ -1,0 +1,226 @@
+{
+  "atlas": {
+    "candidate": {
+      "active_package_files": 89,
+      "files": 156,
+      "imports_checked": true,
+      "otel": "1.45.2",
+      "packages": 31,
+      "pip_check": true,
+      "uid": 10001
+    },
+    "changed_files": 5,
+    "commit": "764f87797fceba8ec7b06f5dbb51de5db4fb4a44",
+    "image": "sha256:eff8fd9e5e3d15203d67841dc7d8c4254555146ecee0949048920b099080977d",
+    "old": {
+      "active_package_files": 89,
+      "files": 156,
+      "imports_checked": true,
+      "otel": "1.45.2",
+      "packages": 31,
+      "pip_check": true,
+      "uid": 10001
+    },
+    "old_id": "713f854abb290b5fd294e9acbcddb4bae192e023454d0d4b1e0a2f76dad44f35",
+    "old_image": "sha256:73e099b60aa180f93460f128097a53e5be286f68b9962c2dd05aaa191a80ea60",
+    "smoke": {
+      "asgi_gets": 8,
+      "hybrid_verified": true,
+      "offline": true,
+      "ok": true,
+      "registered_devices": 1155,
+      "replay_skipped_calls": 874,
+      "skipped_pairs": 72,
+      "still_polled": 171
+    },
+    "tag": "atlas-sources-20261214:764f87797fce",
+    "tracked_files": 89,
+    "unchanged_service": true,
+    "utc": "2026-12-14T06:00:15Z",
+    "verified": true
+  },
+  "atlas_delta": {
+    "atlas/aggregator.py": {
+      "before": "e03697cbb5a26bc613dbd5f6af10aaeb8e3b738d92944f20b5502f30688a56d1",
+      "main": "5c08c998e10ed210c8947d358a473fc01bf9d69621193e4a7f01d5fbe087a45d"
+    },
+    "atlas/fleet.py": {
+      "before": "fae974566b6837d1456fd6ab4b0857d317ca68d290c4ad01b0e959f4ea4fecb7",
+      "main": "ad68883e1f7f7063dad79340700850d2034d6a4414a2f909fe6a9ce6429ed71c"
+    },
+    "atlas/formatters.py": {
+      "before": "f4062c125a5669a163e6790187eb591126cc8594bfb238c034d3832f9297e91c",
+      "main": "4c02fd346731e770e730a03df99ed82687296c8cb324d2c8e55826ee2cdc013b"
+    },
+    "atlas/layer_counts.py": {
+      "before": "dbd7bf9ae960d591ba80a30de49626297c60c22f71ef3496508074a482821d8d",
+      "main": "a59cde63077a0065005a160ebb9054f21676336921fd9603ce8196f24a403cad"
+    },
+    "atlas/readings.py": {
+      "before": "417b5abaddf5c19c52f95388477935641f57f032d35febc145176e8c516e9737",
+      "main": "35819f177cabfb3c23563d873a299e98e4ee27d8b335a13ade613f3b112e27e1"
+    }
+  },
+  "atlas_private_wheel_sha256": "85f74128855720adec5eeec5d76a83d611d1689455e780860c6c544c29220c10",
+  "atlas_wheel_differences_after": 0,
+  "gaia": {
+    "candidate": {
+      "active_package_files": 12,
+      "files": 156,
+      "imports_checked": true,
+      "otel": "1.45.2",
+      "packages": 58,
+      "pip_check": true,
+      "uid": 10001
+    },
+    "changed_files": 13,
+    "commit": "1af2aee54efdd6a09e76f365cf89cdf89f6daf23",
+    "image": "sha256:cd5e01a8a8b908088f2da094c3afbde86dce685404dfe7cc6983d21ec7b2b38b",
+    "old": {
+      "active_package_files": 12,
+      "files": 156,
+      "imports_checked": true,
+      "otel": "1.45.2",
+      "packages": 58,
+      "pip_check": true,
+      "uid": 10001
+    },
+    "old_id": "c4c4978a56ae522358b4bd682e92c7fd52ff288409221fc9febc70e37d61f6d2",
+    "old_image": "sha256:cb1b887e37d431e67235bf18fdd6efdcb908ff9b3fa7ad6ab7595c0531cccae0",
+    "smoke": {
+      "offline": true,
+      "ok": true,
+      "signed_sources": [
+        "gnss-ga-01",
+        "geoshake-01",
+        "donki-01",
+        "ingv-01"
+      ],
+      "usdm_fail_closed": true,
+      "vigicrues_fail_closed": true
+    },
+    "tag": "gaia-sources-20261214:1af2aee54efd",
+    "tracked_files": 118,
+    "unchanged_service": true,
+    "utc": "2026-12-14T05:57:43Z",
+    "verified": true
+  },
+  "gaia_catalogs": {
+    "extra_sensors.yaml": "83e6118800d3d2beb69e16e507bb6a40196b57fd3b73d8f3d531143a8b1cb389",
+    "om_mesh_cities.yaml": "15a8366375eae6a1dcbc86bedbfde3acdb44a2d39e4b14d2a1e95511a17e3836",
+    "sc_mesh_cities.yaml": "821888defc690690100e2ea31d6a3160571eb0835ec2e5de3fd5fbe2fe9b32ea"
+  },
+  "gaia_delta": {
+    "core/oracle_core/app.py": {
+      "before": "ba17272775e04d3537a70d16b03799141e2525b7913b3010dc8688f1618da1d8",
+      "main": "b2638284c44f586416ccebd5cdfc8b847b7b9eacbd27a8a3c8cd5912472bc45c"
+    },
+    "core/oracle_core/price_gate.py": {
+      "before": "bb52aa581faa04f7672b385b952ab4422ad77b0170e245edeec418b2c23ea6ef",
+      "main": "02bfeffad47fa1797eea2905aca69671d9953aeb844c1b58e955445914ad9338"
+    },
+    "core/oracle_core/protocol.py": {
+      "before": "bd296c628594dbae3bcecade7219d5071b175e5687057c547fc76d040adae44a",
+      "main": "3456738e1e16f865fe6a862eb5afdb9f15d588cd91293ea44f98f8f14a5e57ce"
+    },
+    "gaia/gaia/devices/_policy.py": {
+      "before": "2321e0b5a9b33b4074345aa1e3af5c4349d660dada4424b990d17bd25c0df00a",
+      "main": "a39edc1b56a246dd7a0d93ebcf239c5fdc2592989d6d1d1876356bac6e59f202"
+    },
+    "gaia/gaia/devices/extra_sensors.py": {
+      "before": "898e3a30612a90dbc6a78ce96d3ef6e2399610e32700e7db1ebec7390f670d05",
+      "main": "d6bd53abf4ee918ce11f813c24ef3716c1f17b14e5df50a54c9c6a9a346fb860"
+    },
+    "gaia/gaia/devices/live_p12.py": {
+      "before": "c7f446f881d7735a3c1d635f7059ca83542eef5a6eb2923fd8588cdcfe18f4df",
+      "main": "1725fbdf22ead8821e35e8aab3d130f94c3dff4420fb5691f85918e26f93aea1"
+    },
+    "gaia/gaia/devices/live_p12_flood.py": {
+      "before": "c43d910d6069c6f2353203bfc07d47fbaf7cc69ae12b76aaf5f164acf6fac1dd",
+      "main": "c8fcc23a7b5be556c9bc87359ae480a6f36212bbf47d87e74d036359f9d2ce82"
+    },
+    "gaia/gaia/devices/live_p5.py": {
+      "before": "298968e97eec7dbd1c475d378376a9d552313b137f38919af3f06a045e1dfd92",
+      "main": "6903dce382b67ef6f1999e96bb853f86fdac952b43d8ab5c680553d7b1a2fc88"
+    },
+    "gaia/gaia/devices/live_p8.py": {
+      "before": "7840ee6bd477c388af73d8eeee3975be250b32c47a2b317fb16353c989e295fd",
+      "main": "968a29a4136e733278c8ecb986d015aa00f29fe2a4c6c12eb53ba40f063c8f5c"
+    },
+    "gaia/gaia/devices/om_mesh.py": {
+      "before": "a544a8ecc08cbbc43b5a1c3782133d23789842342d04d797205675f65d725ab2",
+      "main": "3e26d293d0fd89fcddf86bc796cb66bc37219faca549e4cc45b6d5e9374914c4"
+    },
+    "gaia/gaia/devices/sc_mesh.py": {
+      "before": "559d32f7a14b4d182eac3b9dc540e12e3ba787062ccc2682cc72b3b4f7f80bf2",
+      "main": "3ffc2366f2199b7f3bbd4a9cb206c188a61e13776a83317125ddefc757be892d"
+    },
+    "gaia/gaia/payer_identity.py": {
+      "before": "2bfedc1bdeeffcc63573e8712aeed9583c043979014cd989b2308a0049874a7a",
+      "main": "47b8c924048b20520dd181b1b6137a85e70accd64923daa23b8e81d4c514312f"
+    },
+    "gaia/gaia/source_policy.py": {
+      "before": "e358dfda6d8569c6ad9026b82920dfa18d0f7cbd9e328a50264ff1f2b9e50a91",
+      "main": "71d2f27fae2b6802340d8908a5e1f709e9fce7feee2cd6dc29d8db7b2485b968"
+    }
+  },
+  "gaia_original_eight": {
+    "gaia/gaia/devices/_policy.py": {
+      "app_before": "2321e0b5a9b33b4074345aa1e3af5c4349d660dada4424b990d17bd25c0df00a",
+      "candidate": "a39edc1b56a246dd7a0d93ebcf239c5fdc2592989d6d1d1876356bac6e59f202",
+      "import_before": "2321e0b5a9b33b4074345aa1e3af5c4349d660dada4424b990d17bd25c0df00a",
+      "import_was_current": false,
+      "old_main": "576eeeeaaf2f3cfe057d80dd51d4047f5858e37d698af1f350a9280d77de6ea4"
+    },
+    "gaia/gaia/devices/extra_sensors.py": {
+      "app_before": "898e3a30612a90dbc6a78ce96d3ef6e2399610e32700e7db1ebec7390f670d05",
+      "candidate": "d6bd53abf4ee918ce11f813c24ef3716c1f17b14e5df50a54c9c6a9a346fb860",
+      "import_before": "898e3a30612a90dbc6a78ce96d3ef6e2399610e32700e7db1ebec7390f670d05",
+      "import_was_current": false,
+      "old_main": "d6bd53abf4ee918ce11f813c24ef3716c1f17b14e5df50a54c9c6a9a346fb860"
+    },
+    "gaia/gaia/devices/om_mesh.py": {
+      "app_before": "a544a8ecc08cbbc43b5a1c3782133d23789842342d04d797205675f65d725ab2",
+      "candidate": "3e26d293d0fd89fcddf86bc796cb66bc37219faca549e4cc45b6d5e9374914c4",
+      "import_before": "a544a8ecc08cbbc43b5a1c3782133d23789842342d04d797205675f65d725ab2",
+      "import_was_current": false,
+      "old_main": "3e26d293d0fd89fcddf86bc796cb66bc37219faca549e4cc45b6d5e9374914c4"
+    },
+    "gaia/gaia/devices/sc_mesh.py": {
+      "app_before": "559d32f7a14b4d182eac3b9dc540e12e3ba787062ccc2682cc72b3b4f7f80bf2",
+      "candidate": "3ffc2366f2199b7f3bbd4a9cb206c188a61e13776a83317125ddefc757be892d",
+      "import_before": "559d32f7a14b4d182eac3b9dc540e12e3ba787062ccc2682cc72b3b4f7f80bf2",
+      "import_was_current": false,
+      "old_main": "3ffc2366f2199b7f3bbd4a9cb206c188a61e13776a83317125ddefc757be892d"
+    },
+    "gaia/gaia/payer_identity.py": {
+      "app_before": "2bfedc1bdeeffcc63573e8712aeed9583c043979014cd989b2308a0049874a7a",
+      "candidate": "47b8c924048b20520dd181b1b6137a85e70accd64923daa23b8e81d4c514312f",
+      "import_before": "2bfedc1bdeeffcc63573e8712aeed9583c043979014cd989b2308a0049874a7a",
+      "import_was_current": false,
+      "old_main": "47b8c924048b20520dd181b1b6137a85e70accd64923daa23b8e81d4c514312f"
+    },
+    "oracles/core/oracle_core/app.py": {
+      "app_before": "ba17272775e04d3537a70d16b03799141e2525b7913b3010dc8688f1618da1d8",
+      "candidate": "b2638284c44f586416ccebd5cdfc8b847b7b9eacbd27a8a3c8cd5912472bc45c",
+      "import_before": "b2638284c44f586416ccebd5cdfc8b847b7b9eacbd27a8a3c8cd5912472bc45c",
+      "import_was_current": true,
+      "old_main": "b2638284c44f586416ccebd5cdfc8b847b7b9eacbd27a8a3c8cd5912472bc45c"
+    },
+    "oracles/core/oracle_core/price_gate.py": {
+      "app_before": "bb52aa581faa04f7672b385b952ab4422ad77b0170e245edeec418b2c23ea6ef",
+      "candidate": "02bfeffad47fa1797eea2905aca69671d9953aeb844c1b58e955445914ad9338",
+      "import_before": "bb52aa581faa04f7672b385b952ab4422ad77b0170e245edeec418b2c23ea6ef",
+      "import_was_current": false,
+      "old_main": "02bfeffad47fa1797eea2905aca69671d9953aeb844c1b58e955445914ad9338"
+    },
+    "oracles/core/oracle_core/protocol.py": {
+      "app_before": "bd296c628594dbae3bcecade7219d5071b175e5687057c547fc76d040adae44a",
+      "candidate": "3456738e1e16f865fe6a862eb5afdb9f15d588cd91293ea44f98f8f14a5e57ce",
+      "import_before": "3456738e1e16f865fe6a862eb5afdb9f15d588cd91293ea44f98f8f14a5e57ce",
+      "import_was_current": true,
+      "old_main": "3456738e1e16f865fe6a862eb5afdb9f15d588cd91293ea44f98f8f14a5e57ce"
+    }
+  },
+  "gaia_tracked_differences_after": 0
+}

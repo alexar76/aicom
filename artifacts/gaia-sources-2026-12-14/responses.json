@@ -1,0 +1,247 @@
+{
+  "epa": {
+    "bytes": 65,
+    "headers": [
+      "Date: Mon, 14 Dec 2026 05:47:14 GMT",
+      "Content-Type: application/json"
+    ],
+    "sha256": "f961d38d7b1a430b30091399a4a21b42a6394df31209c44c488929443568ad80",
+    "status": "HTTP/1.1 404 NOT FOUND"
+  },
+  "fixture": {
+    "donki-01": {
+      "elapsed_s": 0.002,
+      "points": 8,
+      "sha256": "4bb1315a25df130bda5c53b06202f1490d0a46ebd2fae332f2bc2031675f5334",
+      "signature": true,
+      "source": "replay"
+    },
+    "geoshake-01": {
+      "elapsed_s": 0.003,
+      "points": 7,
+      "sha256": "51f76f6bb6ddae1629a1f57fb4d317e6795ec65ae29a5f2649d9e78c02754554",
+      "signature": true,
+      "source": "replay"
+    },
+    "ingv-01": {
+      "elapsed_s": 0.003,
+      "points": 46,
+      "sha256": "d90b51fda7bc0fc9739aca708d97540aba9e952d96b54b73736ef8d0f2836301",
+      "signature": true,
+      "source": "replay"
+    }
+  },
+  "lake_powell_item_ids": [
+    508,
+    509
+  ],
+  "latest_lake_powell_sample": "2026-12-10T07:00:00+00:00",
+  "local": {
+    "donki-01": {
+      "elapsed_s": 0.8,
+      "points": 8,
+      "sha256": null,
+      "signature": true,
+      "source": "live"
+    },
+    "geoshake-01": {
+      "elapsed_s": 0.268,
+      "points": 7,
+      "sha256": null,
+      "signature": true,
+      "source": "live"
+    },
+    "ingv-01": {
+      "elapsed_s": 0.284,
+      "points": 46,
+      "sha256": null,
+      "signature": true,
+      "source": "live"
+    }
+  },
+  "noaa_connection": [
+    [
+      [
+        "[Errno 111] Connection refused",
+        "ConnectError",
+        null,
+        null,
+        null
+      ],
+      [
+        "[Errno 111] Connection refused",
+        "ConnectError",
+        null,
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        "[Errno 111] Connection refused",
+        "ConnectError",
+        null,
+        null,
+        null
+      ],
+      [
+        "[Errno 111] Connection refused",
+        "ConnectError",
+        null,
+        null,
+        null
+      ]
+    ],
+    [
+      "URLError",
+      "<urlopen error [Errno 111] Connection refused>"
+    ]
+  ],
+  "paid_tier": {
+    "full": {
+      "breakdown": {
+        "absent_device_or_capability": 874,
+        "donki-01": 42,
+        "feeder": 129,
+        "geoshake-01": 42,
+        "ingv-01": 42,
+        "no_seasonal_events": 83,
+        "other": 573,
+        "safecast": 144,
+        "snow_or_ice": 108,
+        "usbr": 77,
+        "vigicrues": 779
+      },
+      "fail": 2893,
+      "ok": 11034,
+      "other": 0,
+      "since": "2026-12-14T01:45:03Z",
+      "until": "2026-12-14T05:45:03Z"
+    },
+    "recent": {
+      "breakdown": {
+        "absent_device_or_capability": 230,
+        "donki-01": 10,
+        "feeder": 33,
+        "geoshake-01": 10,
+        "ingv-01": 10,
+        "no_seasonal_events": 20,
+        "other": 128,
+        "safecast": 34,
+        "snow_or_ice": 28,
+        "usbr": 21,
+        "vigicrues": 182
+      },
+      "fail": 706,
+      "ok": 2817,
+      "other": 0,
+      "since": "2026-12-14T04:45:03Z",
+      "until": "2026-12-14T05:45:03Z"
+    }
+  },
+  "registry": {
+    "count": 1155,
+    "ids_sha256": "31e79b140c0e48b77d9733d190a4e6b56781d3425c502ccad0d19a1b7f627a33",
+    "utc": "2026-12-14T05:52:59Z"
+  },
+  "replay": {
+    "full": {
+      "blocked_pairs": 72,
+      "failed": 2893,
+      "since": "2026-12-14T01:45:03Z",
+      "skipped": 874,
+      "skipped_by_reason": {
+        "Unknown capability": 174,
+        "unknown device": 658,
+        "unsupported device for this capability": 42
+      },
+      "still_polled_pairs_with_failures": 171,
+      "until": "2026-12-14T05:45:03Z"
+    },
+    "recent": {
+      "blocked_pairs": 72,
+      "failed": 706,
+      "since": "2026-12-14T04:45:03Z",
+      "skipped": 230,
+      "skipped_by_reason": {
+        "Unknown capability": 46,
+        "unknown device": 174,
+        "unsupported device for this capability": 10
+      },
+      "still_polled_pairs_with_failures": 105,
+      "until": "2026-12-14T05:45:03Z"
+    }
+  },
+  "tested_image": {
+    "image": "sha256:cd5e01a8a8b908088f2da094c3afbde86dce685404dfe7cc6983d21ec7b2b38b",
+    "items": {
+      "donki-01": {
+        "elapsed_s": 0.094,
+        "points": 8,
+        "sha256": null,
+        "signature": true,
+        "source": "live"
+      },
+      "geoshake-01": {
+        "elapsed_s": 0.319,
+        "points": 7,
+        "sha256": null,
+        "signature": true,
+        "source": "live"
+      },
+      "ingv-01": {
+        "elapsed_s": 0.564,
+        "points": 46,
+        "sha256": null,
+        "signature": true,
+        "source": "live"
+      }
+    },
+    "utc": "2026-12-14T05:58:14.776347+00:00"
+  },
+  "vigicrues": {
+    "age_s": 53330.0,
+    "bytes": 2245691,
+    "date": "2026-12-13T14:57:31+00:00",
+    "features": 337,
+    "http": 200,
+    "http_date": "2026-12-14T05:46:21+00:00",
+    "levels": {
+      "1": 337
+    },
+    "replay": {
+      "VicFlood": {
+        "Vigicrues observation stale": 19
+      },
+      "VigicruesFlood": {
+        "Vigicrues observation stale": 19
+      }
+    },
+    "sha256": "166c5f987774beafc821a0936e839dfef0c03f13a037a15ebbd429ae50f5dc89",
+    "synthetic": {
+      "VicFlood": {
+        "bad": "Vigicrues timestamp missing or invalid",
+        "bad_millis": "Vigicrues observation stale",
+        "current_frac": "accepted:3.0",
+        "future_frac": "Vigicrues observation stale",
+        "missing": "Vigicrues timestamp missing or invalid",
+        "nan": "Vigicrues observation stale",
+        "noon": "Vigicrues timestamp missing or invalid",
+        "stale_S": "Vigicrues observation stale",
+        "stale_frac": "Vigicrues observation stale"
+      },
+      "VigicruesFlood": {
+        "bad": "Vigicrues timestamp missing or invalid",
+        "bad_millis": "Vigicrues observation stale",
+        "current_frac": "accepted:3.0",
+        "future_frac": "Vigicrues observation stale",
+        "missing": "Vigicrues timestamp missing or invalid",
+        "nan": "Vigicrues observation stale",
+        "noon": "Vigicrues timestamp missing or invalid",
+        "stale_S": "Vigicrues observation stale",
+        "stale_frac": "Vigicrues observation stale"
+      }
+    },
+    "url": "https://www.vigicrues.gouv.fr/services/InfoVigiCru.geojson"
+  }
+}

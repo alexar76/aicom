@@ -1,0 +1,416 @@
+{
+  "absent_pair_count": 72,
+  "after": {
+    "absent_pairs_called": 0,
+    "fail": 85,
+    "failure_percent": 13.8,
+    "focus": {
+      "donki-01 gaia.spacewx.read@v1": {
+        "fail": 0,
+        "last": "ok",
+        "max_ms": 224,
+        "ok": 2,
+        "other": 0,
+        "reasons": {}
+      },
+      "geoshake-01 gaia.quake.read@v1": {
+        "fail": 0,
+        "last": "ok",
+        "max_ms": 649,
+        "ok": 2,
+        "other": 0,
+        "reasons": {}
+      },
+      "gnss-ga-01 gaia.gnss.integrity.read@v1": {
+        "fail": 0,
+        "last": "ok",
+        "max_ms": 173,
+        "ok": 2,
+        "other": 0,
+        "reasons": {}
+      },
+      "ingv-01 gaia.quake.read@v1": {
+        "fail": 0,
+        "last": "ok",
+        "max_ms": 950,
+        "ok": 2,
+        "other": 0,
+        "reasons": {}
+      },
+      "usdm-01 gaia.drought.read@v1": {
+        "fail": 1,
+        "last": "ok",
+        "max_ms": 8001,
+        "ok": 1,
+        "other": 0,
+        "reasons": {
+          "catalog refresh still in progress": 1
+        }
+      }
+    },
+    "groups": {
+      "absent": {
+        "fail": 0,
+        "ok": 0
+      },
+      "donki-01": {
+        "ok": 2
+      },
+      "epa-": {
+        "fail": 2
+      },
+      "feeder-": {
+        "fail": 6
+      },
+      "geoshake-01": {
+        "ok": 2
+      },
+      "gnss-ga-01": {
+        "ok": 2
+      },
+      "ingv-01": {
+        "ok": 2
+      },
+      "jma-": {
+        "fail": 2,
+        "ok": 2
+      },
+      "nhc-": {
+        "fail": 2
+      },
+      "other": {
+        "fail": 33,
+        "ok": 493
+      },
+      "safecast-": {
+        "fail": 1,
+        "ok": 27
+      },
+      "usdm-01": {
+        "fail": 1,
+        "ok": 1
+      },
+      "vic-": {
+        "fail": 38
+      }
+    },
+    "http200": 616,
+    "n": 488,
+    "ok": 531,
+    "other": 0,
+    "reasons": {
+      "CWOP station EWN has no usable obs": 1,
+      "EPA UV forecast empty": 2,
+      "JMA typhoon empty (off-season)": 2,
+      "NHC CurrentStorms empty (off-season)": 2,
+      "NWS CAP feed empty": 1,
+      "PTWC Atom has no #": 1,
+      "Sensor.Community area had no PM readings": 6,
+      "Singapore NEA empty for SN": 3,
+      "UHSLC observation is stale": 1,
+      "USGS NWIS has no values": 1,
+      "USGS geomag F series empty": 2,
+      "Vigicrues observation stale": 38,
+      "catalog refresh still in progress": 1,
+      "no feeder ingest yet": 4,
+      "source has no fresh data": 2,
+      "upstream HTTP 404": 5,
+      "upstream HTTP 500": 1,
+      "upstream HTTP 502": 5,
+      "upstream answered with no values": 1,
+      "upstream unreachable (ConnectError)": 3,
+      "upstream unreachable (ConnectTimeout)": 2,
+      "upstream unreachable (ReadTimeout)": 1
+    },
+    "rejected_without_registration": 0,
+    "since": "2026-12-14T06:59:57Z",
+    "until": "2026-12-14T07:09:57Z"
+  },
+  "before": {
+    "absent_pairs_called": 29,
+    "fail": 131,
+    "failure_percent": 20.53,
+    "focus": {
+      "donki-01 gaia.spacewx.read@v1": {
+        "fail": 1,
+        "last": "fail",
+        "max_ms": 301,
+        "ok": 0,
+        "other": 0,
+        "reasons": {
+          "upstream HTTP 429": 1
+        }
+      },
+      "geoshake-01 gaia.quake.read@v1": {
+        "fail": 1,
+        "last": "fail",
+        "max_ms": 590,
+        "ok": 0,
+        "other": 0,
+        "reasons": {
+          "upstream HTTP 400": 1
+        }
+      },
+      "gnss-ga-01 gaia.gnss.integrity.read@v1": {
+        "fail": 0,
+        "last": "ok",
+        "max_ms": 173,
+        "ok": 2,
+        "other": 0,
+        "reasons": {}
+      },
+      "ingv-01 gaia.quake.read@v1": {
+        "fail": 2,
+        "last": "fail",
+        "max_ms": 888,
+        "ok": 0,
+        "other": 0,
+        "reasons": {
+          "‹input›: invalid upstream JSON": 2
+        }
+      },
+      "usdm-01 gaia.drought.read@v1": {
+        "fail": 0,
+        "last": "ok",
+        "max_ms": 281,
+        "ok": 1,
+        "other": 0,
+        "reasons": {}
+      }
+    },
+    "groups": {
+      "absent": {
+        "fail": 32
+      },
+      "donki-01": {
+        "fail": 1
+      },
+      "epa-": {
+        "fail": 2
+      },
+      "feeder-": {
+        "fail": 6
+      },
+      "geoshake-01": {
+        "fail": 1
+      },
+      "gnss-ga-01": {
+        "ok": 2
+      },
+      "ingv-01": {
+        "fail": 2
+      },
+      "jma-": {
+        "fail": 2,
+        "ok": 2
+      },
+      "nhc-": {
+        "fail": 2
+      },
+      "other": {
+        "fail": 30,
+        "ok": 474
+      },
+      "safecast-": {
+        "fail": 2,
+        "ok": 25
+      },
+      "snow-": {
+        "fail": 6
+      },
+      "usbr-": {
+        "fail": 7,
+        "ok": 3
+      },
+      "usdm-01": {
+        "ok": 1
+      },
+      "vic-": {
+        "fail": 38
+      }
+    },
+    "http200": 638,
+    "n": 530,
+    "ok": 507,
+    "other": 0,
+    "reasons": {
+      "CBSA feed is not current": 5,
+      "CWOP station EWN has no usable obs": 1,
+      "ECCC hydrometric empty": 1,
+      "EPA UV forecast empty": 2,
+      "Environment Agency tide reading stale or invalid": 1,
+      "JMA typhoon empty (off-season)": 2,
+      "NHC CurrentStorms empty (off-season)": 2,
+      "UHSLC observation is stale": 4,
+      "USBR RISE has no elevation or storage from the last N days": 7,
+      "Unknown capability: #": 14,
+      "Vigicrues observation stale": 38,
+      "invalid upstream JSON": 2,
+      "no feeder ingest yet": 4,
+      "no fresh FMI wave height from the configured buoy": 1,
+      "no usable observation in the past N hours": 4,
+      "source has no fresh data": 2,
+      "unknown device: ‹input›": 16,
+      "unsupported device for this capability: ‹input›": 2,
+      "upstream HTTP 400": 1,
+      "upstream HTTP 404": 4,
+      "upstream HTTP 429": 1,
+      "upstream HTTP 500": 1,
+      "upstream HTTP 502": 1,
+      "upstream unreachable (ConnectError)": 8,
+      "upstream unreachable (ConnectTimeout)": 5,
+      "upstream unreachable (ReadTimeout)": 2
+    },
+    "rejected_without_registration": 32,
+    "since": "2026-12-14T06:47:04Z",
+    "until": "2026-12-14T06:57:04Z"
+  },
+  "comparison_seconds": 600,
+  "hour_before": {
+    "absent_pairs_called": 69,
+    "fail": 756,
+    "failure_percent": 20.5,
+    "focus": {
+      "donki-01 gaia.spacewx.read@v1": {
+        "fail": 10,
+        "last": "fail",
+        "max_ms": 301,
+        "ok": 0,
+        "other": 0,
+        "reasons": {
+          "upstream HTTP 429": 10
+        }
+      },
+      "geoshake-01 gaia.quake.read@v1": {
+        "fail": 10,
+        "last": "fail",
+        "max_ms": 982,
+        "ok": 0,
+        "other": 0,
+        "reasons": {
+          "upstream HTTP 400": 10
+        }
+      },
+      "gnss-ga-01 gaia.gnss.integrity.read@v1": {
+        "fail": 0,
+        "last": "ok",
+        "max_ms": 353,
+        "ok": 11,
+        "other": 0,
+        "reasons": {}
+      },
+      "ingv-01 gaia.quake.read@v1": {
+        "fail": 11,
+        "last": "fail",
+        "max_ms": 888,
+        "ok": 0,
+        "other": 0,
+        "reasons": {
+          "‹input›: invalid upstream JSON": 11
+        }
+      },
+      "usdm-01 gaia.drought.read@v1": {
+        "fail": 0,
+        "last": "ok",
+        "max_ms": 8101,
+        "ok": 10,
+        "other": 0,
+        "reasons": {}
+      }
+    },
+    "groups": {
+      "absent": {
+        "fail": 223
+      },
+      "donki-01": {
+        "fail": 10
+      },
+      "epa-": {
+        "fail": 10
+      },
+      "feeder-": {
+        "fail": 33
+      },
+      "geoshake-01": {
+        "fail": 10
+      },
+      "gnss-ga-01": {
+        "ok": 11
+      },
+      "ingv-01": {
+        "fail": 11
+      },
+      "jma-": {
+        "fail": 11,
+        "ok": 11
+      },
+      "nhc-": {
+        "fail": 11
+      },
+      "other": {
+        "fail": 171,
+        "ok": 2764
+      },
+      "safecast-": {
+        "fail": 18,
+        "ok": 127
+      },
+      "snow-": {
+        "fail": 18
+      },
+      "usbr-": {
+        "fail": 21,
+        "ok": 9
+      },
+      "usdm-01": {
+        "ok": 10
+      },
+      "vic-": {
+        "fail": 209
+      }
+    },
+    "http200": 3688,
+    "n": 936,
+    "ok": 2932,
+    "other": 0,
+    "reasons": {
+      "CBSA feed is not current": 15,
+      "CWOP station EWN has no usable obs": 4,
+      "ECCC hydrometric empty": 3,
+      "EPA UV forecast empty": 10,
+      "Environment Agency tide reading stale or invalid": 3,
+      "JMA typhoon empty (off-season)": 11,
+      "NHC CurrentStorms empty (off-season)": 11,
+      "NWS CAP feed empty": 3,
+      "OPW observation stale": 2,
+      "PTWC Atom has no #": 3,
+      "Sensor.Community area had no PM readings": 12,
+      "Singapore NEA empty for SN": 5,
+      "UBA empty": 3,
+      "UHSLC observation is stale": 15,
+      "USBR RISE has no elevation or storage from the last N days": 21,
+      "USGS geomag F series empty": 2,
+      "Unknown capability: #": 47,
+      "Vigicrues observation stale": 209,
+      "invalid upstream JSON": 12,
+      "no feeder ingest yet": 22,
+      "no fresh FMI wave height from the configured buoy": 3,
+      "no usable observation in the past N hours": 17,
+      "source has no fresh data": 11,
+      "unknown device: ‹input›": 165,
+      "unsupported device for this capability: ‹input›": 11,
+      "upstream HTTP 400": 10,
+      "upstream HTTP 404": 19,
+      "upstream HTTP 429": 10,
+      "upstream HTTP 500": 5,
+      "upstream HTTP 502": 4,
+      "upstream unreachable (ConnectError)": 30,
+      "upstream unreachable (ConnectTimeout)": 38,
+      "upstream unreachable (ReadTimeout)": 20
+    },
+    "rejected_without_registration": 223,
+    "since": "2026-12-14T05:57:04Z",
+    "until": "2026-12-14T06:57:04Z"
+  },
+  "utc": "2026-12-14T07:10:07Z"
+}

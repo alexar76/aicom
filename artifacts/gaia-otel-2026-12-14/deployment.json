@@ -1,0 +1,309 @@
+{
+  "backup": {
+    "checked_databases": 1,
+    "files": 2319,
+    "id": "6cfc9112bfbbcf5f78b86b9c63ad818be8c6ea51e926c1749fde149bc496f898",
+    "overlay": "4b9e48f8fc28c4efb1788b70796ecac65d7df6e02b2d94582dc5c242bb367e45",
+    "utc": "2026-12-14T05:28:39Z",
+    "verified": true
+  },
+  "before": {
+    "api": {
+      "discovery": true,
+      "health": {
+        "devices": 1155,
+        "sim_control": false,
+        "status": "ok",
+        "version": "0.6.0"
+      },
+      "keys": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+      "pq": true,
+      "toolhash": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+      "tools": 79
+    },
+    "candidate_tag": "gaia504-otel-2abee34e9:gaia-gaia-backend-1",
+    "compose_services": 1,
+    "id": "6cfc9112bfbbcf5f78b86b9c63ad818be8c6ea51e926c1749fde149bc496f898",
+    "image": "sha256:aa4c62673ed599d9b954407e4fb572ce3f04babd7cf048af87045f6e1f6a97da",
+    "layers": 61,
+    "previous": "4aa1847b599079bdc02069b99a5fd1008ee78b0c6cd6208b694e656d2a1c6687",
+    "previous_name": "gaia-gaia-backend-1-security-prev-504-20261213",
+    "python": "3.11.17",
+    "restarts": 0,
+    "tag": "gaia504-97c6f3bb5:gaia-gaia-backend-1",
+    "updated_layers": 62,
+    "utc": "2026-12-14T05:25:01Z"
+  },
+  "checks": {
+    "active_writers": 1,
+    "compose_config_match": true,
+    "files": 156,
+    "id": "c4c4978a56ae522358b4bd682e92c7fd52ff288409221fc9febc70e37d61f6d2",
+    "image": "sha256:cb1b887e37d431e67235bf18fdd6efdcb908ff9b3fa7ad6ab7595c0531cccae0",
+    "otel": {
+      "package": "opentelemetry-api",
+      "pip_check": true,
+      "required_by": [
+        "fastapi",
+        "starlette"
+      ],
+      "sha256": "473a216560d73fb5e3008991e2b6a744eb3ffba133db6d8bffdb4818fcae4d12",
+      "version": "1.45.2",
+      "wheel_files": 46
+    },
+    "previous_rollback_intact": true,
+    "python": "3.11.17",
+    "restarts": 0,
+    "utc": "2026-12-14T05:33:15Z"
+  },
+  "data": {
+    "api": {
+      "discovery": true,
+      "health": {
+        "devices": 1155,
+        "sim_control": false,
+        "status": "ok",
+        "version": "0.6.0"
+      },
+      "keys": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+      "pq": true,
+      "toolhash": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+      "tools": 79
+    },
+    "call_log_advanced": true,
+    "database_quick_check": true,
+    "device_files_unchanged": 2311,
+    "old_stopped": true,
+    "oom": false,
+    "original_diff": 0,
+    "original_exit": 0,
+    "rollback_verified": true,
+    "schema_unchanged": true,
+    "utc": "2026-12-14T05:33:19Z",
+    "verified": true
+  },
+  "final": {
+    "api": {
+      "discovery": true,
+      "health": {
+        "devices": 1155,
+        "sim_control": false,
+        "status": "ok",
+        "version": "0.6.0"
+      },
+      "keys": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+      "pq": true,
+      "toolhash": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+      "tools": 79
+    },
+    "cache_complete": true,
+    "cache_stations": 1975,
+    "compose_services": 1,
+    "rollback_checked": true,
+    "settings_match": true,
+    "utc": "2026-12-14T05:40:12Z",
+    "verified": true
+  },
+  "rollback": {
+    "active_writers": 1,
+    "api": {
+      "discovery": true,
+      "health": {
+        "devices": 1155,
+        "sim_control": false,
+        "status": "ok",
+        "version": "0.6.0"
+      },
+      "keys": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+      "pq": true,
+      "toolhash": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+      "tools": 79
+    },
+    "backups_preserved": true,
+    "compose_labels": 0,
+    "compose_services": 1,
+    "copy_id": "56e559c7d5b26d3b9c01fc7c50b0c942062cbc0aeb9d6f00ebb2bd873b89cac9",
+    "copy_name": "gaia-gaia-backend-1-security-prev-otel-20261214",
+    "copy_state": "created",
+    "hybrid_verified": true,
+    "image": "sha256:aa4c62673ed599d9b954407e4fb572ce3f04babd7cf048af87045f6e1f6a97da",
+    "layers": 61,
+    "matching_files": 156,
+    "old_id": "6cfc9112bfbbcf5f78b86b9c63ad818be8c6ea51e926c1749fde149bc496f898",
+    "old_image": "sha256:aa4c62673ed599d9b954407e4fb572ce3f04babd7cf048af87045f6e1f6a97da",
+    "original_image_retained": true,
+    "original_retained": false,
+    "pin_verified": true,
+    "restarts": 0,
+    "running_id": "c4c4978a56ae522358b4bd682e92c7fd52ff288409221fc9febc70e37d61f6d2",
+    "running_image": "sha256:cb1b887e37d431e67235bf18fdd6efdcb908ff9b3fa7ad6ab7595c0531cccae0",
+    "settings_equal": true,
+    "utc": "2026-12-14T05:39:57Z",
+    "verified": true,
+    "volume_preserved": true
+  },
+  "scope": {
+    "app_files": 156,
+    "changed_application_files": [],
+    "compose_setting_changes": [
+      "services.gaia-backend.image"
+    ],
+    "different_preserved": [
+      "oracles/core/oracle_core/app.py",
+      "oracles/core/oracle_core/price_gate.py",
+      "oracles/core/oracle_core/protocol.py",
+      "gaia/gaia/devices/_policy.py",
+      "gaia/gaia/devices/extra_sensors.py",
+      "gaia/gaia/devices/om_mesh.py",
+      "gaia/gaia/devices/sc_mesh.py",
+      "gaia/gaia/payer_identity.py"
+    ],
+    "extra_preserved": [
+      "gaia/gaia/._app.py",
+      "gaia/gaia/._capabilities.py",
+      "gaia/gaia/._devices",
+      "gaia/gaia/._fleet.py",
+      "gaia/gaia/._plausibility.py",
+      "gaia/gaia/._source_policy.py",
+      "gaia/gaia/actuation.py.before-audit-20261016",
+      "gaia/gaia/devices/.__live_base.py",
+      "gaia/gaia/devices/.__policy.py",
+      "gaia/gaia/devices/._base.py",
+      "gaia/gaia/devices/._live.py",
+      "gaia/gaia/devices/._live_aoml_drifters.py",
+      "gaia/gaia/devices/._live_arso_hydro.py",
+      "gaia/gaia/devices/._live_bfs_odl.py",
+      "gaia/gaia/devices/._live_chmi_hydro.py",
+      "gaia/gaia/devices/._live_eccc_smoke.py",
+      "gaia/gaia/devices/._live_entur.py",
+      "gaia/gaia/devices/._live_fmi_marine.py",
+      "gaia/gaia/devices/._live_geonet_coastal.py",
+      "gaia/gaia/devices/._live_groundwater.py",
+      "gaia/gaia/devices/._live_hubeau_groundwater.py",
+      "gaia/gaia/devices/._live_kartverket_tide.py",
+      "gaia/gaia/devices/._live_ndw.py",
+      "gaia/gaia/devices/._live_noaa_airgap.py",
+      "gaia/gaia/devices/._live_p0.py",
+      "gaia/gaia/devices/._live_p1.py",
+      "gaia/gaia/devices/._live_p6.py",
+      "gaia/gaia/devices/._live_rtfi.py",
+      "gaia/gaia/devices/._live_smhi_ocean.py",
+      "gaia/gaia/devices/._live_snotel.py",
+      "gaia/gaia/devices/._live_swpc_drap.py",
+      "gaia/gaia/devices/._live_toronto.py",
+      "gaia/gaia/devices/._live_transport_events.py",
+      "gaia/gaia/devices/._live_ukpn.py",
+      "gaia/gaia/devices/._live_water_ext.py",
+      "gaia/gaia/devices/._live_wave_hazards.py",
+      "gaia/gaia/devices/._live_wave_infra.py",
+      "gaia/gaia/devices/._live_wave_stations.py"
+    ],
+    "image_delta_layers": 1,
+    "main": "c7bd0d00aaa301ee23b2225d45ca0fd67aff0ce3",
+    "matching_main": 110,
+    "not_in_image": [],
+    "release_constraints_match": true,
+    "scope": [
+      "gaia/gaia",
+      "oracles/core/oracle_core"
+    ],
+    "security_commit": "2abee34e94bf93e0dba965df95ed6d973c5e4d11",
+    "tracked_in_main": 118
+  },
+  "stage": {
+    "compose_hash_verified": true,
+    "compose_only_change": "image",
+    "files": 156,
+    "image": "sha256:cb1b887e37d431e67235bf18fdd6efdcb908ff9b3fa7ad6ab7595c0531cccae0",
+    "keys_verified": true,
+    "old_hash_current": false,
+    "old_id": "6cfc9112bfbbcf5f78b86b9c63ad818be8c6ea51e926c1749fde149bc496f898",
+    "prior": {
+      "package": "opentelemetry-api",
+      "pip_check": true,
+      "required_by": [
+        "fastapi",
+        "starlette"
+      ],
+      "sha256": "ac6fbcf1610a51ebf9d9161e42e9e98d4e22a50552c57bb37596a62963e00776",
+      "version": "1.45.1",
+      "wheel_files": 0
+    },
+    "rollback_compose_labels": 0,
+    "rollback_id": "56e559c7d5b26d3b9c01fc7c50b0c942062cbc0aeb9d6f00ebb2bd873b89cac9",
+    "rollback_image": "sha256:aa4c62673ed599d9b954407e4fb572ce3f04babd7cf048af87045f6e1f6a97da",
+    "smoke": {
+      "files": 156,
+      "import_ok": true,
+      "packages": 58,
+      "patched": true,
+      "pip_check": true,
+      "pip_hash": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    "utc": "2026-12-14T05:29:31Z",
+    "verified": true
+  },
+  "switched": {
+    "active_writers": 1,
+    "api": {
+      "discovery": true,
+      "health": {
+        "devices": 1155,
+        "sim_control": false,
+        "status": "ok",
+        "version": "0.6.0"
+      },
+      "keys": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+      "pq": true,
+      "toolhash": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+      "tools": 79
+    },
+    "compose_hash_verified": true,
+    "copy": "56e559c7d5b26d3b9c01fc7c50b0c942062cbc0aeb9d6f00ebb2bd873b89cac9",
+    "detached_labels": 0,
+    "env_match": true,
+    "files": 156,
+    "first_ok": "2026-12-14T05:33:06Z",
+    "hybrid_verified": true,
+    "id": "c4c4978a56ae522358b4bd682e92c7fd52ff288409221fc9febc70e37d61f6d2",
+    "image": "sha256:cb1b887e37d431e67235bf18fdd6efdcb908ff9b3fa7ad6ab7595c0531cccae0",
+    "main": "2abee34e9",
+    "old_exit": 0,
+    "old_id": "6cfc9112bfbbcf5f78b86b9c63ad818be8c6ea51e926c1749fde149bc496f898",
+    "old_image": "sha256:aa4c62673ed599d9b954407e4fb572ce3f04babd7cf048af87045f6e1f6a97da",
+    "original_files": 156,
+    "original_layers": 61,
+    "packages": 58,
+    "pin": true,
+    "previous": "gaia-gaia-backend-1-security-prev-otel-20261214",
+    "ready_after_s": 150.94,
+    "restarts": 0,
+    "rollback": "sha256:aa4c62673ed599d9b954407e4fb572ce3f04babd7cf048af87045f6e1f6a97da",
+    "settings_match": true,
+    "started": "2026-12-14T05:30:35Z",
+    "uptime_start": "2026-12-14T05:30:53.678736805Z",
+    "utc": "2026-12-14T05:33:10Z",
+    "verified": true
+  },
+  "tests": {
+    "local_gaia": {
+      "passed": 49,
+      "suites": [
+        "gaia/tests/test_usdm_refresh.py",
+        "gaia/tests/test_gnss_integrity.py",
+        "gaia/tests/test_live_p5.py"
+      ]
+    },
+    "local_momus_vulnetix_class_scan": {
+      "findings": [],
+      "paths": [
+        "gaia/gaia",
+        "gaia/scripts",
+        "oracles/core/oracle_core"
+      ],
+      "rule_sha256": "a6789e6fb91a689008de0309cac280c0bbea7b278184956ab20b561a73e4ee41"
+    },
+    "public_verifier_offline_tests": 6
+  },
+  "wheel_sha256": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34"
+}
