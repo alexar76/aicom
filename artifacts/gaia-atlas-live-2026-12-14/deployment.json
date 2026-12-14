@@ -1,0 +1,346 @@
+{
+  "atlas": {
+    "backup": {
+      "checked_databases": 4,
+      "copy": "b409354ebec2a197ef49c91a1809cc1bed4a4fa3c2176d48b83690f5c4e4d79b",
+      "files": 6,
+      "id": "713f854abb290b5fd294e9acbcddb4bae192e023454d0d4b1e0a2f76dad44f35",
+      "overlay": "16e0af4ed9347023fb0fe5bdd2e346dbb9e6997c26b2231cd371c5c6ba0cea16",
+      "utc": "2026-12-14T06:57:11Z",
+      "verified": true
+    },
+    "final": {
+      "code": {
+        "active_package_files": 89,
+        "files": 156,
+        "imports_checked": true,
+        "otel": "1.45.2",
+        "packages": 31,
+        "pip_check": true,
+        "uid": 10001
+      },
+      "compose_services": 1,
+      "id": "0a68e27aa9a2b068006d13dc1be170edc8bd4a7b3e65e1dd71416365588e33fc",
+      "image": "sha256:eff8fd9e5e3d15203d67841dc7d8c4254555146ecee0949048920b099080977d",
+      "restarts": 0,
+      "rollback": "b409354ebec2a197ef49c91a1809cc1bed4a4fa3c2176d48b83690f5c4e4d79b",
+      "target": "factory/atlas-atlas-1",
+      "utc": "2026-12-14T07:04:30Z",
+      "verified": true
+    },
+    "integrity": {
+      "accounts_retained": true,
+      "database_quick_check": true,
+      "databases": 4,
+      "finished_utc": "2026-12-14T07:02:12Z",
+      "original_exit": 143,
+      "radar_after": 1674906,
+      "radar_before": 1674590,
+      "radar_first_retained": true,
+      "restarts": 0,
+      "rollback": "b409354ebec2a197ef49c91a1809cc1bed4a4fa3c2176d48b83690f5c4e4d79b",
+      "schema_unchanged": true,
+      "utc": "2026-12-14T07:01:31Z",
+      "verified": true
+    },
+    "public_health_checks": {
+      "counts": {
+        "200": 7,
+        "200_not_ready": 10,
+        "502": 1
+      },
+      "first_not_ready": "2026-12-14T07:00:00Z",
+      "recovered": "2026-12-14T07:00:51Z"
+    },
+    "rollback": {
+      "active_writers": 1,
+      "api": {
+        "keys": "4577ffb6de72cf9414edbc7a3b171489c5523e1976f890dde8526f7f8e7345fe",
+        "layers": 71,
+        "stations": 1162,
+        "toolhash": "c42134f6138a5e17e07820fa1062896e96cbc19d9e4fc02ecfadb81132bf1e91",
+        "tools": 17
+      },
+      "backups_preserved": true,
+      "compose_labels": 0,
+      "compose_services": 1,
+      "copy_id": "b409354ebec2a197ef49c91a1809cc1bed4a4fa3c2176d48b83690f5c4e4d79b",
+      "copy_name": "atlas-atlas-1-security-prev-sources-20261214",
+      "copy_state": "created",
+      "hybrid_verified": true,
+      "image": "sha256:73e099b60aa180f93460f128097a53e5be286f68b9962c2dd05aaa191a80ea60",
+      "layers": 59,
+      "matching_files": 156,
+      "old_id": "713f854abb290b5fd294e9acbcddb4bae192e023454d0d4b1e0a2f76dad44f35",
+      "old_image": "sha256:73e099b60aa180f93460f128097a53e5be286f68b9962c2dd05aaa191a80ea60",
+      "original_image_retained": true,
+      "original_retained": false,
+      "pin_verified": true,
+      "restarts": 0,
+      "running_id": "0a68e27aa9a2b068006d13dc1be170edc8bd4a7b3e65e1dd71416365588e33fc",
+      "running_image": "sha256:eff8fd9e5e3d15203d67841dc7d8c4254555146ecee0949048920b099080977d",
+      "settings_equal": true,
+      "utc": "2026-12-14T07:04:06Z",
+      "verified": true,
+      "volume_preserved": true
+    },
+    "source": {
+      "diff": {
+        "atlas/aggregator.py": {
+          "before": "e03697cbb5a26bc613dbd5f6af10aaeb8e3b738d92944f20b5502f30688a56d1",
+          "main": "5c08c998e10ed210c8947d358a473fc01bf9d69621193e4a7f01d5fbe087a45d"
+        },
+        "atlas/fleet.py": {
+          "before": "fae974566b6837d1456fd6ab4b0857d317ca68d290c4ad01b0e959f4ea4fecb7",
+          "main": "ad68883e1f7f7063dad79340700850d2034d6a4414a2f909fe6a9ce6429ed71c"
+        },
+        "atlas/formatters.py": {
+          "before": "f4062c125a5669a163e6790187eb591126cc8594bfb238c034d3832f9297e91c",
+          "main": "4c02fd346731e770e730a03df99ed82687296c8cb324d2c8e55826ee2cdc013b"
+        },
+        "atlas/layer_counts.py": {
+          "before": "dbd7bf9ae960d591ba80a30de49626297c60c22f71ef3496508074a482821d8d",
+          "main": "a59cde63077a0065005a160ebb9054f21676336921fd9603ce8196f24a403cad"
+        },
+        "atlas/readings.py": {
+          "before": "417b5abaddf5c19c52f95388477935641f57f032d35febc145176e8c516e9737",
+          "main": "35819f177cabfb3c23563d873a299e98e4ee27d8b335a13ade613f3b112e27e1"
+        }
+      },
+      "file_set_sha256": "4367a01ffe346210a7c99c9c602e4b9d14002335d53c587413f78a79637c7a3d",
+      "image_tag": "atlas-sources-20261214:764f87797fce",
+      "matched": 89,
+      "mismatches": 0,
+      "other_files_unchanged": 67,
+      "rechecked_main": "fa10809bac9459072c900377b354fbde5d8945f5"
+    },
+    "switch": {
+      "active_writers": 1,
+      "api": {
+        "keys": "4577ffb6de72cf9414edbc7a3b171489c5523e1976f890dde8526f7f8e7345fe",
+        "layers": 71,
+        "stations": 1162,
+        "toolhash": "c42134f6138a5e17e07820fa1062896e96cbc19d9e4fc02ecfadb81132bf1e91",
+        "tools": 17
+      },
+      "compose_hash_verified": true,
+      "copy": "b409354ebec2a197ef49c91a1809cc1bed4a4fa3c2176d48b83690f5c4e4d79b",
+      "detached_labels": 0,
+      "env_match": true,
+      "files": 156,
+      "first_ok": "2026-12-14T07:00:48Z",
+      "hybrid_verified": true,
+      "id": "0a68e27aa9a2b068006d13dc1be170edc8bd4a7b3e65e1dd71416365588e33fc",
+      "image": "sha256:eff8fd9e5e3d15203d67841dc7d8c4254555146ecee0949048920b099080977d",
+      "main": "764f87797fceba8ec7b06f5dbb51de5db4fb4a44",
+      "old_exit": 143,
+      "old_id": "713f854abb290b5fd294e9acbcddb4bae192e023454d0d4b1e0a2f76dad44f35",
+      "old_image": "sha256:73e099b60aa180f93460f128097a53e5be286f68b9962c2dd05aaa191a80ea60",
+      "original_files": 156,
+      "original_layers": 59,
+      "packages": 31,
+      "pin": true,
+      "previous": "atlas-atlas-1-security-prev-sources-20261214",
+      "ready_after_s": 54.89,
+      "restarts": 0,
+      "rollback": "sha256:73e099b60aa180f93460f128097a53e5be286f68b9962c2dd05aaa191a80ea60",
+      "settings_match": true,
+      "started": "2026-12-14T06:59:54Z",
+      "uptime_start": "2026-12-14T06:59:57.337669575Z",
+      "utc": "2026-12-14T07:01:00Z",
+      "verified": true
+    }
+  },
+  "gaia": {
+    "backup": {
+      "checked_databases": 1,
+      "copy": "e9953db3f6cd10d5d209c3d5ce1efdcff4f9c64ddc00d696019d958659f722a7",
+      "files": 2319,
+      "id": "c4c4978a56ae522358b4bd682e92c7fd52ff288409221fc9febc70e37d61f6d2",
+      "overlay": "595a2363201d96c98525d50ad19869caa0e7190f2c3893125819870dbfec7854",
+      "utc": "2026-12-14T06:56:31Z",
+      "verified": true
+    },
+    "final": {
+      "code": {
+        "active_package_files": 12,
+        "files": 156,
+        "imports_checked": true,
+        "otel": "1.45.2",
+        "packages": 58,
+        "pip_check": true,
+        "uid": 10001
+      },
+      "compose_services": 1,
+      "id": "b79731c2347bd480aef41730fa72a25676caa8addafe842b6850d8179d4d7aae",
+      "image": "sha256:cd5e01a8a8b908088f2da094c3afbde86dce685404dfe7cc6983d21ec7b2b38b",
+      "restarts": 0,
+      "rollback": "e9953db3f6cd10d5d209c3d5ce1efdcff4f9c64ddc00d696019d958659f722a7",
+      "target": "attested/gaia-gaia-backend-1",
+      "utc": "2026-12-14T07:04:28Z",
+      "verified": true
+    },
+    "integrity": {
+      "database_quick_check": true,
+      "device_files": 2311,
+      "finished_utc": "2026-12-14T06:59:45Z",
+      "log_advanced": true,
+      "original_exit": 0,
+      "restarts": 0,
+      "rollback": "e9953db3f6cd10d5d209c3d5ce1efdcff4f9c64ddc00d696019d958659f722a7",
+      "schema_unchanged": true,
+      "utc": "2026-12-14T06:59:39Z",
+      "verified": true
+    },
+    "public_health_checks": {
+      "counts": {
+        "200": 5,
+        "502": 29
+      },
+      "first_not_ready": "2026-12-14T06:57:04Z",
+      "recovered": "2026-12-14T06:59:13Z"
+    },
+    "rollback": {
+      "active_writers": 1,
+      "api": {
+        "discovery": true,
+        "health": {
+          "devices": 1155,
+          "sim_control": false,
+          "status": "ok",
+          "version": "0.6.0"
+        },
+        "keys": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+        "pq": true,
+        "toolhash": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+        "tools": 79
+      },
+      "backups_preserved": true,
+      "compose_labels": 0,
+      "compose_services": 1,
+      "copy_id": "e9953db3f6cd10d5d209c3d5ce1efdcff4f9c64ddc00d696019d958659f722a7",
+      "copy_name": "gaia-gaia-backend-1-security-prev-sources-20261214",
+      "copy_state": "created",
+      "hybrid_verified": true,
+      "image": "sha256:cb1b887e37d431e67235bf18fdd6efdcb908ff9b3fa7ad6ab7595c0531cccae0",
+      "layers": 62,
+      "matching_files": 156,
+      "old_id": "c4c4978a56ae522358b4bd682e92c7fd52ff288409221fc9febc70e37d61f6d2",
+      "old_image": "sha256:cb1b887e37d431e67235bf18fdd6efdcb908ff9b3fa7ad6ab7595c0531cccae0",
+      "original_image_retained": true,
+      "original_retained": false,
+      "pin_verified": true,
+      "restarts": 0,
+      "running_id": "b79731c2347bd480aef41730fa72a25676caa8addafe842b6850d8179d4d7aae",
+      "running_image": "sha256:cd5e01a8a8b908088f2da094c3afbde86dce685404dfe7cc6983d21ec7b2b38b",
+      "settings_equal": true,
+      "utc": "2026-12-14T07:03:16Z",
+      "verified": true,
+      "volume_preserved": true
+    },
+    "source": {
+      "diff": {
+        "core/oracle_core/app.py": {
+          "before": "ba17272775e04d3537a70d16b03799141e2525b7913b3010dc8688f1618da1d8",
+          "main": "b2638284c44f586416ccebd5cdfc8b847b7b9eacbd27a8a3c8cd5912472bc45c"
+        },
+        "core/oracle_core/price_gate.py": {
+          "before": "bb52aa581faa04f7672b385b952ab4422ad77b0170e245edeec418b2c23ea6ef",
+          "main": "02bfeffad47fa1797eea2905aca69671d9953aeb844c1b58e955445914ad9338"
+        },
+        "core/oracle_core/protocol.py": {
+          "before": "bd296c628594dbae3bcecade7219d5071b175e5687057c547fc76d040adae44a",
+          "main": "3456738e1e16f865fe6a862eb5afdb9f15d588cd91293ea44f98f8f14a5e57ce"
+        },
+        "gaia/gaia/devices/_policy.py": {
+          "before": "2321e0b5a9b33b4074345aa1e3af5c4349d660dada4424b990d17bd25c0df00a",
+          "main": "a39edc1b56a246dd7a0d93ebcf239c5fdc2592989d6d1d1876356bac6e59f202"
+        },
+        "gaia/gaia/devices/extra_sensors.py": {
+          "before": "898e3a30612a90dbc6a78ce96d3ef6e2399610e32700e7db1ebec7390f670d05",
+          "main": "d6bd53abf4ee918ce11f813c24ef3716c1f17b14e5df50a54c9c6a9a346fb860"
+        },
+        "gaia/gaia/devices/live_p12.py": {
+          "before": "c7f446f881d7735a3c1d635f7059ca83542eef5a6eb2923fd8588cdcfe18f4df",
+          "main": "1725fbdf22ead8821e35e8aab3d130f94c3dff4420fb5691f85918e26f93aea1"
+        },
+        "gaia/gaia/devices/live_p12_flood.py": {
+          "before": "c43d910d6069c6f2353203bfc07d47fbaf7cc69ae12b76aaf5f164acf6fac1dd",
+          "main": "c8fcc23a7b5be556c9bc87359ae480a6f36212bbf47d87e74d036359f9d2ce82"
+        },
+        "gaia/gaia/devices/live_p5.py": {
+          "before": "298968e97eec7dbd1c475d378376a9d552313b137f38919af3f06a045e1dfd92",
+          "main": "6903dce382b67ef6f1999e96bb853f86fdac952b43d8ab5c680553d7b1a2fc88"
+        },
+        "gaia/gaia/devices/live_p8.py": {
+          "before": "7840ee6bd477c388af73d8eeee3975be250b32c47a2b317fb16353c989e295fd",
+          "main": "968a29a4136e733278c8ecb986d015aa00f29fe2a4c6c12eb53ba40f063c8f5c"
+        },
+        "gaia/gaia/devices/om_mesh.py": {
+          "before": "a544a8ecc08cbbc43b5a1c3782133d23789842342d04d797205675f65d725ab2",
+          "main": "3e26d293d0fd89fcddf86bc796cb66bc37219faca549e4cc45b6d5e9374914c4"
+        },
+        "gaia/gaia/devices/sc_mesh.py": {
+          "before": "559d32f7a14b4d182eac3b9dc540e12e3ba787062ccc2682cc72b3b4f7f80bf2",
+          "main": "3ffc2366f2199b7f3bbd4a9cb206c188a61e13776a83317125ddefc757be892d"
+        },
+        "gaia/gaia/payer_identity.py": {
+          "before": "2bfedc1bdeeffcc63573e8712aeed9583c043979014cd989b2308a0049874a7a",
+          "main": "47b8c924048b20520dd181b1b6137a85e70accd64923daa23b8e81d4c514312f"
+        },
+        "gaia/gaia/source_policy.py": {
+          "before": "e358dfda6d8569c6ad9026b82920dfa18d0f7cbd9e328a50264ff1f2b9e50a91",
+          "main": "71d2f27fae2b6802340d8908a5e1f709e9fce7feee2cd6dc29d8db7b2485b968"
+        }
+      },
+      "file_set_sha256": "3539bce80d399bdfb41204250e804bf25cf50b5254a3c59956fc3dd8b1831a64",
+      "image_tag": "gaia-sources-20261214:1af2aee54efd",
+      "matched": 118,
+      "mismatches": 0,
+      "other_files_unchanged": 38,
+      "rechecked_main": "fa10809bac9459072c900377b354fbde5d8945f5"
+    },
+    "switch": {
+      "active_writers": 1,
+      "api": {
+        "discovery": true,
+        "health": {
+          "devices": 1155,
+          "sim_control": false,
+          "status": "ok",
+          "version": "0.6.0"
+        },
+        "keys": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+        "pq": true,
+        "toolhash": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+        "tools": 79
+      },
+      "compose_hash_verified": true,
+      "copy": "e9953db3f6cd10d5d209c3d5ce1efdcff4f9c64ddc00d696019d958659f722a7",
+      "detached_labels": 0,
+      "env_match": true,
+      "files": 156,
+      "first_ok": "2026-12-14T06:59:12Z",
+      "hybrid_verified": true,
+      "id": "b79731c2347bd480aef41730fa72a25676caa8addafe842b6850d8179d4d7aae",
+      "image": "sha256:cd5e01a8a8b908088f2da094c3afbde86dce685404dfe7cc6983d21ec7b2b38b",
+      "main": "1af2aee54efdd6a09e76f365cf89cdf89f6daf23",
+      "old_exit": 0,
+      "old_id": "c4c4978a56ae522358b4bd682e92c7fd52ff288409221fc9febc70e37d61f6d2",
+      "old_image": "sha256:cb1b887e37d431e67235bf18fdd6efdcb908ff9b3fa7ad6ab7595c0531cccae0",
+      "original_files": 156,
+      "original_layers": 62,
+      "packages": 58,
+      "pin": true,
+      "previous": "gaia-gaia-backend-1-security-prev-sources-20261214",
+      "ready_after_s": 128.63,
+      "restarts": 0,
+      "rollback": "sha256:cb1b887e37d431e67235bf18fdd6efdcb908ff9b3fa7ad6ab7595c0531cccae0",
+      "settings_match": true,
+      "started": "2026-12-14T06:57:04Z",
+      "uptime_start": "2026-12-14T06:57:08.248284576Z",
+      "utc": "2026-12-14T06:59:20Z",
+      "verified": true
+    }
+  }
+}

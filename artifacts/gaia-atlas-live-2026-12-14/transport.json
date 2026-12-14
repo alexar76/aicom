@@ -1,0 +1,251 @@
+{
+  "atlas": {
+    "age_ms": 34788,
+    "docker": "healthy",
+    "gaia_invoke": {
+      "200": 615
+    },
+    "health": {
+      "cached_readings": 442,
+      "ok": true,
+      "poll_count": 14,
+      "poll_errors": 0,
+      "stale": false,
+      "stations": 1162,
+      "status": "ok",
+      "version": "0.5.2"
+    },
+    "incoming": {
+      "200": 256,
+      "404": 71
+    },
+    "invoke_until_exclusive": "2026-12-14T07:09:57Z",
+    "log_markers": {},
+    "nginx_timeouts": 0,
+    "pins": {
+      "donki-01": {
+        "has_reading": true,
+        "hotspot_count": 8,
+        "online": true,
+        "reading_age_ms": 206689,
+        "stale": false
+      },
+      "geoshake-01": {
+        "has_reading": true,
+        "hotspot_count": 7,
+        "online": true,
+        "reading_age_ms": 209415,
+        "stale": false
+      },
+      "gnss-ga-01": {
+        "has_reading": true,
+        "hotspot_count": 1975,
+        "online": true,
+        "reading_age_ms": 13240949,
+        "stale": false
+      },
+      "ingv-01": {
+        "has_reading": true,
+        "hotspot_count": 46,
+        "online": true,
+        "reading_age_ms": 222690,
+        "stale": false
+      },
+      "usdm-01": {
+        "has_reading": true,
+        "hotspot_count": 47,
+        "online": true,
+        "reading_age_ms": 549632,
+        "stale": false
+      }
+    },
+    "restarts": 0,
+    "since": "2026-12-14T06:59:57Z",
+    "utc": "2026-12-14T07:10:07Z"
+  },
+  "attested_shared_access_log": {
+    "atlas_since": "2026-12-14T06:59:57Z",
+    "earliest": "2026-12-14 05:00:15+00:00",
+    "first_10min": {
+      "200": 619,
+      "402": 3
+    },
+    "full_window": true,
+    "hostwide_5xx": {
+      "during": {
+        "502": 111
+      },
+      "ready": {
+        "502": 1
+      }
+    },
+    "invokes": {
+      "during": {
+        "502": 47
+      },
+      "ready": {
+        "200": 669,
+        "402": 3,
+        "499": 2,
+        "502": 1
+      }
+    },
+    "last": "2026-12-14 07:10:07+00:00",
+    "non_200": {
+      "2026-12-14T06:57Z 502": 20,
+      "2026-12-14T06:58Z 502": 24,
+      "2026-12-14T06:59:56Z 499": 2,
+      "2026-12-14T06:59Z 502": 4,
+      "2026-12-14T07:03Z 402": 3
+    },
+    "ready": "2026-12-14T06:59:12Z",
+    "scanned": 1294,
+    "since": "2026-12-14T06:57:04Z",
+    "utc": "2026-12-14T07:10:08Z"
+  },
+  "factory_shared_access_log": {
+    "atlas_since": "2026-12-14T06:59:57Z",
+    "earliest": "2026-12-14 05:00:02+00:00",
+    "first_10min": {},
+    "full_window": true,
+    "hostwide_5xx": {
+      "during": {
+        "502": 1
+      },
+      "ready": {}
+    },
+    "invokes": {
+      "during": {},
+      "ready": {}
+    },
+    "last": "2026-12-14 07:10:06+00:00",
+    "non_200": {},
+    "ready": "2026-12-14T07:00:48Z",
+    "scanned": 2119,
+    "since": "2026-12-14T06:59:54Z",
+    "utc": "2026-12-14T07:10:07Z"
+  },
+  "gaia": {
+    "api": {
+      "discovery": true,
+      "health": {
+        "devices": 1155,
+        "sim_control": false,
+        "status": "ok",
+        "version": "0.6.0"
+      },
+      "keys": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+      "pq": true,
+      "toolhash": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+      "tools": 79
+    },
+    "cache": {
+      "mtime": "2026-12-14T03:29:26Z",
+      "present": true,
+      "stations": 1975
+    },
+    "details": [
+      {
+        "end": "2026-12-14T07:00:16Z",
+        "http": 200,
+        "latency_ms": 77,
+        "nginx_header_timeout_at": null,
+        "reason": "",
+        "result": "ok",
+        "start": "2026-12-14T07:00:16Z",
+        "subject": "gnss-ga-01"
+      },
+      {
+        "end": "2026-12-14T07:00:52Z",
+        "http": 200,
+        "latency_ms": 8001,
+        "nginx_header_timeout_at": null,
+        "reason": "catalog refresh still in progress",
+        "result": "failed",
+        "start": "2026-12-14T07:00:44Z",
+        "subject": "usdm-01"
+      },
+      {
+        "end": "2026-12-14T07:05:27Z",
+        "http": 200,
+        "latency_ms": 173,
+        "nginx_header_timeout_at": null,
+        "reason": "",
+        "result": "ok",
+        "start": "2026-12-14T07:05:27Z",
+        "subject": "gnss-ga-01"
+      },
+      {
+        "end": "2026-12-14T07:06:36Z",
+        "http": 200,
+        "latency_ms": 113,
+        "nginx_header_timeout_at": null,
+        "reason": "",
+        "result": "ok",
+        "start": "2026-12-14T07:06:36Z",
+        "subject": "usdm-01"
+      }
+    ],
+    "http_counts": {
+      "200": 671,
+      "402": 3
+    },
+    "invoke_completed": 674,
+    "issues": {
+      "ConnectError": 3,
+      "ConnectTimeout": 3,
+      "HTTP 404": 5,
+      "HTTP 5": 6,
+      "ReadTimeout": 1,
+      "failed": 71,
+      "payment_required": 3,
+      "refresh still": 1,
+      "upstream answered with no values": 1
+    },
+    "matched": 0,
+    "max_latency_ms": 20177,
+    "nginx_invoke_errors": {
+      "ready": {
+        "reset by peer": 1
+      },
+      "transition": {
+        "reset by peer": 47
+      }
+    },
+    "nginx_timed_out": 0,
+    "nginx_utc": [],
+    "observed": "2026-12-14T07:10:07Z",
+    "outcome_counts": {
+      "failed": 91,
+      "ok": 580,
+      "payment_required": 3
+    },
+    "over_60s": 0,
+    "paid_tier": 665,
+    "restarts": 0,
+    "since": "2026-12-14T06:59:12Z",
+    "until": "2026-12-14T07:10:07Z",
+    "window": "after"
+  },
+  "old_atlas": {
+    "after_gaia_invoke": {
+      "200": 36,
+      "502": 1
+    },
+    "after_incoming": {
+      "200": 33,
+      "404": 6
+    },
+    "gaia_ready": "2026-12-14T06:59:12Z",
+    "gaia_stop": "2026-12-14T06:57:04Z",
+    "old_atlas_id": "713f854abb290b5fd294e9acbcddb4bae192e023454d0d4b1e0a2f76dad44f35",
+    "old_atlas_stop": "2026-12-14T06:59:56.814699827Z",
+    "transition_gaia_invoke": {
+      "502": 47
+    },
+    "transition_incoming": {
+      "200": 40,
+      "404": 15
+    }
+  }
+}

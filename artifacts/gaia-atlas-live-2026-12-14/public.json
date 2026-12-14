@@ -1,0 +1,600 @@
+{
+  "after": {
+    "baseline_utc": "2026-12-14T06:56:17.031890+00:00",
+    "delta": {
+      "cached_readings": -565,
+      "hotspots": {
+        "gnss-ga-01": 0,
+        "usdm-01": 0
+      },
+      "poll_count": -608,
+      "poll_errors": -1
+    },
+    "finished_utc": "2026-12-14T07:08:23.019413+00:00",
+    "manifests": {
+      "atlas": {
+        "contract_sha256": "06ea9ca2a1cd88636e8172c35f26c16c26554d1b810bdb8ec5cb28042fc98296",
+        "discovery_verified": true,
+        "ed25519_verified": true,
+        "generated_at": "2026-12-14T07:06:58.238378+00:00",
+        "ids_sha256": "35f9769bb963eec89343bdb7bc97bbd5d5505bd550a6af668895234c6dfe2a6c",
+        "ml_dsa_65_verified": true,
+        "origin": "https://atlas.modelmarket.dev",
+        "pin_sha256": "dad90c69cff0af05992e1e0cddfb277aaec4451b23ef47b39615395b7d87f908",
+        "release_equals_health": true,
+        "release_version": "0.5.2",
+        "signed_age_s": 0.9,
+        "tools": 17
+      },
+      "gaia": {
+        "capability_metrics": {
+          "gaia.drought.read@v1": {
+            "calls_observed": 2,
+            "metrics_source": "measured",
+            "p50_latency_ms": 8001,
+            "success_rate_30d": 0.5
+          },
+          "gaia.fleet.status@v1": {
+            "calls_observed": 15,
+            "metrics_source": "measured",
+            "p50_latency_ms": 6,
+            "success_rate_30d": 1.0
+          },
+          "gaia.gnss.integrity.read@v1": {
+            "calls_observed": 4,
+            "metrics_source": "measured",
+            "p50_latency_ms": 47,
+            "success_rate_30d": 1.0
+          }
+        },
+        "contract_sha256": "d8350b6e223b33111dfcbaefb0f4f9ec9f953c2a18590b7de053bd111d202ab2",
+        "discovery_verified": true,
+        "ed25519_verified": true,
+        "generated_at": "2026-12-14T07:06:56Z",
+        "ids_sha256": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+        "ml_dsa_65_verified": true,
+        "origin": "https://iot.modelmarket.dev",
+        "pin_sha256": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+        "release_equals_health": false,
+        "release_version": "0.1.0",
+        "signed_age_s": 1.25,
+        "tools": 79
+      },
+      "iot": {
+        "capability_metrics": {
+          "gaia.drought.read@v1": {
+            "calls_observed": 2,
+            "metrics_source": "measured",
+            "p50_latency_ms": 8001,
+            "success_rate_30d": 0.5
+          },
+          "gaia.fleet.status@v1": {
+            "calls_observed": 15,
+            "metrics_source": "measured",
+            "p50_latency_ms": 6,
+            "success_rate_30d": 1.0
+          },
+          "gaia.gnss.integrity.read@v1": {
+            "calls_observed": 4,
+            "metrics_source": "measured",
+            "p50_latency_ms": 47,
+            "success_rate_30d": 1.0
+          }
+        },
+        "contract_sha256": "d8350b6e223b33111dfcbaefb0f4f9ec9f953c2a18590b7de053bd111d202ab2",
+        "discovery_verified": true,
+        "ed25519_verified": true,
+        "generated_at": "2026-12-14T07:06:54Z",
+        "ids_sha256": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+        "ml_dsa_65_verified": true,
+        "origin": "https://iot.modelmarket.dev",
+        "pin_sha256": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+        "release_equals_health": false,
+        "release_version": "0.1.0",
+        "signed_age_s": 1.64,
+        "tools": 79
+      }
+    },
+    "notes": [
+      "GAIA manifest/discovery release differs from service version"
+    ],
+    "ok": true,
+    "phase": "after",
+    "responses": [
+      {
+        "elapsed_ms": 400,
+        "host": "iot",
+        "path": "/health",
+        "status": 200,
+        "utc": "2026-12-14T07:06:54.180052+00:00"
+      },
+      {
+        "elapsed_ms": 593,
+        "host": "iot",
+        "path": "/ai-market/v2/manifest",
+        "status": 200,
+        "utc": "2026-12-14T07:06:54.579050+00:00"
+      },
+      {
+        "elapsed_ms": 400,
+        "host": "iot",
+        "path": "/.well-known/ai-market.json",
+        "status": 200,
+        "utc": "2026-12-14T07:06:55.174708+00:00"
+      },
+      {
+        "elapsed_ms": 406,
+        "host": "gaia",
+        "path": "/health",
+        "status": 200,
+        "utc": "2026-12-14T07:06:55.646330+00:00"
+      },
+      {
+        "elapsed_ms": 794,
+        "host": "gaia",
+        "path": "/ai-market/v2/manifest",
+        "status": 200,
+        "utc": "2026-12-14T07:06:56.060442+00:00"
+      },
+      {
+        "elapsed_ms": 388,
+        "host": "gaia",
+        "path": "/.well-known/ai-market.json",
+        "status": 200,
+        "utc": "2026-12-14T07:06:56.855298+00:00"
+      },
+      {
+        "elapsed_ms": 577,
+        "host": "atlas",
+        "path": "/health",
+        "status": 200,
+        "utc": "2026-12-14T07:06:57.256723+00:00"
+      },
+      {
+        "elapsed_ms": 894,
+        "host": "atlas",
+        "path": "/ai-market/v2/manifest",
+        "status": 200,
+        "utc": "2026-12-14T07:06:57.839933+00:00"
+      },
+      {
+        "elapsed_ms": 397,
+        "host": "atlas",
+        "path": "/.well-known/ai-market.json",
+        "status": 200,
+        "utc": "2026-12-14T07:06:58.731597+00:00"
+      },
+      {
+        "elapsed_ms": 936,
+        "host": "atlas",
+        "path": "/api/v1/snapshot",
+        "status": 200,
+        "utc": "2026-12-14T07:06:59.146523+00:00"
+      },
+      {
+        "elapsed_ms": 1012,
+        "host": "iot",
+        "path": "/health",
+        "status": 200,
+        "utc": "2026-12-14T07:08:20.092375+00:00"
+      },
+      {
+        "elapsed_ms": 390,
+        "host": "gaia",
+        "path": "/health",
+        "status": 200,
+        "utc": "2026-12-14T07:08:21.106402+00:00"
+      },
+      {
+        "elapsed_ms": 392,
+        "host": "atlas",
+        "path": "/health",
+        "status": 200,
+        "utc": "2026-12-14T07:08:21.496609+00:00"
+      },
+      {
+        "elapsed_ms": 1133,
+        "host": "atlas",
+        "path": "/api/v1/snapshot",
+        "status": 200,
+        "utc": "2026-12-14T07:08:21.891653+00:00"
+      }
+    ],
+    "samples": [
+      {
+        "atlas": {
+          "cached_readings": 303,
+          "poll_count": 10,
+          "poll_errors": 0,
+          "stale": false,
+          "stations": 1162,
+          "status": "ok",
+          "version": "0.5.2"
+        },
+        "gaia": {
+          "devices": 1155,
+          "sim_control": false,
+          "status": "ok",
+          "version": "0.6.0"
+        },
+        "iot": {
+          "devices": 1155,
+          "sim_control": false,
+          "status": "ok",
+          "version": "0.6.0"
+        },
+        "map": {
+          "age_ms": 17372,
+          "feeds": {
+            "gnss-ga-01": {
+              "has_reading": true,
+              "hotspot_count": 1975,
+              "inventory_total": 1975,
+              "layer": "gnss",
+              "mode": "live",
+              "online": true,
+              "reading_age_ms": 13051068,
+              "stale": false
+            },
+            "usdm-01": {
+              "has_reading": true,
+              "hotspot_count": 47,
+              "inventory_total": null,
+              "layer": "drought",
+              "mode": "live",
+              "online": true,
+              "reading_age_ms": 359750,
+              "stale": false
+            }
+          },
+          "generated_at": "2026-12-14T07:06:42.181948+00:00",
+          "layer_ids_sha256": "1104129a935490e725d2a5020f29d268eceb9ba7832d6ae56ae00d1bd1424ddd",
+          "layers": 71,
+          "online": 303,
+          "stale": false,
+          "station_ids_sha256": "43bfdcffd4b14ffc5ab7377057af46a708ae1e79813051f9f775790119be6881",
+          "stations": 1162
+        },
+        "utc": "2026-12-14T07:06:54.171695+00:00"
+      },
+      {
+        "atlas": {
+          "cached_readings": 334,
+          "poll_count": 12,
+          "poll_errors": 0,
+          "stale": false,
+          "stations": 1162,
+          "status": "ok",
+          "version": "0.5.2"
+        },
+        "gaia": {
+          "devices": 1155,
+          "sim_control": false,
+          "status": "ok",
+          "version": "0.6.0"
+        },
+        "iot": {
+          "devices": 1155,
+          "sim_control": false,
+          "status": "ok",
+          "version": "0.6.0"
+        },
+        "map": {
+          "age_ms": 3218,
+          "feeds": {
+            "gnss-ga-01": {
+              "has_reading": true,
+              "hotspot_count": 1975,
+              "inventory_total": 1975,
+              "layer": "gnss",
+              "mode": "live",
+              "online": true,
+              "reading_age_ms": 13135693,
+              "stale": false
+            },
+            "usdm-01": {
+              "has_reading": true,
+              "hotspot_count": 47,
+              "inventory_total": null,
+              "layer": "drought",
+              "mode": "live",
+              "online": true,
+              "reading_age_ms": 444375,
+              "stale": false
+            }
+          },
+          "generated_at": "2026-12-14T07:08:19.097537+00:00",
+          "layer_ids_sha256": "1104129a935490e725d2a5020f29d268eceb9ba7832d6ae56ae00d1bd1424ddd",
+          "layers": 71,
+          "online": 335,
+          "stale": false,
+          "station_ids_sha256": "43bfdcffd4b14ffc5ab7377057af46a708ae1e79813051f9f775790119be6881",
+          "stations": 1162
+        },
+        "utc": "2026-12-14T07:08:20.085030+00:00"
+      }
+    ],
+    "utc": "2026-12-14T07:06:54.165202+00:00",
+    "warnings": [
+      "ATLAS counters reset, no progress, or additional poll errors"
+    ],
+    "within_phase": {
+      "poll_count": 2,
+      "poll_errors": 0
+    }
+  },
+  "before": {
+    "delta": {
+      "cached_readings": 0,
+      "hotspots": {
+        "gnss-ga-01": 0,
+        "usdm-01": 0
+      },
+      "poll_count": 0,
+      "poll_errors": 0
+    },
+    "finished_utc": "2026-12-14T06:56:24.001978+00:00",
+    "manifests": {
+      "atlas": {
+        "contract_sha256": "06ea9ca2a1cd88636e8172c35f26c16c26554d1b810bdb8ec5cb28042fc98296",
+        "discovery_verified": true,
+        "ed25519_verified": true,
+        "generated_at": "2026-12-14T06:56:21.582164+00:00",
+        "ids_sha256": "35f9769bb963eec89343bdb7bc97bbd5d5505bd550a6af668895234c6dfe2a6c",
+        "ml_dsa_65_verified": true,
+        "origin": "https://atlas.modelmarket.dev",
+        "pin_sha256": "dad90c69cff0af05992e1e0cddfb277aaec4451b23ef47b39615395b7d87f908",
+        "release_equals_health": true,
+        "release_version": "0.5.2",
+        "signed_age_s": 1.46,
+        "tools": 17
+      },
+      "gaia": {
+        "capability_metrics": {
+          "gaia.drought.read@v1": {
+            "calls_observed": 15,
+            "metrics_source": "measured",
+            "p50_latency_ms": 44,
+            "success_rate_30d": 0.9333
+          },
+          "gaia.fleet.status@v1": {
+            "calls_observed": 126,
+            "metrics_source": "measured",
+            "p50_latency_ms": 8,
+            "success_rate_30d": 1.0
+          },
+          "gaia.gnss.integrity.read@v1": {
+            "calls_observed": 30,
+            "metrics_source": "measured",
+            "p50_latency_ms": 41,
+            "success_rate_30d": 1.0
+          }
+        },
+        "contract_sha256": "d8350b6e223b33111dfcbaefb0f4f9ec9f953c2a18590b7de053bd111d202ab2",
+        "discovery_verified": true,
+        "ed25519_verified": true,
+        "generated_at": "2026-12-14T06:56:19Z",
+        "ids_sha256": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+        "ml_dsa_65_verified": true,
+        "origin": "https://iot.modelmarket.dev",
+        "pin_sha256": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+        "release_equals_health": false,
+        "release_version": "0.1.0",
+        "signed_age_s": 1.37,
+        "tools": 79
+      },
+      "iot": {
+        "capability_metrics": {
+          "gaia.drought.read@v1": {
+            "calls_observed": 15,
+            "metrics_source": "measured",
+            "p50_latency_ms": 44,
+            "success_rate_30d": 0.9333
+          },
+          "gaia.fleet.status@v1": {
+            "calls_observed": 126,
+            "metrics_source": "measured",
+            "p50_latency_ms": 8,
+            "success_rate_30d": 1.0
+          },
+          "gaia.gnss.integrity.read@v1": {
+            "calls_observed": 30,
+            "metrics_source": "measured",
+            "p50_latency_ms": 41,
+            "success_rate_30d": 1.0
+          }
+        },
+        "contract_sha256": "d8350b6e223b33111dfcbaefb0f4f9ec9f953c2a18590b7de053bd111d202ab2",
+        "discovery_verified": true,
+        "ed25519_verified": true,
+        "generated_at": "2026-12-14T06:56:18Z",
+        "ids_sha256": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+        "ml_dsa_65_verified": true,
+        "origin": "https://iot.modelmarket.dev",
+        "pin_sha256": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+        "release_equals_health": false,
+        "release_version": "0.1.0",
+        "signed_age_s": 0.73,
+        "tools": 79
+      }
+    },
+    "notes": [
+      "gnss-ga-01 source freshness not exposed by deployed ATLAS",
+      "usdm-01 source freshness not exposed by deployed ATLAS",
+      "GAIA manifest/discovery release differs from service version"
+    ],
+    "ok": true,
+    "phase": "before",
+    "responses": [
+      {
+        "elapsed_ms": 568,
+        "host": "iot",
+        "path": "/health",
+        "status": 200,
+        "utc": "2026-12-14T06:56:17.050124+00:00"
+      },
+      {
+        "elapsed_ms": 624,
+        "host": "iot",
+        "path": "/ai-market/v2/manifest",
+        "status": 200,
+        "utc": "2026-12-14T06:56:17.610824+00:00"
+      },
+      {
+        "elapsed_ms": 408,
+        "host": "iot",
+        "path": "/.well-known/ai-market.json",
+        "status": 200,
+        "utc": "2026-12-14T06:56:18.237346+00:00"
+      },
+      {
+        "elapsed_ms": 622,
+        "host": "gaia",
+        "path": "/health",
+        "status": 200,
+        "utc": "2026-12-14T06:56:18.743705+00:00"
+      },
+      {
+        "elapsed_ms": 604,
+        "host": "gaia",
+        "path": "/ai-market/v2/manifest",
+        "status": 200,
+        "utc": "2026-12-14T06:56:19.362952+00:00"
+      },
+      {
+        "elapsed_ms": 389,
+        "host": "gaia",
+        "path": "/.well-known/ai-market.json",
+        "status": 200,
+        "utc": "2026-12-14T06:56:19.966161+00:00"
+      },
+      {
+        "elapsed_ms": 804,
+        "host": "atlas",
+        "path": "/health",
+        "status": 200,
+        "utc": "2026-12-14T06:56:20.379816+00:00"
+      },
+      {
+        "elapsed_ms": 712,
+        "host": "atlas",
+        "path": "/ai-market/v2/manifest",
+        "status": 200,
+        "utc": "2026-12-14T06:56:21.187112+00:00"
+      },
+      {
+        "elapsed_ms": 1136,
+        "host": "atlas",
+        "path": "/.well-known/ai-market.json",
+        "status": 200,
+        "utc": "2026-12-14T06:56:21.897591+00:00"
+      },
+      {
+        "elapsed_ms": 951,
+        "host": "atlas",
+        "path": "/api/v1/snapshot",
+        "status": 200,
+        "utc": "2026-12-14T06:56:23.060232+00:00"
+      }
+    ],
+    "samples": [
+      {
+        "atlas": {
+          "cached_readings": 899,
+          "poll_count": 620,
+          "poll_errors": 1,
+          "stale": false,
+          "stations": 1162,
+          "status": "ok",
+          "version": "0.5.2"
+        },
+        "gaia": {
+          "devices": 1155,
+          "sim_control": false,
+          "status": "ok",
+          "version": "0.6.0"
+        },
+        "iot": {
+          "devices": 1155,
+          "sim_control": false,
+          "status": "ok",
+          "version": "0.6.0"
+        },
+        "map": {
+          "age_ms": 649,
+          "feeds": {
+            "gnss-ga-01": {
+              "has_reading": true,
+              "hotspot_count": 1975,
+              "inventory_total": 1975,
+              "layer": "gnss",
+              "mode": "live",
+              "online": true,
+              "reading_age_ms": 293113,
+              "stale": null
+            },
+            "usdm-01": {
+              "has_reading": true,
+              "hotspot_count": 47,
+              "inventory_total": null,
+              "layer": "drought",
+              "mode": "live",
+              "online": true,
+              "reading_age_ms": 233132,
+              "stale": null
+            }
+          },
+          "generated_at": "2026-12-14T06:56:22.827828+00:00",
+          "layer_ids_sha256": "1104129a935490e725d2a5020f29d268eceb9ba7832d6ae56ae00d1bd1424ddd",
+          "layers": 71,
+          "online": 899,
+          "stale": false,
+          "station_ids_sha256": "43bfdcffd4b14ffc5ab7377057af46a708ae1e79813051f9f775790119be6881",
+          "stations": 1162
+        },
+        "utc": "2026-12-14T06:56:17.032809+00:00"
+      }
+    ],
+    "utc": "2026-12-14T06:56:17.031890+00:00",
+    "warnings": []
+  },
+  "usdm": [
+    {
+      "count": null,
+      "generated": "2026-12-14T07:04:50.819914+00:00",
+      "online": false,
+      "reading": false,
+      "stale": null,
+      "utc": "2026-12-14T07:05:08.540031+00:00"
+    },
+    {
+      "count": null,
+      "generated": "2026-12-14T07:04:50.819914+00:00",
+      "online": false,
+      "reading": false,
+      "stale": null,
+      "utc": "2026-12-14T07:05:42.757945+00:00"
+    },
+    {
+      "count": null,
+      "generated": "2026-12-14T07:05:40.423778+00:00",
+      "online": false,
+      "reading": false,
+      "stale": null,
+      "utc": "2026-12-14T07:06:18.695741+00:00"
+    },
+    {
+      "count": 47,
+      "generated": "2026-12-14T07:06:42.181948+00:00",
+      "online": true,
+      "reading": true,
+      "stale": false,
+      "utc": "2026-12-14T07:06:53.061782+00:00"
+    }
+  ],
+  "warmup": {
+    "error": "missing map data usdm-01",
+    "failed_stage": "atlas/api/v1/snapshot",
+    "utc": "2026-12-14T07:01:30.717497+00:00"
+  }
+}

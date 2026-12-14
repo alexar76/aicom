@@ -1,0 +1,307 @@
+{
+  "atlas_contract_passed": 11,
+  "atlas_passed": 831,
+  "atlas_skips": 1,
+  "core_passed": 167,
+  "core_skips": 1,
+  "gaia_targeted_passed": 184,
+  "momus_vulnetix_findings": [],
+  "packages": {
+    "checked_utc": "2026-12-14T06:00:30+00:00",
+    "coverage": {
+      "distinct_name_version_pairs": 67,
+      "distinct_names": 61,
+      "installed_instances": 89,
+      "targets": 2
+    },
+    "feeds": {
+      "osv": {
+        "counts": {
+          "advisory_instance_matches": 0,
+          "matched_name_version_pairs": 0,
+          "matched_package_instances": 0,
+          "matched_targets": 0,
+          "names_with_feed_records": 22,
+          "prior_backport_matches_confirmed_by_module_checks": 0,
+          "unique_record_ids": 0,
+          "unresolved_pairs": 0
+        },
+        "matches": [],
+        "source": {
+          "active_records_with_pypi": 26634,
+          "bytes": 38692932,
+          "checked": "Mon, 14 Dec 2026 05:24:15 GMT",
+          "generation": "1797196735409471",
+          "index_sha256": "4da7bcba71ac8bc3fc3e73e8a99e9544fcfcd740362891ac114c7a54192777a8",
+          "last_record_modified": "2026-12-13T21:15:03.039259504Z",
+          "modified": "Sun, 13 Dec 2026 21:18:55 GMT",
+          "origin_md5_verified": true,
+          "pypi_names": 13845,
+          "records": 27280,
+          "sha256": "bdda1632e5a6c87a2d7c303261157c2f8bf17fa7fd67d83b010ebc999638600a",
+          "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip",
+          "withdrawn_ignored": 646,
+          "zip_crc_verified": true
+        },
+        "unresolved": []
+      },
+      "vulnesis": {
+        "counts": {
+          "advisory_instance_matches": 0,
+          "matched_name_version_pairs": 0,
+          "matched_package_instances": 0,
+          "matched_targets": 0,
+          "names_with_feed_records": 2,
+          "prior_backport_matches_confirmed_by_module_checks": 0,
+          "unique_record_ids": 0,
+          "unresolved_pairs": 0
+        },
+        "matches": [],
+        "source": {
+          "active_records_with_pypi": 2912,
+          "checked": "Mon, 14 Dec 2026 05:24:14 GMT",
+          "git_commit": "1ee04be208427aa6b479f30ba66445b686732b0b",
+          "git_tree_sha": "d058dfa410669cdb28e081dc7a6bb1e0972e451c",
+          "git_tree_verified": true,
+          "index_sha256": "6c127b0b3196c0a0752f4e59c1a0ae870cd0a816796bc2a3d0afd30479b75358",
+          "last_record_modified": "2026-12-14T00:10:45Z",
+          "modified": "2026-12-14T00:51:40Z",
+          "pypi_names": 2572,
+          "records": 63646,
+          "sha256": "ce32dc6eeab980d6e4a552d11cf685080c4dc69a17056e6cda083c53e4b811cf",
+          "url": "https://github.com/Vulnesis/advisory-database/tree/1ee04be208427aa6b479f30ba66445b686732b0b",
+          "withdrawn_ignored": 15525
+        },
+        "unresolved": []
+      }
+    },
+    "method": {
+      "inventory_hash": "SHA-256 of compact UTF-8 JSON with sorted normalized package names as keys and observed versions as values.",
+      "name": "PEP 503",
+      "packaging": "26.3",
+      "scanner_sha256": "e3a2b68c8153d1e33f306ac08315504adc40d57c98d283fa9ea558ab09df53c8",
+      "version": "PEP 440, explicit versions and affected intervals, excluding withdrawn records"
+    },
+    "targets": {
+      "atlas-sources-20261214:764f87797fce": {
+        "all_expected_modules_match": null,
+        "canonical_inventory_sha256": "d3b2ac1e48c6423da04947eb12361e4b498ae9d0a07d17ea05824a89fb9986fe",
+        "historical_module_count": 0,
+        "installed": 31,
+        "reported_module_checks": 0,
+        "utc": "2026-12-14T06:00:15Z"
+      },
+      "gaia-sources-20261214:1af2aee54efd": {
+        "all_expected_modules_match": null,
+        "canonical_inventory_sha256": "4492fcccc39d34abd7b78304216b51f8b4b6f51229dddf6a046b57107300de83",
+        "historical_module_count": 0,
+        "installed": 58,
+        "reported_module_checks": 0,
+        "utc": "2026-12-14T05:57:43Z"
+      }
+    }
+  },
+  "production": {
+    "atlas": {
+      "age_ms": 26829,
+      "candidate": "sha256:eff8fd9e5e3d15203d67841dc7d8c4254555146ecee0949048920b099080977d",
+      "compose_services": 1,
+      "docker": "healthy",
+      "gaia_invoke": {
+        "200": 1072
+      },
+      "health": {
+        "cached_readings": 889,
+        "ok": true,
+        "poll_count": 562,
+        "poll_errors": 1,
+        "stale": false,
+        "stations": 1162,
+        "status": "ok",
+        "version": "0.5.2"
+      },
+      "incoming": {
+        "200": 311,
+        "404": 132
+      },
+      "original_running_id": true,
+      "restarts": 0,
+      "rollback_stopped": true,
+      "running": "713f854abb290b5fd294e9acbcddb4bae192e023454d0d4b1e0a2f76dad44f35",
+      "since": "2026-12-14T05:44:00Z",
+      "utc": "2026-12-14T06:01:44Z"
+    },
+    "external": {
+      "finished_utc": "2026-12-14T06:00:53.227534+00:00",
+      "manifests": {
+        "atlas": {
+          "contract_sha256": "06ea9ca2a1cd88636e8172c35f26c16c26554d1b810bdb8ec5cb28042fc98296",
+          "discovery_verified": true,
+          "ed25519_verified": true,
+          "generated_at": "2026-12-14T06:00:51.474207+00:00",
+          "ids_sha256": "35f9769bb963eec89343bdb7bc97bbd5d5505bd550a6af668895234c6dfe2a6c",
+          "ml_dsa_65_verified": true,
+          "origin": "https://atlas.modelmarket.dev",
+          "pin_sha256": "dad90c69cff0af05992e1e0cddfb277aaec4451b23ef47b39615395b7d87f908",
+          "release_equals_health": true,
+          "release_version": "0.5.2",
+          "signed_age_s": 0.99,
+          "tools": 17
+        },
+        "gaia": {
+          "capability_metrics": {
+            "gaia.drought.read@v1": {
+              "calls_observed": 5,
+              "metrics_source": "measured",
+              "p50_latency_ms": 16,
+              "success_rate_30d": 0.8
+            },
+            "gaia.fleet.status@v1": {
+              "calls_observed": 42,
+              "metrics_source": "measured",
+              "p50_latency_ms": 8,
+              "success_rate_30d": 1.0
+            },
+            "gaia.gnss.integrity.read@v1": {
+              "calls_observed": 10,
+              "metrics_source": "measured",
+              "p50_latency_ms": 36,
+              "success_rate_30d": 1.0
+            }
+          },
+          "contract_sha256": "d8350b6e223b33111dfcbaefb0f4f9ec9f953c2a18590b7de053bd111d202ab2",
+          "discovery_verified": true,
+          "ed25519_verified": true,
+          "generated_at": "2026-12-14T06:00:49Z",
+          "ids_sha256": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+          "ml_dsa_65_verified": true,
+          "origin": "https://iot.modelmarket.dev",
+          "pin_sha256": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+          "release_equals_health": false,
+          "release_version": "0.1.0",
+          "signed_age_s": 1.59,
+          "tools": 79
+        },
+        "iot": {
+          "capability_metrics": {
+            "gaia.drought.read@v1": {
+              "calls_observed": 5,
+              "metrics_source": "measured",
+              "p50_latency_ms": 16,
+              "success_rate_30d": 0.8
+            },
+            "gaia.fleet.status@v1": {
+              "calls_observed": 42,
+              "metrics_source": "measured",
+              "p50_latency_ms": 8,
+              "success_rate_30d": 1.0
+            },
+            "gaia.gnss.integrity.read@v1": {
+              "calls_observed": 10,
+              "metrics_source": "measured",
+              "p50_latency_ms": 36,
+              "success_rate_30d": 1.0
+            }
+          },
+          "contract_sha256": "d8350b6e223b33111dfcbaefb0f4f9ec9f953c2a18590b7de053bd111d202ab2",
+          "discovery_verified": true,
+          "ed25519_verified": true,
+          "generated_at": "2026-12-14T06:00:48Z",
+          "ids_sha256": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+          "ml_dsa_65_verified": true,
+          "origin": "https://iot.modelmarket.dev",
+          "pin_sha256": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+          "release_equals_health": false,
+          "release_version": "0.1.0",
+          "signed_age_s": 0.97,
+          "tools": 79
+        }
+      },
+      "ok": true,
+      "samples": [
+        {
+          "atlas": {
+            "cached_readings": 892,
+            "poll_count": 561,
+            "poll_errors": 1,
+            "stale": false,
+            "stations": 1162,
+            "status": "ok",
+            "version": "0.5.2"
+          },
+          "gaia": {
+            "devices": 1155,
+            "sim_control": false,
+            "status": "ok",
+            "version": "0.6.0"
+          },
+          "iot": {
+            "devices": 1155,
+            "sim_control": false,
+            "status": "ok",
+            "version": "0.6.0"
+          },
+          "map": {
+            "age_ms": 21656,
+            "feeds": {
+              "gnss-ga-01": {
+                "has_reading": true,
+                "hotspot_count": 1975,
+                "inventory_total": 1975,
+                "layer": "gnss",
+                "mode": "live",
+                "online": true,
+                "reading_age_ms": 300704,
+                "stale": null
+              },
+              "usdm-01": {
+                "has_reading": true,
+                "hotspot_count": 47,
+                "inventory_total": null,
+                "layer": "drought",
+                "mode": "live",
+                "online": true,
+                "reading_age_ms": 259182,
+                "stale": null
+              }
+            },
+            "generated_at": "2026-12-14T06:00:31.189880+00:00",
+            "layer_ids_sha256": "1104129a935490e725d2a5020f29d268eceb9ba7832d6ae56ae00d1bd1424ddd",
+            "layers": 71,
+            "online": 892,
+            "stale": false,
+            "station_ids_sha256": "43bfdcffd4b14ffc5ab7377057af46a708ae1e79813051f9f775790119be6881",
+            "stations": 1162
+          },
+          "utc": "2026-12-14T06:00:47.277811+00:00"
+        }
+      ],
+      "utc": "2026-12-14T06:00:47.276824+00:00"
+    },
+    "gaia": {
+      "api": {
+        "discovery": true,
+        "health": {
+          "devices": 1155,
+          "sim_control": false,
+          "status": "ok",
+          "version": "0.6.0"
+        },
+        "keys": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+        "pq": true,
+        "toolhash": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+        "tools": 79
+      },
+      "candidate": "sha256:cd5e01a8a8b908088f2da094c3afbde86dce685404dfe7cc6983d21ec7b2b38b",
+      "id": "c4c4978a56ae522358b4bd682e92c7fd52ff288409221fc9febc70e37d61f6d2",
+      "om_refused": false,
+      "origins": {
+        "GAIA_OM_AQ_BASE_URL": "custom",
+        "GAIA_OM_BASE_URL": "custom",
+        "GAIA_OM_MARINE_BASE_URL": "custom"
+      },
+      "restarts": 0,
+      "utc": "2026-12-14T06:01:43Z"
+    }
+  }
+}

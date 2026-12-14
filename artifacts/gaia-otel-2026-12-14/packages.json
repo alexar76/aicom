@@ -1,0 +1,233 @@
+{
+  "atlas": {
+    "pip_check": true,
+    "rollback_stopped": true,
+    "utc": "2026-12-14T05:34:13Z",
+    "version": "0.5.2"
+  },
+  "coverage_limit": "Public PyPI advisories only. No private VDB, OS packages, source reachability or exploitability assessment.",
+  "gaia_delta": {
+    "opentelemetry-api": [
+      "1.45.1",
+      "1.45.2"
+    ]
+  },
+  "method": {
+    "inventory_hash": "SHA-256 of compact UTF-8 JSON with sorted normalized package names as keys and observed versions as values.",
+    "name": "PEP 503",
+    "packaging": "26.3",
+    "scanner_sha256": "e3a2b68c8153d1e33f306ac08315504adc40d57c98d283fa9ea558ab09df53c8",
+    "version": "PEP 440, explicit versions and affected intervals, excluding withdrawn records"
+  },
+  "observations": {
+    "after": {
+      "checked_utc": "2026-12-14T05:33:18+00:00",
+      "coverage": {
+        "distinct_name_version_pairs": 58,
+        "distinct_names": 58,
+        "installed_instances": 58,
+        "targets": 1
+      },
+      "results": {
+        "osv": {
+          "counts": {
+            "advisory_instance_matches": 0,
+            "matched_name_version_pairs": 0,
+            "matched_package_instances": 0,
+            "matched_targets": 0,
+            "names_with_feed_records": 21,
+            "prior_backport_matches_confirmed_by_module_checks": 0,
+            "unique_record_ids": 0,
+            "unresolved_pairs": 0
+          },
+          "matches": [],
+          "unresolved": []
+        },
+        "vulnesis": {
+          "counts": {
+            "advisory_instance_matches": 0,
+            "matched_name_version_pairs": 0,
+            "matched_package_instances": 0,
+            "matched_targets": 0,
+            "names_with_feed_records": 1,
+            "prior_backport_matches_confirmed_by_module_checks": 0,
+            "unique_record_ids": 0,
+            "unresolved_pairs": 0
+          },
+          "matches": [],
+          "unresolved": []
+        }
+      },
+      "targets": {
+        "attested/gaia-gaia-backend-1": {
+          "all_expected_modules_match": null,
+          "canonical_inventory_sha256": "4492fcccc39d34abd7b78304216b51f8b4b6f51229dddf6a046b57107300de83",
+          "historical_module_count": 0,
+          "installed": 58,
+          "reported_module_checks": 0,
+          "utc": "2026-12-14T05:33:15Z"
+        }
+      }
+    },
+    "before": {
+      "checked_utc": "2026-12-14T05:28:22+00:00",
+      "coverage": {
+        "distinct_name_version_pairs": 58,
+        "distinct_names": 58,
+        "installed_instances": 58,
+        "targets": 1
+      },
+      "results": {
+        "osv": {
+          "counts": {
+            "advisory_instance_matches": 1,
+            "matched_name_version_pairs": 1,
+            "matched_package_instances": 1,
+            "matched_targets": 1,
+            "names_with_feed_records": 21,
+            "prior_backport_matches_confirmed_by_module_checks": 0,
+            "unique_record_ids": 1,
+            "unresolved_pairs": 0
+          },
+          "matches": [
+            {
+              "affected_intervals": [
+                [
+                  {
+                    "introduced": "0"
+                  },
+                  {
+                    "fixed": "1.45.2"
+                  }
+                ]
+              ],
+              "aliases": [
+                "CVE-2026-126360"
+              ],
+              "explicit_version": true,
+              "id": "GHSA-mf5v-w3w3-f6cg",
+              "package": "opentelemetry-api",
+              "target": "attested/gaia-gaia-backend-1",
+              "version": "1.45.1"
+            }
+          ],
+          "unresolved": []
+        },
+        "vulnesis": {
+          "counts": {
+            "advisory_instance_matches": 0,
+            "matched_name_version_pairs": 0,
+            "matched_package_instances": 0,
+            "matched_targets": 0,
+            "names_with_feed_records": 1,
+            "prior_backport_matches_confirmed_by_module_checks": 0,
+            "unique_record_ids": 0,
+            "unresolved_pairs": 0
+          },
+          "matches": [],
+          "unresolved": []
+        }
+      },
+      "targets": {
+        "attested/gaia-gaia-backend-1": {
+          "all_expected_modules_match": null,
+          "canonical_inventory_sha256": "696f2d092ca9e2a7cbb4f1354a578048ea8c865973bfd8fb65ef41133ca77784",
+          "historical_module_count": 0,
+          "installed": 58,
+          "reported_module_checks": 0,
+          "utc": "2026-12-14T05:25:01Z"
+        }
+      }
+    },
+    "both": {
+      "checked_utc": "2026-12-14T05:40:20+00:00",
+      "coverage": {
+        "distinct_name_version_pairs": 67,
+        "distinct_names": 61,
+        "installed_instances": 89,
+        "targets": 2
+      },
+      "results": {
+        "osv": {
+          "counts": {
+            "advisory_instance_matches": 0,
+            "matched_name_version_pairs": 0,
+            "matched_package_instances": 0,
+            "matched_targets": 0,
+            "names_with_feed_records": 22,
+            "prior_backport_matches_confirmed_by_module_checks": 0,
+            "unique_record_ids": 0,
+            "unresolved_pairs": 0
+          },
+          "matches": [],
+          "unresolved": []
+        },
+        "vulnesis": {
+          "counts": {
+            "advisory_instance_matches": 0,
+            "matched_name_version_pairs": 0,
+            "matched_package_instances": 0,
+            "matched_targets": 0,
+            "names_with_feed_records": 2,
+            "prior_backport_matches_confirmed_by_module_checks": 0,
+            "unique_record_ids": 0,
+            "unresolved_pairs": 0
+          },
+          "matches": [],
+          "unresolved": []
+        }
+      },
+      "targets": {
+        "attested/gaia-gaia-backend-1": {
+          "all_expected_modules_match": null,
+          "canonical_inventory_sha256": "4492fcccc39d34abd7b78304216b51f8b4b6f51229dddf6a046b57107300de83",
+          "historical_module_count": 0,
+          "installed": 58,
+          "reported_module_checks": 0,
+          "utc": "2026-12-14T05:40:12Z"
+        },
+        "factory/atlas-atlas-1": {
+          "all_expected_modules_match": null,
+          "canonical_inventory_sha256": "d3b2ac1e48c6423da04947eb12361e4b498ae9d0a07d17ea05824a89fb9986fe",
+          "historical_module_count": 0,
+          "installed": 31,
+          "reported_module_checks": 0,
+          "utc": "2026-12-14T05:34:13Z"
+        }
+      }
+    }
+  },
+  "sources": {
+    "osv": {
+      "active_records_with_pypi": 26634,
+      "bytes": 38692932,
+      "checked": "Mon, 14 Dec 2026 05:24:15 GMT",
+      "generation": "1797196735409471",
+      "index_sha256": "4da7bcba71ac8bc3fc3e73e8a99e9544fcfcd740362891ac114c7a54192777a8",
+      "last_record_modified": "2026-12-13T21:15:03.039259504Z",
+      "modified": "Sun, 13 Dec 2026 21:18:55 GMT",
+      "origin_md5_verified": true,
+      "pypi_names": 13845,
+      "records": 27280,
+      "sha256": "bdda1632e5a6c87a2d7c303261157c2f8bf17fa7fd67d83b010ebc999638600a",
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip",
+      "withdrawn_ignored": 646,
+      "zip_crc_verified": true
+    },
+    "vulnesis": {
+      "active_records_with_pypi": 2912,
+      "checked": "Mon, 14 Dec 2026 05:24:14 GMT",
+      "git_commit": "1ee04be208427aa6b479f30ba66445b686732b0b",
+      "git_tree_sha": "d058dfa410669cdb28e081dc7a6bb1e0972e451c",
+      "git_tree_verified": true,
+      "index_sha256": "6c127b0b3196c0a0752f4e59c1a0ae870cd0a816796bc2a3d0afd30479b75358",
+      "last_record_modified": "2026-12-14T00:10:45Z",
+      "modified": "2026-12-14T00:51:40Z",
+      "pypi_names": 2572,
+      "records": 63646,
+      "sha256": "ce32dc6eeab980d6e4a552d11cf685080c4dc69a17056e6cda083c53e4b811cf",
+      "url": "https://github.com/Vulnesis/advisory-database/tree/1ee04be208427aa6b479f30ba66445b686732b0b",
+      "withdrawn_ignored": 15525
+    }
+  }
+}
