@@ -1,0 +1,344 @@
+{
+  "atlas": {
+    "backup": {
+      "checked_databases": 4,
+      "files": 6,
+      "utc": "2026-12-14T12:57:53Z",
+      "verified": true
+    },
+    "before_runtime": {
+      "dist": "/usr/local/lib/python3.12/site-packages/aimarket_atlas-0.5.2.dist-info",
+      "editable": false,
+      "path": "/app/atlas/__init__.py",
+      "version": "0.5.2"
+    },
+    "build": {
+      "candidate": {
+        "active_package_files": 89,
+        "files": 156,
+        "imports_checked": true,
+        "otel": "1.45.2",
+        "packages": 31,
+        "pip_check": true,
+        "uid": 10001
+      },
+      "changed_files": 2,
+      "commit": "a588a30b79126f531abfa72b18fd579c8f53cbe9",
+      "image": "sha256:969bde04a6871e8ba1965a82cdde647d82ec4280edd544e454153ce7f9c5ed2f",
+      "old": {
+        "active_package_files": 89,
+        "files": 156,
+        "imports_checked": true,
+        "otel": "1.45.2",
+        "packages": 31,
+        "pip_check": true,
+        "uid": 10001
+      },
+      "old_id": "0a68e27aa9a2b068006d13dc1be170edc8bd4a7b3e65e1dd71416365588e33fc",
+      "old_image": "sha256:eff8fd9e5e3d15203d67841dc7d8c4254555146ecee0949048920b099080977d",
+      "smoke": {
+        "asgi_gets": 8,
+        "hybrid_verified": true,
+        "offline": true,
+        "ok": true,
+        "registered_devices": 1155,
+        "replay_skipped_calls": 874,
+        "skipped_pairs": 72,
+        "still_polled": 171
+      },
+      "tag": "atlas-availability-20261214:a588a30b7912",
+      "tracked_files": 89,
+      "unchanged_service": true,
+      "utc": "2026-12-14T12:56:35Z",
+      "verified": true
+    },
+    "changes": {
+      "atlas/aggregator.py": {
+        "before": "5c08c998e10ed210c8947d358a473fc01bf9d69621193e4a7f01d5fbe087a45d",
+        "main": "cee31d209e632aaccb1fa852c60dccf1b89e25106adaa93d22ab26c500e09167"
+      },
+      "atlas/fleet.py": {
+        "before": "ad68883e1f7f7063dad79340700850d2034d6a4414a2f909fe6a9ce6429ed71c",
+        "main": "9d97866ea8c545c637515aa1fac5884eade5af41c9b4939f43dcb96d05571d80"
+      }
+    },
+    "check": {
+      "code": {
+        "active_package_files": 89,
+        "files": 156,
+        "imports_checked": true,
+        "otel": "1.45.2",
+        "packages": 31,
+        "pip_check": true,
+        "uid": 10001
+      },
+      "compose_services": 1,
+      "restarts": 0,
+      "utc": "2026-12-14T13:09:08Z"
+    },
+    "finish": {
+      "active_writers": 1,
+      "api": {
+        "keys": "4577ffb6de72cf9414edbc7a3b171489c5523e1976f890dde8526f7f8e7345fe",
+        "layers": 71,
+        "stations": 1162,
+        "toolhash": "c42134f6138a5e17e07820fa1062896e96cbc19d9e4fc02ecfadb81132bf1e91",
+        "tools": 17
+      },
+      "backups_preserved": true,
+      "compose_labels": 0,
+      "compose_services": 1,
+      "copy_id": "6a91fca2772ee1eded4f5466da2f4393e0d931f27b6bbec1e3990867599ddea1",
+      "copy_name": "atlas-atlas-1-security-prev-availability-20261214",
+      "copy_state": "created",
+      "hybrid_verified": true,
+      "image": "sha256:eff8fd9e5e3d15203d67841dc7d8c4254555146ecee0949048920b099080977d",
+      "layers": 65,
+      "matching_files": 156,
+      "old_id": "0a68e27aa9a2b068006d13dc1be170edc8bd4a7b3e65e1dd71416365588e33fc",
+      "old_image": "sha256:eff8fd9e5e3d15203d67841dc7d8c4254555146ecee0949048920b099080977d",
+      "original_image_retained": true,
+      "original_retained": false,
+      "pin_verified": true,
+      "restarts": 0,
+      "running_id": "65d52147aca3b05c78d62dfd116f423999f0aa5124c3532dc831ba594c670af0",
+      "running_image": "sha256:969bde04a6871e8ba1965a82cdde647d82ec4280edd544e454153ce7f9c5ed2f",
+      "settings_equal": true,
+      "utc": "2026-12-14T13:08:42Z",
+      "verified": true,
+      "volume_preserved": true
+    },
+    "main": "a588a30b79126f531abfa72b18fd579c8f53cbe9",
+    "package_files_checked": 89,
+    "package_sha256": "6ec2c66ac75c036a51099b3cc1cea0b19e7f7f5652e4dd5bcdbc9c786661bc3a",
+    "postcheck": {
+      "accounts_retained": true,
+      "database_quick_check": true,
+      "databases": 4,
+      "finished_utc": "2026-12-14T13:07:50Z",
+      "radar_first_retained": true,
+      "schema_unchanged": true
+    },
+    "public_health_probes": {
+      "first": {
+        "start": "2026-12-14T13:05:22Z",
+        "status": 200,
+        "utc": "2026-12-14T13:05:23Z"
+      },
+      "last": {
+        "start": "2026-12-14T13:06:31Z",
+        "status": 200,
+        "utc": "2026-12-14T13:06:31Z"
+      },
+      "status": {
+        "200": 5,
+        "502": 1,
+        "AssertionError": 10
+      }
+    },
+    "runtime": {
+      "dist": "/usr/local/lib/python3.12/site-packages/aimarket_atlas-0.5.2.dist-info",
+      "editable": false,
+      "path": "/app/atlas/__init__.py",
+      "version": "0.5.2"
+    },
+    "switch": {
+      "compose_hash_verified": true,
+      "env_match": true,
+      "first_ok": "2026-12-14T13:06:30Z",
+      "old_exit": 143,
+      "ready_after_s": 54.73,
+      "settings_match": true,
+      "started": "2026-12-14T13:05:36Z",
+      "uptime_start": "2026-12-14T13:05:39.073701375Z"
+    }
+  },
+  "gaia": {
+    "api": {
+      "discovery": "0.1.0",
+      "feeder-adsb-01": [
+        "gaia.adsb.read@v1"
+      ],
+      "feeder-ais-01": [
+        "gaia.ais.read@v1"
+      ],
+      "feeder-iot-01": [
+        "gaia.ais.read@v1"
+      ],
+      "health": "0.6.0",
+      "manifest": "0.1.0",
+      "utc": "2026-12-14T13:05:52Z",
+      "vic-meuse-01": [
+        "gaia.weather.read@v1"
+      ]
+    },
+    "changes": {
+      "gaia/gaia/app.py": {
+        "before": "ba1db39c678d8e6989a93cb6ca589979c60e488580d3b06034c5eadf0a8f665e",
+        "main": "df6aca8eeb11478b2a3f55b672e5d9d29109e80762f9d60ab803cf2fe112bbc6"
+      },
+      "gaia/gaia/capabilities.py": {
+        "before": "f65db77788b25d33c85d3a6d0c1f966b485498f116e3eab73b5884ae591c8a54",
+        "main": "9e92898e3bd6885f1b85165db526296b76d8d29309eae284a3bc680b79e8463a"
+      },
+      "gaia/gaia/devices/_catalog_refresh.py": {
+        "before": "cb9545e5dc6e611a00375caaaeba4556f06be188c43296fb763f9577887d1e60",
+        "main": "c839c646d8ef2665979d7736c812fb09a0ba0b829a68c9a5a5df2fee323848fd"
+      },
+      "gaia/gaia/devices/feeder.py": {
+        "before": "7378c5875453dd7d43290a1627cc03f12b1e027927a183147ec467435921d391",
+        "main": "e426e0aa0c71455637417a591de4aa6e1a1acc8cea905f9ccac7505925db73d6"
+      },
+      "gaia/gaia/devices/live_p12.py": {
+        "before": "1725fbdf22ead8821e35e8aab3d130f94c3dff4420fb5691f85918e26f93aea1",
+        "main": "41d048234584c17e351eede9d9210fa1cb271ff39d01844fb9d480a73d67b65a"
+      },
+      "gaia/gaia/devices/live_p12_flood.py": {
+        "before": "c8fcc23a7b5be556c9bc87359ae480a6f36212bbf47d87e74d036359f9d2ce82",
+        "main": "12ead85dacff92353fecee76bdf45b204f0fa6d3e9f40ad1c42f9c534b8b77f1"
+      },
+      "gaia/gaia/devices/live_p5.py": {
+        "before": "6903dce382b67ef6f1999e96bb853f86fdac952b43d8ab5c680553d7b1a2fc88",
+        "main": "abf421f8cce799e46890e6793ae9bcd0216a1b7d362da8a960a0e3bfff1e8ca5"
+      },
+      "gaia/gaia/fleet.py": {
+        "before": "688aee086d13906e2821c5595734d40eef0eb441554f4be4030e000743339304",
+        "main": "3c7e197fe983d1f8b6954d925409828662ee96747f29e38a82b6050bd46f2031"
+      },
+      "gaia/gaia/main.py": {
+        "before": "643806e5db418b9b33512c73af05a43e6f70d8194b5be222cf9213cc37046a70",
+        "main": "51912833e7dc0fda23b665ebe824c322fbba75892b039b9ff003cb9536b3bd47"
+      }
+    },
+    "config_sha256": "9e59c432d81b0b1e92268ba52b816c16d1e2ab0388bf8187bbc7dbc0fc47b195",
+    "corrected": {
+      "candidate": {
+        "active_package_files": 12,
+        "files": 156,
+        "imports_checked": true,
+        "otel": "1.45.2",
+        "packages": 58,
+        "pip_check": true,
+        "uid": 10001
+      },
+      "changed_files": 9,
+      "commit": "ae3fc670d10c6777a6d4151d07662ea36e24e78d",
+      "image": "sha256:5ca546c8396c0d59ce6a57e1ef93d99e4afb6816c787e2de1e13adafeba99177",
+      "old": {
+        "active_package_files": 12,
+        "files": 156,
+        "imports_checked": true,
+        "otel": "1.45.2",
+        "packages": 58,
+        "pip_check": true,
+        "uid": 10001
+      },
+      "old_id": "b79731c2347bd480aef41730fa72a25676caa8addafe842b6850d8179d4d7aae",
+      "old_image": "sha256:cd5e01a8a8b908088f2da094c3afbde86dce685404dfe7cc6983d21ec7b2b38b",
+      "smoke": {
+        "offline": true,
+        "ok": true,
+        "registry": {
+          "actuation_path": "/usr/local/lib/python3.11/site-packages/config/actuators.yaml",
+          "extra": [],
+          "found": true,
+          "missing": [],
+          "n": 1155,
+          "path": "/usr/local/lib/python3.11/site-packages/gaia/__init__.py",
+          "t_less": [],
+          "t_more": [],
+          "tools": 79,
+          "version": "0.6.0"
+        },
+        "signed_sources": [
+          "gnss-ga-01",
+          "geoshake-01",
+          "donki-01",
+          "ingv-01"
+        ],
+        "usdm_fail_closed": true,
+        "vigicrues_fail_closed": true
+      },
+      "tag": "gaia-availability2-20261214:ae3fc670d10c",
+      "tracked_files": 118,
+      "unchanged_service": true,
+      "utc": "2026-12-14T13:05:00Z",
+      "verified": true
+    },
+    "current": {
+      "code": {
+        "active_package_files": 12,
+        "files": 156,
+        "imports_checked": true,
+        "otel": "1.45.2",
+        "packages": 58,
+        "pip_check": true,
+        "uid": 10001
+      },
+      "compose_services": 2,
+      "id": "b79731c2347bd480aef41730fa72a25676caa8addafe842b6850d8179d4d7aae",
+      "image": "sha256:cd5e01a8a8b908088f2da094c3afbde86dce685404dfe7cc6983d21ec7b2b38b",
+      "restarts": 0,
+      "utc": "2026-12-14T13:08:28Z"
+    },
+    "initial_attempt": {
+      "attempt": "2026-12-14T12:56:06Z",
+      "ended": "2026-12-14T12:58:36.427959888Z",
+      "id": "b79731c2347bd480aef41730fa72a25676caa8addafe842b6850d8179d4d7aae",
+      "mtime": "2026-12-14T12:58:36.968685894Z",
+      "preflight": true,
+      "rollback": "997636f45dfda34dc32c28dabb44d2a4588a7cc42968fd26ed77e369fbd13729",
+      "stopped_failed": "57d9f3d70055f182609165c7ea4aad1bd15c81626893c8e826b6b52abd34a713",
+      "utc": "2026-12-14T13:04:01Z"
+    },
+    "registry_comparison_offline": {
+      "new": {
+        "actuation_path": "/usr/local/lib/python3.11/site-packages/config/actuators.yaml",
+        "extra": [],
+        "found": false,
+        "missing": [
+          "plug-sim-01"
+        ],
+        "n": 1154,
+        "path": "/usr/local/lib/python3.11/site-packages/gaia/__init__.py",
+        "t_less": [
+          "gaia.actuate@v1",
+          "gaia.actuator.list@v1",
+          "gaia.consumption.read@v1",
+          "gaia.owner.command@v1",
+          "gaia.owner.consumption@v1"
+        ],
+        "t_more": [],
+        "tools": 74,
+        "version": "0.6.0"
+      },
+      "old": {
+        "actuation_path": "/app/gaia/config/actuators.yaml",
+        "extra": [],
+        "found": true,
+        "missing": [],
+        "n": 1155,
+        "path": "/app/gaia/gaia/__init__.py",
+        "t_less": [],
+        "t_more": [],
+        "tools": 79,
+        "version": "0.1.0"
+      }
+    },
+    "state": "original restored, corrected image tested offline only",
+    "verified": {
+      "active_writers": 1,
+      "copy_verified": true,
+      "database_quick_check": true,
+      "device_files": 2311,
+      "id": "b79731c2347bd480aef41730fa72a25676caa8addafe842b6850d8179d4d7aae",
+      "log_advanced": true,
+      "restarts": 0,
+      "rollback": "997636f45dfda34dc32c28dabb44d2a4588a7cc42968fd26ed77e369fbd13729",
+      "schema_unchanged": true,
+      "utc": "2026-12-14T13:10:11Z",
+      "verified": true
+    },
+    "wheel_sha256": "c95b6ae6b4ee99a65ebd236e67c4093a590992347e665ebcb7d7a35f60c75876"
+  }
+}

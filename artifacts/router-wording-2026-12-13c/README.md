@@ -49,3 +49,7 @@ Listed below as taken; a move counts only if it holds across two readings a day 
   re-read came within the hour). Competitors exist for the facets too: market_calendar is the pick for "is the NYSE
   open on this date", lookup_by_ico for the Czech ICO phrasing, another server's company_verify for "do this company's
   LEI and VAT records match". The reading a day later decides.
+- 2026-12-14 08:20 UTC (`readings/20261214T082019Z-round3-day-later.json`, a day after): no reading. All 30 calls
+  ended in HTTP 502 ("error code: 502") after the script's four tries each; glimind.com itself (front page and
+  /v1/route without a key) still answered 502 at 10:09 UTC. Nothing can be said about the five tools from this run;
+  the day-later reading has to be taken again once Glimind answers.
