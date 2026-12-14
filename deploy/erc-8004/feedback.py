@@ -36,6 +36,7 @@ https://modelmarket.dev/.well-known/erc-8004/feedback/ (copy them to /var/www/er
 on the apex host BEFORE sending: the on-chain hash commits to those bytes).
 """
 import argparse
+import fcntl
 import hashlib
 import json
 import os
@@ -209,7 +210,8 @@ def published() -> dict:
         for line in open(LOG):
             if line.strip():
                 e = json.loads(line)
-                out[str(e["agentId"])] = e
+                if e.get("status") != "reverted":
+                    out[str(e["agentId"])] = e
     return out
 
 
@@ -328,8 +330,96 @@ def free_report_path(name: str, rep: dict) -> str:
         n += 1
 
 
-def send_one(acct, data: str) -> tuple[str, dict]:
-    nonce = int(rpc("eth_getTransactionCount", [acct.address, "pending"]), 16)
+def next_nonce(address: str) -> int:
+    """One writer, one outstanding tx. Never reuse a nonce already mined by this wallet."""
+    floor = 0
+    last_tx = None
+    if os.path.exists(LOG):
+        with open(LOG) as log:
+            for line in log:
+                if line.strip():
+                    entry = json.loads(line)
+                    if entry.get("client", "").lower() != address.lower():
+                        continue
+                    if "nonce" in entry:
+                        floor = max(floor, entry["nonce"] + 1)
+                        last_tx = None
+                    elif entry.get("tx"):
+                        last_tx = entry["tx"]
+    # Pre-upgrade log records have a hash but no nonce. Bootstrap from the mined transaction.
+    if last_tx:
+        tx = rpc("eth_getTransactionByHash", [last_tx])
+        if (not tx or tx.get("hash") != last_tx or tx.get("blockNumber") is None
+                or tx.get("from", "").lower() != address.lower()):
+            sys.exit("refusing: cannot verify last mined nonce")
+        floor = max(floor, int(tx["nonce"], 16) + 1)
+    for delay in (0, 1, 2, 4):
+        if delay:
+            time.sleep(delay)
+        latest, pending = (int(rpc("eth_getTransactionCount", [address, tag]), 16)
+                           for tag in ("latest", "pending"))
+        if latest == pending and latest >= floor:
+            return latest
+    sys.exit(f"refusing: inconsistent nonce (latest={latest}, pending={pending}, minimum={floor})")
+
+
+def sync_state() -> None:
+    fd = os.open(STATE, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def settle(entry: dict, receipt: dict) -> str:
+    """Commit the exact signed action before clearing the pending guard. Safe to replay."""
+    tx_hash = entry["tx"]
+    if (receipt.get("transactionHash") != tx_hash
+            or receipt.get("from", "").lower() != entry["client"].lower()
+            or receipt.get("to", "").lower() != REPUTATION.lower()
+            or receipt.get("status") not in ("0x0", "0x1")):
+        sys.exit(f"refusing: receipt mismatch for {tx_hash}")
+    status = "ok" if receipt["status"] == "0x1" else "reverted"
+    record = dict(entry, status=status, block=int(receipt["blockNumber"], 16))
+    with open(LOG, "a+") as log:
+        log.seek(0)
+        for line in log:
+            if not line.strip():
+                continue
+            prior = json.loads(line)
+            if prior.get("tx") == tx_hash:
+                if prior != record:
+                    sys.exit(f"refusing: log mismatch for {tx_hash}")
+                break
+        else:
+            log.write(json.dumps(record) + "\n")
+        log.flush()
+        os.fsync(log.fileno())
+    sync_state()
+    os.remove(PENDING)
+    sync_state()
+    return status
+
+
+def recover_pending(address: str) -> None:
+    if not os.path.exists(PENDING):
+        return
+    with open(PENDING) as f:
+        entry = json.load(f)
+    if entry.get("client", "").lower() != address.lower() or "nonce" not in entry:
+        sys.exit(f"refusing: legacy or foreign transaction in {PENDING}, check manually")
+    receipt = rpc("eth_getTransactionReceipt", [entry["tx"]])
+    if not receipt:
+        sys.exit(f"refusing: no receipt for {entry['tx']}, keeping {PENDING}")
+    status = settle(entry, receipt)
+    print(f"recovered {entry['kind']} {entry['agentId']}: {status} {entry['tx']}", flush=True)
+    if status != "ok":
+        sys.exit("stopping after recovered revert")
+
+
+def send_one(acct, data: str, action: dict) -> tuple[str, str]:
+    if os.path.exists(PENDING):
+        sys.exit(f"refusing: an unsettled send in {PENDING}")
     base_fee = int(rpc("eth_getBlockByNumber", ["latest", False])["baseFeePerGas"], 16)
     prio = int(rpc("eth_maxPriorityFeePerGas", []), 16)
     gas = int(int(rpc("eth_estimateGas", [{"from": acct.address, "to": REPUTATION, "data": data}]), 16) * 1.25)
@@ -340,17 +430,32 @@ def send_one(acct, data: str) -> tuple[str, dict]:
     balance = int(rpc("eth_getBalance", [acct.address, "latest"]), 16)
     if balance < cost:
         sys.exit(f"refusing: {balance / 1e18:.9f} ETH does not cover this transaction ({cost / 1e18:.9f} ETH incl. L1 fee)")
+    nonce = next_nonce(acct.address)
     tx = {"chainId": CHAIN_ID, "nonce": nonce, "to": REPUTATION, "value": 0, "data": data, "gas": gas,
           "maxFeePerGas": max_fee, "maxPriorityFeePerGas": prio, "type": 2}
     signed = acct.sign_transaction(tx)
     tx_hash = "0x" + bytes(signed.hash).hex()
-    json.dump({"tx": tx_hash}, open(PENDING, "w"))
-    rpc("eth_sendRawTransaction", ["0x" + bytes(signed.raw_transaction).hex()])
+    entry = dict(action, client=acct.address, nonce=nonce, tx=tx_hash)
+    with open(PENDING, "x") as f:
+        json.dump(entry, f)
+        f.flush()
+        os.fsync(f.fileno())
+    sync_state()
+    try:
+        result = rpc("eth_sendRawTransaction", ["0x" + bytes(signed.raw_transaction).hex()])
+    except Exception:
+        # Even a rejection (including nonce too low) can follow an accepted send.
+        # Resolve by hash only. Never blindly re-sign at a different nonce.
+        receipt = rpc("eth_getTransactionReceipt", [tx_hash])
+        if receipt:
+            return tx_hash, settle(entry, receipt)
+        raise
+    if result != tx_hash:
+        sys.exit(f"refusing: unexpected transaction hash for {tx_hash}")
     for _ in range(60):
         receipt = rpc("eth_getTransactionReceipt", [tx_hash])
         if receipt:
-            os.remove(PENDING)
-            return tx_hash, receipt
+            return tx_hash, settle(entry, receipt)
         time.sleep(2)
     sys.exit(f"not mined after 2 minutes ({tx_hash}); kept in {PENDING}")
 
@@ -363,6 +468,7 @@ def revoke_all(args) -> None:
     if acct.address.lower() not in CLIENTS:
         sys.exit("refusing: the key file is neither WARDEN's feedback wallet nor the operator")
     CLIENT = acct.address
+    recover_pending(CLIENT)
     live = [e for e in published().values() if e.get("status") == "ok" and e.get("kind", "give") == "give"
             and e.get("client", OPERATOR).lower() == CLIENT.lower()]
     print(f"live feedback from {CLIENT}: {[e['agentId'] for e in live]}")
@@ -374,13 +480,10 @@ def revoke_all(args) -> None:
         if not args.send:
             print(f"  would revoke {e['agentId']} index {idx}")
             continue
-        tx_hash, receipt = send_one(acct, data)
-        status = "ok" if receipt["status"] == "0x1" else "reverted"
-        with open(LOG, "a") as f:
-            f.write(json.dumps({"agentId": int(e["agentId"]), "name": e.get("name"), "kind": "revoke",
-                                "client": CLIENT, "tx": tx_hash, "status": status,
-                                "block": int(receipt["blockNumber"], 16),
-                                "uri": f"revoke index {idx}: moved to {FEEDBACK_WALLET}"}) + "\n")
+        tx_hash, status = send_one(acct, data, {
+            "agentId": int(e["agentId"]), "name": e.get("name"), "kind": "revoke",
+            "uri": f"revoke index {idx}: moved to {FEEDBACK_WALLET}",
+        })
         print(f"  revoke {e['agentId']}: {status} {tx_hash}", flush=True)
         if status != "ok":
             sys.exit("stopping at the first revert")
@@ -423,6 +526,7 @@ def main() -> None:
     if acct.address.lower() not in CLIENTS:
         sys.exit("refusing: the key file is neither WARDEN's feedback wallet nor the operator")
     CLIENT = acct.address
+    recover_pending(CLIENT)
     scan = {**scan, "rows": [r for r in scan["rows"] if str(r.get("owner") or "").lower() not in OUR_OWNERS]}
     actions, held, unreachable = decide(scan, tools_by_id, scanned_at, excluded)
     write_confirmed(scan, scanned_at)
@@ -461,12 +565,9 @@ def main() -> None:
         if not args.send:
             print(f"  would {kind} {aid} {r['title'][:30]}  {uri}")
             continue
-        tx_hash, receipt = send_one(acct, data)
-        status = "ok" if receipt["status"] == "0x1" else "reverted"
-        with open(LOG, "a") as f:
-            f.write(json.dumps({"agentId": aid, "name": r["title"], "kind": kind, "client": CLIENT,
-                                "tx": tx_hash, "status": status,
-                                "block": int(receipt["blockNumber"], 16), "uri": uri}) + "\n")
+        tx_hash, status = send_one(acct, data, {
+            "agentId": aid, "name": r["title"], "kind": kind, "uri": uri,
+        })
         print(f"  {kind} {aid}: {status} {tx_hash}", flush=True)
         if status != "ok":
             sys.exit("stopping at the first revert")
@@ -475,4 +576,10 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    # Serialize planning and publication, including manual and revoke-all runs.
+    state_fd = os.open(STATE, os.O_RDONLY)
+    try:
+        fcntl.flock(state_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        main()
+    finally:
+        os.close(state_fd)

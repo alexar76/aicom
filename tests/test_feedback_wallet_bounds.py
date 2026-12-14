@@ -40,4 +40,4 @@ def test_a_transaction_over_the_caps_is_refused_before_signing(monkeypatch):
             raise AssertionError("must not sign")
 
     with pytest.raises(SystemExit, match="caps"):
-        feedback.send_one(_Acct(), "0x00")
+        feedback.send_one(_Acct(), "0x00", {})

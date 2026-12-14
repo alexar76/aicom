@@ -7,17 +7,17 @@
   "explorer": "https://basescan.org",
   "source_of_record": "docs/onchain-journal.md",
   "owner_wallet": "0x1218ff36C5d2e3B6A565CdB1A8B1AcCFc606Ad0a",
-  "redeployed_at": "2026-10-13",
+  "redeployed_at": "2026-12-14",
   "contracts": {
     "USDC": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
     "AIAgentLottery": "0xEcB3A01b44C5b78210F72768C446c3E4E6175af4",
     "AIMarketEscrow": "0xa4cb6ef73B982B847fB06Ec75540d05D0311B2Eb",
     "AIMarketCapabilityNFT": "0x544dcdd8B01A7ee1444bf89A5381aA981735a281",
-    "AgentCollateralVault": "0xdAa073EDCA17328188Afe5A83394Fc7b5E42081c",
-    "AgentListingRegistry": "0x3636A636262940Ff4E49aC1BCf34b958F589acC9",
-    "AgentLendingPool": "0x51a61d25b799C17A012eB671e3EDe2569E2d9C3d",
-    "PulseAMM": "0x0A70AA84903ecB2E0aF5c435AFd9EDd178559E47",
-    "AgentAuditPool": "0xE0C711Ef82F9C97eefBF4C0e715de1b09F8a6160",
+    "AgentCollateralVault": "0xAAAB1FF8dE14138908C6c1643B644A768ee518eb",
+    "AgentListingRegistry": "0x65b6603e0e975f211A01a72bae43C885169e3820",
+    "AgentLendingPool": "0x3Ac408D6dEA7A023c58756A3a1DE2af7d09118EC",
+    "PulseAMM": "0x52DeB99393cdfd911477bf0Cb02228E5bBD9d156",
+    "AgentAuditPool": "0x1a364d0fE265C16897D2C0FfA30429180CC0DA44",
     "PulseDistributor": "0x325aC681FDd14c23DE074c15ac2Ed07702e38596",
     "PlonkVerifier": "0x1914D8a04dd65c6d8C888B98A31757F79B8e85c5"
   },
@@ -149,5 +149,30 @@
     "blocks": "52567190-52567198",
     "gas": "11754602 at 0.00585 gwei = 0.0000687 ETH",
     "source_verified": "Sourcify exact_match, all five (2026-10-13)"
+  },
+  "acex_redeploy_2026_12_14": {
+    "reason": "AgentAuditPool's cover had no term: after approval only a default released it and rejection is refused after approval, so an auditor's stake on a listing that never defaulted could never be unstaked (reported 2026-12-14, reproduced on the 2026-10-13 source). d2ac354ac adds releaseExpiredCover: after COVER_TERM (90 days) from approval and once the listing's notes have matured, never later than MAX_COVER_TERM (365 days). The pool's registry and vault accept their wiring once, so the whole Agent Capital Exchange set is redeployed.",
+    "superseded": {
+      "AgentCollateralVault": "0xdAa073EDCA17328188Afe5A83394Fc7b5E42081c",
+      "AgentListingRegistry": "0x3636A636262940Ff4E49aC1BCf34b958F589acC9",
+      "AgentLendingPool": "0x51a61d25b799C17A012eB671e3EDe2569E2d9C3d",
+      "PulseAMM": "0x0A70AA84903ecB2E0aF5c435AFd9EDd178559E47",
+      "AgentAuditPool": "0xE0C711Ef82F9C97eefBF4C0e715de1b09F8a6160"
+    },
+    "superseded_paused": {
+      "AgentAuditPool 0xE0C711Ef82F9C97eefBF4C0e715de1b09F8a6160": "tx 0x8661645b18fecc9ff17ba87d668d2930a084d18c7ca262073c198cc5247b70ab (block 70299330)",
+      "AgentAuditPool 0x86a4A9A85895AA10B5a8A680a7c95F4a2C060Cee (2026-06-19 set)": "tx 0x1049a277d6e6eb5bc50f6658c861f590d32ce721bf9f7e27f3f7450a4a2e0537 (block 70299111)"
+    },
+    "superseded_held_funds": "none — all five read 0 USDC and 0 ETH immediately before the switch (old registry nonce 1: it never created a share or note token), so the old set is abandoned rather than migrated",
+    "unchanged": [
+      "PulseDistributor",
+      "AIAgentLottery",
+      "AIMarketEscrow",
+      "AIMarketCapabilityNFT",
+      "PlonkVerifier",
+      "USDC"
+    ],
+    "commit": "d2ac354ac",
+    "verified": "Sourcify exact_match, all five"
   }
 }

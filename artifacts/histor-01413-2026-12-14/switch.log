@@ -1,0 +1,15 @@
+WAITING since 2026-12-14T11:09:12Z
+11:09:15Z HISTOR busy (unfinished runs: remote); retry switch when idle
+time="2026-12-14T12:15:21+01:00" level=warning msg="volume \"histor_histor-data\" already exists but was not created by Docker Compose. Use `external: true` to use an existing volume"
+time="2026-12-14T12:15:21+01:00" level=warning msg="volume \"histor_histor-pg\" already exists but was not created by Docker Compose. Use `external: true` to use an existing volume"
+ Container histor-histor-1 Recreate 
+ Container histor-histor-1 Recreated 
+ Container histor-histor-1 Starting 
+ Container histor-histor-1 Started 
+checks passed: head 4917226 -> 4917417
+HISTOR LIVE sha256:46b56476df5ea460934ef4ece0ef36aa08f8b06280d981dff759bda18d24c187 health=healthy restarts=0
+SWITCHED 2026-12-14T11:17:40Z
+RESTARTED with idle rule (remote runs no longer block) 2026-12-14T11:17:48Z
+WAITING since 2026-12-14T11:17:48Z
+
+SWITCH_FAILED rc=1 2026-12-14T11:17:49Z

@@ -1,0 +1,337 @@
+{
+ "type": "aicom.glimind-route-round3/v1",
+ "at": "2026-12-14T08:20:19Z",
+ "label": "day-later",
+ "rows": [
+  {
+   "tool": "business_days",
+   "task": "is this date a public holiday",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "business_days",
+   "task": "add 10 business days to a date",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "business_days",
+   "task": "next working day in Germany",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "business_days",
+   "task": "public holidays in France this year",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "business_days",
+   "task": "is the NYSE open on this date",
+   "facet": true,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "business_days",
+   "task": "TARGET2 holidays this year",
+   "facet": true,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "company_lookup",
+   "task": "look up a company in the business register",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "company_lookup",
+   "task": "find a company by registration number",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "company_lookup",
+   "task": "French company SIREN lookup",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "company_lookup",
+   "task": "is this Norwegian company active",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "company_lookup",
+   "task": "Czech company ICO lookup in ARES",
+   "facet": true,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "company_lookup",
+   "task": "is this Finnish company active",
+   "facet": true,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "company_verify",
+   "task": "verify a supplier before paying",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "company_verify",
+   "task": "KYB check of a company",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "company_verify",
+   "task": "verify a company counterparty",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "company_verify",
+   "task": "check a business is legitimate",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "company_verify",
+   "task": "do this company's LEI and VAT records match",
+   "facet": true,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "company_verify",
+   "task": "cross-check a supplier across registries",
+   "facet": true,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "check_server",
+   "task": "is this MCP server safe to connect",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "check_server",
+   "task": "check an MCP server before installing",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "check_server",
+   "task": "audit an MCP server",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "check_server",
+   "task": "MCP server security check",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "check_server",
+   "task": "check an MCP server without connecting to it",
+   "facet": true,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "check_server",
+   "task": "MCP server reputation before connecting",
+   "facet": true,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "warden_scan",
+   "task": "scan MCP tool definitions for prompt injection",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "warden_scan",
+   "task": "check tool descriptions for poisoning",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "warden_scan",
+   "task": "security scan of an MCP tools list",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "warden_scan",
+   "task": "detect tool poisoning",
+   "facet": false,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "warden_scan",
+   "task": "should my agent allow or block this MCP server's tools",
+   "facet": true,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  },
+  {
+   "tool": "warden_scan",
+   "task": "check an MCP server against a threat list",
+   "facet": true,
+   "status": 502,
+   "hit": null,
+   "ours": [],
+   "answer": {
+    "error": "error code: 502\n"
+   }
+  }
+ ]
+}

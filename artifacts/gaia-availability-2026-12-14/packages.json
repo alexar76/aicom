@@ -1,0 +1,105 @@
+{
+  "checked_utc": "2026-12-14T13:09:16+00:00",
+  "coverage": {
+    "distinct_name_version_pairs": 67,
+    "distinct_names": 61,
+    "installed_instances": 89,
+    "targets": 2
+  },
+  "feeds": {
+    "osv": {
+      "counts": {
+        "advisory_instance_matches": 0,
+        "matched_name_version_pairs": 0,
+        "matched_package_instances": 0,
+        "matched_targets": 0,
+        "names_with_feed_records": 22,
+        "prior_backport_matches_confirmed_by_module_checks": 0,
+        "unique_record_ids": 0,
+        "unresolved_pairs": 0
+      },
+      "matches": [],
+      "source": {
+        "active_records_with_pypi": 26633,
+        "bytes": 38692966,
+        "checked": "Mon, 14 Dec 2026 12:52:49 GMT",
+        "generation": "1797244434860737",
+        "index_sha256": "23eb9b10e63c9c4f7aed58546efc2d6c79f2c68133477b6940818276fe66d87c",
+        "last_record_modified": "2026-12-14T10:30:02.757407956Z",
+        "modified": "Mon, 14 Dec 2026 10:33:54 GMT",
+        "origin_md5_verified": true,
+        "pypi_names": 13844,
+        "records": 27280,
+        "sha256": "88842913bfef2e1bcacb6ba533a0cfd41ffde6c2668da566869f3c1e2032c6dd",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip",
+        "withdrawn_ignored": 647,
+        "zip_crc_verified": true
+      },
+      "unresolved": []
+    },
+    "vulnesis": {
+      "counts": {
+        "advisory_instance_matches": 0,
+        "matched_name_version_pairs": 0,
+        "matched_package_instances": 0,
+        "matched_targets": 0,
+        "names_with_feed_records": 2,
+        "prior_backport_matches_confirmed_by_module_checks": 0,
+        "unique_record_ids": 0,
+        "unresolved_pairs": 0
+      },
+      "matches": [],
+      "source": {
+        "active_records_with_pypi": 2924,
+        "checked": "Mon, 14 Dec 2026 12:52:50 GMT",
+        "git_commit": "3fee67114e3f24d5d272ceabeda8799f8ad43fbf",
+        "git_tree_sha": "a61fa4106e7584172c995805fd0686692769d1ac",
+        "git_tree_verified": true,
+        "index_sha256": "a749c5e7629d912c03251eafb9fd3bc2da751ffc35525e1f849a0a81afde2727",
+        "last_record_modified": "2026-12-14T12:19:54Z",
+        "modified": "2026-12-14T12:51:37Z",
+        "pypi_names": 2584,
+        "records": 63683,
+        "sha256": "9947e80291b1d9055f5e5b6c92272e36e82e58874cca7a0f28adf2cec16e0d4d",
+        "url": "https://github.com/Vulnesis/advisory-database/tree/3fee67114e3f24d5d272ceabeda8799f8ad43fbf",
+        "withdrawn_ignored": 15525
+      },
+      "unresolved": []
+    }
+  },
+  "history": {
+    "sha256": "ddf7802f182ee69b3de0e07991949b5044105630668ffbaa620233af9a607b6d",
+    "source": "artifacts/security-audit-2026-12-07/vulnetix-live.json"
+  },
+  "input_sha256": "b7457d80c38bc1596e34139dfc1454c001b917edb3f14b09fde3a43153e98e74",
+  "limits": [
+    "Public OSV PyPI and Vulnesis OSV archives only. No private feed, OS inventory, source reachability or exploitability assessment.",
+    "Version matches remain visible when a backport was previously verified. Module status comes from the supplied fingerprint comparisons for 7 December, not a new code review.",
+    "A package name without a record is counted as checked. Git-only ranges are not evaluated."
+  ],
+  "method": {
+    "inventory_hash": "SHA-256 of compact UTF-8 JSON with sorted normalized package names as keys and observed versions as values.",
+    "name": "PEP 503",
+    "packaging": "26.3",
+    "scanner_sha256": "6d009415515dc37bf18c9683e6353a516bae07ed5cc31e2db2009e33b8177f3f",
+    "version": "PEP 440, explicit versions and affected intervals, excluding withdrawn records"
+  },
+  "targets": {
+    "attested/gaia-gaia-backend-1": {
+      "all_expected_modules_match": null,
+      "canonical_inventory_sha256": "4492fcccc39d34abd7b78304216b51f8b4b6f51229dddf6a046b57107300de83",
+      "historical_module_count": 0,
+      "installed": 58,
+      "reported_module_checks": 0,
+      "utc": "2026-12-14T13:08:28Z"
+    },
+    "factory/atlas-atlas-1": {
+      "all_expected_modules_match": null,
+      "canonical_inventory_sha256": "d3b2ac1e48c6423da04947eb12361e4b498ae9d0a07d17ea05824a89fb9986fe",
+      "historical_module_count": 0,
+      "installed": 31,
+      "reported_module_checks": 0,
+      "utc": "2026-12-14T13:09:08Z"
+    }
+  }
+}

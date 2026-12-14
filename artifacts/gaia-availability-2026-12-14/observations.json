@@ -1,0 +1,618 @@
+{
+  "atlas": {
+    "age_ms": 5630,
+    "docker": "healthy",
+    "gaia_invoke": {
+      "200": 320
+    },
+    "health": {
+      "cached_readings": 255,
+      "ok": true,
+      "poll_count": 8,
+      "poll_errors": 0,
+      "stale": false,
+      "stations": 1162,
+      "status": "ok",
+      "version": "0.5.2"
+    },
+    "incoming": {
+      "200": 165,
+      "404": 37
+    },
+    "log_markers": {},
+    "nginx_timeouts": 0,
+    "pauses": {
+      "affected": 22,
+      "reasons": {},
+      "registered": 0,
+      "unpaused": [
+        "feeder-adsb-01",
+        "feeder-ais-01",
+        "feeder-iot-01",
+        "vic-meuse-01",
+        "vic-rhin-01",
+        "vic-seineaval-01",
+        "vic-seineamont-01",
+        "vic-seinemoy-01",
+        "vic-vilaine-01",
+        "vic-maine-01",
+        "vic-rhoneamont-01",
+        "vic-alpes-01",
+        "vic-delta-01",
+        "vic-medouest-01",
+        "vic-medest-01",
+        "vic-garonne-01",
+        "vic-corse-01",
+        "vic-nord-01",
+        "vic-loire-01",
+        "vic-vienne-01",
+        "vic-gironde-01",
+        "vic-guyane-01"
+      ],
+      "with_old_values": 0
+    },
+    "pins": {
+      "donki-01": {
+        "has_reading": true,
+        "hotspot_count": 8,
+        "online": true,
+        "reading_age_ms": 256865,
+        "stale": false
+      },
+      "geoshake-01": {
+        "has_reading": true,
+        "hotspot_count": 7,
+        "online": true,
+        "reading_age_ms": 260514,
+        "stale": false
+      },
+      "gnss-ga-01": {
+        "has_reading": true,
+        "hotspot_count": 1975,
+        "online": true,
+        "reading_age_ms": 12888268,
+        "stale": false
+      },
+      "ingv-01": {
+        "has_reading": true,
+        "hotspot_count": 51,
+        "online": true,
+        "reading_age_ms": 275345,
+        "stale": false
+      },
+      "usdm-01": {
+        "has_reading": true,
+        "hotspot_count": 47,
+        "online": true,
+        "reading_age_ms": 528179,
+        "stale": false
+      }
+    },
+    "restarts": 0,
+    "since": "2026-12-14T13:05:39Z",
+    "utc": "2026-12-14T13:10:47Z"
+  },
+  "atlas_404_by_route": {
+    "counts": {
+      "/ai-market/v2/health": 31,
+      "/ai-market/v2/reputation": 2,
+      "/api/health": 10
+    },
+    "utc": "2026-12-14T13:11:33Z"
+  },
+  "atlas_previous": {
+    "after_gaia_invoke": {
+      "200": 276
+    },
+    "after_incoming": {
+      "200": 100,
+      "404": 37
+    },
+    "gaia_ready": "2026-12-14T13:00:48Z",
+    "gaia_stop": "2026-12-14T12:56:06Z",
+    "old_atlas_id": "0a68e27aa9a2b068006d13dc1be170edc8bd4a7b3e65e1dd71416365588e33fc",
+    "old_atlas_stop": "2026-12-14T13:05:38.576713471Z",
+    "transition_gaia_invoke": {
+      "200": 2,
+      "502": 114
+    },
+    "transition_incoming": {
+      "200": 99,
+      "404": 35
+    }
+  },
+  "edge": {
+    "atlas": {
+      "atlas_since": "2026-12-14T13:05:39Z",
+      "full_window": true,
+      "hostwide_5xx": {
+        "during": {
+          "502": 3
+        },
+        "ready": {}
+      },
+      "invokes": {
+        "during": {},
+        "ready": {}
+      },
+      "ready": "2026-12-14T13:06:30Z",
+      "since": "2026-12-14T13:05:36Z",
+      "since_atlas": {},
+      "utc": "2026-12-14T13:09:03Z"
+    },
+    "gaia": {
+      "atlas_since": "2026-12-14T13:05:39Z",
+      "full_window": true,
+      "hostwide_5xx": {
+        "during": {
+          "502": 226
+        },
+        "ready": {}
+      },
+      "invokes": {
+        "during": {
+          "200": 2,
+          "502": 114
+        },
+        "ready": {
+          "200": 601,
+          "402": 3
+        }
+      },
+      "ready": "2026-12-14T13:00:48Z",
+      "since": "2026-12-14T12:56:06Z",
+      "since_atlas": {
+        "200": 322
+      },
+      "utc": "2026-12-14T13:10:47Z"
+    }
+  },
+  "gaia": {
+    "details": [
+      {
+        "end": "2026-12-14T13:01:18Z",
+        "http": 200,
+        "latency_ms": 123,
+        "nginx_header_timeout_at": null,
+        "reason": "",
+        "result": "ok",
+        "start": "2026-12-14T13:01:18Z",
+        "subject": "gnss-ga-01"
+      },
+      {
+        "end": "2026-12-14T13:01:53Z",
+        "http": 200,
+        "latency_ms": 8001,
+        "nginx_header_timeout_at": null,
+        "reason": "catalog refresh still in progress",
+        "result": "failed",
+        "start": "2026-12-14T13:01:45Z",
+        "subject": "usdm-01"
+      },
+      {
+        "end": "2026-12-14T13:05:58Z",
+        "http": 200,
+        "latency_ms": 203,
+        "nginx_header_timeout_at": null,
+        "reason": "",
+        "result": "ok",
+        "start": "2026-12-14T13:05:58Z",
+        "subject": "gnss-ga-01"
+      },
+      {
+        "end": "2026-12-14T13:06:25Z",
+        "http": 200,
+        "latency_ms": 55,
+        "nginx_header_timeout_at": null,
+        "reason": "",
+        "result": "ok",
+        "start": "2026-12-14T13:06:25Z",
+        "subject": "usdm-01"
+      }
+    ],
+    "http_counts": {
+      "200": 601,
+      "402": 3
+    },
+    "max_latency_ms": 26551,
+    "nginx_invoke_errors": {
+      "ready": {},
+      "transition": {
+        "prematurely closed": 1,
+        "reset by peer": 113
+      }
+    },
+    "nginx_timed_out": 0,
+    "outcome_counts": {
+      "failed": 100,
+      "ok": 501,
+      "payment_required": 3
+    },
+    "over_60s": 0,
+    "restarts": 0,
+    "since": "2026-12-14T13:00:48Z",
+    "until": "2026-12-14T13:10:47Z"
+  },
+  "public": {
+    "after": {
+      "manifests": {
+        "atlas": {
+          "contract_sha256": "06ea9ca2a1cd88636e8172c35f26c16c26554d1b810bdb8ec5cb28042fc98296",
+          "discovery_verified": true,
+          "ed25519_verified": true,
+          "ids_sha256": "35f9769bb963eec89343bdb7bc97bbd5d5505bd550a6af668895234c6dfe2a6c",
+          "ml_dsa_65_verified": true,
+          "pin_sha256": "dad90c69cff0af05992e1e0cddfb277aaec4451b23ef47b39615395b7d87f908",
+          "release_equals_health": true,
+          "release_version": "0.5.2",
+          "tools": 17
+        },
+        "gaia": {
+          "contract_sha256": "d8350b6e223b33111dfcbaefb0f4f9ec9f953c2a18590b7de053bd111d202ab2",
+          "discovery_verified": true,
+          "ed25519_verified": true,
+          "ids_sha256": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+          "ml_dsa_65_verified": true,
+          "pin_sha256": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+          "release_equals_health": false,
+          "release_version": "0.1.0",
+          "tools": 79
+        },
+        "iot": {
+          "contract_sha256": "d8350b6e223b33111dfcbaefb0f4f9ec9f953c2a18590b7de053bd111d202ab2",
+          "discovery_verified": true,
+          "ed25519_verified": true,
+          "ids_sha256": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+          "ml_dsa_65_verified": true,
+          "pin_sha256": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+          "release_equals_health": false,
+          "release_version": "0.1.0",
+          "tools": 79
+        }
+      },
+      "notes": [
+        "GAIA manifest/discovery release differs from service version"
+      ],
+      "observations": [
+        {
+          "atlas": {
+            "cached_readings": 68,
+            "poll_count": 2,
+            "poll_errors": 0,
+            "stale": false,
+            "stations": 1162,
+            "status": "ok",
+            "version": "0.5.2"
+          },
+          "map": {
+            "age_ms": 19761,
+            "feeds": {
+              "gnss-ga-01": {
+                "has_reading": true,
+                "hotspot_count": 1975,
+                "inventory_total": 1975,
+                "layer": "gnss",
+                "mode": "live",
+                "online": true,
+                "reading_age_ms": 12683729,
+                "stale": false
+              },
+              "usdm-01": {
+                "has_reading": true,
+                "hotspot_count": 47,
+                "inventory_total": null,
+                "layer": "drought",
+                "mode": "live",
+                "online": true,
+                "reading_age_ms": 323639,
+                "stale": false
+              }
+            },
+            "generated_at": "2026-12-14T13:07:03.045730+00:00",
+            "layer_ids_sha256": "1104129a935490e725d2a5020f29d268eceb9ba7832d6ae56ae00d1bd1424ddd",
+            "layers": 71,
+            "online": 68,
+            "stale": false,
+            "station_ids_sha256": "43bfdcffd4b14ffc5ab7377057af46a708ae1e79813051f9f775790119be6881",
+            "stations": 1162
+          },
+          "utc": "2026-12-14T13:07:17.346719+00:00"
+        },
+        {
+          "atlas": {
+            "cached_readings": 128,
+            "poll_count": 4,
+            "poll_errors": 0,
+            "stale": false,
+            "stations": 1162,
+            "status": "ok",
+            "version": "0.5.2"
+          },
+          "map": {
+            "age_ms": 33635,
+            "feeds": {
+              "gnss-ga-01": {
+                "has_reading": true,
+                "hotspot_count": 1975,
+                "inventory_total": 1975,
+                "layer": "gnss",
+                "mode": "live",
+                "online": true,
+                "reading_age_ms": 12766505,
+                "stale": false
+              },
+              "usdm-01": {
+                "has_reading": true,
+                "hotspot_count": 47,
+                "inventory_total": null,
+                "layer": "drought",
+                "mode": "live",
+                "online": true,
+                "reading_age_ms": 406416,
+                "stale": false
+              }
+            },
+            "generated_at": "2026-12-14T13:08:11.947406+00:00",
+            "layer_ids_sha256": "1104129a935490e725d2a5020f29d268eceb9ba7832d6ae56ae00d1bd1424ddd",
+            "layers": 71,
+            "online": 128,
+            "stale": false,
+            "station_ids_sha256": "43bfdcffd4b14ffc5ab7377057af46a708ae1e79813051f9f775790119be6881",
+            "stations": 1162
+          },
+          "utc": "2026-12-14T13:08:43.218460+00:00"
+        }
+      ],
+      "progress": {
+        "poll_count": 2,
+        "poll_errors": 0
+      },
+      "utc": "2026-12-14T13:07:17.346157+00:00",
+      "warnings": [
+        "ATLAS counters reset, no progress, or additional poll errors"
+      ]
+    },
+    "before": {
+      "manifests": {
+        "atlas": {
+          "contract_sha256": "06ea9ca2a1cd88636e8172c35f26c16c26554d1b810bdb8ec5cb28042fc98296",
+          "discovery_verified": true,
+          "ed25519_verified": true,
+          "ids_sha256": "35f9769bb963eec89343bdb7bc97bbd5d5505bd550a6af668895234c6dfe2a6c",
+          "ml_dsa_65_verified": true,
+          "pin_sha256": "dad90c69cff0af05992e1e0cddfb277aaec4451b23ef47b39615395b7d87f908",
+          "release_equals_health": true,
+          "release_version": "0.5.2",
+          "tools": 17
+        },
+        "gaia": {
+          "contract_sha256": "d8350b6e223b33111dfcbaefb0f4f9ec9f953c2a18590b7de053bd111d202ab2",
+          "discovery_verified": true,
+          "ed25519_verified": true,
+          "ids_sha256": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+          "ml_dsa_65_verified": true,
+          "pin_sha256": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+          "release_equals_health": false,
+          "release_version": "0.1.0",
+          "tools": 79
+        },
+        "iot": {
+          "contract_sha256": "d8350b6e223b33111dfcbaefb0f4f9ec9f953c2a18590b7de053bd111d202ab2",
+          "discovery_verified": true,
+          "ed25519_verified": true,
+          "ids_sha256": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+          "ml_dsa_65_verified": true,
+          "pin_sha256": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+          "release_equals_health": false,
+          "release_version": "0.1.0",
+          "tools": 79
+        }
+      },
+      "notes": [
+        "GAIA manifest/discovery release differs from service version"
+      ],
+      "observations": [
+        {
+          "atlas": {
+            "cached_readings": 887,
+            "poll_count": 390,
+            "poll_errors": 0,
+            "stale": false,
+            "stations": 1162,
+            "status": "ok",
+            "version": "0.5.2"
+          },
+          "map": {
+            "age_ms": 40233,
+            "feeds": {
+              "gnss-ga-01": {
+                "has_reading": true,
+                "hotspot_count": 1975,
+                "inventory_total": 1975,
+                "layer": "gnss",
+                "mode": "live",
+                "online": true,
+                "reading_age_ms": 11789848,
+                "stale": false
+              },
+              "usdm-01": {
+                "has_reading": true,
+                "hotspot_count": 47,
+                "inventory_total": null,
+                "layer": "drought",
+                "mode": "live",
+                "online": true,
+                "reading_age_ms": 2458231,
+                "stale": false
+              }
+            },
+            "generated_at": "2026-12-14T12:51:48.701982+00:00",
+            "layer_ids_sha256": "1104129a935490e725d2a5020f29d268eceb9ba7832d6ae56ae00d1bd1424ddd",
+            "layers": 71,
+            "online": 887,
+            "stale": false,
+            "station_ids_sha256": "43bfdcffd4b14ffc5ab7377057af46a708ae1e79813051f9f775790119be6881",
+            "stations": 1162
+          },
+          "utc": "2026-12-14T12:52:22.285740+00:00"
+        }
+      ],
+      "progress": null,
+      "utc": "2026-12-14T12:52:22.285405+00:00",
+      "warnings": []
+    }
+  },
+  "source_windows": {
+    "after": {
+      "absent_pairs_called": 0,
+      "fail": 38,
+      "failure_percent": 12.3,
+      "groups": {
+        "donki-01": {
+          "ok": 1
+        },
+        "epa-": {
+          "ok": 1
+        },
+        "feeder-": {
+          "fail": 3
+        },
+        "geoshake-01": {
+          "ok": 1
+        },
+        "gnss-ga-01": {
+          "ok": 1
+        },
+        "ingv-01": {
+          "ok": 1
+        },
+        "jma-": {
+          "fail": 1,
+          "ok": 1
+        },
+        "nhc-": {
+          "fail": 1
+        },
+        "other": {
+          "fail": 11,
+          "ok": 253
+        },
+        "safecast-": {
+          "fail": 3,
+          "ok": 11
+        },
+        "usdm-01": {
+          "ok": 1
+        },
+        "vic-": {
+          "fail": 19
+        }
+      },
+      "http200": 309,
+      "n": 288,
+      "ok": 271,
+      "other": 0,
+      "rejected_without_registration": 0,
+      "since": "2026-12-14T13:05:39Z",
+      "until": "2026-12-14T13:10:39Z"
+    },
+    "before": {
+      "absent_pairs_called": 0,
+      "fail": 43,
+      "failure_percent": 15.25,
+      "groups": {
+        "epa-": {
+          "ok": 1
+        },
+        "feeder-": {
+          "fail": 3
+        },
+        "gnss-ga-01": {
+          "ok": 1
+        },
+        "jma-": {
+          "fail": 1,
+          "ok": 1
+        },
+        "other": {
+          "fail": 16,
+          "ok": 226
+        },
+        "safecast-": {
+          "fail": 4,
+          "ok": 10
+        },
+        "vic-": {
+          "fail": 19
+        }
+      },
+      "http200": 282,
+      "n": 267,
+      "ok": 239,
+      "other": 0,
+      "rejected_without_registration": 0,
+      "since": "2026-12-14T12:51:06Z",
+      "until": "2026-12-14T12:56:06Z"
+    },
+    "hour_before": {
+      "absent_pairs_called": 0,
+      "fail": 531,
+      "failure_percent": 14.87,
+      "groups": {
+        "donki-01": {
+          "ok": 10
+        },
+        "epa-": {
+          "ok": 10
+        },
+        "feeder-": {
+          "fail": 33
+        },
+        "geoshake-01": {
+          "ok": 10
+        },
+        "gnss-ga-01": {
+          "ok": 10
+        },
+        "ingv-01": {
+          "ok": 10
+        },
+        "jma-": {
+          "fail": 11,
+          "ok": 11
+        },
+        "nhc-": {
+          "fail": 10
+        },
+        "other": {
+          "fail": 196,
+          "ok": 2859
+        },
+        "safecast-": {
+          "fail": 45,
+          "ok": 101
+        },
+        "snow-": {
+          "fail": 18
+        },
+        "usbr-": {
+          "fail": 21,
+          "ok": 9
+        },
+        "usdm-01": {
+          "ok": 10
+        },
+        "vic-": {
+          "fail": 197
+        }
+      },
+      "http200": 3571,
+      "n": 827,
+      "ok": 3040,
+      "other": 0,
+      "rejected_without_registration": 0,
+      "since": "2026-12-14T11:56:06Z",
+      "until": "2026-12-14T12:56:06Z"
+    }
+  }
+}
