@@ -1,0 +1,26 @@
+{
+  "spec": "addon-declaration/0.2",
+  "name": "dev.modelmarket/weather",
+  "version": "1.0.2",
+  "toolSetDigest": {
+    "spec": "mcp-tool-set-digest/1",
+    "contract": "sha256-Zjl2hjrRr6N2IjDKNRIr802RIaxzCGTOU29sTiZe+BY=",
+    "extras": "sha256-u8cIZySEXq4wDZVx20rtHmlBV4qWQ2sww8vzei1Yo5k="
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://modelmarket.dev/tools/mcp/weather"
+    }
+  ],
+  "contact": "mailto:qwezzy721@gmail.com",
+  "issuedAt": "2026-12-14T15:03:09Z",
+  "expiresAt": "2027-06-12T15:03:09Z",
+  "key": {
+    "method": "http",
+    "domain": "modelmarket.dev",
+    "alg": "ed25519",
+    "id": "sha256:caff01d70193e8c6bd7e2eefd007705f5a6a0e29a48b479d5eec0a21f1ffffa2"
+  },
+  "signature": "wEwZyL4VqH3yqCoW2+Cnj6vD5BSlFVh+St/oVGg9ym+cCE18Gq6Xnd9fYEmOG7DNWnHqzLsECaE5kfudA8PNDw=="
+}

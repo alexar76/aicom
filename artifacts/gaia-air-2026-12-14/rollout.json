@@ -1,0 +1,1106 @@
+{
+  "adapter_check_utc": "2026-12-14T16:48:10Z",
+  "after": {
+    "failures": {},
+    "groups": {
+      "cz-aq-": {
+        "ok": 14
+      },
+      "safecast-": {
+        "ok": 15
+      }
+    },
+    "since": "2026-12-14T16:49:47Z",
+    "until": "2026-12-14T16:53:51Z"
+  },
+  "atlas": {
+    "gaia_invoke": {
+      "200": 256
+    },
+    "health": {
+      "cached_readings": 264,
+      "ok": true,
+      "poll_count": 8,
+      "poll_errors": 0,
+      "stale": false,
+      "stations": 1162,
+      "status": "ok",
+      "version": "0.5.2"
+    },
+    "log_markers": {},
+    "nginx_timeouts": 0,
+    "utc": "2026-12-14T16:53:56Z"
+  },
+  "baseline": {
+    "failures": {
+      "cz-aq-brno-detska-01 gaia.air.read@v1": {
+        "‹input›: ČHMÚ air CSV has no operational PM values": 1
+      },
+      "cz-aq-brno-turany-01 gaia.air.read@v1": {
+        "‹input›: ČHMÚ air CSV has no operational PM values": 1
+      },
+      "cz-aq-budejovice-01 gaia.air.read@v1": {
+        "‹input›: ČHMÚ air CSV has no operational PM values": 1
+      },
+      "cz-aq-hradec-01 gaia.air.read@v1": {
+        "‹input›: ČHMÚ air CSV has no operational PM values": 1
+      },
+      "cz-aq-karvina-01 gaia.air.read@v1": {
+        "‹input›: ČHMÚ air CSV has no operational PM values": 1
+      },
+      "cz-aq-kladno-01 gaia.air.read@v1": {
+        "‹input›: ČHMÚ air CSV has no operational PM values": 1
+      },
+      "cz-aq-liberec-01 gaia.air.read@v1": {
+        "‹input›: ČHMÚ air CSV has no operational PM values": 1
+      },
+      "cz-aq-most-01 gaia.air.read@v1": {
+        "‹input›: ČHMÚ air CSV has no operational PM values": 1
+      },
+      "cz-aq-ostrava-poruba-01 gaia.air.read@v1": {
+        "‹input›: ČHMÚ air CSV has no operational PM values": 1
+      },
+      "cz-aq-pardubice-01 gaia.air.read@v1": {
+        "‹input›: ČHMÚ air CSV has no operational PM values": 1
+      },
+      "cz-aq-plzen-01 gaia.air.read@v1": {
+        "‹input›: ČHMÚ air CSV has no operational PM values": 1
+      },
+      "cz-aq-prague-holesovice-01 gaia.air.read@v1": {
+        "‹input›: ČHMÚ air CSV has no operational PM values": 1
+      },
+      "cz-aq-prague-libus-01 gaia.air.read@v1": {
+        "‹input›: ČHMÚ air CSV has no operational PM values": 1,
+        "‹input›: ČHMÚ no current PMN for registration": 1
+      },
+      "cz-aq-prague-stodulky-01 gaia.air.read@v1": {
+        "‹input›: ČHMÚ air CSV has no operational PM values": 1
+      },
+      "cz-aq-zlin-01 gaia.air.read@v1": {
+        "‹input›: ČHMÚ air CSV has no operational PM values": 1
+      },
+      "safecast-adelaide gaia.radiation.read@v1": {
+        "‹input›: Safecast read already in progress": 1
+      },
+      "safecast-chernobyl gaia.radiation.read@v1": {
+        "‹input›: upstream unreachable (ReadTimeout)": 2
+      },
+      "safecast-denver gaia.radiation.read@v1": {
+        "‹input›: upstream unreachable (ReadTimeout)": 3
+      },
+      "safecast-honolulu gaia.radiation.read@v1": {
+        "‹input›: upstream unreachable (ReadTimeout)": 4
+      },
+      "safecast-losangeles gaia.radiation.read@v1": {
+        "‹input›: upstream unreachable (ReadTimeout)": 5
+      },
+      "safecast-paris gaia.radiation.read@v1": {
+        "‹input›: upstream unreachable (ReadTimeout)": 4
+      },
+      "safecast-seoul gaia.radiation.read@v1": {
+        "‹input›: upstream unreachable (ReadTimeout)": 3
+      },
+      "safecast-vancouver gaia.radiation.read@v1": {
+        "‹input›: upstream unreachable (ReadTimeout)": 5
+      }
+    },
+    "groups": {
+      "cz-aq-": {
+        "fail": 16,
+        "ok": 14
+      },
+      "safecast-": {
+        "fail": 27,
+        "ok": 46
+      }
+    },
+    "since": "2026-12-14T16:15:01Z",
+    "until": "2026-12-14T16:42:22Z"
+  },
+  "chmi_registration_check": {
+    "registrations": {
+      "cz-aq-brno-detska-01": {
+        "active": true,
+        "pm": "PM2_5",
+        "pm_ids": [
+          1316708
+        ],
+        "realtime": "Ano",
+        "registration": "1316708",
+        "station": "Brno-Dětská nemocnice"
+      },
+      "cz-aq-brno-turany-01": {
+        "active": true,
+        "pm": "PM2_5",
+        "pm_ids": [
+          40798
+        ],
+        "realtime": "Ano",
+        "registration": "40798",
+        "station": "Brno-Tuřany"
+      },
+      "cz-aq-budejovice-01": {
+        "active": true,
+        "pm": "PM2_5",
+        "pm_ids": [
+          40743
+        ],
+        "realtime": "Ano",
+        "registration": "40743",
+        "station": "České Budějovice"
+      },
+      "cz-aq-hradec-01": {
+        "active": true,
+        "pm": "PM2_5",
+        "pm_ids": [
+          41179
+        ],
+        "realtime": "Ano",
+        "registration": "41179",
+        "station": "Hradec Králové-Brněnská"
+      },
+      "cz-aq-karvina-01": {
+        "active": true,
+        "pm": "PM2_5",
+        "pm_ids": [
+          1366434
+        ],
+        "realtime": "Ano",
+        "registration": "1366434",
+        "station": "Karviná"
+      },
+      "cz-aq-kladno-01": {
+        "active": true,
+        "pm": "PM2_5",
+        "pm_ids": [
+          41050
+        ],
+        "realtime": "Ano",
+        "registration": "41050",
+        "station": "Kladno-střed města"
+      },
+      "cz-aq-liberec-01": {
+        "active": true,
+        "pm": "PM2_5",
+        "pm_ids": [
+          1367196
+        ],
+        "realtime": "Ano",
+        "registration": "1367196",
+        "station": "Liberec-Rochlice"
+      },
+      "cz-aq-most-01": {
+        "active": true,
+        "pm": "PM2_5",
+        "pm_ids": [
+          40369
+        ],
+        "realtime": "Ano",
+        "registration": "40369",
+        "station": "Most"
+      },
+      "cz-aq-ostrava-poruba-01": {
+        "active": true,
+        "pm": "PM2_5",
+        "pm_ids": [
+          1845613
+        ],
+        "realtime": "Ano",
+        "registration": "1845613",
+        "station": "Ostrava-Poruba ČHMÚ"
+      },
+      "cz-aq-pardubice-01": {
+        "active": true,
+        "pm": "PM2_5",
+        "pm_ids": [
+          41101
+        ],
+        "realtime": "Ano",
+        "registration": "41101",
+        "station": "Pardubice Dukla"
+      },
+      "cz-aq-plzen-01": {
+        "active": true,
+        "pm": "PM2_5",
+        "pm_ids": [
+          1337515
+        ],
+        "realtime": "Ano",
+        "registration": "1337515",
+        "station": "Plzeň-Doubravka"
+      },
+      "cz-aq-prague-holesovice-01": {
+        "active": true,
+        "pm": "PM2_5",
+        "pm_ids": [
+          1668670
+        ],
+        "realtime": "Ano",
+        "registration": "1668670",
+        "station": "Praha 7-Holešovice"
+      },
+      "cz-aq-prague-libus-01": {
+        "active": true,
+        "pm": "PM2_5",
+        "pm_ids": [
+          40288
+        ],
+        "realtime": "Ano",
+        "registration": "40288",
+        "station": "Praha 4-Libuš"
+      },
+      "cz-aq-prague-stodulky-01": {
+        "active": true,
+        "pm": "PM2_5",
+        "pm_ids": [
+          867319
+        ],
+        "realtime": "Ano",
+        "registration": "867319",
+        "station": "Praha 5-Stodůlky"
+      },
+      "cz-aq-zlin-01": {
+        "active": true,
+        "pm": "PM2_5",
+        "pm_ids": [
+          41229
+        ],
+        "realtime": "Ano",
+        "registration": "41229",
+        "station": "Zlín"
+      }
+    },
+    "timestamp": "2026-12-13T06:28:58.000Z"
+  },
+  "chmi_requests": 1,
+  "edge": {
+    "atlas_since": "2026-12-14T16:49:47Z",
+    "earliest": "2026-12-14 05:00:15+00:00",
+    "full_window": true,
+    "hostwide_5xx": {
+      "during": {
+        "502": 124
+      },
+      "ready": {}
+    },
+    "invokes": {
+      "during": {
+        "200": 1,
+        "502": 56
+      },
+      "ready": {
+        "200": 410,
+        "499": 1
+      }
+    },
+    "last": "2026-12-14 16:53:52+00:00",
+    "ready": "2026-12-14T16:47:23Z",
+    "scanned": 869,
+    "since": "2026-12-14T16:45:11Z",
+    "since_atlas": {
+      "200": 253
+    },
+    "utc": "2026-12-14T16:53:52Z"
+  },
+  "feeds_before": {
+    "osv": {
+      "advisory_instance_matches": 0,
+      "matched_name_version_pairs": 0,
+      "matched_package_instances": 0,
+      "matched_targets": 0,
+      "names_with_feed_records": 22,
+      "prior_backport_matches_confirmed_by_module_checks": 0,
+      "unique_record_ids": 0,
+      "unresolved_pairs": 0
+    },
+    "vulnesis": {
+      "advisory_instance_matches": 0,
+      "matched_name_version_pairs": 0,
+      "matched_package_instances": 0,
+      "matched_targets": 0,
+      "names_with_feed_records": 2,
+      "prior_backport_matches_confirmed_by_module_checks": 0,
+      "unique_record_ids": 0,
+      "unresolved_pairs": 0
+    }
+  },
+  "intermediate": {
+    "gaia_ready_atlas_old": {
+      "denver_empty": 1,
+      "since": "16:47:23Z",
+      "until": "16:48:50Z"
+    },
+    "initial_atlas_switch_skipped": "stale snapshot",
+    "previous_atlas_poll_errors": 3
+  },
+  "live": {
+    "cz-aq-": {
+      "pauses": {
+        "cz-aq-prague-libus-01": "no_pm25"
+      },
+      "signed": 14
+    },
+    "safecast-": {
+      "pauses": {
+        "safecast-bangkok": "no_cpm",
+        "safecast-chernobyl": "no_cpm",
+        "safecast-denver": "no_cpm",
+        "safecast-honolulu": "no_cpm",
+        "safecast-losangeles": "no_cpm",
+        "safecast-vancouver": "no_cpm"
+      },
+      "signed": 8
+    }
+  },
+  "pins": {
+    "cz-aq-brno-detska-01": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "cz-aq-brno-turany-01": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "cz-aq-budejovice-01": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "cz-aq-hradec-01": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "cz-aq-karvina-01": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "cz-aq-kladno-01": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "cz-aq-liberec-01": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "cz-aq-most-01": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "cz-aq-ostrava-poruba-01": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "cz-aq-pardubice-01": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "cz-aq-plzen-01": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "cz-aq-prague-holesovice-01": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "cz-aq-prague-libus-01": {
+      "online": false,
+      "reading": false,
+      "reason": "no_pm25",
+      "registered": true
+    },
+    "cz-aq-prague-stodulky-01": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "cz-aq-zlin-01": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "safecast-01": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "safecast-adelaide": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "safecast-bangkok": {
+      "online": false,
+      "reading": false,
+      "reason": null,
+      "registered": true
+    },
+    "safecast-berlin": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "safecast-chernobyl": {
+      "online": false,
+      "reading": false,
+      "reason": "cpm_refresh",
+      "registered": true
+    },
+    "safecast-denver": {
+      "online": false,
+      "reading": false,
+      "reason": "cpm_refresh",
+      "registered": true
+    },
+    "safecast-honolulu": {
+      "online": false,
+      "reading": false,
+      "reason": null,
+      "registered": true
+    },
+    "safecast-losangeles": {
+      "online": false,
+      "reading": false,
+      "reason": "no_cpm",
+      "registered": true
+    },
+    "safecast-melbourne": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "safecast-paris": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "safecast-seoul": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "safecast-sf": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "safecast-tokyo": {
+      "online": true,
+      "reading": true,
+      "reason": null,
+      "registered": true
+    },
+    "safecast-vancouver": {
+      "online": false,
+      "reading": false,
+      "reason": null,
+      "registered": true
+    }
+  },
+  "prior_bad_dates": {
+    "bangkok": {
+      "cpm": 29,
+      "elapsed": 0.75,
+      "n": 29,
+      "near": 29,
+      "newest": "2080-01-12T04:17:27.000Z",
+      "oldest": "2080-01-05T23:59:45.000Z",
+      "status": 200,
+      "valid_times": 0
+    },
+    "chernobyl": {
+      "cpm": 150,
+      "elapsed": 0.79,
+      "n": 150,
+      "near": 150,
+      "newest": "2080-01-10T12:02:16.000Z",
+      "oldest": "2080-01-05T06:27:26.000Z",
+      "status": 200,
+      "valid_times": 0
+    },
+    "denver": {
+      "cpm": 101,
+      "elapsed": 2.14,
+      "n": 150,
+      "near": 101,
+      "newest": "2051-04-01T13:49:57.000Z",
+      "oldest": "2051-04-01T13:41:37.000Z",
+      "status": 200,
+      "valid_times": 0
+    }
+  },
+  "public": {
+    "delta": {
+      "cached_readings": -758,
+      "hotspots": {
+        "gnss-ga-01": 0,
+        "usdm-01": 0
+      },
+      "poll_count": -233,
+      "poll_errors": -2
+    },
+    "finished_utc": "2026-12-14T16:51:44.329856+00:00",
+    "notes": [],
+    "ok": true,
+    "warnings": [
+      "ATLAS counters reset, no progress, or additional poll errors"
+    ],
+    "within_phase": {
+      "poll_count": 2,
+      "poll_errors": 0
+    }
+  },
+  "public_cards": {
+    "stations": {
+      "cz-aq-brno-detska-01": {
+        "elapsed": 2.67,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "cz-aq-brno-turany-01": {
+        "elapsed": 3.51,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "cz-aq-budejovice-01": {
+        "elapsed": 3.03,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "cz-aq-hradec-01": {
+        "elapsed": 4.33,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "cz-aq-karvina-01": {
+        "elapsed": 3.57,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "cz-aq-kladno-01": {
+        "elapsed": 3.32,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "cz-aq-liberec-01": {
+        "elapsed": 3.66,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "cz-aq-most-01": {
+        "elapsed": 3.5,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "cz-aq-ostrava-poruba-01": {
+        "elapsed": 4.59,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "cz-aq-pardubice-01": {
+        "elapsed": 5.68,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "cz-aq-plzen-01": {
+        "elapsed": 3.57,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "cz-aq-prague-holesovice-01": {
+        "elapsed": 3.16,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "cz-aq-prague-libus-01": {
+        "elapsed": 0.41,
+        "pause": "no_pm25",
+        "reading": false,
+        "refreshing": false,
+        "registered": true,
+        "status": 200
+      },
+      "cz-aq-prague-stodulky-01": {
+        "elapsed": 1.27,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "cz-aq-zlin-01": {
+        "elapsed": 3.58,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "safecast-01": {
+        "elapsed": 7.3,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "safecast-adelaide": {
+        "elapsed": 8.6,
+        "pause": null,
+        "reading": true,
+        "refreshing": true,
+        "status": 200
+      },
+      "safecast-bangkok": {
+        "elapsed": 0.42,
+        "pause": "no_cpm",
+        "reading": false,
+        "refreshing": false,
+        "registered": true,
+        "status": 200
+      },
+      "safecast-berlin": {
+        "elapsed": 6.78,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "safecast-chernobyl": {
+        "elapsed": 0.38,
+        "pause": "cpm_refresh",
+        "reading": false,
+        "refreshing": false,
+        "registered": true,
+        "status": 200
+      },
+      "safecast-denver": {
+        "elapsed": 0.39,
+        "pause": "cpm_refresh",
+        "reading": false,
+        "refreshing": false,
+        "registered": true,
+        "status": 200
+      },
+      "safecast-honolulu": {
+        "elapsed": 0.4,
+        "pause": "no_cpm",
+        "reading": false,
+        "refreshing": false,
+        "registered": true,
+        "status": 200
+      },
+      "safecast-losangeles": {
+        "elapsed": 0.4,
+        "pause": "no_cpm",
+        "reading": false,
+        "refreshing": false,
+        "registered": true,
+        "status": 200
+      },
+      "safecast-melbourne": {
+        "elapsed": 8.6,
+        "pause": null,
+        "reading": true,
+        "refreshing": true,
+        "status": 200
+      },
+      "safecast-paris": {
+        "elapsed": 4.15,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "safecast-seoul": {
+        "elapsed": 4.15,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "safecast-sf": {
+        "elapsed": 3.96,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "safecast-tokyo": {
+        "elapsed": 5.09,
+        "pause": null,
+        "reading": true,
+        "status": 200
+      },
+      "safecast-vancouver": {
+        "elapsed": 0.38,
+        "pause": "no_cpm",
+        "reading": false,
+        "refreshing": false,
+        "registered": true,
+        "status": 200
+      }
+    },
+    "utc": "2026-12-14T16:53:33Z"
+  },
+  "readings": {
+    "cz-aq-brno-detska-01": {
+      "ok": true,
+      "seconds": 0.003,
+      "signature_verified": true,
+      "stamp": 1797260400.0
+    },
+    "cz-aq-brno-turany-01": {
+      "ok": true,
+      "seconds": 0.001,
+      "signature_verified": true,
+      "stamp": 1797260400.0
+    },
+    "cz-aq-budejovice-01": {
+      "ok": true,
+      "seconds": 0.001,
+      "signature_verified": true,
+      "stamp": 1797260400.0
+    },
+    "cz-aq-hradec-01": {
+      "ok": true,
+      "seconds": 0.002,
+      "signature_verified": true,
+      "stamp": 1797260400.0
+    },
+    "cz-aq-karvina-01": {
+      "ok": true,
+      "seconds": 0.002,
+      "signature_verified": true,
+      "stamp": 1797260400.0
+    },
+    "cz-aq-kladno-01": {
+      "ok": true,
+      "seconds": 0.001,
+      "signature_verified": true,
+      "stamp": 1797260400.0
+    },
+    "cz-aq-liberec-01": {
+      "ok": true,
+      "seconds": 0.001,
+      "signature_verified": true,
+      "stamp": 1797260400.0
+    },
+    "cz-aq-most-01": {
+      "ok": true,
+      "seconds": 0.002,
+      "signature_verified": true,
+      "stamp": 1797260400.0
+    },
+    "cz-aq-ostrava-poruba-01": {
+      "ok": true,
+      "seconds": 0.001,
+      "signature_verified": true,
+      "stamp": 1797260400.0
+    },
+    "cz-aq-pardubice-01": {
+      "ok": true,
+      "seconds": 0.001,
+      "signature_verified": true,
+      "stamp": 1797260400.0
+    },
+    "cz-aq-plzen-01": {
+      "ok": true,
+      "seconds": 0.001,
+      "signature_verified": true,
+      "stamp": 1797260400.0
+    },
+    "cz-aq-prague-holesovice-01": {
+      "ok": true,
+      "seconds": 0.447,
+      "signature_verified": true,
+      "stamp": 1797260400.0
+    },
+    "cz-aq-prague-libus-01": {
+      "category": "no current PM2.5",
+      "ok": false,
+      "pause": "no_pm25",
+      "seconds": 0.465
+    },
+    "cz-aq-prague-stodulky-01": {
+      "ok": true,
+      "seconds": 0.447,
+      "signature_verified": true,
+      "stamp": 1797260400.0
+    },
+    "cz-aq-zlin-01": {
+      "ok": true,
+      "seconds": 0.001,
+      "signature_verified": true,
+      "stamp": 1797260400.0
+    },
+    "safecast-01": {
+      "newest_utc": "2026-12-07T20:19:28+00:00",
+      "ok": true,
+      "points": 3,
+      "seconds": 2.365,
+      "signature_verified": true
+    },
+    "safecast-adelaide": {
+      "newest_utc": "2026-06-24T00:19:44+00:00",
+      "ok": true,
+      "points": 1935,
+      "seconds": 17.163,
+      "signature_verified": true
+    },
+    "safecast-bangkok": {
+      "category": "no measurements",
+      "ok": false,
+      "pause": "no_cpm",
+      "seconds": 1.485
+    },
+    "safecast-berlin": {
+      "newest_utc": "2026-12-07T17:42:44+00:00",
+      "ok": true,
+      "points": 12,
+      "seconds": 2.183,
+      "signature_verified": true
+    },
+    "safecast-chernobyl": {
+      "category": "no measurements",
+      "ok": false,
+      "pause": "no_cpm",
+      "seconds": 1.461
+    },
+    "safecast-denver": {
+      "category": "no measurements",
+      "ok": false,
+      "pause": "no_cpm",
+      "seconds": 1.542
+    },
+    "safecast-honolulu": {
+      "category": "no measurements",
+      "ok": false,
+      "pause": "no_cpm",
+      "seconds": 1.493
+    },
+    "safecast-losangeles": {
+      "category": "no measurements",
+      "ok": false,
+      "pause": "no_cpm",
+      "seconds": 1.525
+    },
+    "safecast-melbourne": {
+      "newest_utc": "2019-09-27T04:24:06+00:00",
+      "ok": true,
+      "points": 2100,
+      "seconds": 19.683,
+      "signature_verified": true
+    },
+    "safecast-paris": {
+      "newest_utc": "2026-11-18T12:39:34+00:00",
+      "ok": true,
+      "points": 13,
+      "seconds": 3.159,
+      "signature_verified": true
+    },
+    "safecast-seoul": {
+      "newest_utc": "2026-11-14T21:14:56+00:00",
+      "ok": true,
+      "points": 66,
+      "seconds": 2.514,
+      "signature_verified": true
+    },
+    "safecast-sf": {
+      "newest_utc": "2026-12-07T18:03:24+00:00",
+      "ok": true,
+      "points": 1,
+      "seconds": 1.444,
+      "signature_verified": true
+    },
+    "safecast-tokyo": {
+      "newest_utc": "2026-12-07T20:19:28+00:00",
+      "ok": true,
+      "points": 3,
+      "seconds": 2.032,
+      "signature_verified": true
+    },
+    "safecast-vancouver": {
+      "category": "no measurements",
+      "ok": false,
+      "pause": "no_cpm",
+      "seconds": 1.557
+    }
+  },
+  "release": {
+    "atlas": {
+      "active": "94eae9b63c30",
+      "active_writers": 1,
+      "database_check": true,
+      "database_count": 4,
+      "image": "sha256:5c91cd31fc46df8ecb0710f628f26c47956284627530b5a6733d050006804a13",
+      "inventory": {
+        "active_package_files": 89,
+        "files": 156,
+        "imports_checked": true,
+        "otel": "1.45.2",
+        "packages": 31,
+        "pip_check": true,
+        "uid": 10001
+      },
+      "main": "3db28bedfcaa5b335524ff2b412af980dfc9f581",
+      "previous_image": "sha256:969bde04a6871e8ba1965a82cdde647d82ec4280edd544e454153ce7f9c5ed2f",
+      "public_health_samples": {
+        "200": 16,
+        "200_not_ready": 10,
+        "502": 2
+      },
+      "ready": "2026-12-14T16:49:47Z",
+      "release_files": {
+        "atlas/fleet.py": {
+          "before": "9d97866ea8c545c637515aa1fac5884eade5af41c9b4939f43dcb96d05571d80",
+          "main": "9e5949f099ee65d001d09785ba1a70fb787be1464a5bd097452790711b42a465"
+        }
+      },
+      "replaced_original": "65d52147aca3",
+      "restarts": 0,
+      "rollback": "c47b23f23fda",
+      "rollback_compose_labels": 0,
+      "rollback_state": "created",
+      "schema_unchanged": true,
+      "seconds": 54.76,
+      "start": "2026-12-14T16:48:53Z",
+      "tracked_files_compared": 127,
+      "volume_preserved": true,
+      "wheel": "d69ca4d4a99c32dd23c7ca1b3be6c20a17cdf72033c7a8e22250dec6d0e3ea01"
+    },
+    "gaia": {
+      "active": "23bc5624cf5b",
+      "active_writers": 1,
+      "database_check": true,
+      "database_count": 1,
+      "image": "sha256:2d7e5922df36cee63cded3f9c973fe384d941861cf1312fc91cde11fe7dc8a59",
+      "inventory": {
+        "active_package_files": 12,
+        "files": 156,
+        "imports_checked": true,
+        "otel": "1.45.2",
+        "packages": 58,
+        "pip_check": true,
+        "uid": 10001
+      },
+      "main": "2ca5c95f12144720f493be8ea0523c6d73ba3e66",
+      "previous_image": "sha256:e105c136689480784ea7bdb61b2d37d364f1713427a6af760a93dbbd2e4c01e7",
+      "public_health_samples": {
+        "200": 6,
+        "502": 30
+      },
+      "ready": "2026-12-14T16:47:23Z",
+      "release_files": {
+        "gaia/gaia/devices/live_chmi_air.py": {
+          "before": "f84c341dab8d681c63cbebaa12a99959de1e5e7ba01ca1a6482e2a0252291a9b",
+          "main": "1841872f695aacfca28ca6a4fa8c995537028d1a7e1bff0c81e399668d2b5727"
+        },
+        "gaia/gaia/devices/live_open.py": {
+          "before": "11e623e76a2a114558cd06291daf2d9574a43a86a7c94a9fedc2b84459c3e24c",
+          "main": "0952757a62e78b4def4f059a25d293d93c42546e66f10d5bc5fa03c41983ad5f"
+        }
+      },
+      "replaced_original": "bca1107daca3",
+      "restarts": 0,
+      "rollback": "9cc75e7fb094",
+      "rollback_compose_labels": 0,
+      "rollback_state": "created",
+      "schema_unchanged": true,
+      "seconds": 132.6,
+      "start": "2026-12-14T16:45:11Z",
+      "tracked_files_compared": 118,
+      "volume_preserved": true,
+      "wheel": "f81e6673b1a7ae7eee908b4dc38704c41ce8f06de904578f2f9cade13d9d1123"
+    }
+  },
+  "snapshots": [
+    {
+      "reasons": {
+        "no_cpm": 6,
+        "no_pm25": 1
+      },
+      "showing_readings": 8,
+      "utc": "2026-12-14T16:50:50Z",
+      "with_old_readings": 0
+    },
+    {
+      "reasons": {
+        "cpm_refresh": 2,
+        "no_cpm": 4,
+        "no_pm25": 1
+      },
+      "showing_readings": 22,
+      "utc": "2026-12-14T16:53:23Z",
+      "with_old_readings": 0
+    },
+    {
+      "reasons": {
+        "cpm_refresh": 2,
+        "no_cpm": 1,
+        "no_pm25": 1
+      },
+      "showing_readings": 22,
+      "utc": "2026-12-14T16:53:56Z",
+      "with_old_readings": 0
+    }
+  ],
+  "temporary_keys": true,
+  "tests": {
+    "atlas": 843,
+    "atlas_skipped": 8,
+    "gaia": 1184
+  },
+  "trial": {
+    "cz-aq-": {
+      "pauses": {
+        "cz-aq-prague-libus-01": "no_pm25"
+      },
+      "signed": 14
+    },
+    "safecast-": {
+      "pauses": {
+        "safecast-bangkok": "no_cpm",
+        "safecast-chernobyl": "no_cpm",
+        "safecast-denver": "no_cpm",
+        "safecast-honolulu": "no_cpm",
+        "safecast-losangeles": "no_cpm",
+        "safecast-vancouver": "no_cpm"
+      },
+      "signed": 8
+    }
+  }
+}

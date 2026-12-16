@@ -1,0 +1,23 @@
+Error while loading plugin "tests.bundle_first_cloud".
+tests/bundle_first_cloud.py:9: in <module>
+    from codex_plugin_scanner.guard.cli import commands as commands_module
+src/codex_plugin_scanner/guard/cli/commands.py:16: in <module>
+    from . import commands_support as _support
+src/codex_plugin_scanner/guard/cli/commands_support.py:13: in <module>
+    from . import _commands_shared as __commands_shared
+src/codex_plugin_scanner/guard/cli/_commands_shared.py:33: in <module>
+    from ..aibom_cli import (
+src/codex_plugin_scanner/guard/aibom_cli.py:16: in <module>
+    from .aibom_collection import _resolve_trust_attestation_context as _resolve_trust_attestation_context
+src/codex_plugin_scanner/guard/aibom_collection.py:21: in <module>
+    from .store import GuardStore
+src/codex_plugin_scanner/guard/store.py:22: in <module>
+    from .store_command_activity_privacy import StoreCommandActivityPrivacyMixin
+src/codex_plugin_scanner/guard/store_command_activity_privacy.py:21: in <module>
+    from .runtime.command_extensions import BUILT_IN_COMMAND_EXTENSION_REGISTRY
+src/codex_plugin_scanner/guard/runtime/command_extensions.py:31: in <module>
+    BUILT_IN_COMMAND_EXTENSION_REGISTRY = load_generated_command_catalog()
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/codex_plugin_scanner/guard/runtime/generated_command_catalog_loader.py:475: in load_generated_command_catalog
+    raise GeneratedCommandCatalogError("generated_command_catalog_unavailable") from error
+E   codex_plugin_scanner.guard.runtime.generated_command_catalog_loader.GeneratedCommandCatalogError: generated_command_catalog_unavailable

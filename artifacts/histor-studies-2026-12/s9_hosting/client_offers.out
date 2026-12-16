@@ -1,0 +1,11 @@
+python:3.11            key shares offered: X25519MLKEM768 ecdh_x25519           chosen: X25519MLKEM768   OpenSSL 3.5.9 29 Sep 2026
+python:3.12            key shares offered: X25519MLKEM768 ecdh_x25519           chosen: X25519MLKEM768   OpenSSL 3.5.9 29 Sep 2026
+python:3.13            key shares offered: X25519MLKEM768 ecdh_x25519           chosen: X25519MLKEM768   OpenSSL 3.5.9 29 Sep 2026
+python:3.14            key shares offered: X25519MLKEM768 ecdh_x25519           chosen: X25519MLKEM768   OpenSSL 3.5.10 1 Dec 2026
+python:3.12 bookworm   key shares offered: ecdh_x25519                          chosen: ecdh_x25519      OpenSSL 3.0.22 25 Aug 2026
+node:20                key shares offered: ecdh_x25519                          chosen: ecdh_x25519      OpenSSL 3.0.19
+node:22.19             key shares offered: ecdh_x25519                          chosen: ecdh_x25519      OpenSSL 3.0.17
+node:22.20             key shares offered: X25519MLKEM768 ecdh_x25519           chosen: X25519MLKEM768   OpenSSL 3.5.2
+node:22                key shares offered: X25519MLKEM768 ecdh_x25519           chosen: X25519MLKEM768   OpenSSL 3.5.10
+node:24                key shares offered: X25519MLKEM768 ecdh_x25519           chosen: X25519MLKEM768   OpenSSL 3.5.10
+2026-12-14T22:22:08Z

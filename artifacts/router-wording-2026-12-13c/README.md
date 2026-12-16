@@ -53,3 +53,7 @@ Listed below as taken; a move counts only if it holds across two readings a day 
   ended in HTTP 502 ("error code: 502") after the script's four tries each; glimind.com itself (front page and
   /v1/route without a key) still answered 502 at 10:09 UTC. Nothing can be said about the five tools from this run;
   the day-later reading has to be taken again once Glimind answers.
+- 2026-12-14 14:46 UTC (`readings/20261214T144630Z-round3-day-later.json`, the day-later reading taken again once
+  Glimind answered; about 31.5 hours after the publish): 0 of 30, no errors. None of business_days, company_lookup,
+  company_verify, check_server and warden_scan is listed for any of its six phrasings, the two facet phrasings
+  included. Leading with the facet did not get these five into the router's list. Round 3 is closed with no move.

@@ -1,0 +1,5 @@
+# okx-a2mcp (2026-12-14): the router boundary test. tool_list_cost's description gains one clause, "Not for counting the tokens of a prompt or a document: it measures an MCP server's tool list." FROM the running gateway image (src/ equal to main); only profiles.js changes.
+ARG BASE
+FROM ${BASE}
+COPY --chown=root:root files/mcp/profiles.js /app/src/mcp/
+RUN node --input-type=module -e "const { createApp } = await import('/app/src/app.js'); const { PROFILES } = await import('/app/src/mcp/profiles.js'); const f = PROFILES.symmartys.tools.find(x => x.name === 'fx_rate'); const c = PROFILES.security.tools.find(x => x.name === 'check_server'); const w = PROFILES.weather.tools[0]; const t = PROFILES.security.tools.find(x => x.name === 'tool_list_cost'); if (f.inputSchema.properties.date.examples?.[0] !== '2026-12-11' || !c.description.startsWith('Check an MCP server without') || !w.inputSchema.properties.city.examples || !t.description.endsWith('Not for counting the tokens of a prompt or a document: it measures an MCP server\'s tool list.')) process.exit(1); createApp({ publicUrl: 'https://modelmarket.dev' });"

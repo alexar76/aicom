@@ -657,7 +657,7 @@ satellites:
 
   - id: warden
     repo: warden
-    description: "WARDEN — MCP security firewall: vets an MCP server's tool definitions against static-scan rules, a signed threat feed, origin and tool-def pinning before any tool reaches the model. Zero-dependency TypeScript library."
+    description: "WARDEN — firewall for MCP tools: scans the servers your AI clients start, blocks poisoned tool definitions before the model sees them, and fails CI when a reviewed one changes. No account, no API key, zero dependencies."
     homepage: https://warden.modelmarket.dev
     topics:
       - mcp
@@ -670,6 +670,11 @@ satellites:
       - security
       - typescript
       - zero-dependencies
+      - claude-code
+      - github-actions
+      - sarif
+      - supply-chain-security
+      - ai-security
     license: mit
     history: live
     paths:

@@ -1,0 +1,437 @@
+{
+  "discoveryDigest": "983e4a1d48051cb85b9e9f53084e676e74fb7c1baa446717e1cc35cbd10e06e7",
+  "entries": {
+    "tool-0142f8b73f70d894": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_family_tools.py#L162",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-1c68f6ca02cb37a8": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_tool_surface.py#L312",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-26fa936d69aae2a4": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_family_tools.py#L134",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-293d756b07afbcad": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/stdio_server.py#L326",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-295083a52611bb32": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/stdio_server.py#L217",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-33bd35848cc2a149": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_family_tools.py#L54",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-397fecddae278762": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_family_tools.py#L82",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-3caff11c7591891a": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/stdio_server.py#L271",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-45bbc81dc48b07ef": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/stdio_server.py#L310",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-500dae4da47fd432": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_family_tools.py#L13",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-50c2fbfc523c51e9": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_family_tools.py#L87",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-5a314e0423bf7a21": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/stdio_server.py#L240",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-5ca2d7f1901e3f4e": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_tool_surface.py#L271",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-64d7bfb8844455b0": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/stdio_server.py#L346",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-689e8f258a39be96": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/stdio_server.py#L363",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-73b314bfd04234dc": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/stdio_server.py#L383",
+      "rationale": "Returns the catalogue compiled into the package (tool names, capability ids, prices): it takes no arguments, makes no network call and no payment. Guard's existing handling is kept.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "None needed: the tool only reads the package's own catalogue.",
+      "state": "inherit"
+    },
+    "tool-7609103154cfce7d": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_tool_surface.py#L148",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-77ef8b5d36d55b7f": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/stdio_server.py#L290",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-7b8e62ea6777aacb": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_tool_surface.py#L211",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-81358c2839116253": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_family_tools.py#L100",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-92a0cc7c74349061": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_family_tools.py#L150",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-96f9b6fe67c091e0": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_tool_surface.py#L242",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-a139d0d5653e271f": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_family_tools.py#L37",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-accf8cb056835a37": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_tool_surface.py#L125",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-b83b271b04d24e81": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_tool_surface.py#L91",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-c9babce87217399d": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/stdio_server.py#L255",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-cffbd504b63d7f9f": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_tool_surface.py#L79",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-db0adccb099b6ebf": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_tool_surface.py#L106",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-db1d6aa0f6fbea8a": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_family_tools.py#L77",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-db4971018b042e49": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_family_tools.py#L26",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-de01cabcc23ec0b5": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_family_tools.py#L68",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-e1e8f363cecf7597": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_family_tools.py#L21",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-ed0986ff594101b4": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_tool_surface.py#L257",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-f88e1ad75bfff017": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_tool_surface.py#L177",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-f95a75a6b4d0e076": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_tool_surface.py#L289",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    },
+    "tool-fa3a2def062e0289": {
+      "evidenceUrl": "https://github.com/alexar76/aimarket-oracle-gateway/blob/d955b60e4033d0ddd7e65175e382f49afb953c80/aimarket_oracle_gateway/mcp_family_tools.py#L119",
+      "rationale": "Sends the call's arguments to the configured AIMarket hub or oracle URL (AIMARKET_HUB_URL or AIMARKET_ORACLE_URL) and is a metered paid call; the price is stated in the tool description and in list_oracle_capabilities. A review shows the destination and the cost before the call.",
+      "reviewed": true,
+      "riskClasses": [
+        "execution",
+        "network_egress"
+      ],
+      "safeArgv": [],
+      "saferAlternative": "Call list_oracle_capabilities first to see the price, and check which hub or oracle URL the server is configured with before approving.",
+      "state": "review"
+    }
+  },
+  "schemaVersion": "guard.extension-review.v1"
+}

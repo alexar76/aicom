@@ -1,0 +1,124 @@
+{
+ "snapshot": "2026-12-14T14:02Z",
+ "live_rule": "remote, not delisted, last_ok >= 2026-11-30T14:02:00Z",
+ "live_endpoints": 31720,
+ "live_hosts": 22919,
+ "buckets": {
+  "1": {
+   "hosts": 21843,
+   "endpoints": 21843
+  },
+  "2-9": {
+   "hosts": 1006,
+   "endpoints": 2581
+  },
+  "10-99": {
+   "hosts": 66,
+   "endpoints": 1555
+  },
+  "100-999": {
+   "hosts": 1,
+   "endpoints": 147
+  },
+  "1000+": {
+   "hosts": 3,
+   "endpoints": 5594
+  }
+ },
+ "mass_hosts": {
+  "agent-observatory-sensor.nolimit-observatory.workers.dev": {
+   "live_endpoints": 2365,
+   "registry_namespaces": 1,
+   "distinct_tool_sets": 2341,
+   "core_names": [
+    "agent-ads-index",
+    "agent-tool-index",
+    "browser-url-ok",
+    "calc-eval",
+    "citation",
+    "compatibility",
+    "domain-shape",
+    "fetch-status",
+    "figma-url-shape",
+    "file-path-ok",
+    "geo-hint",
+    "github-repo-shape",
+    "hn-front-count",
+    "iana-zones",
+    "inspect-robots",
+    "jira-key-shape",
+    "lib-docs-hint",
+    "memory-key-count",
+    "normalize-url",
+    "people-search-index",
+    "playwright-url-ok",
+    "search-query-len",
+    "status-catalog",
+    "think-steps",
+    "timezone",
+    "utc-time",
+    "validate-json",
+    "weather-hint",
+    "web-fetch",
+    "wiki-title-ok"
+   ],
+   "median_tools": 31,
+   "median_tokens": 7426,
+   "sum_tokens": 17557517
+  },
+  "gateway.pipeworx.io": {
+   "live_endpoints": 2107,
+   "registry_namespaces": 1,
+   "distinct_tool_sets": 2105,
+   "core_names": [
+    "ask_pipeworx",
+    "ask_pipeworx_grounded",
+    "company_facts",
+    "company_register_search",
+    "discover_tools"
+   ],
+   "median_tools": 8,
+   "median_tokens": 5603,
+   "sum_tokens": 12123870
+  },
+  "api.mcp.ai": {
+   "live_endpoints": 1122,
+   "registry_namespaces": 2,
+   "distinct_tool_sets": 1045,
+   "core_names": [
+    "authenticate",
+    "connect",
+    "marketplace",
+    "report_bug",
+    "show_version",
+    "toolkit_info"
+   ],
+   "median_tools": 7,
+   "median_tokens": 1258,
+   "sum_tokens": 2275700
+  }
+ },
+ "registered_listed_remote": 66783,
+ "registered_hosts_over_900": [
+  [
+   "agent-observatory-sensor.nolimit-observatory.workers.dev",
+   2365
+  ],
+  [
+   "gateway.pipeworx.io",
+   2223
+  ],
+  [
+   "mcp.apify.com",
+   1328
+  ],
+  [
+   "api.mcp.ai",
+   1122
+  ],
+  [
+   "cotlet.dev",
+   984
+  ]
+ ]
+}

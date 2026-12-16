@@ -1,0 +1,216 @@
+{
+  "atlas": {
+    "code": {
+      "active_package_files": 89,
+      "files": 156,
+      "imports_checked": true,
+      "otel": "1.45.2",
+      "packages": 31,
+      "pip_check": true,
+      "uid": 10001
+    },
+    "compose_services": 1,
+    "id": "65d52147aca3b05c78d62dfd116f423999f0aa5124c3532dc831ba594c670af0",
+    "image": "sha256:969bde04a6871e8ba1965a82cdde647d82ec4280edd544e454153ce7f9c5ed2f",
+    "restarts": 0,
+    "rollback": "6a91fca2772ee1eded4f5466da2f4393e0d931f27b6bbec1e3990867599ddea1",
+    "utc": "2026-12-14T16:16:16Z",
+    "verified": true
+  },
+  "discovery": {
+    "discovery": "0.6.0",
+    "feeder-adsb-01": [
+      "gaia.adsb.read@v1"
+    ],
+    "feeder-ais-01": [
+      "gaia.ais.read@v1"
+    ],
+    "feeder-iot-01": [
+      "gaia.iot.read@v1"
+    ],
+    "health": "0.6.0",
+    "manifest": "0.6.0",
+    "utc": "2026-12-14T16:15:33Z",
+    "vic-meuse-01": [
+      "gaia.flood.read@v1"
+    ]
+  },
+  "gaia": {
+    "backup": {
+      "checked_databases": 1,
+      "files": 2319,
+      "utc": "2026-12-14T16:12:18Z",
+      "verified": true
+    },
+    "before_runtime": {
+      "dist": "/usr/local/lib/python3.11/site-packages/aimarket_gaia_gateway-0.6.0.dist-info",
+      "editable": false,
+      "path": "/usr/local/lib/python3.11/site-packages/gaia/__init__.py",
+      "version": "0.6.0"
+    },
+    "build": {
+      "candidate": {
+        "active_package_files": 12,
+        "files": 156,
+        "imports_checked": true,
+        "otel": "1.45.2",
+        "packages": 58,
+        "pip_check": true,
+        "uid": 10001
+      },
+      "changed_files": 1,
+      "commit": "694769bc7c50b8c811f75ff50bac2ce75a6e5ea1",
+      "image": "sha256:e105c136689480784ea7bdb61b2d37d364f1713427a6af760a93dbbd2e4c01e7",
+      "old": {
+        "active_package_files": 12,
+        "files": 156,
+        "imports_checked": true,
+        "otel": "1.45.2",
+        "packages": 58,
+        "pip_check": true,
+        "uid": 10001
+      },
+      "old_id": "4c6cb5fff85cbaa70ee522b10be2ed0603fae4338d48416546399f69b29d34dd",
+      "old_image": "sha256:5ca546c8396c0d59ce6a57e1ef93d99e4afb6816c787e2de1e13adafeba99177",
+      "smoke": {
+        "offline": true,
+        "ok": true,
+        "registry": {
+          "actuation_path": "/usr/local/lib/python3.11/site-packages/config/actuators.yaml",
+          "extra": [],
+          "found": true,
+          "missing": [],
+          "n": 1155,
+          "path": "/usr/local/lib/python3.11/site-packages/gaia/__init__.py",
+          "t_less": [],
+          "t_more": [],
+          "tools": 79,
+          "version": "0.6.0"
+        },
+        "safecast": {
+          "elapsed": 20.004,
+          "late_readings": 0,
+          "pages_allowed": 40,
+          "returned": 11,
+          "seconds_per_page": 1.8,
+          "signature": true,
+          "started": 12,
+          "synthetic": true
+        },
+        "signed_sources": [
+          "gnss-ga-01",
+          "geoshake-01",
+          "donki-01",
+          "ingv-01"
+        ],
+        "usdm_fail_closed": true,
+        "vigicrues_fail_closed": true
+      },
+      "tag": "gaia-safecast-20261214:694769bc7c50",
+      "tracked_files": 118,
+      "unchanged_service": true,
+      "utc": "2026-12-14T16:11:35Z",
+      "verified": true
+    },
+    "changes": {
+      "gaia/gaia/devices/live_open.py": {
+        "before": "6fceccabe938878ad986c2e3c967b0d41d16ec84ee8772fe699bac947c5907cd",
+        "main": "11e623e76a2a114558cd06291daf2d9574a43a86a7c94a9fedc2b84459c3e24c"
+      }
+    },
+    "check": {
+      "code": {
+        "active_package_files": 12,
+        "files": 156,
+        "imports_checked": true,
+        "otel": "1.45.2",
+        "packages": 58,
+        "pip_check": true,
+        "uid": 10001
+      },
+      "compose_services": 1,
+      "restarts": 0,
+      "utc": "2026-12-14T16:18:22Z"
+    },
+    "finish": {
+      "active_writers": 1,
+      "api": {
+        "discovery": true,
+        "health": {
+          "devices": 1155,
+          "sim_control": false,
+          "status": "ok",
+          "version": "0.6.0"
+        },
+        "keys": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+        "pq": true,
+        "toolhash": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+        "tools": 79
+      },
+      "backups_preserved": true,
+      "compose_labels": 0,
+      "compose_services": 1,
+      "copy_id": "8d62bd65d583b3c47a7fafa599d1439548cb6283bf001cee707e519362cba4a2",
+      "copy_name": "gaia-gaia-backend-1-security-prev-safecast-20261214",
+      "copy_state": "created",
+      "hybrid_verified": true,
+      "image": "sha256:5ca546c8396c0d59ce6a57e1ef93d99e4afb6816c787e2de1e13adafeba99177",
+      "layers": 87,
+      "matching_files": 156,
+      "old_id": "4c6cb5fff85cbaa70ee522b10be2ed0603fae4338d48416546399f69b29d34dd",
+      "old_image": "sha256:5ca546c8396c0d59ce6a57e1ef93d99e4afb6816c787e2de1e13adafeba99177",
+      "original_image_retained": true,
+      "original_retained": false,
+      "pin_verified": true,
+      "restarts": 0,
+      "running_id": "bca1107daca3ccfb926bb4c7b1645b7611e4f180c545c630ffae34f826ecb672",
+      "running_image": "sha256:e105c136689480784ea7bdb61b2d37d364f1713427a6af760a93dbbd2e4c01e7",
+      "settings_equal": true,
+      "utc": "2026-12-14T16:17:55Z",
+      "verified": true,
+      "volume_preserved": true
+    },
+    "main": "694769bc7c50b8c811f75ff50bac2ce75a6e5ea1",
+    "package_files_checked": 109,
+    "package_sha256": "dd6024733353ad01b2d1382121bdc904b2a161b52750ae8c7e3df4dd4835bf8b",
+    "postcheck": {
+      "database_quick_check": true,
+      "device_files": 2311,
+      "finished_utc": "2026-12-14T16:15:49Z",
+      "log_advanced": true,
+      "schema_unchanged": true
+    },
+    "public_health_probes": {
+      "first": {
+        "start": "2026-12-14T16:12:35Z",
+        "status": 200,
+        "utc": "2026-12-14T16:12:36Z"
+      },
+      "last": {
+        "start": "2026-12-14T16:15:01Z",
+        "status": 200,
+        "utc": "2026-12-14T16:15:01Z"
+      },
+      "status": {
+        "200": 4,
+        "502": 30
+      }
+    },
+    "runtime": {
+      "dist": "/usr/local/lib/python3.11/site-packages/aimarket_gaia_gateway-0.6.0.dist-info",
+      "editable": false,
+      "path": "/usr/local/lib/python3.11/site-packages/gaia/__init__.py",
+      "version": "0.6.0"
+    },
+    "switch": {
+      "compose_hash_verified": true,
+      "env_match": true,
+      "first_ok": "2026-12-14T16:15:01Z",
+      "old_exit": 0,
+      "ready_after_s": 132.0,
+      "settings_match": true,
+      "started": "2026-12-14T16:12:49Z",
+      "uptime_start": "2026-12-14T16:12:51.666799153Z"
+    }
+  }
+}

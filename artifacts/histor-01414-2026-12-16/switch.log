@@ -1,0 +1,10 @@
+WAITING since 2026-12-16T07:23:20Z
+time="2026-12-16T08:23:27+01:00" level=warning msg="volume \"histor_histor-data\" already exists but was not created by Docker Compose. Use `external: true` to use an existing volume"
+time="2026-12-16T08:23:27+01:00" level=warning msg="volume \"histor_histor-pg\" already exists but was not created by Docker Compose. Use `external: true` to use an existing volume"
+ Container histor-histor-1 Recreate 
+ Container histor-histor-1 Recreated 
+ Container histor-histor-1 Starting 
+ Container histor-histor-1 Started 
+checks passed: head 5071778 -> 5071821
+HISTOR LIVE sha256:03cbba0c9f46f1a7d8b2996fd796c1dcd2c26f7dd12fab894ca84d091cc2d46f health=healthy restarts=0
+SWITCHED 2026-12-16T07:24:37Z

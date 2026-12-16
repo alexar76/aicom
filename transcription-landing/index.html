@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audio transcription for AI agents · Free x402 quote | ModelMarket</title>
+<meta name="description" content="Estimate transcription costs for audio or video, play a real sample, and get a free Speech is Cheap quote via MCP. Pay the provider in USDC on Base with x402.">
+<link rel="canonical" href="https://modelmarket.dev/services/transcription">
+<meta name="referrer" content="no-referrer">
+<meta property="og:image" content="https://modelmarket.dev/blog/one-cent-for-eleven-seconds-of-speech-an-x402-transcription-from-402-to-transcript/og.jpg">
+<link rel="stylesheet" href="/services/transcription/style.css">
+<script defer src="/services/transcription/app.js"></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+<a class="brand" href="/"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 23V9l7 10 6-14 6 14 7-10v14" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>ModelMarket</a>
+<a class="desktop" href="/tools/">Free tools</a><a href="#integration">Connect MCP <span aria-hidden="true">↘</span></a>
+</nav></header>
+<main class="wrap">
+<div class="hero">
+<section class="intro">
+<div class="label"><i></i> Speech is Cheap &nbsp; / &nbsp; x402</div>
+<h1>Audio to text<br><span>for AI agents</span></h1>
+<p>Turn a public audio or video link into a transcript in 100+ languages, from 0.01 USDC per job. Your agent pays the provider directly on Base.</p>
+<div class="sample">
+<div class="row"><strong>Sample transcript</strong><a href="/blog/one-cent-for-eleven-seconds-of-speech-an-x402-transcription-from-402-to-transcript/">View paid test ↗</a></div>
+<div class="player">
+<button id="play" aria-label="Play sample"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path id="icon" d="M6 3L21 12L6 21Z"/></svg></button>
+<svg id="wave" viewBox="0 0 480 64" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tint"><stop stop-color="#57ebed"/><stop offset="1" stop-color="#a08cff"/></linearGradient></defs></svg>
+<time id="clock">0:11</time>
+</div>
+<audio id="clip" preload="none" src="https://cdn.jsdelivr.net/gh/openai/whisper@main/tests/jfk.flac"></audio>
+<p id="audioError" role="status"></p>
+<blockquote><span>And so, my fellow Americans.</span> <span>Ask not.</span> <span>What your country can do for you.</span> <span>Ask what you can do for your country.</span></blockquote>
+</div>
+</section>
+<section class="card" aria-labelledby="heading">
+<h2 id="heading">Get a free quote</h2>
+<p class="sub">No account or wallet needed for a quote.</p>
+<form id="quote" method="post" action="/services/transcription">
+<fieldset id="fields">
+<div class="row"><label for="url">Public audio or video URL</label><button class="link" id="sample" type="button">Use sample</button></div>
+<input id="url" type="url" required maxlength="2048" placeholder="https://example.com/interview.mp3" autocomplete="off" spellcheck="false">
+<label for="seconds">Duration in seconds</label>
+<input id="seconds" type="number" min="6" max="86400" step="1" required placeholder="e.g. 1800" value="1800">
+<div id="presets"><button type="button" data-sec="60">1 min</button><button type="button" data-sec="900">15 min</button><button type="button" data-sec="1800">30 min</button><button type="button" data-sec="3600">1 hr</button></div>
+<div class="price row"><span id="priceLabel">Estimated cost</span><output id="cost" for="seconds" aria-live="polite"></output></div>
+<p class="fine">0.002 USDC per minute, rounded up to whole cents. Minimum 0.01 USDC.</p>
+<button type="submit" class="primary" id="submit">Get free quote <span aria-hidden="true">→</span></button>
+</fieldset>
+<noscript>Enable JavaScript to calculate the price or request a quote.</noscript>
+<p id="error" role="alert"></p>
+<section id="offer" hidden aria-label="Provider quote">
+<strong id="confirmed" role="status"></strong>
+<p id="validity"></p>
+<details><summary>Review request for your x402 client</summary><pre id="payload"></pre><button type="button" class="copy" data-copy="payload">Copy request</button></details>
+<p>To start the job, verify the amount and recipient in your x402 client, then sign and submit the request to Speech is Cheap. <a href="https://docs.speechischeap.com/x402-v2.md">Payment guide ↗</a></p>
+</section>
+<p class="fine">Only use public links. Requesting a quote shares the URL and duration with ModelMarket and Speech is Cheap. This page never charges you.</p>
+</form>
+</section>
+</div>
+<section id="integration">
+<div><div class="label">Developer tools</div><h2>Connect your agent</h2>
+<p>Use <code>transcribe_audio</code> to get a price and a payment request. An x402 v2 client pays Speech is Cheap directly in USDC on Base. Retrieve the transcript with the job ID.</p>
+<a href="/tools/mcp">MCP setup guide ↗</a></div>
+<div class="terminal">
+<div class="row"><div id="options"><button aria-pressed="true" data-mode="mcp">MCP config</button><button aria-pressed="false" data-mode="curl">cURL</button><button aria-pressed="false" data-mode="python">Python</button></div><button class="copy" data-copy="example">Copy</button></div>
+<pre id="example"></pre>
+</div>
+</section>
+<section class="faq"><h2>Before you submit a job</h2>
+<details><summary>Which links work?</summary><p>Use a direct public HTTP or HTTPS link to a prerecorded file, 6 seconds to 24 hours long. Avoid private recordings, temporary access tokens and links that require a login. The provider detects the language automatically.</p></details>
+<details><summary>How do I find the duration?</summary><p>Read the length in your media player or run <code>ffprobe -v error -show_entries format=duration -of csv=p=0 recording.mp3</code> locally. Round fractional seconds up. A recording longer than the duration paid for fails and is refunded by the provider.</p></details>
+<details><summary>How are referrals counted?</summary><p>We count visits, plays, quote requests and copies of code by article. During the pilot ending 23 December 2026 at 00:00 UTC, ModelMarket tags quote requests so Speech is Cheap can count paid jobs referred by ModelMarket.</p></details>
+<details><summary>What happens after payment?</summary><p>If the response is pending, replay the identical signed request until the provider returns a job ID. Use the ID to fetch the completed transcript. See the <a href="/blog/one-cent-for-eleven-seconds-of-speech-an-x402-transcription-from-402-to-transcript/">worked example and receipt</a>.</p></details>
+</section>
+</main>
+<footer class="wrap"><a href="/">ModelMarket</a><a href="https://speechischeap.com/">Speech is Cheap ↗</a><a href="/tools/privacy">Privacy</a></footer>
+</body></html>

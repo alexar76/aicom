@@ -1,0 +1,559 @@
+{
+  "baseline_probe_max_ms": 5989,
+  "before_failures": [
+    [
+      "gaia.marine.read@v1",
+      "failed",
+      6
+    ],
+    [
+      "gaia.air.read@v1",
+      "failed",
+      3
+    ],
+    [
+      "gaia.weather.read@v1",
+      "failed",
+      3
+    ],
+    [
+      "gaia.geomag.read@v1",
+      "failed",
+      2
+    ],
+    [
+      "gaia.road.events.read@v1",
+      "failed",
+      2
+    ],
+    [
+      "gaia.cyclone.read@v1",
+      "failed",
+      1
+    ],
+    [
+      "gaia.pollen.read@v1",
+      "failed",
+      1
+    ],
+    [
+      "gaia.river.read@v1",
+      "failed",
+      1
+    ],
+    [
+      "gaia.sea_ice.read@v1",
+      "failed",
+      1
+    ]
+  ],
+  "date": "2026-12-14",
+  "during_failures": [
+    [
+      "gaia.reservoir.read@v1",
+      "failed",
+      7
+    ],
+    [
+      "gaia.air.read@v1",
+      "failed",
+      5
+    ],
+    [
+      "gaia.tide.read@v1",
+      "failed",
+      4
+    ],
+    [
+      "gaia.river.read@v1",
+      "failed",
+      2
+    ],
+    [
+      "gaia.road.events.read@v1",
+      "failed",
+      2
+    ],
+    [
+      "gaia.cyclone.read@v1",
+      "failed",
+      1
+    ]
+  ],
+  "extra_curl": {
+    "codes": {
+      "200": 119,
+      "curl 28": 1
+    },
+    "invalid": 1,
+    "max": 1005.96,
+    "median": 463.76,
+    "n": 120,
+    "over_1s": 1,
+    "p95": 707.34,
+    "standby": 0
+  },
+  "final_atlas": {
+    "atlas": {
+      "cached_readings": 884,
+      "poll_count": 202,
+      "poll_errors": 0,
+      "stale": false,
+      "stations": 1162,
+      "status": "ok",
+      "version": "0.5.2"
+    },
+    "gaia": {
+      "devices": 1155,
+      "sim_control": false,
+      "status": "ok",
+      "version": "0.6.0"
+    },
+    "iot": {
+      "devices": 1155,
+      "sim_control": false,
+      "status": "ok",
+      "version": "0.6.0"
+    },
+    "map": {
+      "age_ms": 1096,
+      "feeds": {
+        "gnss-ga-01": {
+          "has_reading": true,
+          "hotspot_count": 1975,
+          "inventory_total": 1975,
+          "layer": "gnss",
+          "mode": "live",
+          "online": true,
+          "reading_age_ms": 13489499,
+          "stale": false
+        },
+        "usdm-01": {
+          "has_reading": true,
+          "hotspot_count": 47,
+          "inventory_total": null,
+          "layer": "drought",
+          "mode": "live",
+          "online": true,
+          "reading_age_ms": 466831,
+          "stale": false
+        }
+      },
+      "generated_at": "2026-12-14T19:29:57.070769+00:00",
+      "layer_ids_sha256": "1104129a935490e725d2a5020f29d268eceb9ba7832d6ae56ae00d1bd1424ddd",
+      "layers": 71,
+      "online": 884,
+      "stale": false,
+      "station_ids_sha256": "43bfdcffd4b14ffc5ab7377057af46a708ae1e79813051f9f775790119be6881",
+      "stations": 1162
+    },
+    "utc": "2026-12-14T19:29:56.355131+00:00"
+  },
+  "host_5xx": {
+    "during": {},
+    "ready": {}
+  },
+  "image": "sha256:dd2e3f208279a1109c0cde15fce235668e424de75f75e1e650f25e421666e058",
+  "integrity": {
+    "compose_labels_on_rollback": 0,
+    "database_check": true,
+    "devices": 1155,
+    "files": 2311,
+    "nginx_restored": true,
+    "package_versions_unchanged": true,
+    "restarts": 0,
+    "schema_changed": false,
+    "tools": 79,
+    "volume_preserved": true,
+    "writers": 1
+  },
+  "keepalive": {
+    "gaia": {
+      "below_500ms": 60,
+      "max_ms": 286.4,
+      "reused": 60
+    },
+    "iot": {
+      "below_500ms": 60,
+      "max_ms": 260.9,
+      "reused": 60
+    }
+  },
+  "main": "5d730f5fde7907cd1395d7d197f7adf017809869",
+  "nginx": {
+    "during": {
+      "200": 350
+    },
+    "ready": {
+      "200": 45
+    }
+  },
+  "nginx_errors": {},
+  "old": "cf4f4a30e63e",
+  "post_curl": {
+    "codes": {
+      "200": 120
+    },
+    "invalid": 0,
+    "max": 793.87,
+    "median": 414.26,
+    "n": 120,
+    "over_1s": 0,
+    "p95": 598.04,
+    "standby": 0
+  },
+  "primary": "14edbfc9d4db",
+  "primary_series": {
+    "local_GET": {
+      "codes": {
+        "200": 1000,
+        "CalledProcessError": 1
+      },
+      "invalid": 1,
+      "max": 1017.6,
+      "median": 61.9,
+      "n": 1001,
+      "over_1s": 1,
+      "p95": 165.3,
+      "standby": 12
+    },
+    "local_POST": {
+      "codes": {
+        "200": 41
+      },
+      "invalid": 0,
+      "max": 565.3,
+      "median": 162.4,
+      "n": 41,
+      "over_1s": 0,
+      "p95": 273.1,
+      "standby": 0
+    },
+    "local_standby": {
+      "codes": {
+        "200": 12
+      },
+      "invalid": 0,
+      "max": 88.7,
+      "median": 64.1,
+      "n": 12,
+      "over_1s": 0,
+      "p95": 88.7,
+      "standby": 12
+    },
+    "public": {
+      "codes": {
+        "200": 342,
+        "TimeoutError": 1
+      },
+      "invalid": 0,
+      "max": 1037,
+      "median": 477,
+      "n": 343,
+      "over_1s": 2,
+      "p95": 688,
+      "standby": 5
+    }
+  },
+  "ready": "2026-12-14T19:15:03Z",
+  "rehearsal": {
+    "elapsed": 0.216,
+    "old": -15,
+    "simulated": true,
+    "standby": 12,
+    "succeeded": 12,
+    "temporary_keys": true
+  },
+  "rollback": "837df2f78c49",
+  "simulated": {
+    "deadline_ms": 500,
+    "held_s": 6.4,
+    "logged": 32,
+    "results": {
+      "GET": {
+        "max_ms": 44.3,
+        "median": 3.0,
+        "n": 32
+      },
+      "POST": {
+        "max_ms": 90.7,
+        "median": 6.7,
+        "n": 32
+      }
+    }
+  },
+  "slow": {
+    "after": {
+      "n": 48,
+      "top": [
+        [
+          "2026-12-14T19:15:55.565+00:00",
+          "2026-12-14T19:16:07.840+00:00",
+          "gaia.tide.read@v1",
+          12275,
+          200
+        ],
+        [
+          "2026-12-14T19:16:19.101+00:00",
+          "2026-12-14T19:16:28.457+00:00",
+          "gaia.tide.read@v1",
+          9356,
+          200
+        ],
+        [
+          "2026-12-14T19:16:19.936+00:00",
+          "2026-12-14T19:16:29.046+00:00",
+          "gaia.tide.read@v1",
+          9110,
+          200
+        ],
+        [
+          "2026-12-14T19:16:03.628+00:00",
+          "2026-12-14T19:16:10.323+00:00",
+          "gaia.road.events.read@v1",
+          6695,
+          200
+        ]
+      ]
+    },
+    "before": {
+      "n": 92,
+      "top": [
+        [
+          "2026-12-14T19:08:02.910+00:00",
+          "2026-12-14T19:08:22.947+00:00",
+          "gaia.radiation.read@v1",
+          20037,
+          200
+        ],
+        [
+          "2026-12-14T19:07:11.664+00:00",
+          "2026-12-14T19:07:28.655+00:00",
+          "gaia.radiation.read@v1",
+          16991,
+          200
+        ],
+        [
+          "2026-12-14T19:06:27.810+00:00",
+          "2026-12-14T19:06:40.612+00:00",
+          "gaia.river.read@v1",
+          12801,
+          200
+        ],
+        [
+          "2026-12-14T19:06:14.427+00:00",
+          "2026-12-14T19:06:26.931+00:00",
+          "gaia.river.read@v1",
+          12504,
+          200
+        ]
+      ]
+    },
+    "during": {
+      "n": 50,
+      "top": [
+        [
+          "2026-12-14T19:13:04.329+00:00",
+          "2026-12-14T19:13:24.322+00:00",
+          "gaia.radiation.read@v1",
+          19993,
+          200
+        ],
+        [
+          "2026-12-14T19:14:02.411+00:00",
+          "2026-12-14T19:14:21.960+00:00",
+          "gaia.radiation.read@v1",
+          19549,
+          200
+        ],
+        [
+          "2026-12-14T19:14:22.666+00:00",
+          "2026-12-14T19:14:34.781+00:00",
+          "gaia.air.read@v1",
+          12115,
+          200
+        ],
+        [
+          "2026-12-14T19:14:20.165+00:00",
+          "2026-12-14T19:14:32.280+00:00",
+          "gaia.air.read@v1",
+          12115,
+          200
+        ]
+      ]
+    }
+  },
+  "started": "2026-12-14T19:10:23Z",
+  "transfers": [
+    {
+      "drain_and_activate_s": 3.533,
+      "from_port": 9320,
+      "old_exit": 0,
+      "reload_s": 0.619,
+      "standby_health": 200,
+      "to_port": 19320,
+      "utc": "2026-12-14T19:12:42Z",
+      "warm_s": 135.384
+    },
+    {
+      "drain_and_activate_s": 2.254,
+      "from_port": 19320,
+      "old_exit": 0,
+      "reload_s": 0.776,
+      "standby_health": 200,
+      "to_port": 9320,
+      "utc": "2026-12-14T19:15:03Z",
+      "warm_s": 137.39
+    }
+  ],
+  "usdm": [
+    [
+      "2026-12-14 19:16:08",
+      200,
+      "failed",
+      "catalog refresh cooling down after failure"
+    ],
+    [
+      "2026-12-14 19:22:02",
+      200,
+      "failed",
+      8029.0,
+      "catalog refresh still in progress"
+    ],
+    [
+      "2026-12-14 19:27:46",
+      200,
+      "ok",
+      36.0,
+      ""
+    ]
+  ],
+  "windows": [
+    {
+      "get": {
+        "codes": {
+          "200": 25
+        },
+        "invalid": 0,
+        "max": 127.8,
+        "median": 63.1,
+        "n": 25,
+        "over_1s": 0,
+        "p95": 90.9,
+        "standby": 7
+      },
+      "last": "2026-12-14T19:12:42.105+00:00",
+      "post": {
+        "codes": {
+          "200": 5
+        },
+        "invalid": 0,
+        "max": 565.3,
+        "median": 143.3,
+        "n": 5,
+        "over_1s": 0,
+        "p95": 565.3,
+        "standby": 0
+      },
+      "public": {
+        "codes": {
+          "200": 9
+        },
+        "invalid": 0,
+        "max": 736,
+        "median": 463,
+        "n": 9,
+        "over_1s": 0,
+        "p95": 736,
+        "standby": 3
+      },
+      "public_marked": {
+        "codes": {
+          "200": 3
+        },
+        "invalid": 0,
+        "max": 736,
+        "median": 657,
+        "n": 3,
+        "over_1s": 0,
+        "p95": 736,
+        "standby": 3
+      },
+      "start": "2026-12-14T19:12:39.100+00:00",
+      "supplementary_curl": {
+        "codes": {},
+        "invalid": 0,
+        "max": null,
+        "median": null,
+        "n": 0,
+        "over_1s": 0,
+        "p95": null,
+        "standby": 0
+      }
+    },
+    {
+      "get": {
+        "codes": {
+          "200": 21
+        },
+        "invalid": 0,
+        "max": 231.0,
+        "median": 67.3,
+        "n": 21,
+        "over_1s": 0,
+        "p95": 129.2,
+        "standby": 5
+      },
+      "last": "2026-12-14T19:15:02.699+00:00",
+      "post": {
+        "codes": {
+          "200": 4
+        },
+        "invalid": 0,
+        "max": 235.7,
+        "median": 165.2,
+        "n": 4,
+        "over_1s": 0,
+        "p95": 235.7,
+        "standby": 0
+      },
+      "public": {
+        "codes": {
+          "200": 8
+        },
+        "invalid": 0,
+        "max": 560,
+        "median": 456,
+        "n": 8,
+        "over_1s": 0,
+        "p95": 560,
+        "standby": 2
+      },
+      "public_marked": {
+        "codes": {
+          "200": 2
+        },
+        "invalid": 0,
+        "max": 488,
+        "median": 488,
+        "n": 2,
+        "over_1s": 0,
+        "p95": 488,
+        "standby": 2
+      },
+      "start": "2026-12-14T19:15:00.898+00:00",
+      "supplementary_curl": {
+        "codes": {
+          "200": 7
+        },
+        "invalid": 0,
+        "max": 547.2,
+        "median": 497.07,
+        "n": 7,
+        "over_1s": 0,
+        "p95": 547.2,
+        "standby": 0
+      }
+    }
+  ]
+}
