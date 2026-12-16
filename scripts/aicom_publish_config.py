@@ -359,6 +359,11 @@ FACTORY_LOCAL_EXCLUDES = [
     # 64-byte Ed25519 signatures (factory gate 2026-12-13). Statements and inputs
     # publish; the binary .sig files stay on Gitea.
     "artifacts/router-*/decl-work/*.sig",
+    # Durable form: any artifacts kit (param-examples-*, boundary-clause-*, future
+    # declaration sessions) using decl-work/ for raw Ed25519 signatures. Gate hit
+    # 2026-12-16 on param-examples-2026-12-14 + boundary-clause-2026-12-14. Gitea keeps
+    # the .sig files; the scanner stays strict.
+    "artifacts/*/decl-work/*.sig",
     # Dynamis 0.2.1 release checksum signature: 384-byte binary blob that trips the
     # raw-key-shape guard (factory gate 2026-12-13). SHA256SUMS and README publish.
     "artifacts/dynamis-agent-0.2.1-release-2026-12-12/SHA256SUMS.sig",
@@ -659,6 +664,7 @@ PUBLIC_FACTORY_ROOTS = frozenset([
     'seo-landings',
     'start.sh',
     'tests',
+    'transcription-landing',  # public modelmarket.dev /services/transcription free-quote page
     'uni',
     'uv.lock',
     'web',

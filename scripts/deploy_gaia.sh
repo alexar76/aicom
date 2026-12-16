@@ -2,7 +2,9 @@
 # Deploy GAIA — physical-world oracle gateway — on the ORACLE HOST (203.0.113.20),
 # alongside the oracle family, published on its own domain iot.modelmarket.dev.
 #
-#   sudo ./scripts/deploy_gaia.sh              # build + up + nginx + TLS
+#   sudo ./scripts/deploy_gaia.sh              # bootstrap + nginx + TLS
+#   sudo ./scripts/deploy_gaia.sh --handoff /root/gaia-handoff-RELEASE
+#   sudo ./scripts/deploy_gaia.sh --cold       # planned maintenance with downtime
 #   sudo ./scripts/deploy_gaia.sh --no-tls     # skip certbot (HTTP only / behind another edge)
 #   sudo CERTBOT_EMAIL=you@x.dev ./scripts/deploy_gaia.sh
 #   sudo ./scripts/deploy_gaia.sh --om-hosted  # om-* from Open-Meteo's hosted free API
@@ -19,9 +21,27 @@
 #   * Docker + docker compose, nginx, certbot present (the oracle host already has them)
 #   * the shared `ecosystem` docker network exists (created by the hub/oracles stack)
 #
-# Idempotent: re-run to redeploy after a `git pull`. Loopback-only containers,
+# For live updates use the two-port release kit in gaia/docs/ROLLING-DEPLOY.md.
+# Loopback-only containers,
 # nginx is the sole TLS edge (matches the oracle-family topology).
 set -euo pipefail
+
+if [[ "${1:-}" == --handoff ]]; then
+  # A staged production kit is private to root and contains the validated
+  # candidate, rollback and site digests. Never fall through to compose up.
+  if [[ $# != 2 || ! "$2" =~ ^/root/gaia-handoff-[a-zA-Z0-9._-]+$ || $(id -u) != 0 ]]; then
+    echo "Expected --handoff /root/gaia-handoff-RELEASE on the oracle host" >&2
+    exit 2
+  fi
+  cd -- "$2"
+  [[ "$(pwd -P)" == "$2" && "$(stat -c '%u:%a' .)" == 0:700 ]]
+  for item in plan.json tested.json backup-ok.json check.py switch.py gaia_handoff.py; do
+    [[ -f "$item" && ! -L "$item" && "$(stat -c '%u' "$item")" == 0 ]]
+  done
+  [[ ! -e start.json && ! -e switched.json ]]
+  umask 077
+  exec python3 -EB switch.py
+fi
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # GAIA answers on both a descriptive (iot) and a branded (gaia) hostname; the
@@ -35,6 +55,7 @@ NGINX_ENABLED="/etc/nginx/sites-enabled/${DOMAIN}"
 EMAIL="${CERTBOT_EMAIL:-}"
 DO_TLS=1
 OM_SELFHOST=1
+COLD=0
 # Two files: the Open-Meteo services (valid standalone, so a big-disk host can run
 # just them) plus the thin overlay that repoints gaia-backend at them.
 OM_NODE_FILE="$ROOT/gaia/docker-compose.om-node.yml"
@@ -44,8 +65,9 @@ OM_MIN_FREE_GB="${GAIA_OM_MIN_FREE_GB:-48}"
 for arg in "$@"; do
   case "$arg" in
     --no-tls) DO_TLS=0 ;;
+    --cold) COLD=1 ;;
     --om-hosted) OM_SELFHOST=0 ;;
-    -h|--help) sed -n '2,28p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,/^set -euo/{ /^set -euo/!p; }' "$0"; exit 0 ;;
     *) echo "Unknown option: $arg" >&2; exit 1 ;;
   esac
 done
@@ -56,6 +78,14 @@ if [[ "$(id -u)" -ne 0 ]]; then
 fi
 
 echo "=== GAIA deploy → https://${DOMAIN} (physical-world oracle gateway) ==="
+
+if (( ! COLD )); then
+  active="$(docker ps -q --filter label=com.docker.compose.project=gaia --filter label=com.docker.compose.service=gaia-backend)"
+  if [[ -n "$active" ]]; then
+    echo "GAIA is serving. Use --handoff with the prepared release kit (gaia/docs/ROLLING-DEPLOY.md), or --cold for planned downtime." >&2
+    exit 2
+  fi
+fi
 
 # ── 1. The shared ecosystem network (GAIA joins it; never owns it) ────────────
 if ! docker network inspect ecosystem >/dev/null 2>&1; then

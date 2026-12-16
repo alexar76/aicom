@@ -54,3 +54,30 @@ Listed below as taken.
   under compliance; the controls are unchanged. So far the registry title and description do not decide the category.
   Open: whether the router's category lags the page by a cycle (a reading a day later rules that out), or is set once
   when a tool is first indexed, or comes from something else.
+- 2026-12-14 14:49 UTC (`readings/20261214T144948Z-membership-after-day-later.json`), about 32 hours after the new
+  title was seen on Glimind's pages, and about 42 hours after the publish (Glimind answered 502 from before 08:20 to
+  14:46 UTC, so it is late): no move. The five emporion tools are still listed with no category and under data, never
+  under compliance, finance or security; every position equals the 06:42 reading of 12-13. One of 48 calls failed
+  (sanctions_screen with payments, not listed there in any earlier reading). The controls are unchanged. So a lag of one
+  cycle is ruled out: a new registry title and description do not move a tool into another category. Whether the
+  category is set once, when a tool is first indexed, is the open question for Glimind (mail to support@glimind.com
+  drafted 12-14, sent by the owner).
+
+## Glimind's answer (mail from support@glimind.com, received 2026-12-14, quoting allowed)
+
+- The category is set per tool. When a tool is first indexed, an automated classifier reads that tool's own name and
+  description, nothing else, and assigns one category from a fixed list: search, retrieval, web, code, data, database,
+  files, communication, email, calendar, finance, payments, media, ml, devops, browser, knowledge, productivity,
+  security, other. The registry entry's and the server's title and description are never read.
+- It is set once. The classifier labels only tools without a category, and nothing clears a category when a tool or its
+  entry changes. The five emporion tools were labelled data on 2026-11-16, the day they were first indexed.
+- Per Glimind: x402_check is payments, tool_list_cost is devops (not among the categories we tried).
+- An owner can change it: claim the listing (server page under /tools, or /makers; the claim verifies ownership and
+  returns an owner token), then `POST /v1/claim/category` with `{ id, ownerToken, category, toolNames? }`, for the
+  whole server or single tools; the category must be one in real use on the site. `POST /v1/claim/recheck` brings a
+  server's re-probe forward.
+- The 502s of 2026-12-14 morning were an outage on Glimind's side, fixed; live status at https://glimind.com/status.
+
+What this means for the readings above: "compliance" is not in Glimind's list, so the compliance column could never
+list anything; the 12-12 entry edit could not move a category by design; the "no move" readings agree with the answer.
+Nothing is claimed or changed at Glimind yet.

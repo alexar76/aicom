@@ -1,0 +1,122 @@
+{
+  "calls": {
+    "calls": [
+      {
+        "cause": null,
+        "end": "2026-12-14T15:17:49Z",
+        "http": 200,
+        "ms": 62122,
+        "phase": "before",
+        "result": "ok",
+        "start": "2026-12-14T15:16:47Z"
+      },
+      {
+        "cause": null,
+        "end": "2026-12-14T15:25:27Z",
+        "http": 200,
+        "ms": 72087,
+        "phase": "before",
+        "result": "ok",
+        "start": "2026-12-14T15:24:15Z"
+      },
+      {
+        "cause": null,
+        "end": "2026-12-14T16:15:54Z",
+        "http": 200,
+        "ms": 20482,
+        "phase": "after",
+        "result": "ok",
+        "start": "2026-12-14T16:15:33Z"
+      },
+      {
+        "cause": "in progress",
+        "end": "2026-12-14T16:15:55Z",
+        "http": 200,
+        "ms": 1,
+        "phase": "after",
+        "result": "failed",
+        "start": "2026-12-14T16:15:55Z"
+      },
+      {
+        "cause": null,
+        "end": "2026-12-14T16:16:50Z",
+        "http": 200,
+        "ms": 16985,
+        "phase": "after",
+        "result": "ok",
+        "start": "2026-12-14T16:16:33Z"
+      }
+    ],
+    "ready": "2026-12-14T16:15:01Z",
+    "utc": "2026-12-14T16:20:08Z"
+  },
+  "isolated_image_test": {
+    "elapsed": 20.004,
+    "late_readings": 0,
+    "pages_allowed": 40,
+    "returned": 11,
+    "seconds_per_page": 1.8,
+    "signature": true,
+    "started": 12,
+    "synthetic": true
+  },
+  "live_source_separate_process": {
+    "adapter": {
+      "ok": true,
+      "pages_complete": 39,
+      "pages_started": 40,
+      "points": 1948,
+      "seconds": 20.038,
+      "signature_verified": true,
+      "temporary_key": true
+    },
+    "id": "bca1107daca3ccfb926bb4c7b1645b7611e4f180c545c630ffae34f826ecb672",
+    "utc": "2026-12-14T16:18:02Z"
+  },
+  "previous_timeouts": {
+    "times": [
+      "2026-12-14T15:17:47Z",
+      "2026-12-14T15:25:15Z"
+    ],
+    "utc": "2026-12-14T15:40:50Z"
+  },
+  "public_probes": [
+    {
+      "end": "2026-12-14T16:15:55Z",
+      "http": 200,
+      "measurement_present": true,
+      "seconds": 16.659,
+      "start": "2026-12-14T16:15:39Z",
+      "station": {
+        "age_ms": 1477,
+        "cached": true,
+        "has_reading": true,
+        "hotspot_count": 733,
+        "id": "safecast-adelaide",
+        "layer": "radiation",
+        "mode": "live",
+        "online": true,
+        "refreshing": false,
+        "stale": true
+      }
+    },
+    {
+      "end": "2026-12-14T16:16:50Z",
+      "http": 200,
+      "measurement_present": true,
+      "seconds": 24.956,
+      "start": "2026-12-14T16:16:25Z",
+      "station": {
+        "age_ms": 0,
+        "cached": false,
+        "has_reading": true,
+        "hotspot_count": 1948,
+        "id": "safecast-adelaide",
+        "layer": "radiation",
+        "mode": "live",
+        "online": true
+      }
+    }
+  ],
+  "targeted_tests": 105
+}

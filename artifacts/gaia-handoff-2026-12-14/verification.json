@@ -1,0 +1,264 @@
+{
+  "atlas": {
+    "gaia_invoke": {
+      "200": 28
+    },
+    "health": {
+      "cached_readings": 866,
+      "ok": true,
+      "poll_count": 125,
+      "poll_errors": 0,
+      "stale": false,
+      "stations": 1162,
+      "status": "ok",
+      "version": "0.5.2"
+    },
+    "log_markers": {},
+    "nginx_timeouts": 0,
+    "transition": {
+      "200": 265
+    },
+    "transition_errors": {},
+    "utc": "2026-12-14T18:26:59Z"
+  },
+  "edge": {
+    "bridge_labels": 0,
+    "bridge_listeners": 0,
+    "bridge_stopped": true,
+    "containers": {
+      "bridge": {
+        "health": {
+          "200": 154
+        },
+        "invokes": {
+          "200": 157,
+          "402": 3
+        }
+      },
+      "original": {
+        "health": {
+          "200": 141
+        },
+        "invokes": {
+          "200": 110
+        }
+      },
+      "primary": {
+        "health": {
+          "200": 46
+        },
+        "invokes": {
+          "200": 87
+        }
+      }
+    },
+    "cut": "2026-12-14T18:21:59Z",
+    "first": "2026-12-14T18:24:17Z",
+    "full_window": true,
+    "gaia_journal": [
+      {
+        "count": 110,
+        "http": {
+          "200": 110
+        },
+        "max_ms": 19033
+      },
+      {
+        "count": 160,
+        "http": {
+          "200": 157,
+          "402": 3
+        },
+        "max_ms": 5714
+      },
+      {
+        "count": 87,
+        "http": {
+          "200": 87
+        },
+        "max_ms": 2703
+      }
+    ],
+    "hostwide_5xx": {
+      "during": {},
+      "ready": {}
+    },
+    "invokes": {
+      "during": {
+        "200": 267,
+        "402": 3
+      },
+      "ready": {
+        "200": 87
+      }
+    },
+    "nginx_restored": true,
+    "nginx_upstream_errors": {},
+    "restarts": 0,
+    "scanned": 907,
+    "second": "2026-12-14T18:26:35Z",
+    "utc": "2026-12-14T18:27:47Z",
+    "volume_locked": true
+  },
+  "external_check": {
+    "finished_utc": "2026-12-14T18:28:37.718387+00:00",
+    "notes": [],
+    "ok": true,
+    "warnings": [],
+    "within_phase": {
+      "poll_count": 1,
+      "poll_errors": 0
+    }
+  },
+  "health": {
+    "by_domain": {
+      "gaia.modelmarket.dev": {
+        "count": 166,
+        "max_ms": 5989,
+        "median_ms": 452,
+        "p95_ms": 689,
+        "responses": {
+          "200": 166
+        }
+      },
+      "iot.modelmarket.dev": {
+        "count": 167,
+        "max_ms": 4985,
+        "median_ms": 462,
+        "p95_ms": 698,
+        "responses": {
+          "200": 167
+        }
+      }
+    },
+    "end": "2026-12-14T18:27:05Z",
+    "longest_gap_between_starts_s": 2.0,
+    "overall": {
+      "count": 333,
+      "max_ms": 5989,
+      "median_ms": 457,
+      "p95_ms": 698,
+      "responses": {
+        "200": 333
+      }
+    },
+    "start": "2026-12-14T18:21:31Z",
+    "throughout_handoff": {
+      "count": 275,
+      "max_ms": 5989,
+      "median_ms": 462,
+      "p95_ms": 709,
+      "responses": {
+        "200": 275
+      }
+    }
+  },
+  "image": "sha256:a72e31f7de8dbf594b817a3e19c8f0094160ff26be1cc96aafe5cdd0a6b7446d",
+  "installed_files": 156,
+  "payment_status_counts": {
+    "previous_hour": [
+      [
+        "gaia.weather.read@v1",
+        "anonymous",
+        "payment_required",
+        "payment",
+        12
+      ]
+    ],
+    "switch": [
+      [
+        "gaia.weather.read@v1",
+        "anonymous",
+        "payment_required",
+        "payment",
+        3
+      ]
+    ]
+  },
+  "previous": {
+    "invoke_502": 56,
+    "nginx_causes": {
+      "Connection refused": 1,
+      "prematurely closed": 1,
+      "reset by peer": 54
+    },
+    "ready": "2026-12-14T16:47:23Z",
+    "start": "2026-12-14T16:45:11Z"
+  },
+  "production": {
+    "active": "cf4f4a30e63e",
+    "bridge": "56fcb1d9412d",
+    "database_ok": true,
+    "device_files": 2311,
+    "devices": 1155,
+    "labels": 0,
+    "log_advanced": true,
+    "old": "23bc5624cf5b",
+    "original_image": true,
+    "pip_check": true,
+    "python_packages": 58,
+    "python_versions_unchanged": true,
+    "ready": "2026-12-14T18:26:35Z",
+    "rollback": "c433a3c921dc",
+    "rollback_state": "created",
+    "schema_unchanged": true,
+    "start": "2026-12-14T18:21:59Z",
+    "tools": 79,
+    "transfers": [
+      {
+        "drain_and_activate_s": 6.159,
+        "from_port": 9320,
+        "old_exit": 0,
+        "queued_health": 200,
+        "reload_s": 0.661,
+        "to_port": 19320,
+        "utc": "2026-12-14T18:24:17Z",
+        "warm_s": 131.701
+      },
+      {
+        "drain_and_activate_s": 1.289,
+        "from_port": 19320,
+        "old_exit": 0,
+        "queued_health": 200,
+        "reload_s": 0.633,
+        "to_port": 9320,
+        "utc": "2026-12-14T18:26:35Z",
+        "warm_s": 135.794
+      }
+    ],
+    "verified_api": true,
+    "volume": true,
+    "writers": 1
+  },
+  "source_files": {
+    "gaia/gaia/capabilities.py": {
+      "before": "9e92898e3bd6885f1b85165db526296b76d8d29309eae284a3bc680b79e8463a",
+      "main": "cdfd59a9e53e32466985d67dab72b0e0ed95bbbbf11cb225d7f8449cfa42549e"
+    },
+    "gaia/gaia/main.py": {
+      "before": "51912833e7dc0fda23b665ebe824c322fbba75892b039b9ff003cb9536b3bd47",
+      "main": "b60b0b23de03b40d2b882f8dd2d7ef2451e7900ce6aa210f2c2441f94d54ceb3"
+    }
+  },
+  "tests": {
+    "gaia": 1188,
+    "linux_rehearsal": {
+      "elapsed": 0.825,
+      "old": -15,
+      "queued": 12,
+      "simulated": true,
+      "succeeded": 12,
+      "temporary_keys": true
+    },
+    "release": 7
+  },
+  "tracked_files": 118,
+  "usdm": {
+    "first_snapshot": "missing map data usdm-01",
+    "later": [
+      47,
+      47
+    ]
+  },
+  "version": "58037dfbbb544f396954ec4f797e1d5084cd508c"
+}

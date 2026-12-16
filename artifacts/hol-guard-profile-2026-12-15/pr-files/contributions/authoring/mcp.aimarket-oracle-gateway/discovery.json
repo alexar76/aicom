@@ -1,0 +1,368 @@
+{
+  "adapter": "mcp",
+  "digest": "983e4a1d48051cb85b9e9f53084e676e74fb7c1baa446717e1cc35cbd10e06e7",
+  "limitations": [
+    "mcp-inventory-is-snapshot",
+    "mcp-schemas-fingerprinted-not-executed",
+    "mcp-tool-annotations-untrusted",
+    "metadata-is-not-semantics"
+  ],
+  "metadata": {
+    "description": "Pay-per-call verifiable oracle tools (randomness, delay functions, reputation, routing, risk and others) served through a configured AIMarket hub or oracle URL. Reviews the 35 oracle calls: each sends its arguments to that endpoint and is a metered paid call. The local catalogue tool list_oracle_capabilities inherits Guard defaults. External and off until locally enabled.",
+    "executable": "",
+    "homepage": "https://github.com/alexar76/aimarket-oracle-gateway",
+    "kind": "mcp",
+    "launcher": "uvx",
+    "license": "MIT",
+    "name": "AIMarket Oracle Gateway",
+    "package": "aimarket-oracle-gateway",
+    "publisher": {
+      "displayName": "AIMarket (alexar76)",
+      "id": "io.github.alexar76"
+    },
+    "slug": "aimarket-oracle-gateway",
+    "upstreamVersion": "0.4.0"
+  },
+  "operations": [
+    {
+      "evidenceSha256": "6ac35116909c0a1809cde9f523d1bd5d65d831f815b6187d74acd2c616549edc",
+      "flags": [],
+      "hints": [],
+      "id": "tool-db1d6aa0f6fbea8a",
+      "name": "aestus_open",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "2316a7dd30d150155e9d93fa9ee470097ad5deba0c4466230c8ace27e362c767",
+      "flags": [],
+      "hints": [],
+      "id": "tool-de01cabcc23ec0b5",
+      "name": "aestus_seal",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "cf986a96e4ac536414b04530872fca6cf38d793a0e562e1f215b8b92627875a1",
+      "flags": [],
+      "hints": [],
+      "id": "tool-397fecddae278762",
+      "name": "aestus_verify",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "646f11b50325957404d98e3146373a096d0099ddd9d281576d92777f2d7c8238",
+      "flags": [],
+      "hints": [],
+      "id": "tool-cffbd504b63d7f9f",
+      "name": "aggregate_values",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "b26bf37942566fd21075399ce9c3b57fc948f4320cb80f917ca5c642c07727de",
+      "flags": [],
+      "hints": [],
+      "id": "tool-f88e1ad75bfff017",
+      "name": "analyze_cascade_risk",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "6f6a8cb517f7a3da2892af7fd886d4a0e49c31ca4dfb55ce135224e1785e8867",
+      "flags": [],
+      "hints": [],
+      "id": "tool-f95a75a6b4d0e076",
+      "name": "analyze_network_resilience",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "cc560280b95b68426d399401bd9af2d7b8335036b66d2831f21ebdb04dd8989f",
+      "flags": [],
+      "hints": [],
+      "id": "tool-c9babce87217399d",
+      "name": "ask_oracle",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "7a27fee8e7e4132ca113d0509aa31a08f1de8a0665514592c4e824b865557eff",
+      "flags": [],
+      "hints": [],
+      "id": "tool-b83b271b04d24e81",
+      "name": "audit_compute_cost",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "75dfb9909b5241997b572e9c163d09cc3690a9b9c54b30a807b1239fc969b31f",
+      "flags": [],
+      "hints": [],
+      "id": "tool-81358c2839116253",
+      "name": "betti_distance",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "3fff00f19edd02e5c83e2d8ea05f0230a5c0e336cb31360338a2cf698709b943",
+      "flags": [],
+      "hints": [],
+      "id": "tool-50c2fbfc523c51e9",
+      "name": "betti_homology",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "2f2ddc30948b0d772fd70cf21342f92492668207b7d95bc1d93e8d2ff6386613",
+      "flags": [],
+      "hints": [],
+      "id": "tool-accf8cb056835a37",
+      "name": "compute_least_time_route",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "93cb12771ea464c793ff0d194404a184cd63c64b2529caff05af3b2d145db62a",
+      "flags": [],
+      "hints": [],
+      "id": "tool-77ef8b5d36d55b7f",
+      "name": "compute_vdf",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "c4e70aaebe00a28f56673e2033df86954738d76e6cc5236ce7faff11229a8b7d",
+      "flags": [],
+      "hints": [],
+      "id": "tool-92a0cc7c74349061",
+      "name": "fourier_spectrum",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "7fd02103bba959f83132d7de054d1b1547be663f6ce93c0849e66162a2752eb8",
+      "flags": [],
+      "hints": [],
+      "id": "tool-0142f8b73f70d894",
+      "name": "fourier_verify",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "e46a3e5c064de1d2b4f936be98ea7de1936a1bd5838514e5cd29dee521d76b92",
+      "flags": [],
+      "hints": [],
+      "id": "tool-db4971018b042e49",
+      "name": "gauss_field",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "9b1c20e3bcc8a3142123e1f9b49be05fe2dfcf4cea56d96d05e16220eb3cd1f0",
+      "flags": [],
+      "hints": [],
+      "id": "tool-a139d0d5653e271f",
+      "name": "gauss_suggest",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "6f82ca6b42f298a7070086219f2df5560819473cddc5e97acd40a61952018d62",
+      "flags": [],
+      "hints": [],
+      "id": "tool-33bd35848cc2a149",
+      "name": "gauss_verify",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "242621d41044596868fb94f95b4f719843ab1ed5916f8ace6e04d61b37539bfd",
+      "flags": [],
+      "hints": [
+        "read-name"
+      ],
+      "id": "tool-64d7bfb8844455b0",
+      "name": "get_agent_trust",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "fd738de840556ef20296fb9a976c920cdc3bf15b7749d4dddb493da5dd886778",
+      "flags": [],
+      "hints": [
+        "read-name"
+      ],
+      "id": "tool-5ca2d7f1901e3f4e",
+      "name": "get_blue_noise",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "42a8945459af3a16f9cd799eab53c2c8367e4dbcc374328023295b4b3975a4df",
+      "flags": [],
+      "hints": [
+        "read-name"
+      ],
+      "id": "tool-96f9b6fe67c091e0",
+      "name": "get_quasirandom_sequence",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "5e531d9bf864a69e9a908186c41fca9a5be3debac52fb051ce24c0a9fca22efc",
+      "flags": [],
+      "hints": [
+        "read-name"
+      ],
+      "id": "tool-295083a52611bb32",
+      "name": "get_random",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "ef7297afba48a599b3460475b990aa70605c4c7aa9176bf63521c83d0cfcdbd3",
+      "flags": [],
+      "hints": [
+        "read-name"
+      ],
+      "id": "tool-5a314e0423bf7a21",
+      "name": "get_randomness_beacon",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "dc38470319fdab8220304b306eb65104502fa8e05bb6244fdbb320aecf9232de",
+      "flags": [],
+      "hints": [
+        "read-name"
+      ],
+      "id": "tool-293d756b07afbcad",
+      "name": "get_reputation_scores",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "f8bd286067fdd8509adc6324f8c9e4ffc952bf81d75e7255b0bfed2483b85457",
+      "flags": [],
+      "hints": [],
+      "id": "tool-fa3a2def062e0289",
+      "name": "kantor_transport",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "343471f0cd1c7529efad3e65a3843e20d72da806912c1e93d19c8af3d1b1732a",
+      "flags": [],
+      "hints": [],
+      "id": "tool-26fa936d69aae2a4",
+      "name": "kantor_verify",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "6cfc5a6e9008618a4be12563b7611408d658b9d73154536a96166016f150073a",
+      "flags": [],
+      "hints": [
+        "read-name"
+      ],
+      "id": "tool-73b314bfd04234dc",
+      "name": "list_oracle_capabilities",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "8c09b47253c6b606bf17f95aea7509b7e2f424a698a9999d7ea78147d63b18c9",
+      "flags": [],
+      "hints": [],
+      "id": "tool-ed0986ff594101b4",
+      "name": "optimize_route",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "7d68c8df6da884ff03f62a85e9a7ce574980c4cb344066e3eb41723a5fb1c01c",
+      "flags": [],
+      "hints": [],
+      "id": "tool-500dae4da47fd432",
+      "name": "sortes_draw",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "6c70aef6443f8b8f7679a9d3a68cfb53c05748e1f62eb4836690c2a74f65efbd",
+      "flags": [],
+      "hints": [],
+      "id": "tool-e1e8f363cecf7597",
+      "name": "sortes_verify",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "6251e4d41d40a266809cd73a1074783316df5fdc69b55df4dd638ca9b0b81dd3",
+      "flags": [],
+      "hints": [],
+      "id": "tool-7b8e62ea6777aacb",
+      "name": "verify_cascade_risk",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "cb70205e293e5806f6b459ff07be291e3bb12c511e083b2606e1bde55fa701f0",
+      "flags": [],
+      "hints": [],
+      "id": "tool-db0adccb099b6ebf",
+      "name": "verify_compute_cost",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "c76c859706ca2a2be3aa31dad1a5336573a6c8a86de7f11be316c9962016cb99",
+      "flags": [],
+      "hints": [],
+      "id": "tool-7609103154cfce7d",
+      "name": "verify_least_time_route",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "6ab9008fa7e305a1a092fa4e4e6e6f9610a2afbc1f1700a80aa31552cc652543",
+      "flags": [],
+      "hints": [],
+      "id": "tool-1c68f6ca02cb37a8",
+      "name": "verify_network_resilience",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "700c1dfe1fc36218f9c3d9e14ea5dd6e66ec6d3689501261c23bc8acbc3bb956",
+      "flags": [],
+      "hints": [],
+      "id": "tool-3caff11c7591891a",
+      "name": "verify_random",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "550f77dc5346abd6238894800bf1ec0660abbc3641c8c4fda128684afdeb71a5",
+      "flags": [],
+      "hints": [],
+      "id": "tool-689e8f258a39be96",
+      "name": "verify_reputation",
+      "optionsWithValues": [],
+      "path": []
+    },
+    {
+      "evidenceSha256": "71be8c25eb6c4d64454e673cca146006f4577da96c52c2f553a5b16a46cc4806",
+      "flags": [],
+      "hints": [],
+      "id": "tool-45bbc81dc48b07ef",
+      "name": "verify_vdf",
+      "optionsWithValues": [],
+      "path": []
+    }
+  ],
+  "schemaVersion": "guard.extension-discovery.v1",
+  "sourceSha256": "08c756bb8891b291b1949c896fca53a36f4213f71047cf3138df5d3eeef9a965"
+}

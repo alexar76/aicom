@@ -1,0 +1,1704 @@
+{
+  "after": {
+    "argo": [
+      3,
+      0,
+      0,
+      0,
+      352,
+      352
+    ],
+    "at_least_five_seconds": {
+      "ea": 1,
+      "hubeau": 17,
+      "usace": 4
+    },
+    "devices": {
+      "argo-01": [
+        3,
+        0,
+        0,
+        0,
+        352,
+        352
+      ],
+      "aurn-01": [
+        1,
+        1,
+        1,
+        0,
+        2119,
+        2119
+      ],
+      "autobahn-road-warnings-01": [
+        2,
+        0,
+        2,
+        0,
+        1932,
+        1932
+      ],
+      "epa-uv-01": [
+        3,
+        0,
+        3,
+        0,
+        4761,
+        4761
+      ],
+      "safecast-adelaide": [
+        3,
+        0,
+        0,
+        0,
+        241,
+        241
+      ],
+      "safecast-melbourne": [
+        3,
+        0,
+        0,
+        0,
+        215,
+        215
+      ],
+      "sta-01": [
+        1,
+        1,
+        1,
+        0,
+        2216,
+        2216
+      ],
+      "toronto-road-restrictions-01": [
+        6,
+        0,
+        0,
+        0,
+        291,
+        291
+      ],
+      "usdm-01": [
+        3,
+        0,
+        0,
+        0,
+        144,
+        144
+      ],
+      "usgs-river-01": [
+        1,
+        0,
+        0,
+        0,
+        51,
+        51
+      ],
+      "usgs-river-colorado": [
+        1,
+        0,
+        0,
+        0,
+        137,
+        137
+      ],
+      "usgs-river-columbia": [
+        1,
+        0,
+        0,
+        0,
+        39,
+        39
+      ],
+      "usgs-river-hudson": [
+        1,
+        0,
+        0,
+        0,
+        35,
+        35
+      ],
+      "usgs-river-kansas": [
+        1,
+        0,
+        0,
+        0,
+        106,
+        106
+      ],
+      "usgs-river-mississippi-br": [
+        1,
+        0,
+        0,
+        0,
+        51,
+        51
+      ],
+      "usgs-river-mississippi-stpaul": [
+        1,
+        0,
+        0,
+        0,
+        117,
+        117
+      ],
+      "usgs-river-missouri": [
+        1,
+        0,
+        0,
+        0,
+        62,
+        62
+      ],
+      "usgs-river-ohio": [
+        1,
+        0,
+        0,
+        0,
+        86,
+        86
+      ],
+      "usgs-river-potomac": [
+        1,
+        0,
+        0,
+        0,
+        73,
+        73
+      ],
+      "usgs-river-rio-grande": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "usgs-river-sacramento": [
+        1,
+        0,
+        0,
+        0,
+        36,
+        36
+      ],
+      "usgs-river-snake": [
+        1,
+        0,
+        0,
+        0,
+        50,
+        50
+      ],
+      "usgs-river-willamette": [
+        1,
+        0,
+        0,
+        0,
+        108,
+        108
+      ],
+      "usgs-wq-01": [
+        2,
+        0,
+        0,
+        0,
+        410,
+        410
+      ]
+    },
+    "end": 1797327981.0,
+    "explicit_timeout_devices": {
+      "aurn-01": {
+        "connect": 1
+      },
+      "aurn-camden-01": {
+        "connect": 1
+      },
+      "aurn-hackney-01": {
+        "connect": 1
+      },
+      "aurn-towerhamlets-01": {
+        "connect": 1
+      },
+      "aurn-westminster-01": {
+        "connect": 1
+      },
+      "ea-tide-e73839": {
+        "deadline": 1
+      },
+      "snow-teton": {
+        "connect": 1
+      },
+      "sta-01": {
+        "connect": 1
+      }
+    },
+    "extras": [
+      13,
+      1,
+      0,
+      0,
+      137,
+      137
+    ],
+    "failure_reasons": {
+      "connect": 7,
+      "deadline": 1,
+      "empty": 38,
+      "http": 4,
+      "other": 19,
+      "stale": 12,
+      "unreachable": 7
+    },
+    "http": {
+      "200": 977,
+      "402": 3
+    },
+    "hub": [
+      40,
+      0,
+      28,
+      17,
+      7988,
+      12622
+    ],
+    "ok_reads": [
+      861,
+      0,
+      177,
+      17,
+      1989,
+      12622
+    ],
+    "other": [
+      909,
+      88,
+      173,
+      5,
+      1873,
+      6002
+    ],
+    "overall": [
+      980,
+      92,
+      201,
+      22,
+      2131,
+      12622
+    ],
+    "paired": [
+      875,
+      57,
+      175,
+      21,
+      2215,
+      12622
+    ],
+    "reads": [
+      949,
+      88,
+      201,
+      22,
+      2178,
+      12622
+    ],
+    "river_ok": [
+      13,
+      0,
+      0,
+      0,
+      137,
+      137
+    ],
+    "rivers": [
+      14,
+      1,
+      0,
+      0,
+      137,
+      137
+    ],
+    "start": 1797327081.0,
+    "usgs_argo_calls": [
+      [
+        "argo-01",
+        326.0,
+        "ok"
+      ],
+      [
+        "argo-01",
+        352.0,
+        "ok"
+      ],
+      [
+        "usgs-river-01",
+        51.0,
+        "ok"
+      ],
+      [
+        "usgs-river-colorado",
+        137.0,
+        "ok"
+      ],
+      [
+        "usgs-river-sacramento",
+        36.0,
+        "ok"
+      ],
+      [
+        "usgs-river-mississippi-br",
+        51.0,
+        "ok"
+      ],
+      [
+        "usgs-river-willamette",
+        108.0,
+        "ok"
+      ],
+      [
+        "usgs-river-missouri",
+        62.0,
+        "ok"
+      ],
+      [
+        "usgs-river-mississippi-stpaul",
+        117.0,
+        "ok"
+      ],
+      [
+        "usgs-river-kansas",
+        106.0,
+        "ok"
+      ],
+      [
+        "usgs-river-columbia",
+        39.0,
+        "ok"
+      ],
+      [
+        "usgs-river-ohio",
+        86.0,
+        "ok"
+      ],
+      [
+        "usgs-river-hudson",
+        35.0,
+        "ok"
+      ],
+      [
+        "usgs-river-potomac",
+        73.0,
+        "ok"
+      ],
+      [
+        "usgs-river-rio-grande",
+        1.0,
+        "failed"
+      ],
+      [
+        "usgs-river-snake",
+        50.0,
+        "ok"
+      ],
+      [
+        "argo-01",
+        285.0,
+        "ok"
+      ]
+    ],
+    "usgs_failures": {
+      "usgs-river-rio-grande": {
+        "empty": 1
+      }
+    }
+  },
+  "archives": {
+    "after_bytes": 1683477309,
+    "before_bytes": 12733947904,
+    "checked": 10,
+    "free_bytes": 13688619008,
+    "saved_bytes": 11050470595,
+    "snapshots": [
+      {
+        "archive_sha": "f8905d14f5d4d8eb23c637899101a1c4bb29a2abd40c58e2f8306278b41d2ab3",
+        "original": 1276903424,
+        "raw_sha": "4644321716f27066b785559531e444ec1262b2aed18cd0b334df817291458366",
+        "size": 168841445,
+        "tag": "gaia-air-20261214",
+        "verified": true
+      },
+      {
+        "archive_sha": "7f5d2de82222c442ed9fcbfef1cf42005ffbf454806a1698499b8e8aeb4ea7bf",
+        "original": 1273372672,
+        "raw_sha": "71498eae284d0288bf1bbc5581971b1339180aca5bac5a673688e2fc601b626d",
+        "size": 168346204,
+        "tag": "gaia-availability-20261214",
+        "verified": true
+      },
+      {
+        "archive_sha": "bf649c56b48dc152edf65cad64711a2ecca03fcc48516e7ad60994ad4bc64f33",
+        "original": 1275973632,
+        "raw_sha": "f445b2c833882622f116430484d0b180b262c995bd999854f09fe78f799627cb",
+        "size": 168708116,
+        "tag": "gaia-availability2-20261214",
+        "verified": true
+      },
+      {
+        "archive_sha": "4ac69b7a754db9ebd3767c80863dff02f6381506c7ca89a4bc3b86d18d4586e5",
+        "original": 1278423040,
+        "raw_sha": "e405ead8f9f94854e97f3634429cdc704c62c2105d5f9fbc6ebce0af475735e2",
+        "size": 169054367,
+        "tag": "gaia-handoff-20261214",
+        "verified": true
+      },
+      {
+        "archive_sha": "67d68e6dbfcd8c672fc3ccc4dee034251cf208c768306cd2cd0aeb7d9a906001",
+        "original": 1280573440,
+        "raw_sha": "09ba526cb2ce2bf8372e45c47c763826cc0893c96c27e3ef64c22ba91f4d8132",
+        "size": 169360907,
+        "tag": "gaia-handoff-bounded-20261214",
+        "verified": true
+      },
+      {
+        "archive_sha": "490775599e25e60ed13d0ffb9b1eb4537cedd978bc82a475ad56e4121d55ef62",
+        "original": 1279168512,
+        "raw_sha": "ce6c91e436e6b13012d2aedd9d1f2b01a1006c36b2fe2470afd4d6dc38db4a8f",
+        "size": 169160640,
+        "tag": "gaia-handoff-fast-20261214",
+        "verified": true
+      },
+      {
+        "archive_sha": "7bd27b215f5a90904c99ef6a590c7148cc7ba473c0a372fd13b999dac1fbe4ed",
+        "original": 1266405376,
+        "raw_sha": "2bfaac103733928f0e6624dd17af939f8190aa9d609ee7b49cf95276a354e070",
+        "size": 167364335,
+        "tag": "gaia-otel-20261214",
+        "verified": true
+      },
+      {
+        "archive_sha": "0da050be231a8758bcd34da7fea405e441ec6f967b448a3ca18ec52b3967a750",
+        "original": 1276440576,
+        "raw_sha": "d61f8885447e6e2565510fbc64c343efe9ab6bee8d4dc74a3c1472163ad9496b",
+        "size": 168776861,
+        "tag": "gaia-safecast-20261214",
+        "verified": true
+      },
+      {
+        "archive_sha": "f30f849ad04020268cf2d1d60fc0d847cd9cf83033000bea48f6691391374567",
+        "original": 1267777536,
+        "raw_sha": "a83f293df8c556bbf1f5b67c222bc8aa6720c0b479d71cb5d8816481b3ff0a3b",
+        "size": 167548978,
+        "tag": "gaia-sources-20261214",
+        "verified": true
+      },
+      {
+        "archive_sha": "97d3f3cfa3f1f6551fe91ec77675512eeefbc0927397863ab8246d2214ae14f2",
+        "original": 1258909696,
+        "raw_sha": "6d865d21f3a8c43a74744e78cc8b7f22621c154425f80c5cd0632182ccc2fbed",
+        "size": 166315456,
+        "tag": "gaia504-20261213",
+        "verified": true
+      }
+    ]
+  },
+  "array_fields": [
+    "calls",
+    "non_ok",
+    "at_least_1000_ms",
+    "at_least_5000_ms",
+    "p95_ms",
+    "max_ms"
+  ],
+  "before": {
+    "argo": [
+      3,
+      0,
+      0,
+      0,
+      161,
+      161
+    ],
+    "at_least_five_seconds": {
+      "bafu": 3,
+      "epa": 3,
+      "fintraffic": 1,
+      "hubeau": 5,
+      "usace": 4,
+      "usgs": 8
+    },
+    "devices": {
+      "argo-01": [
+        3,
+        0,
+        0,
+        0,
+        161,
+        161
+      ],
+      "aurn-01": [
+        1,
+        1,
+        1,
+        0,
+        2026,
+        2026
+      ],
+      "autobahn-road-warnings-01": [
+        3,
+        0,
+        3,
+        0,
+        2272,
+        2272
+      ],
+      "epa-uv-01": [
+        3,
+        0,
+        3,
+        3,
+        6080,
+        6080
+      ],
+      "safecast-adelaide": [
+        2,
+        0,
+        0,
+        0,
+        77,
+        77
+      ],
+      "safecast-melbourne": [
+        2,
+        0,
+        0,
+        0,
+        113,
+        113
+      ],
+      "sta-01": [
+        1,
+        1,
+        1,
+        0,
+        2194,
+        2194
+      ],
+      "toronto-road-restrictions-01": [
+        6,
+        0,
+        0,
+        0,
+        797,
+        797
+      ],
+      "usdm-01": [
+        2,
+        0,
+        0,
+        0,
+        217,
+        217
+      ],
+      "usgs-river-01": [
+        1,
+        0,
+        0,
+        0,
+        40,
+        40
+      ],
+      "usgs-river-colorado": [
+        1,
+        1,
+        1,
+        1,
+        5112,
+        5112
+      ],
+      "usgs-river-columbia": [
+        1,
+        1,
+        1,
+        1,
+        5095,
+        5095
+      ],
+      "usgs-river-hudson": [
+        1,
+        1,
+        1,
+        0,
+        3093,
+        3093
+      ],
+      "usgs-river-kansas": [
+        1,
+        1,
+        1,
+        1,
+        5105,
+        5105
+      ],
+      "usgs-river-mississippi-br": [
+        1,
+        1,
+        1,
+        0,
+        3096,
+        3096
+      ],
+      "usgs-river-mississippi-stpaul": [
+        1,
+        1,
+        1,
+        1,
+        5095,
+        5095
+      ],
+      "usgs-river-missouri": [
+        1,
+        1,
+        1,
+        1,
+        5103,
+        5103
+      ],
+      "usgs-river-ohio": [
+        1,
+        1,
+        1,
+        1,
+        6001,
+        6001
+      ],
+      "usgs-river-potomac": [
+        1,
+        1,
+        1,
+        0,
+        3091,
+        3091
+      ],
+      "usgs-river-rio-grande": [
+        1,
+        1,
+        1,
+        0,
+        3093,
+        3093
+      ],
+      "usgs-river-sacramento": [
+        1,
+        1,
+        1,
+        1,
+        6001,
+        6001
+      ],
+      "usgs-river-snake": [
+        1,
+        1,
+        1,
+        0,
+        3123,
+        3123
+      ],
+      "usgs-river-willamette": [
+        1,
+        1,
+        1,
+        1,
+        6006,
+        6006
+      ],
+      "usgs-wq-01": [
+        3,
+        0,
+        0,
+        0,
+        547,
+        547
+      ]
+    },
+    "end": 1797326736.0,
+    "explicit_timeout_devices": {
+      "aurn-01": {
+        "connect": 1
+      },
+      "aurn-camden-01": {
+        "connect": 1
+      },
+      "aurn-hackney-01": {
+        "connect": 1
+      },
+      "aurn-towerhamlets-01": {
+        "connect": 1
+      },
+      "aurn-westminster-01": {
+        "connect": 1
+      },
+      "bafu-diepoldsau-01": {
+        "deadline": 1
+      },
+      "bafu-rheinfelden-01": {
+        "deadline": 1
+      },
+      "bafu-thun-01": {
+        "deadline": 1
+      },
+      "cwop-01": {
+        "connect": 1
+      },
+      "sta-01": {
+        "connect": 1
+      },
+      "usgs-river-colorado": {
+        "connect": 1
+      },
+      "usgs-river-columbia": {
+        "connect": 1
+      },
+      "usgs-river-hudson": {
+        "connect": 1
+      },
+      "usgs-river-kansas": {
+        "connect": 1
+      },
+      "usgs-river-mississippi-br": {
+        "connect": 1
+      },
+      "usgs-river-mississippi-stpaul": {
+        "connect": 1
+      },
+      "usgs-river-missouri": {
+        "connect": 1
+      },
+      "usgs-river-ohio": {
+        "deadline": 1
+      },
+      "usgs-river-potomac": {
+        "connect": 1
+      },
+      "usgs-river-rio-grande": {
+        "connect": 1
+      },
+      "usgs-river-sacramento": {
+        "deadline": 1
+      },
+      "usgs-river-snake": {
+        "connect": 1
+      },
+      "usgs-river-willamette": {
+        "deadline": 1
+      }
+    },
+    "extras": [
+      13,
+      13,
+      13,
+      8,
+      6006,
+      6006
+    ],
+    "failure_reasons": {
+      "connect": 17,
+      "deadline": 6,
+      "empty": 17,
+      "http": 5,
+      "other": 16,
+      "stale": 19,
+      "unreachable": 3
+    },
+    "http": {
+      "200": 998,
+      "402": 3
+    },
+    "hub": [
+      20,
+      0,
+      20,
+      5,
+      8086,
+      9113
+    ],
+    "ok_reads": [
+      885,
+      0,
+      145,
+      9,
+      1784,
+      11563
+    ],
+    "other": [
+      948,
+      83,
+      158,
+      19,
+      2103,
+      11563
+    ],
+    "overall": [
+      1001,
+      86,
+      178,
+      24,
+      2194,
+      11563
+    ],
+    "paired": [
+      871,
+      79,
+      170,
+      24,
+      2826,
+      11563
+    ],
+    "reads": [
+      968,
+      83,
+      178,
+      24,
+      2251,
+      11563
+    ],
+    "river_ok": [
+      1,
+      0,
+      0,
+      0,
+      40,
+      40
+    ],
+    "rivers": [
+      14,
+      13,
+      13,
+      8,
+      6006,
+      6006
+    ],
+    "start": 1797325836.0,
+    "usgs_argo_calls": [
+      [
+        "argo-01",
+        116.0,
+        "ok"
+      ],
+      [
+        "usgs-river-01",
+        40.0,
+        "ok"
+      ],
+      [
+        "argo-01",
+        151.0,
+        "ok"
+      ],
+      [
+        "usgs-river-mississippi-br",
+        3096.0,
+        "failed"
+      ],
+      [
+        "usgs-river-colorado",
+        5112.0,
+        "failed"
+      ],
+      [
+        "usgs-river-sacramento",
+        6001.0,
+        "failed"
+      ],
+      [
+        "usgs-river-willamette",
+        6006.0,
+        "failed"
+      ],
+      [
+        "usgs-river-missouri",
+        5103.0,
+        "failed"
+      ],
+      [
+        "usgs-river-mississippi-stpaul",
+        5095.0,
+        "failed"
+      ],
+      [
+        "usgs-river-kansas",
+        5105.0,
+        "failed"
+      ],
+      [
+        "usgs-river-hudson",
+        3093.0,
+        "failed"
+      ],
+      [
+        "usgs-river-columbia",
+        5095.0,
+        "failed"
+      ],
+      [
+        "usgs-river-ohio",
+        6001.0,
+        "failed"
+      ],
+      [
+        "usgs-river-potomac",
+        3091.0,
+        "failed"
+      ],
+      [
+        "usgs-river-rio-grande",
+        3093.0,
+        "failed"
+      ],
+      [
+        "usgs-river-snake",
+        3123.0,
+        "failed"
+      ],
+      [
+        "argo-01",
+        161.0,
+        "ok"
+      ]
+    ],
+    "usgs_failures": {
+      "usgs-river-colorado": {
+        "connect": 1
+      },
+      "usgs-river-columbia": {
+        "connect": 1
+      },
+      "usgs-river-hudson": {
+        "connect": 1
+      },
+      "usgs-river-kansas": {
+        "connect": 1
+      },
+      "usgs-river-mississippi-br": {
+        "connect": 1
+      },
+      "usgs-river-mississippi-stpaul": {
+        "connect": 1
+      },
+      "usgs-river-missouri": {
+        "connect": 1
+      },
+      "usgs-river-ohio": {
+        "deadline": 1
+      },
+      "usgs-river-potomac": {
+        "connect": 1
+      },
+      "usgs-river-rio-grande": {
+        "connect": 1
+      },
+      "usgs-river-sacramento": {
+        "deadline": 1
+      },
+      "usgs-river-snake": {
+        "connect": 1
+      },
+      "usgs-river-willamette": {
+        "deadline": 1
+      }
+    }
+  },
+  "bridge": {
+    "end": 1797327081.0,
+    "individual": [
+      [
+        "usgs-river-colorado",
+        36.0,
+        "ok"
+      ],
+      [
+        "usgs-river-sacramento",
+        112.0,
+        "ok"
+      ],
+      [
+        "usgs-river-mississippi-br",
+        105.0,
+        "ok"
+      ],
+      [
+        "usgs-river-willamette",
+        86.0,
+        "ok"
+      ],
+      [
+        "usgs-river-missouri",
+        80.0,
+        "ok"
+      ],
+      [
+        "usgs-river-mississippi-stpaul",
+        159.0,
+        "ok"
+      ],
+      [
+        "usgs-river-kansas",
+        76.0,
+        "ok"
+      ],
+      [
+        "usgs-river-columbia",
+        34.0,
+        "ok"
+      ],
+      [
+        "usgs-river-ohio",
+        137.0,
+        "ok"
+      ],
+      [
+        "usgs-river-hudson",
+        63.0,
+        "ok"
+      ],
+      [
+        "usgs-river-potomac",
+        74.0,
+        "ok"
+      ],
+      [
+        "usgs-river-rio-grande",
+        1.0,
+        "failed"
+      ],
+      [
+        "usgs-river-snake",
+        113.0,
+        "ok"
+      ]
+    ],
+    "reads": [
+      178,
+      15,
+      42,
+      1,
+      1445,
+      5736
+    ],
+    "rivers": [
+      13,
+      1,
+      0,
+      0,
+      159,
+      159
+    ],
+    "start": 1797326925.0
+  },
+  "direct_hubeau_paris": {
+    "H": [
+      206,
+      0.086392,
+      1.500034,
+      1.500147
+    ],
+    "Q": [
+      200,
+      1.26288,
+      3.279722,
+      3.279911
+    ],
+    "fields": [
+      "http",
+      "connect_s",
+      "ttfb_s",
+      "total_s"
+    ]
+  },
+  "direct_usgs_08364000": [
+    {
+      "http": 200,
+      "ms": 6454,
+      "params": "&parameterCd=00060,00065",
+      "rows": []
+    },
+    [
+      "&period=P7D",
+      "URLError"
+    ]
+  ],
+  "isolated": {
+    "sites": [
+      "01646500",
+      "09380000",
+      "11447650",
+      "07374000",
+      "14211720",
+      "06935965",
+      "05330000",
+      "06892350",
+      "14105700",
+      "03255000",
+      "01358000",
+      "01646500",
+      "08364000",
+      "13334300"
+    ],
+    "stations": [
+      [
+        "argo-01",
+        "signed",
+        66.2,
+        4418,
+        false
+      ],
+      [
+        "usgs-river-0",
+        "signed",
+        0.3,
+        2,
+        null
+      ],
+      [
+        "usgs-river-1",
+        "signed",
+        0.2,
+        2,
+        null
+      ],
+      [
+        "usgs-river-2",
+        "signed",
+        0.2,
+        2,
+        null
+      ],
+      [
+        "usgs-river-3",
+        "signed",
+        0.2,
+        2,
+        null
+      ],
+      [
+        "usgs-river-4",
+        "signed",
+        0.2,
+        2,
+        null
+      ],
+      [
+        "usgs-river-5",
+        "signed",
+        0.2,
+        2,
+        null
+      ],
+      [
+        "usgs-river-6",
+        "signed",
+        0.1,
+        2,
+        null
+      ],
+      [
+        "usgs-river-7",
+        "signed",
+        0.1,
+        2,
+        null
+      ],
+      [
+        "usgs-river-8",
+        "signed",
+        0.2,
+        2,
+        null
+      ],
+      [
+        "usgs-river-9",
+        "signed",
+        0.1,
+        2,
+        null
+      ],
+      [
+        "usgs-river-10",
+        "signed",
+        0.1,
+        2,
+        null
+      ],
+      [
+        "usgs-river-11",
+        "signed",
+        0.2,
+        2,
+        null
+      ],
+      [
+        "usgs-river-12",
+        "offline",
+        0.0,
+        "usgs-river-12: USGS NWIS has no values"
+      ],
+      [
+        "usgs-river-13",
+        "signed",
+        0.1,
+        2,
+        null
+      ]
+    ],
+    "warm_s": 9.958
+  },
+  "pre_rollout_hour": [
+    [
+      "hubeau-grenoble-01",
+      1,
+      1,
+      17753.0,
+      17753.0,
+      "08:30"
+    ],
+    [
+      "hubeau-meuse-sm-01",
+      1,
+      1,
+      17235.0,
+      17235.0,
+      "08:30"
+    ],
+    [
+      "hubeau-rhone-v504-01",
+      1,
+      1,
+      15447.0,
+      15447.0,
+      "08:31"
+    ],
+    [
+      "hubeau-saone-lyon-01",
+      1,
+      1,
+      15441.0,
+      15441.0,
+      "08:31"
+    ],
+    [
+      "hubeau-rhone-v501-01",
+      1,
+      1,
+      15374.0,
+      15374.0,
+      "08:31"
+    ],
+    [
+      "hubeau-tarn-01",
+      1,
+      1,
+      15283.0,
+      15283.0,
+      "08:30"
+    ],
+    [
+      "hubeau-rhone-v352-01",
+      1,
+      1,
+      15100.0,
+      15100.0,
+      "08:30"
+    ],
+    [
+      "hubeau-rouen-01",
+      1,
+      1,
+      14852.0,
+      14852.0,
+      "08:31"
+    ],
+    [
+      "hubeau-dore-01",
+      1,
+      1,
+      14674.0,
+      14674.0,
+      "08:30"
+    ],
+    [
+      "hubeau-verdun-01",
+      1,
+      1,
+      14178.0,
+      14178.0,
+      "08:30"
+    ],
+    [
+      "argo-01",
+      11,
+      11,
+      116.0,
+      13531.0,
+      "08:28 08:34 08:39 08:44 08:50 08:55 09:01 09:06 09:11 09:17 09:22"
+    ],
+    [
+      "hubeau-bordeaux-01",
+      1,
+      1,
+      12285.0,
+      12285.0,
+      "08:30"
+    ],
+    [
+      "hubeau-seine-f490-01",
+      1,
+      1,
+      10301.0,
+      10301.0,
+      "08:31"
+    ],
+    [
+      "hubeau-paris-01",
+      5,
+      5,
+      925.0,
+      5502.0,
+      "08:29 08:43 08:55 09:07 09:19"
+    ]
+  ],
+  "probes": {
+    "clients": {
+      "pool": {
+        "codes": {
+          "200": 682
+        },
+        "invalid": 0,
+        "max": 448.4,
+        "median": 129.1,
+        "n": 682,
+        "over_1s": 0,
+        "p95": 237.0,
+        "standby": 62
+      },
+      "raw": {
+        "codes": {
+          "200": 679,
+          "RemoteDisconnected": 4
+        },
+        "invalid": 0,
+        "max": 453.9,
+        "median": 127.6,
+        "n": 683,
+        "over_1s": 0,
+        "p95": 236.6,
+        "standby": 58
+      }
+    },
+    "main": {
+      "local_GET": {
+        "codes": {
+          "200": 1199
+        },
+        "invalid": 0,
+        "max": 457.4,
+        "median": 59.8,
+        "n": 1199,
+        "over_1s": 0,
+        "p95": 150.6,
+        "standby": 77
+      },
+      "local_POST": {
+        "codes": {
+          "200": 94
+        },
+        "invalid": 0,
+        "max": 615.5,
+        "median": 161.0,
+        "n": 94,
+        "over_1s": 0,
+        "p95": 451.9,
+        "standby": 0
+      },
+      "local_standby": {
+        "codes": {
+          "200": 77
+        },
+        "invalid": 0,
+        "max": 202.2,
+        "median": 65.0,
+        "n": 77,
+        "over_1s": 0,
+        "p95": 157.6,
+        "standby": 77
+      },
+      "public": {
+        "codes": {
+          "200": 412
+        },
+        "invalid": 0,
+        "max": 818,
+        "median": 397,
+        "n": 412,
+        "over_1s": 0,
+        "p95": 524,
+        "standby": 35
+      }
+    },
+    "strict": {
+      "count": 120,
+      "max_ms": 688.0,
+      "ok": 120
+    },
+    "transfers": [
+      {
+        "get": {
+          "codes": {
+            "200": 90
+          },
+          "invalid": 0,
+          "max": 244.3,
+          "median": 66.0,
+          "n": 90,
+          "over_1s": 0,
+          "p95": 157.6,
+          "standby": 75
+        },
+        "last": 1797326924.81212,
+        "post": {
+          "codes": {
+            "200": 57
+          },
+          "invalid": 0,
+          "max": 514.7,
+          "median": 147.6,
+          "n": 57,
+          "over_1s": 0,
+          "p95": 451.9,
+          "standby": 0
+        },
+        "public": {
+          "codes": {
+            "200": 39
+          },
+          "invalid": 0,
+          "max": 818,
+          "median": 398,
+          "n": 39,
+          "over_1s": 0,
+          "p95": 637,
+          "standby": 34
+        },
+        "public_marked": {
+          "codes": {
+            "200": 34
+          },
+          "invalid": 0,
+          "max": 818,
+          "median": 399,
+          "n": 34,
+          "over_1s": 0,
+          "p95": 637,
+          "standby": 34
+        },
+        "start": 1797326890.8340409
+      },
+      {
+        "get": {
+          "codes": {
+            "200": 19
+          },
+          "invalid": 0,
+          "max": 89.4,
+          "median": 62.8,
+          "n": 19,
+          "over_1s": 0,
+          "p95": 89.4,
+          "standby": 2
+        },
+        "last": 1797327080.4440362,
+        "post": {
+          "codes": {
+            "200": 3
+          },
+          "invalid": 0,
+          "max": 257.2,
+          "median": 218.2,
+          "n": 3,
+          "over_1s": 0,
+          "p95": 257.2,
+          "standby": 0
+        },
+        "public": {
+          "codes": {
+            "200": 7
+          },
+          "invalid": 0,
+          "max": 499,
+          "median": 399,
+          "n": 7,
+          "over_1s": 0,
+          "p95": 499,
+          "standby": 1
+        },
+        "public_marked": {
+          "codes": {
+            "200": 1
+          },
+          "invalid": 0,
+          "max": 499,
+          "median": 499,
+          "n": 1,
+          "over_1s": 0,
+          "p95": 499,
+          "standby": 1
+        },
+        "start": 1797327079.9128344
+      }
+    ]
+  },
+  "production": {
+    "active": "6920ea4a2d42",
+    "atlas": {
+      "health": {
+        "cached_readings": 799,
+        "ok": true,
+        "poll_count": 1305,
+        "poll_errors": 0,
+        "stale": false,
+        "stations": 1162,
+        "status": "ok",
+        "version": "0.5.2"
+      },
+      "nginx_timeouts": 0,
+      "restarts": 0,
+      "transition": {
+        "200": 386
+      },
+      "transition_errors": {}
+    },
+    "atlas_recheck": {
+      "poll_count": 1,
+      "poll_errors": 0
+    },
+    "changes": [
+      "gaia/gaia/devices/live.py",
+      "gaia/gaia/devices/live_p0.py",
+      "gaia/gaia/main.py"
+    ],
+    "checks": {
+      "code": {
+        "active_package_files": 12,
+        "files": 156,
+        "imports_checked": true,
+        "otel": "1.45.2",
+        "packages": 58,
+        "pip_check": true,
+        "uid": 10001
+      },
+      "database_quick_check": true,
+      "restarts": 0,
+      "schema_unchanged": true
+    },
+    "db_bytes": {
+      "compressed_bytes": 171178406,
+      "db_bytes": 1293656064
+    },
+    "devices_checked": 2311,
+    "image": "sha256:7a73ec05097e965dd8549bc98c3f9707c5a406751f9a6c579f45c53b8fa3422b",
+    "initial_public_check": "missing map data usdm-01",
+    "main": "931e43f03e3b2b354a7a0868daa3f46246f56aa0",
+    "manifests": {
+      "atlas": {
+        "discovery_verified": true,
+        "ed25519_verified": true,
+        "ml_dsa_65_verified": true
+      },
+      "gaia": {
+        "discovery_verified": true,
+        "ed25519_verified": true,
+        "ml_dsa_65_verified": true
+      },
+      "iot": {
+        "discovery_verified": true,
+        "ed25519_verified": true,
+        "ml_dsa_65_verified": true
+      }
+    },
+    "nginx": {
+      "bridge_labels": 0,
+      "bridge_stopped": true,
+      "full_window": true,
+      "hostwide_5xx": {
+        "during": {},
+        "ready": {}
+      },
+      "invokes": {
+        "during": {
+          "200": 479,
+          "402": 3
+        },
+        "ready": {
+          "200": 22
+        }
+      },
+      "nginx_restored": true,
+      "nginx_upstream_errors": {}
+    },
+    "nginx_recheck": {
+      "hostwide_5xx": {
+        "during": {},
+        "ready": {}
+      },
+      "invokes": {
+        "during": {
+          "200": 479,
+          "402": 3
+        },
+        "ready": {
+          "200": 1245,
+          "402": 3
+        }
+      },
+      "nginx_upstream_errors": {},
+      "restarts": 0,
+      "utc": "2026-12-15T09:50:13Z"
+    },
+    "old": "498f43b58bcc",
+    "public_checks": true,
+    "ready": "2026-12-15T09:31:21Z",
+    "rollback": "f4f4ae91aa52",
+    "started": "2026-12-15T09:25:36Z",
+    "transfers": [
+      {
+        "drain_and_activate_s": 34.654,
+        "from_port": 9320,
+        "old_exit": 0,
+        "reload_s": 0.504,
+        "standby_health": 200,
+        "to_port": 19320,
+        "utc": "2026-12-15T09:28:45Z",
+        "warm_s": 153.526
+      },
+      {
+        "drain_and_activate_s": 1.38,
+        "from_port": 19320,
+        "old_exit": 0,
+        "reload_s": 0.533,
+        "standby_health": 200,
+        "to_port": 9320,
+        "utc": "2026-12-15T09:31:21Z",
+        "warm_s": 153.649
+      }
+    ],
+    "volume": {
+      "active_writers": 1,
+      "backups_preserved": true,
+      "compose_labels": 0,
+      "compose_services": 1,
+      "original_image_retained": true,
+      "settings_equal": true,
+      "volume_preserved": true
+    }
+  },
+  "span_seconds": 900
+}

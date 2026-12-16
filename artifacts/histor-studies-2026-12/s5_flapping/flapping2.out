@@ -1,0 +1,28 @@
+psql:flapping2.sql:3: NOTICE:  table "s5_x" does not exist, skipping
+ endpoints_with_a_change | changes | endpoints_with_a_return | returns | returns_same_version 
+-------------------------+---------+-------------------------+---------+----------------------
+                   16665 |  112081 |                     658 |    5454 |                 5231
+
+ returns | endpoints | returns_total | median_lists 
+---------+-----------+---------------+--------------
+ 0       |     16007 |             0 |            3
+ 1       |       363 |           363 |            4
+ 2-4     |       166 |           402 |           11
+ 5-19    |        85 |           759 |           16
+ 20+     |        44 |          3930 |           16
+
+                       kind                       | returns | endpoints 
+--------------------------------------------------+---------+-----------
+ same tools, inputSchema                          |    1584 |       158
+ same tools, description                          |    1452 |       187
+ tools added or removed                           |    1410 |       261
+ same tools, description+inputSchema              |     458 |        82
+ same tools, outputSchema                         |     432 |        20
+ same tools, description+inputSchema+outputSchema |      82 |        12
+ same tools, inputSchema+outputSchema             |      20 |         5
+ same tools, description+outputSchema             |      16 |         6
+
+ undo_pairs | endpoints |               hours_q1_median_q3               | within_1h | within_24h 
+------------+-----------+------------------------------------------------+-----------+------------
+       4831 |       622 | {0.5102777777777778,1.0402777777777779,5.1775} |      1952 |       4401
+

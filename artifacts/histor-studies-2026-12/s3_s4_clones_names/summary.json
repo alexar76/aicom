@@ -1,0 +1,1423 @@
+{
+ "snapshot": "2026-12-14T14:02Z",
+ "population_rule": "not delisted, last_ok >= 2026-11-30T14:02:00Z, >= 1 tool",
+ "mass_host_endpoints_left_out": {
+  "gateway.pipeworx.io": 2107,
+  "agent-observatory-sensor.nolimit-observatory.workers.dev": 2365,
+  "api.mcp.ai": 1122
+ },
+ "remote": {
+  "endpoints": 26112,
+  "distinct_tool_sets": 24201,
+  "distinct_name_sets": 22431,
+  "endpoints_sharing_exact_set": 2846,
+  "endpoints_sharing_name_set": 4823,
+  "exact_groups_2plus": 935,
+  "exact_groups_10plus": 31,
+  "exact_groups_100plus": 0,
+  "largest_exact_groups": [
+   {
+    "endpoints": 54,
+    "tools": 4,
+    "tokens": 413,
+    "tool_names_sample": [
+     "get_checkout_link",
+     "get_company_info",
+     "list_pricing",
+     "search_site"
+    ],
+    "distinct_hosts": 54,
+    "top_host_suffixes": [
+     [
+      "eliteaiempire.com",
+      49
+     ],
+     [
+      "aischoolpro.xyz",
+      1
+     ],
+     [
+      "eliteagenticsolutions.com",
+      1
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "com.eliteaiempire",
+      49
+     ],
+     [
+      "xyz.aischoolpro",
+      1
+     ],
+     [
+      "com.eliteagenticsolutions",
+      1
+     ]
+    ]
+   },
+   {
+    "endpoints": 48,
+    "tools": 10,
+    "tokens": 1533,
+    "tool_names_sample": [
+     "extract_webpage_markdown",
+     "get_earnings_transcript",
+     "lookup_company_profile",
+     "lookup_local_businesses",
+     "search_academic_papers",
+     "search_job_postings"
+    ],
+    "distinct_hosts": 1,
+    "top_host_suffixes": [
+     [
+      "agentapigate.ai",
+      48
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "ai.agentapigate",
+      28
+     ],
+     [
+      "ai.agentapihub",
+      20
+     ]
+    ]
+   },
+   {
+    "endpoints": 43,
+    "tools": 37,
+    "tokens": 12602,
+    "tool_names_sample": [
+     "apply_to_mode_vc",
+     "calc_83b_qsbs_delaware",
+     "calc_accelerator_deal_comparison",
+     "calc_ai_agent_pricing_margin",
+     "calc_burn_multiple_runway",
+     "calc_cagr_irr_xirr"
+    ],
+    "distinct_hosts": 1,
+    "top_host_suffixes": [
+     [
+      "modevc.com",
+      43
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "com.modevc",
+      43
+     ]
+    ]
+   },
+   {
+    "endpoints": 43,
+    "tools": 6,
+    "tokens": 3294,
+    "tool_names_sample": [
+     "trends___get_context",
+     "trends___get_growth",
+     "trends___get_reviews",
+     "trends___get_time_series",
+     "trends___get_top_trends",
+     "trends___get_usage"
+    ],
+    "distinct_hosts": 43,
+    "top_host_suffixes": [
+     [
+      "trendsapi.ai",
+      21
+     ],
+     [
+      "trendsmcp.ai",
+      20
+     ],
+     [
+      "trendsconnector.com",
+      1
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "ai.trendsapi",
+      21
+     ],
+     [
+      "ai.trendsmcp",
+      20
+     ],
+     [
+      "com.trendsconnector",
+      1
+     ]
+    ]
+   },
+   {
+    "endpoints": 42,
+    "tools": 11,
+    "tokens": 2313,
+    "tool_names_sample": [
+     "get_answer",
+     "get_guide",
+     "list_answers",
+     "list_books",
+     "list_capabilities",
+     "list_conditions"
+    ],
+    "distinct_hosts": 42,
+    "top_host_suffixes": [
+     [
+      "independence.guide",
+      1
+     ],
+     [
+      "fleetleader.guide",
+      1
+     ],
+     [
+      "restaurantowner.guide",
+      1
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "guide.independence",
+      1
+     ],
+     [
+      "guide.fleetleader",
+      1
+     ],
+     [
+      "guide.restaurantowner",
+      1
+     ]
+    ]
+   },
+   {
+    "endpoints": 41,
+    "tools": 12,
+    "tokens": 1093,
+    "tool_names_sample": [
+     "calculate_qatar_kuwait_iraq_tax",
+     "calculate_saudi_vat",
+     "compute_eta_document_uuid",
+     "decode_egypt_14digit_national_id",
+     "decode_zatca_tlv",
+     "encode_zatca_tlv"
+    ],
+    "distinct_hosts": 1,
+    "top_host_suffixes": [
+     [
+      "nbra.in",
+      41
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "io.github.NBrain-Studio",
+      41
+     ]
+    ]
+   },
+   {
+    "endpoints": 36,
+    "tools": 28,
+    "tokens": 3003,
+    "tool_names_sample": [
+     "agent_passport",
+     "ai_category_ranking",
+     "ai_visibility_index",
+     "brand_ai_visibility_check",
+     "chain_gas_price",
+     "chain_id"
+    ],
+    "distinct_hosts": 2,
+    "top_host_suffixes": [
+     [
+      "agentexchange.work",
+      36
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "work.agentexchange",
+      34
+     ],
+     [
+      "work.agentexchange.store",
+      1
+     ],
+     [
+      "io.github.rccola990-cloud",
+      1
+     ]
+    ]
+   },
+   {
+    "endpoints": 33,
+    "tools": 28,
+    "tokens": 3478,
+    "tool_names_sample": [
+     "agent_base_tx_simulate",
+     "agent_clean_web_grounding",
+     "agent_compliance_notary_attest",
+     "agent_token_intel_and_honeypot",
+     "agent_url_to_clean_markdown",
+     "cfpb_complaints"
+    ],
+    "distinct_hosts": 1,
+    "top_host_suffixes": [
+     [
+      "ceadigital.io",
+      33
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "io.ceadigital",
+      21
+     ],
+     [
+      "io.github.ceadigital",
+      12
+     ]
+    ]
+   },
+   {
+    "endpoints": 30,
+    "tools": 19,
+    "tokens": 5803,
+    "tool_names_sample": [
+     "ada_audit_eaa_en301549",
+     "ada_audit_public_webpage",
+     "ada_estimate_pdf_ua_remediation",
+     "ada_inspect_acroform_and_vpat",
+     "ada_inspect_public_pdf_ua",
+     "ada_score_state_procurement_pdaa"
+    ],
+    "distinct_hosts": 1,
+    "top_host_suffixes": [
+     [
+      "secondforeman.com",
+      30
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "io.github.oneandroid-max",
+      27
+     ],
+     [
+      "com.secondforeman",
+      3
+     ]
+    ]
+   },
+   {
+    "endpoints": 26,
+    "tools": 7,
+    "tokens": 340,
+    "tool_names_sample": [
+     "get_basic_profile",
+     "get_identity",
+     "get_regional_council",
+     "get_sources",
+     "get_territory_hierarchy",
+     "get_welcome"
+    ],
+    "distinct_hosts": 1,
+    "top_host_suffixes": [
+     [
+      "ukrdigital.org",
+      26
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "io.github.Ukraine-Territorial-MCP",
+      26
+     ]
+    ]
+   },
+   {
+    "endpoints": 25,
+    "tools": 150,
+    "tokens": 49122,
+    "tool_names_sample": [
+     "account_status",
+     "add_keywords",
+     "analyze",
+     "analyze_account",
+     "approve_change",
+     "asset_performance"
+    ],
+    "distinct_hosts": 1,
+    "top_host_suffixes": [
+     [
+      "sprites.ai",
+      25
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "ai.sprites",
+      25
+     ]
+    ]
+   },
+   {
+    "endpoints": 25,
+    "tools": 2,
+    "tokens": 170,
+    "tool_names_sample": [
+     "invoke",
+     "selftest"
+    ],
+    "distinct_hosts": 25,
+    "top_host_suffixes": [
+     [
+      "getvda.ai",
+      25
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "ai.getvda",
+      23
+     ],
+     [
+      "io.github.mikerawsonnz",
+      2
+     ]
+    ]
+   },
+   {
+    "endpoints": 25,
+    "tools": 2,
+    "tokens": 232,
+    "tool_names_sample": [
+     "invoke",
+     "selftest"
+    ],
+    "distinct_hosts": 25,
+    "top_host_suffixes": [
+     [
+      "getvda.ai",
+      25
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "ai.getvda",
+      25
+     ]
+    ]
+   },
+   {
+    "endpoints": 16,
+    "tools": 12,
+    "tokens": 2106,
+    "tool_names_sample": [
+     "b2b_crunchbase_company",
+     "b2b_crunchbase_funding_rounds",
+     "b2b_crunchbase_similar",
+     "b2b_enrich_company",
+     "b2b_enrich_person",
+     "b2b_get_company_posts"
+    ],
+    "distinct_hosts": 2,
+    "top_host_suffixes": [
+     [
+      "b2bprofileapi.com",
+      16
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "com.b2bprofileapi",
+      16
+     ]
+    ]
+   },
+   {
+    "endpoints": 14,
+    "tools": 8,
+    "tokens": 1867,
+    "tool_names_sample": [
+     "agency_status",
+     "check_eligibility",
+     "data_use_terms",
+     "get_quotes",
+     "market_data",
+     "pull_requests"
+    ],
+    "distinct_hosts": 7,
+    "top_host_suffixes": [
+     [
+      "californiacarquotes.com",
+      2
+     ],
+     [
+      "flautoquotes.com",
+      2
+     ],
+     [
+      "nevadaautoquotes.com",
+      2
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "com.californiacarquotes",
+      2
+     ],
+     [
+      "com.flautoquotes",
+      2
+     ],
+     [
+      "com.nevadaautoquotes",
+      2
+     ]
+    ]
+   }
+  ],
+  "group_size_histogram": {
+   "10-99": 31,
+   "2-9": 904,
+   "1": 23266
+  },
+  "endpoints_in_group_size": {
+   "10-99": 676,
+   "2-9": 2170,
+   "1": 23266
+  },
+  "names": {
+   "distinct_servers": 22431,
+   "tools": 306099,
+   "distinct_names": 216719,
+   "tools_whose_name_another_server_also_uses": 112554,
+   "top_names": [
+    [
+     "search",
+     1048
+    ],
+    [
+     "fetch",
+     648
+    ],
+    [
+     "list_categories",
+     606
+    ],
+    [
+     "get_product",
+     444
+    ],
+    [
+     "search_products",
+     436
+    ],
+    [
+     "get_pricing",
+     334
+    ],
+    [
+     "list_services",
+     307
+    ],
+    [
+     "get_account",
+     253
+    ],
+    [
+     "get_job",
+     243
+    ],
+    [
+     "whoami",
+     237
+    ],
+    [
+     "list_products",
+     225
+    ],
+    [
+     "get_quote",
+     210
+    ],
+    [
+     "register_agent",
+     195
+    ],
+    [
+     "get_profile",
+     187
+    ],
+    [
+     "get_article",
+     187
+    ],
+    [
+     "search_jobs",
+     186
+    ],
+    [
+     "search_docs",
+     185
+    ],
+    [
+     "get_guide",
+     184
+    ],
+    [
+     "send_feedback",
+     184
+    ],
+    [
+     "check_availability",
+     182
+    ],
+    [
+     "get_usage",
+     176
+    ],
+    [
+     "list_projects",
+     172
+    ],
+    [
+     "get_page",
+     172
+    ],
+    [
+     "search_site",
+     169
+    ],
+    [
+     "get_company",
+     160
+    ]
+   ],
+   "top_normalized": [
+    [
+     "search",
+     1049
+    ],
+    [
+     "fetch",
+     648
+    ],
+    [
+     "listcategories",
+     611
+    ],
+    [
+     "getproduct",
+     449
+    ],
+    [
+     "searchproducts",
+     442
+    ],
+    [
+     "getpricing",
+     339
+    ],
+    [
+     "listservices",
+     307
+    ],
+    [
+     "getaccount",
+     257
+    ],
+    [
+     "getjob",
+     246
+    ],
+    [
+     "whoami",
+     246
+    ],
+    [
+     "listproducts",
+     226
+    ],
+    [
+     "getquote",
+     212
+    ],
+    [
+     "registeragent",
+     197
+    ],
+    [
+     "getprofile",
+     193
+    ],
+    [
+     "sendfeedback",
+     191
+    ]
+   ],
+   "servers_with_a_name_used_by_100plus_servers": 6412,
+   "servers_sharing_at_least_one_name": 17737,
+   "names_used_by_2plus_servers": 23174,
+   "single_tool_servers": 1031,
+   "random_pick_clash_probability": {
+    "2": {
+     "exact": 0.0076,
+     "normalized": 0.0076
+    },
+    "3": {
+     "exact": 0.0227,
+     "normalized": 0.0232
+    },
+    "5": {
+     "exact": 0.0764,
+     "normalized": 0.0776
+    },
+    "8": {
+     "exact": 0.192,
+     "normalized": 0.1961
+    },
+    "10": {
+     "exact": 0.2813,
+     "normalized": 0.2873
+    },
+    "15": {
+     "exact": 0.5107,
+     "normalized": 0.5177
+    },
+    "20": {
+     "exact": 0.6967,
+     "normalized": 0.7054
+    }
+   },
+   "simulation": "20,000 random picks of N distinct name sets per N, seed 20261214"
+  }
+ },
+ "package": {
+  "endpoints": 30564,
+  "distinct_tool_sets": 29935,
+  "distinct_name_sets": 28237,
+  "endpoints_sharing_exact_set": 1088,
+  "endpoints_sharing_name_set": 3109,
+  "exact_groups_2plus": 459,
+  "exact_groups_10plus": 3,
+  "exact_groups_100plus": 0,
+  "largest_exact_groups": [
+   {
+    "endpoints": 19,
+    "tools": 1,
+    "tokens": 118,
+    "tool_names_sample": [
+     "get_current_time"
+    ],
+    "distinct_hosts": 19,
+    "top_host_suffixes": [
+     [
+      "pypi:mcp-time-server-cyf-cuc",
+      1
+     ],
+     [
+      "pypi:mcp-cuc-fwj",
+      1
+     ],
+     [
+      "pypi:xieyyyy123-mcp-time-server",
+      1
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "pypi",
+      19
+     ]
+    ]
+   },
+   {
+    "endpoints": 18,
+    "tools": 2,
+    "tokens": 172,
+    "tool_names_sample": [
+     "get-alerts",
+     "get-forecast"
+    ],
+    "distinct_hosts": 17,
+    "top_host_suffixes": [
+     [
+      "npm:@yuv24793",
+      2
+     ],
+     [
+      "npm:@mtjandra",
+      1
+     ],
+     [
+      "npm:@kulybaba",
+      1
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "io.github.yuv24793",
+      2
+     ],
+     [
+      "io.github.mtjandra",
+      1
+     ],
+     [
+      "io.github.kulybaba",
+      1
+     ]
+    ]
+   },
+   {
+    "endpoints": 16,
+    "tools": 9,
+    "tokens": 521,
+    "tool_names_sample": [
+     "bash",
+     "create_folder",
+     "delete_folder",
+     "glob",
+     "grep",
+     "python_code"
+    ],
+    "distinct_hosts": 16,
+    "top_host_suffixes": [
+     [
+      "pypi:agentic-terminal-mcp-luckynaren",
+      1
+     ],
+     [
+      "pypi:agentic-terminal-mcp-shubham96",
+      1
+     ],
+     [
+      "pypi:agentic-terminal-mcp-sayani",
+      1
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "pypi",
+      16
+     ]
+    ]
+   },
+   {
+    "endpoints": 6,
+    "tools": 4,
+    "tokens": 311,
+    "tool_names_sample": [
+     "get_backlinks_list",
+     "get_traffic",
+     "keyword_difficulty",
+     "keyword_generator"
+    ],
+    "distinct_hosts": 6,
+    "top_host_suffixes": [
+     [
+      "pypi:iflow-mcp-cnych-seo-mcp",
+      1
+     ],
+     [
+      "pypi:seo-mcp-fastmcp",
+      1
+     ],
+     [
+      "pypi:seo-mcp",
+      1
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "pypi",
+      6
+     ]
+    ]
+   },
+   {
+    "endpoints": 6,
+    "tools": 14,
+    "tokens": 4216,
+    "tool_names_sample": [
+     "cancel_invite",
+     "help",
+     "jmap_request",
+     "list_agents",
+     "list_invites",
+     "read_inbox"
+    ],
+    "distinct_hosts": 1,
+    "top_host_suffixes": [
+     [
+      "npm:@atomicmail",
+      6
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "npm",
+      5
+     ],
+     [
+      "io.github.Atomic-Mail",
+      1
+     ]
+    ]
+   },
+   {
+    "endpoints": 6,
+    "tools": 8,
+    "tokens": 1795,
+    "tool_names_sample": [
+     "Help",
+     "ask-codex",
+     "batch-codex",
+     "brainstorm",
+     "fetch-chunk",
+     "ping"
+    ],
+    "distinct_hosts": 6,
+    "top_host_suffixes": [
+     [
+      "npm:@panaalexandrucristian88",
+      1
+     ],
+     [
+      "npm:@nothing1024",
+      1
+     ],
+     [
+      "npm:@yuemingruoan",
+      1
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "npm",
+      6
+     ]
+    ]
+   },
+   {
+    "endpoints": 5,
+    "tools": 4,
+    "tokens": 1365,
+    "tool_names_sample": [
+     "chat_completion",
+     "get_model_info",
+     "search_models",
+     "validate_model"
+    ],
+    "distinct_hosts": 5,
+    "top_host_suffixes": [
+     [
+      "npm:openrouterai-maverick-hadrian",
+      1
+     ],
+     [
+      "npm:@hadrian1992",
+      1
+     ],
+     [
+      "npm:@techflowasia",
+      1
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "npm",
+      5
+     ]
+    ]
+   },
+   {
+    "endpoints": 5,
+    "tools": 10,
+    "tokens": 515,
+    "tool_names_sample": [
+     "audio-to-markdown",
+     "bing-search-to-markdown",
+     "docx-to-markdown",
+     "get-markdown-file",
+     "image-to-markdown",
+     "pdf-to-markdown"
+    ],
+    "distinct_hosts": 4,
+    "top_host_suffixes": [
+     [
+      "npm:@iflow-mcp",
+      2
+     ],
+     [
+      "npm:marlonsantos-mcp-markdownify-server",
+      1
+     ],
+     [
+      "npm:mcp-markdownify-server-qzs",
+      1
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "npm",
+      5
+     ]
+    ]
+   },
+   {
+    "endpoints": 5,
+    "tools": 2,
+    "tokens": 119,
+    "tool_names_sample": [
+     "get-alerts",
+     "get-forecast"
+    ],
+    "distinct_hosts": 5,
+    "top_host_suffixes": [
+     [
+      "npm:mcp-server-weather-mao",
+      1
+     ],
+     [
+      "npm:@albertmcp",
+      1
+     ],
+     [
+      "npm:@iflow-mcp",
+      1
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "npm",
+      5
+     ]
+    ]
+   },
+   {
+    "endpoints": 4,
+    "tools": 72,
+    "tokens": 12038,
+    "tool_names_sample": [
+     "acquire_lock",
+     "agent_build_diagnose",
+     "agent_flash_monitor_verify",
+     "agent_generate_board_report",
+     "agent_get_last_report",
+     "agent_monitor_health"
+    ],
+    "distinct_hosts": 3,
+    "top_host_suffixes": [
+     [
+      "npm:@forkbomb",
+      2
+     ],
+     [
+      "pypi:pio-mcp",
+      1
+     ],
+     [
+      "npm:platformio-mcp",
+      1
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "npm",
+      2
+     ],
+     [
+      "pypi",
+      1
+     ],
+     [
+      "io.github.jl-codes",
+      1
+     ]
+    ]
+   },
+   {
+    "endpoints": 4,
+    "tools": 78,
+    "tokens": 8272,
+    "tool_names_sample": [
+     "add_attachment",
+     "add_comment",
+     "add_label",
+     "add_label_to_card",
+     "add_member",
+     "archive_all_cards"
+    ],
+    "distinct_hosts": 3,
+    "top_host_suffixes": [
+     [
+      "npm:@enconvo",
+      2
+     ],
+     [
+      "npm:@iflow-mcp",
+      1
+     ],
+     [
+      "npm:@welt-studio",
+      1
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "npm",
+      4
+     ]
+    ]
+   },
+   {
+    "endpoints": 4,
+    "tools": 10,
+    "tokens": 3162,
+    "tool_names_sample": [
+     "browser_use_agent",
+     "claude_computer_use_agent",
+     "crawl_webpages",
+     "create_profile",
+     "delete_profile",
+     "extract_structured_data"
+    ],
+    "distinct_hosts": 4,
+    "top_host_suffixes": [
+     [
+      "npm:bach-hyperbrowser-mcp",
+      1
+     ],
+     [
+      "npm:@mseep",
+      1
+     ],
+     [
+      "npm:hyperbrowser-mcp",
+      1
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "npm",
+      4
+     ]
+    ]
+   },
+   {
+    "endpoints": 4,
+    "tools": 2,
+    "tokens": 405,
+    "tool_names_sample": [
+     "searxng_web_search",
+     "web_url_read"
+    ],
+    "distinct_hosts": 4,
+    "top_host_suffixes": [
+     [
+      "npm:mcp-searxng-plus",
+      1
+     ],
+     [
+      "npm:@atomlong",
+      1
+     ],
+     [
+      "npm:@kassol",
+      1
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "npm",
+      4
+     ]
+    ]
+   },
+   {
+    "endpoints": 4,
+    "tools": 1,
+    "tokens": 251,
+    "tool_names_sample": [
+     "search_ticketmaster"
+    ],
+    "distinct_hosts": 4,
+    "top_host_suffixes": [
+     [
+      "npm:@iflow-mcp",
+      1
+     ],
+     [
+      "npm:mcp-server-ticketmaster",
+      1
+     ],
+     [
+      "npm:@mseep",
+      1
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "npm",
+      4
+     ]
+    ]
+   },
+   {
+    "endpoints": 4,
+    "tools": 6,
+    "tokens": 1317,
+    "tool_names_sample": [
+     "context",
+     "db",
+     "impact",
+     "map",
+     "search",
+     "trace"
+    ],
+    "distinct_hosts": 1,
+    "top_host_suffixes": [
+     [
+      "npm:@sylphx",
+      4
+     ]
+    ],
+    "top_registry_namespaces": [
+     [
+      "io.github.SylphxAI",
+      3
+     ],
+     [
+      "npm",
+      1
+     ]
+    ]
+   }
+  ],
+  "group_size_histogram": {
+   "10-99": 3,
+   "2-9": 456,
+   "1": 29476
+  },
+  "endpoints_in_group_size": {
+   "10-99": 53,
+   "2-9": 1035,
+   "1": 29476
+  },
+  "names": {
+   "distinct_servers": 28237,
+   "tools": 600513,
+   "distinct_names": 443946,
+   "tools_whose_name_another_server_also_uses": 200532,
+   "top_names": [
+    [
+     "health_check",
+     816
+    ],
+    [
+     "search",
+     748
+    ],
+    [
+     "list_tools",
+     666
+    ],
+    [
+     "version_info",
+     639
+    ],
+    [
+     "echo",
+     599
+    ],
+    [
+     "list_projects",
+     553
+    ],
+    [
+     "ping",
+     496
+    ],
+    [
+     "timestamp",
+     439
+    ],
+    [
+     "whoami",
+     357
+    ],
+    [
+     "create_project",
+     332
+    ],
+    [
+     "get_project",
+     312
+    ],
+    [
+     "list_templates",
+     262
+    ],
+    [
+     "status",
+     254
+    ],
+    [
+     "list_tasks",
+     247
+    ],
+    [
+     "list_categories",
+     242
+    ],
+    [
+     "list_models",
+     240
+    ],
+    [
+     "get_task",
+     238
+    ],
+    [
+     "create_task",
+     225
+    ],
+    [
+     "list_webhooks",
+     220
+    ],
+    [
+     "get_account",
+     210
+    ],
+    [
+     "help",
+     203
+    ],
+    [
+     "list_tags",
+     201
+    ],
+    [
+     "send_message",
+     200
+    ],
+    [
+     "list_users",
+     198
+    ],
+    [
+     "update_task",
+     198
+    ]
+   ],
+   "top_normalized": [
+    [
+     "healthcheck",
+     837
+    ],
+    [
+     "search",
+     749
+    ],
+    [
+     "listtools",
+     667
+    ],
+    [
+     "versioninfo",
+     639
+    ],
+    [
+     "echo",
+     599
+    ],
+    [
+     "listprojects",
+     585
+    ],
+    [
+     "ping",
+     497
+    ],
+    [
+     "timestamp",
+     439
+    ],
+    [
+     "whoami",
+     369
+    ],
+    [
+     "createproject",
+     351
+    ],
+    [
+     "getproject",
+     333
+    ],
+    [
+     "listtemplates",
+     271
+    ],
+    [
+     "listtasks",
+     262
+    ],
+    [
+     "status",
+     254
+    ],
+    [
+     "gettask",
+     250
+    ]
+   ],
+   "servers_with_a_name_used_by_100plus_servers": 7324,
+   "servers_sharing_at_least_one_name": 18844,
+   "names_used_by_2plus_servers": 43965,
+   "single_tool_servers": 1153,
+   "random_pick_clash_probability": {
+    "2": {
+     "exact": 0.0051,
+     "normalized": 0.0058
+    },
+    "3": {
+     "exact": 0.0169,
+     "normalized": 0.0188
+    },
+    "5": {
+     "exact": 0.0607,
+     "normalized": 0.0657
+    },
+    "8": {
+     "exact": 0.1417,
+     "normalized": 0.153
+    },
+    "10": {
+     "exact": 0.222,
+     "normalized": 0.236
+    },
+    "15": {
+     "exact": 0.4242,
+     "normalized": 0.4479
+    },
+    "20": {
+     "exact": 0.6104,
+     "normalized": 0.635
+    }
+   },
+   "simulation": "20,000 random picks of N distinct name sets per N, seed 20261214"
+  }
+ }
+}

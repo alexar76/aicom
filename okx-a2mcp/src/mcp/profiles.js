@@ -264,7 +264,7 @@ export const PROFILES = {
           package: { type: "string", description: "Or its package: npm:<name> or pypi:<name>", examples: ["npm:@playwright/mcp"] } } } },
       { name: "tool_list_cost", title: "Tool list token cost", kind: "service", service: "tool-list-cost",
         aliases: { server: ["url", "endpoint", "name", "package"] },
-        description: "How many tokens an MCP server's tool list adds to every model request, what that costs per 1,000 requests, the heaviest tools, and where it sits among 18,204 packages and 16,170 remote servers. Send a tools/list or name a server HISTOR observes.",
+        description: "How many tokens an MCP server's tool list adds to every model request, what that costs per 1,000 requests, the heaviest tools, and where it sits among 18,204 packages and 16,170 remote servers. Send a tools/list or name a server HISTOR observes. Not for counting the tokens of a prompt or a document: it measures an MCP server's tool list.",
         inputSchema: { type: "object", properties: {
           tools: { type: "array", items: { type: "object" }, description: "A tools/list result",
                    examples: [[{ name: "read_file", description: "Read a file from the workspace and return its text.",

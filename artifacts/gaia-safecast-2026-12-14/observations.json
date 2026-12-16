@@ -1,0 +1,609 @@
+{
+  "after_reasons": {
+    "‹input›: JMA typhoon empty (off-season)": 1,
+    "‹input›: NHC CurrentStorms empty (off-season)": 1,
+    "‹input›: Safecast read already in progress": 1,
+    "‹input›: Singapore NEA empty for SN": 3,
+    "‹input›: Toronto event geometry exceeds the response budget": 2,
+    "‹input›: upstream unreachable (ConnectError)": 1,
+    "‹input›: upstream unreachable (ReadTimeout)": 6,
+    "‹input›: ČHMÚ air CSV has no operational PM values": 15
+  },
+  "atlas": {
+    "age_ms": 34592,
+    "docker": "healthy",
+    "gaia_invoke": {
+      "200": 321
+    },
+    "health": {
+      "cached_readings": 855,
+      "ok": true,
+      "poll_count": 216,
+      "poll_errors": 2,
+      "stale": false,
+      "stations": 1162,
+      "status": "ok",
+      "version": "0.5.2"
+    },
+    "incoming": {
+      "200": 119,
+      "404": 38
+    },
+    "log_markers": {},
+    "nginx_timeouts": 0,
+    "pauses": {
+      "affected": 22,
+      "reasons": {
+        "bulletin_refresh": 19,
+        "no_fresh_ingest": 3
+      },
+      "registered": 22,
+      "unpaused": [],
+      "with_old_values": 0
+    },
+    "pins": {
+      "donki-01": {
+        "has_reading": true,
+        "hotspot_count": 8,
+        "online": true,
+        "reading_age_ms": 119222,
+        "stale": false
+      },
+      "geoshake-01": {
+        "has_reading": true,
+        "hotspot_count": 7,
+        "online": true,
+        "reading_age_ms": 122344,
+        "stale": false
+      },
+      "gnss-ga-01": {
+        "has_reading": true,
+        "hotspot_count": 1975,
+        "online": true,
+        "reading_age_ms": 2098406,
+        "stale": false
+      },
+      "ingv-01": {
+        "has_reading": true,
+        "hotspot_count": 52,
+        "online": true,
+        "reading_age_ms": 227971,
+        "stale": false
+      },
+      "safecast-adelaide": {
+        "has_reading": true,
+        "hotspot_count": 1948,
+        "online": true,
+        "reading_age_ms": 196418,
+        "stale": false
+      },
+      "usdm-01": {
+        "has_reading": true,
+        "hotspot_count": 47,
+        "online": true,
+        "reading_age_ms": 291277,
+        "stale": false
+      }
+    },
+    "ready": "2026-12-14T16:15:01Z",
+    "restarts": 0,
+    "since": "2026-12-14T16:12:49Z",
+    "transition": {
+      "200": 1,
+      "502": 44
+    },
+    "transition_errors": {
+      "Traceback": 1,
+      "fleet poll failed": 1
+    },
+    "utc": "2026-12-14T16:20:08Z"
+  },
+  "edge": {
+    "full_window": true,
+    "hostwide_5xx": {
+      "during": {
+        "502": 109
+      },
+      "ready": {}
+    },
+    "invokes": {
+      "during": {
+        "200": 1,
+        "502": 44
+      },
+      "ready": {
+        "200": 325
+      }
+    },
+    "ready": "2026-12-14T16:15:01Z",
+    "since": "2026-12-14T16:12:49Z",
+    "utc": "2026-12-14T16:20:09Z"
+  },
+  "first_attempt": {
+    "error": "missing map data usdm-01",
+    "failed_stage": "atlas/api/v1/snapshot",
+    "utc": "2026-12-14T16:16:09.276999+00:00"
+  },
+  "gaia": {
+    "cache": {
+      "mtime": "2026-12-14T15:45:08Z",
+      "present": true,
+      "stations": 1975
+    },
+    "details": [
+      {
+        "end": "2026-12-14T16:16:08Z",
+        "http": 200,
+        "latency_ms": 322,
+        "nginx_header_timeout_at": null,
+        "reason": "",
+        "result": "ok",
+        "start": "2026-12-14T16:16:08Z",
+        "subject": "gnss-ga-01"
+      },
+      {
+        "end": "2026-12-14T16:16:20Z",
+        "http": 200,
+        "latency_ms": 43,
+        "nginx_header_timeout_at": null,
+        "reason": "",
+        "result": "ok",
+        "start": "2026-12-14T16:16:20Z",
+        "subject": "usdm-01"
+      }
+    ],
+    "http_counts": {
+      "200": 324
+    },
+    "max_latency_ms": 20482,
+    "nginx_invoke_errors": {
+      "ready": {},
+      "transition": {
+        "connect() failed": 1,
+        "reset by peer": 43
+      }
+    },
+    "nginx_timed_out": 0,
+    "outcome_counts": {
+      "failed": 30,
+      "ok": 294
+    },
+    "over_60s": 0,
+    "restarts": 0,
+    "since": "2026-12-14T16:15:01Z",
+    "until": "2026-12-14T16:20:08Z"
+  },
+  "paid_tier": {
+    "after": {
+      "absent_pairs_called": 0,
+      "fail": 30,
+      "failure_percent": 9.58,
+      "groups": {
+        "donki-01": {
+          "ok": 1
+        },
+        "epa-": {
+          "ok": 1
+        },
+        "geoshake-01": {
+          "ok": 1
+        },
+        "gnss-ga-01": {
+          "ok": 1
+        },
+        "ingv-01": {
+          "ok": 1
+        },
+        "jma-": {
+          "fail": 1,
+          "ok": 1
+        },
+        "nhc-": {
+          "fail": 1
+        },
+        "other": {
+          "fail": 21,
+          "ok": 267
+        },
+        "safecast-": {
+          "fail": 7,
+          "ok": 9
+        },
+        "usdm-01": {
+          "ok": 1
+        }
+      },
+      "http200": 313,
+      "ok": 283,
+      "other": 0,
+      "rejected_without_registration": 0,
+      "safecast_calls": {
+        "safecast-adelaide": {
+          "fail": 1,
+          "last": "ok",
+          "max_ms": 20482,
+          "ok": 2,
+          "other": 0,
+          "reasons": {
+            "‹input›: Safecast read already in progress": 1
+          }
+        },
+        "safecast-denver": {
+          "fail": 1,
+          "last": "fail",
+          "max_ms": 12166,
+          "ok": 0,
+          "other": 0,
+          "reasons": {
+            "‹input›: upstream unreachable (ReadTimeout)": 1
+          }
+        },
+        "safecast-honolulu": {
+          "fail": 1,
+          "last": "fail",
+          "max_ms": 12155,
+          "ok": 0,
+          "other": 0,
+          "reasons": {
+            "‹input›: upstream unreachable (ReadTimeout)": 1
+          }
+        },
+        "safecast-losangeles": {
+          "fail": 1,
+          "last": "fail",
+          "max_ms": 12160,
+          "ok": 0,
+          "other": 0,
+          "reasons": {
+            "‹input›: upstream unreachable (ReadTimeout)": 1
+          }
+        },
+        "safecast-paris": {
+          "fail": 1,
+          "last": "fail",
+          "max_ms": 12190,
+          "ok": 0,
+          "other": 0,
+          "reasons": {
+            "‹input›: upstream unreachable (ReadTimeout)": 1
+          }
+        },
+        "safecast-seoul": {
+          "fail": 1,
+          "last": "fail",
+          "max_ms": 12209,
+          "ok": 0,
+          "other": 0,
+          "reasons": {
+            "‹input›: upstream unreachable (ReadTimeout)": 1
+          }
+        },
+        "safecast-vancouver": {
+          "fail": 1,
+          "last": "fail",
+          "max_ms": 12172,
+          "ok": 0,
+          "other": 0,
+          "reasons": {
+            "‹input›: upstream unreachable (ReadTimeout)": 1
+          }
+        }
+      },
+      "since": "2026-12-14T16:15:01Z",
+      "until": "2026-12-14T16:20:01Z"
+    },
+    "before": {
+      "absent_pairs_called": 0,
+      "fail": 38,
+      "failure_percent": 12.46,
+      "groups": {
+        "donki-01": {
+          "ok": 1
+        },
+        "epa-": {
+          "ok": 1
+        },
+        "geoshake-01": {
+          "ok": 1
+        },
+        "gnss-ga-01": {
+          "ok": 1
+        },
+        "ingv-01": {
+          "ok": 1
+        },
+        "jma-": {
+          "fail": 1,
+          "ok": 1
+        },
+        "nhc-": {
+          "fail": 1
+        },
+        "other": {
+          "fail": 32,
+          "ok": 253
+        },
+        "safecast-": {
+          "fail": 4,
+          "ok": 7
+        },
+        "usdm-01": {
+          "ok": 1
+        }
+      },
+      "http200": 305,
+      "ok": 267,
+      "other": 0,
+      "rejected_without_registration": 0,
+      "safecast_calls": {
+        "safecast-denver": {
+          "fail": 1,
+          "last": "fail",
+          "max_ms": 12174,
+          "ok": 0,
+          "other": 0,
+          "reasons": {
+            "‹input›: upstream unreachable (ReadTimeout)": 1
+          }
+        },
+        "safecast-paris": {
+          "fail": 1,
+          "last": "fail",
+          "max_ms": 12187,
+          "ok": 0,
+          "other": 0,
+          "reasons": {
+            "‹input›: upstream unreachable (ReadTimeout)": 1
+          }
+        },
+        "safecast-seoul": {
+          "fail": 1,
+          "last": "fail",
+          "max_ms": 12166,
+          "ok": 0,
+          "other": 0,
+          "reasons": {
+            "‹input›: upstream unreachable (ReadTimeout)": 1
+          }
+        },
+        "safecast-vancouver": {
+          "fail": 1,
+          "last": "fail",
+          "max_ms": 12163,
+          "ok": 0,
+          "other": 0,
+          "reasons": {
+            "‹input›: upstream unreachable (ReadTimeout)": 1
+          }
+        }
+      },
+      "since": "2026-12-14T16:07:49Z",
+      "until": "2026-12-14T16:12:49Z"
+    }
+  },
+  "public": {
+    "after": {
+      "manifests": {
+        "atlas": {
+          "contract_sha256": "06ea9ca2a1cd88636e8172c35f26c16c26554d1b810bdb8ec5cb28042fc98296",
+          "discovery_verified": true,
+          "ed25519_verified": true,
+          "ids_sha256": "35f9769bb963eec89343bdb7bc97bbd5d5505bd550a6af668895234c6dfe2a6c",
+          "ml_dsa_65_verified": true,
+          "pin_sha256": "dad90c69cff0af05992e1e0cddfb277aaec4451b23ef47b39615395b7d87f908",
+          "release_equals_health": true,
+          "release_version": "0.5.2",
+          "tools": 17
+        },
+        "gaia": {
+          "contract_sha256": "d8350b6e223b33111dfcbaefb0f4f9ec9f953c2a18590b7de053bd111d202ab2",
+          "discovery_verified": true,
+          "ed25519_verified": true,
+          "ids_sha256": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+          "ml_dsa_65_verified": true,
+          "pin_sha256": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+          "release_equals_health": true,
+          "release_version": "0.6.0",
+          "tools": 79
+        },
+        "iot": {
+          "contract_sha256": "d8350b6e223b33111dfcbaefb0f4f9ec9f953c2a18590b7de053bd111d202ab2",
+          "discovery_verified": true,
+          "ed25519_verified": true,
+          "ids_sha256": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+          "ml_dsa_65_verified": true,
+          "pin_sha256": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+          "release_equals_health": true,
+          "release_version": "0.6.0",
+          "tools": 79
+        }
+      },
+      "notes": [],
+      "observations": [
+        {
+          "atlas": {
+            "cached_readings": 858,
+            "poll_count": 212,
+            "poll_errors": 2,
+            "stale": false,
+            "stations": 1162,
+            "status": "ok",
+            "version": "0.5.2"
+          },
+          "map": {
+            "age_ms": 48657,
+            "feeds": {
+              "gnss-ga-01": {
+                "has_reading": true,
+                "hotspot_count": 1975,
+                "inventory_total": 1975,
+                "layer": "gnss",
+                "mode": "live",
+                "online": true,
+                "reading_age_ms": 1934519,
+                "stale": false
+              },
+              "usdm-01": {
+                "has_reading": true,
+                "hotspot_count": 47,
+                "inventory_total": null,
+                "layer": "drought",
+                "mode": "live",
+                "online": true,
+                "reading_age_ms": 127389,
+                "stale": false
+              }
+            },
+            "generated_at": "2026-12-14T16:16:34.513024+00:00",
+            "layer_ids_sha256": "1104129a935490e725d2a5020f29d268eceb9ba7832d6ae56ae00d1bd1424ddd",
+            "layers": 71,
+            "online": 858,
+            "stale": false,
+            "station_ids_sha256": "43bfdcffd4b14ffc5ab7377057af46a708ae1e79813051f9f775790119be6881",
+            "stations": 1162
+          },
+          "utc": "2026-12-14T16:17:16.952348+00:00"
+        },
+        {
+          "atlas": {
+            "cached_readings": 855,
+            "poll_count": 214,
+            "poll_errors": 2,
+            "stale": false,
+            "stations": 1162,
+            "status": "ok",
+            "version": "0.5.2"
+          },
+          "map": {
+            "age_ms": 33513,
+            "feeds": {
+              "gnss-ga-01": {
+                "has_reading": true,
+                "hotspot_count": 1975,
+                "inventory_total": 1975,
+                "layer": "gnss",
+                "mode": "live",
+                "online": true,
+                "reading_age_ms": 2016537,
+                "stale": false
+              },
+              "usdm-01": {
+                "has_reading": true,
+                "hotspot_count": 47,
+                "inventory_total": null,
+                "layer": "drought",
+                "mode": "live",
+                "online": true,
+                "reading_age_ms": 209408,
+                "stale": false
+              }
+            },
+            "generated_at": "2026-12-14T16:18:12.303827+00:00",
+            "layer_ids_sha256": "1104129a935490e725d2a5020f29d268eceb9ba7832d6ae56ae00d1bd1424ddd",
+            "layers": 71,
+            "online": 855,
+            "stale": false,
+            "station_ids_sha256": "43bfdcffd4b14ffc5ab7377057af46a708ae1e79813051f9f775790119be6881",
+            "stations": 1162
+          },
+          "utc": "2026-12-14T16:18:43.726292+00:00"
+        }
+      ],
+      "progress": {
+        "poll_count": 2,
+        "poll_errors": 0
+      },
+      "utc": "2026-12-14T16:17:16.952031+00:00",
+      "warnings": [
+        "ATLAS counters reset, no progress, or additional poll errors"
+      ]
+    },
+    "before": {
+      "manifests": {
+        "atlas": {
+          "contract_sha256": "06ea9ca2a1cd88636e8172c35f26c16c26554d1b810bdb8ec5cb28042fc98296",
+          "discovery_verified": true,
+          "ed25519_verified": true,
+          "ids_sha256": "35f9769bb963eec89343bdb7bc97bbd5d5505bd550a6af668895234c6dfe2a6c",
+          "ml_dsa_65_verified": true,
+          "pin_sha256": "dad90c69cff0af05992e1e0cddfb277aaec4451b23ef47b39615395b7d87f908",
+          "release_equals_health": true,
+          "release_version": "0.5.2",
+          "tools": 17
+        },
+        "gaia": {
+          "contract_sha256": "d8350b6e223b33111dfcbaefb0f4f9ec9f953c2a18590b7de053bd111d202ab2",
+          "discovery_verified": true,
+          "ed25519_verified": true,
+          "ids_sha256": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+          "ml_dsa_65_verified": true,
+          "pin_sha256": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+          "release_equals_health": true,
+          "release_version": "0.6.0",
+          "tools": 79
+        },
+        "iot": {
+          "contract_sha256": "d8350b6e223b33111dfcbaefb0f4f9ec9f953c2a18590b7de053bd111d202ab2",
+          "discovery_verified": true,
+          "ed25519_verified": true,
+          "ids_sha256": "8044f8b6ff8cae66503caaf7609a5102609b2ff30dd9abd3f4362d47d7dbcea5",
+          "ml_dsa_65_verified": true,
+          "pin_sha256": "4804fdfd5c4a517aa54b4932c468818449375d515874865f6ad3627d49bf232c",
+          "release_equals_health": true,
+          "release_version": "0.6.0",
+          "tools": 79
+        }
+      },
+      "notes": [],
+      "observations": [
+        {
+          "atlas": {
+            "cached_readings": 861,
+            "poll_count": 206,
+            "poll_errors": 1,
+            "stale": false,
+            "stations": 1162,
+            "status": "ok",
+            "version": "0.5.2"
+          },
+          "map": {
+            "age_ms": 29752,
+            "feeds": {
+              "gnss-ga-01": {
+                "has_reading": true,
+                "hotspot_count": 1975,
+                "inventory_total": 1975,
+                "layer": "gnss",
+                "mode": "live",
+                "online": true,
+                "reading_age_ms": 1508829,
+                "stale": false
+              },
+              "usdm-01": {
+                "has_reading": true,
+                "hotspot_count": 47,
+                "inventory_total": null,
+                "layer": "drought",
+                "mode": "live",
+                "online": true,
+                "reading_age_ms": 1629852,
+                "stale": false
+              }
+            },
+            "generated_at": "2026-12-14T16:09:47.556118+00:00",
+            "layer_ids_sha256": "1104129a935490e725d2a5020f29d268eceb9ba7832d6ae56ae00d1bd1424ddd",
+            "layers": 71,
+            "online": 858,
+            "stale": false,
+            "station_ids_sha256": "43bfdcffd4b14ffc5ab7377057af46a708ae1e79813051f9f775790119be6881",
+            "stations": 1162
+          },
+          "utc": "2026-12-14T16:10:09.722039+00:00"
+        }
+      ],
+      "progress": null,
+      "utc": "2026-12-14T16:10:09.721721+00:00",
+      "warnings": []
+    }
+  }
+}

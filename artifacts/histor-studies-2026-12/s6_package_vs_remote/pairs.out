@@ -1,0 +1,18 @@
+psql:pairs.sql:8: NOTICE:  table "s6_pairs" does not exist, skipping
+ names | pairs 
+-------+-------
+  3007 |  3031
+
+                 verdict                 | names 
+-----------------------------------------+-------
+ remote has more tools                   |  1513
+ overlap, each has tools the other lacks |   519
+ no tool in common                       |   355
+ identical                               |   262
+ same names, other text or schemas       |   228
+ package has more tools                  |   130
+
+ median_token_gap | remote_more_tools | package_more_tools 
+------------------+-------------------+--------------------
+             4958 |              2275 |                223
+

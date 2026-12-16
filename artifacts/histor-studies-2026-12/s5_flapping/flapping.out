@@ -1,0 +1,15 @@
+psql:flapping.sql:7: NOTICE:  table "s5_steps" does not exist, skipping
+psql:flapping.sql:20: NOTICE:  table "s5_targets" does not exist, skipping
+  kind   | targets_with_a_change | with_a_return | returns_5_plus | returns_20_plus | changes | returns | returns_same_version 
+---------+-----------------------+---------------+----------------+-----------------+---------+---------+----------------------
+ package |                  7398 |            11 |              0 |               0 |   21113 |      16 |                    4
+ remote  |                 22191 |           689 |            129 |              44 |  347769 |    5485 |                 5260
+
+  lists  | flapping_targets | returns 
+---------+------------------+---------
+ 2 lists |                1 |      32
+ 3 lists |                8 |     159
+ 4-5     |                8 |     349
+ 6-10    |               14 |     875
+ 11+     |               98 |    3274
+

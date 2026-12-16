@@ -1,0 +1,741 @@
+{
+ "probed_at": {
+  "tls": "2026-12-14 21:5x-22:10 UTC",
+  "dns": "2026-12-14 ~22:15 UTC"
+ },
+ "populations": {
+  "all_listed_https_hosts": {
+   "hosts": 50147,
+   "tls": [
+    [
+     "TLS 1.3 + X25519MLKEM768",
+     43720
+    ],
+    [
+     "TLS 1.3, classical only",
+     4272
+    ],
+    [
+     "no TLS answer",
+     1702
+    ],
+    [
+     "TLS 1.2 only",
+     453
+    ]
+   ],
+   "providers": [
+    [
+     "Cloudflare",
+     25852
+    ],
+    [
+     "Amazon (AWS)",
+     10296
+    ],
+    [
+     "other",
+     3082
+    ],
+    [
+     "Google",
+     1913
+    ],
+    [
+     "Hetzner",
+     1820
+    ],
+    [
+     "Railway",
+     1436
+    ],
+    [
+     "no address",
+     1178
+    ],
+    [
+     "DigitalOcean",
+     670
+    ],
+    [
+     "Fly.io",
+     593
+    ],
+    [
+     "Hostinger",
+     589
+    ],
+    [
+     "OVH",
+     527
+    ],
+    [
+     "Microsoft (Azure)",
+     507
+    ],
+    [
+     "Contabo",
+     366
+    ],
+    [
+     "Fastly",
+     333
+    ],
+    [
+     "Oracle",
+     228
+    ],
+    [
+     "Tencent",
+     218
+    ],
+    [
+     "Alibaba",
+     168
+    ],
+    [
+     "netcup",
+     165
+    ],
+    [
+     "Vultr",
+     131
+    ],
+    [
+     "Akamai/Linode",
+     74
+    ],
+    [
+     "unmapped",
+     1
+    ]
+   ],
+   "provider_tls": {
+    "Cloudflare": {
+     "TLS 1.3 + X25519MLKEM768": 25793,
+     "TLS 1.2 only": 41,
+     "no TLS answer": 18
+    },
+    "Fly.io": {
+     "TLS 1.3 + X25519MLKEM768": 564,
+     "no TLS answer": 29
+    },
+    "Contabo": {
+     "TLS 1.3 + X25519MLKEM768": 180,
+     "TLS 1.3, classical only": 176,
+     "TLS 1.2 only": 2,
+     "no TLS answer": 8
+    },
+    "Railway": {
+     "TLS 1.3 + X25519MLKEM768": 1436
+    },
+    "Amazon (AWS)": {
+     "TLS 1.3, classical only": 1159,
+     "TLS 1.3 + X25519MLKEM768": 8833,
+     "TLS 1.2 only": 248,
+     "no TLS answer": 56
+    },
+    "Hetzner": {
+     "no TLS answer": 146,
+     "TLS 1.3 + X25519MLKEM768": 1093,
+     "TLS 1.3, classical only": 561,
+     "TLS 1.2 only": 20
+    },
+    "Google": {
+     "TLS 1.3 + X25519MLKEM768": 1761,
+     "TLS 1.3, classical only": 115,
+     "no TLS answer": 37
+    },
+    "Hostinger": {
+     "TLS 1.3 + X25519MLKEM768": 413,
+     "TLS 1.3, classical only": 156,
+     "no TLS answer": 20
+    },
+    "other": {
+     "TLS 1.3 + X25519MLKEM768": 1929,
+     "TLS 1.3, classical only": 968,
+     "TLS 1.2 only": 79,
+     "no TLS answer": 106
+    },
+    "OVH": {
+     "TLS 1.3, classical only": 174,
+     "TLS 1.3 + X25519MLKEM768": 332,
+     "TLS 1.2 only": 13,
+     "no TLS answer": 8
+    },
+    "Fastly": {
+     "TLS 1.3 + X25519MLKEM768": 333
+    },
+    "no address": {
+     "no TLS answer": 1163,
+     "TLS 1.3 + X25519MLKEM768": 15
+    },
+    "Tencent": {
+     "TLS 1.3, classical only": 83,
+     "no TLS answer": 42,
+     "TLS 1.3 + X25519MLKEM768": 76,
+     "TLS 1.2 only": 17
+    },
+    "DigitalOcean": {
+     "TLS 1.3, classical only": 318,
+     "TLS 1.3 + X25519MLKEM768": 308,
+     "no TLS answer": 37,
+     "TLS 1.2 only": 7
+    },
+    "Akamai/Linode": {
+     "TLS 1.3 + X25519MLKEM768": 42,
+     "TLS 1.3, classical only": 31,
+     "TLS 1.2 only": 1
+    },
+    "Microsoft (Azure)": {
+     "TLS 1.3, classical only": 224,
+     "TLS 1.3 + X25519MLKEM768": 266,
+     "no TLS answer": 13,
+     "TLS 1.2 only": 4
+    },
+    "Alibaba": {
+     "TLS 1.3, classical only": 115,
+     "TLS 1.2 only": 18,
+     "no TLS answer": 7,
+     "TLS 1.3 + X25519MLKEM768": 28
+    },
+    "Oracle": {
+     "TLS 1.3 + X25519MLKEM768": 128,
+     "TLS 1.3, classical only": 96,
+     "no TLS answer": 3,
+     "TLS 1.2 only": 1
+    },
+    "netcup": {
+     "TLS 1.3 + X25519MLKEM768": 123,
+     "TLS 1.3, classical only": 39,
+     "TLS 1.2 only": 2,
+     "no TLS answer": 1
+    },
+    "Vultr": {
+     "no TLS answer": 7,
+     "TLS 1.3, classical only": 57,
+     "TLS 1.3 + X25519MLKEM768": 67
+    },
+    "unmapped": {
+     "no TLS answer": 1
+    }
+   },
+   "top_as": [
+    [
+     "CLOUDFLARENET - Cloudflare, Inc., US",
+     25820
+    ],
+    [
+     "AMAZON-02 - Amazon.com, Inc., US",
+     8925
+    ],
+    [
+     "HETZNER-AS - Hetzner Online GmbH, DE",
+     1674
+    ],
+    [
+     "RAILWAY - Railway, US",
+     1436
+    ],
+    [
+     "AMAZON-AES - Amazon.com, Inc., US",
+     1369
+    ],
+    [
+     "GOOGLE-CLOUD-PLATFORM - Google LLC, US",
+     1076
+    ],
+    [
+     "RENDER - Render, US",
+     897
+    ],
+    [
+     "GOOGLE - Google LLC, US",
+     755
+    ],
+    [
+     "DIGITALOCEAN-ASN - DigitalOcean, LLC, US",
+     670
+    ],
+    [
+     "FLY - Fly.io, Inc., US",
+     593
+    ],
+    [
+     "AS-HOSTINGER - Hostinger Operations UAB, LT",
+     589
+    ],
+    [
+     "OVH - OVH SAS, FR",
+     527
+    ],
+    [
+     "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US",
+     507
+    ],
+    [
+     "FASTLY - Fastly, Inc., US",
+     333
+    ],
+    [
+     "CONTABO - Contabo GmbH, DE",
+     318
+    ]
+   ],
+   "countries": [
+    [
+     "US",
+     43236
+    ],
+    [
+     "DE",
+     2549
+    ],
+    [
+     "LT",
+     497
+    ],
+    [
+     "FR",
+     497
+    ],
+    [
+     "GB",
+     230
+    ],
+    [
+     "RU",
+     229
+    ],
+    [
+     "CN",
+     207
+    ],
+    [
+     "SG",
+     206
+    ],
+    [
+     "AE",
+     154
+    ],
+    [
+     "CA",
+     127
+    ],
+    [
+     "SE",
+     110
+    ],
+    [
+     "NL",
+     102
+    ]
+   ],
+   "distinct_as": 752,
+   "top3_provider_share": 0.7823
+  },
+  "live_hosts": {
+   "hosts": 22919,
+   "tls": [
+    [
+     "TLS 1.3 + X25519MLKEM768",
+     20690
+    ],
+    [
+     "TLS 1.3, classical only",
+     1944
+    ],
+    [
+     "TLS 1.2 only",
+     143
+    ],
+    [
+     "no TLS answer",
+     142
+    ]
+   ],
+   "providers": [
+    [
+     "Cloudflare",
+     13146
+    ],
+    [
+     "Amazon (AWS)",
+     4000
+    ],
+    [
+     "other",
+     1614
+    ],
+    [
+     "Google",
+     769
+    ],
+    [
+     "Hetzner",
+     687
+    ],
+    [
+     "Railway",
+     569
+    ],
+    [
+     "Hostinger",
+     311
+    ],
+    [
+     "Fly.io",
+     282
+    ],
+    [
+     "DigitalOcean",
+     279
+    ],
+    [
+     "OVH",
+     228
+    ],
+    [
+     "Microsoft (Azure)",
+     162
+    ],
+    [
+     "Contabo",
+     161
+    ],
+    [
+     "Fastly",
+     137
+    ],
+    [
+     "Oracle",
+     120
+    ],
+    [
+     "no address",
+     97
+    ],
+    [
+     "netcup",
+     87
+    ],
+    [
+     "Tencent",
+     84
+    ],
+    [
+     "Alibaba",
+     81
+    ],
+    [
+     "Vultr",
+     69
+    ],
+    [
+     "Akamai/Linode",
+     36
+    ]
+   ],
+   "provider_tls": {
+    "Cloudflare": {
+     "TLS 1.3 + X25519MLKEM768": 13120,
+     "TLS 1.2 only": 18,
+     "no TLS answer": 8
+    },
+    "Railway": {
+     "TLS 1.3 + X25519MLKEM768": 569
+    },
+    "Amazon (AWS)": {
+     "TLS 1.3 + X25519MLKEM768": 3608,
+     "TLS 1.3, classical only": 336,
+     "TLS 1.2 only": 54,
+     "no TLS answer": 2
+    },
+    "Google": {
+     "TLS 1.3 + X25519MLKEM768": 717,
+     "TLS 1.3, classical only": 51,
+     "no TLS answer": 1
+    },
+    "other": {
+     "TLS 1.3 + X25519MLKEM768": 1007,
+     "TLS 1.3, classical only": 550,
+     "TLS 1.2 only": 32,
+     "no TLS answer": 25
+    },
+    "Fly.io": {
+     "TLS 1.3 + X25519MLKEM768": 280,
+     "no TLS answer": 2
+    },
+    "Hetzner": {
+     "TLS 1.3, classical only": 264,
+     "TLS 1.3 + X25519MLKEM768": 416,
+     "no TLS answer": 2,
+     "TLS 1.2 only": 5
+    },
+    "Fastly": {
+     "TLS 1.3 + X25519MLKEM768": 137
+    },
+    "OVH": {
+     "TLS 1.3 + X25519MLKEM768": 128,
+     "TLS 1.3, classical only": 87,
+     "TLS 1.2 only": 10,
+     "no TLS answer": 3
+    },
+    "DigitalOcean": {
+     "TLS 1.3, classical only": 152,
+     "TLS 1.3 + X25519MLKEM768": 121,
+     "TLS 1.2 only": 5,
+     "no TLS answer": 1
+    },
+    "Akamai/Linode": {
+     "TLS 1.3 + X25519MLKEM768": 20,
+     "TLS 1.3, classical only": 15,
+     "TLS 1.2 only": 1
+    },
+    "Contabo": {
+     "TLS 1.3 + X25519MLKEM768": 59,
+     "TLS 1.3, classical only": 100,
+     "TLS 1.2 only": 2
+    },
+    "Alibaba": {
+     "TLS 1.3, classical only": 59,
+     "TLS 1.2 only": 9,
+     "no TLS answer": 1,
+     "TLS 1.3 + X25519MLKEM768": 12
+    },
+    "no address": {
+     "no TLS answer": 89,
+     "TLS 1.3 + X25519MLKEM768": 8
+    },
+    "Hostinger": {
+     "TLS 1.3 + X25519MLKEM768": 223,
+     "TLS 1.3, classical only": 84,
+     "no TLS answer": 4
+    },
+    "Oracle": {
+     "TLS 1.3, classical only": 72,
+     "TLS 1.3 + X25519MLKEM768": 48
+    },
+    "netcup": {
+     "TLS 1.3 + X25519MLKEM768": 65,
+     "TLS 1.3, classical only": 21,
+     "TLS 1.2 only": 1
+    },
+    "Microsoft (Azure)": {
+     "TLS 1.3, classical only": 68,
+     "TLS 1.3 + X25519MLKEM768": 91,
+     "TLS 1.2 only": 2,
+     "no TLS answer": 1
+    },
+    "Vultr": {
+     "TLS 1.3, classical only": 34,
+     "TLS 1.3 + X25519MLKEM768": 33,
+     "no TLS answer": 2
+    },
+    "Tencent": {
+     "TLS 1.3, classical only": 51,
+     "TLS 1.3 + X25519MLKEM768": 28,
+     "TLS 1.2 only": 4,
+     "no TLS answer": 1
+    }
+   },
+   "top_as": [
+    [
+     "CLOUDFLARENET - Cloudflare, Inc., US",
+     13133
+    ],
+    [
+     "AMAZON-02 - Amazon.com, Inc., US",
+     3747
+    ],
+    [
+     "HETZNER-AS - Hetzner Online GmbH, DE",
+     629
+    ],
+    [
+     "RAILWAY - Railway, US",
+     569
+    ],
+    [
+     "RENDER - Render, US",
+     473
+    ],
+    [
+     "GOOGLE-CLOUD-PLATFORM - Google LLC, US",
+     388
+    ],
+    [
+     "GOOGLE - Google LLC, US",
+     346
+    ],
+    [
+     "AS-HOSTINGER - Hostinger Operations UAB, LT",
+     311
+    ],
+    [
+     "FLY - Fly.io, Inc., US",
+     282
+    ],
+    [
+     "DIGITALOCEAN-ASN - DigitalOcean, LLC, US",
+     279
+    ],
+    [
+     "AMAZON-AES - Amazon.com, Inc., US",
+     253
+    ],
+    [
+     "OVH - OVH SAS, FR",
+     228
+    ],
+    [
+     "MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation, US",
+     162
+    ],
+    [
+     "CONTABO - Contabo GmbH, DE",
+     139
+    ],
+    [
+     "FASTLY - Fastly, Inc., US",
+     137
+    ]
+   ],
+   "countries": [
+    [
+     "US",
+     20223
+    ],
+    [
+     "DE",
+     1047
+    ],
+    [
+     "LT",
+     261
+    ],
+    [
+     "FR",
+     217
+    ],
+    [
+     "RU",
+     112
+    ],
+    [
+     "GB",
+     105
+    ],
+    [
+     "CN",
+     101
+    ],
+    [
+     "AE",
+     82
+    ],
+    [
+     "SG",
+     69
+    ],
+    [
+     "CA",
+     64
+    ],
+    [
+     "SE",
+     56
+    ],
+    [
+     "NL",
+     54
+    ]
+   ],
+   "distinct_as": 465,
+   "top3_provider_share": 0.8185
+  }
+ },
+ "live_endpoints_by_provider": [
+  [
+   "Cloudflare",
+   20452
+  ],
+  [
+   "Amazon (AWS)",
+   4448
+  ],
+  [
+   "other",
+   1887
+  ],
+  [
+   "Google",
+   876
+  ],
+  [
+   "Hetzner",
+   754
+  ],
+  [
+   "Railway",
+   621
+  ],
+  [
+   "DigitalOcean",
+   433
+  ],
+  [
+   "Hostinger",
+   331
+  ],
+  [
+   "Fly.io",
+   301
+  ],
+  [
+   "OVH",
+   252
+  ],
+  [
+   "Contabo",
+   248
+  ],
+  [
+   "Fastly",
+   212
+  ],
+  [
+   "Microsoft (Azure)",
+   190
+  ],
+  [
+   "netcup",
+   146
+  ],
+  [
+   "Oracle",
+   129
+  ],
+  [
+   "Alibaba",
+   113
+  ],
+  [
+   "no address",
+   112
+  ],
+  [
+   "Tencent",
+   99
+  ],
+  [
+   "Vultr",
+   73
+  ],
+  [
+   "Akamai/Linode",
+   43
+  ]
+ ]
+}

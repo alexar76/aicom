@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="374.4pt" viewBox="0 0 518.4 374.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-14T23:53:07.527012</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 374.4 
+L 518.4 374.4 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #fcfcfb"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 155.52 344.448 
+L 476.928 344.448 
+L 476.928 82.368 
+L 155.52 82.368 
+z
+" style="fill: #fcfcfb"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 155.52 94.280727 
+L 406.252677 94.280727 
+L 406.252677 128.024933 
+L 155.52 128.024933 
+z
+" clip-path="url(#p1b348e0cf5)" style="fill: #dedcd5"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 155.52 145.408312 
+L 185.14693 145.408312 
+L 185.14693 179.152518 
+L 155.52 179.152518 
+z
+" clip-path="url(#p1b348e0cf5)" style="fill: #dedcd5"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 155.52 196.535897 
+L 173.369623 196.535897 
+L 173.369623 230.280103 
+L 155.52 230.280103 
+z
+" clip-path="url(#p1b348e0cf5)" style="fill: #dedcd5"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 155.52 247.663482 
+L 157.207392 247.663482 
+L 157.207392 281.407688 
+L 155.52 281.407688 
+z
+" clip-path="url(#p1b348e0cf5)" style="fill: #dedcd5"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 155.52 298.791067 
+L 219.732727 298.791067 
+L 219.732727 332.535273 
+L 155.52 332.535273 
+z
+" clip-path="url(#p1b348e0cf5)" style="fill: #2a78d6"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m2855f6d9fd" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2855f6d9fd" x="155.52" y="111.15283" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font: 13.5px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'; text-anchor: end" x="148.52" y="116.010721" transform="rotate(-0 148.52 116.010721)">1 endpoint</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m2855f6d9fd" x="155.52" y="162.280415" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font: 13.5px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'; text-anchor: end" x="148.52" y="167.122485" transform="rotate(-0 148.52 167.122485)">2–9</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m2855f6d9fd" x="155.52" y="213.408" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font: 13.5px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'; text-anchor: end" x="148.52" y="218.25007" transform="rotate(-0 148.52 218.25007)">10–99</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m2855f6d9fd" x="155.52" y="264.535585" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font: 13.5px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'; text-anchor: end" x="148.52" y="269.377655" transform="rotate(-0 148.52 269.377655)">100–999</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m2855f6d9fd" x="155.52" y="315.66317" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font: 13.5px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'; text-anchor: end" x="148.52" y="320.50524" transform="rotate(-0 148.52 320.50524)">over 1,000</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_8">
+    <path d="M 155.52 344.448 
+L 155.52 82.368 
+" style="fill: none; stroke: #dedcd5; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_6">
+    <text style="fill: #0b0b0b; font: 12.5px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(409.122391 108.11367)">21,843 endpoints</text>
+    <text style="fill: #0b0b0b; font: 12.5px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(409.122391 120.582615)">on 21,843 hosts</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #0b0b0b; font: 12.5px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(188.016645 159.241255)">2,581 endpoints</text>
+    <text style="fill: #0b0b0b; font: 12.5px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(188.016645 171.7102)">on 1,006 hosts</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #0b0b0b; font: 12.5px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(176.239337 210.36884)">1,555 endpoints</text>
+    <text style="fill: #0b0b0b; font: 12.5px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(176.239337 222.837785)">on 66 hosts</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #0b0b0b; font: 12.5px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(160.077106 261.496425)">147 endpoints</text>
+    <text style="fill: #0b0b0b; font: 12.5px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(160.077106 273.96537)">on 1 host</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #0b0b0b; font: 12.5px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(222.602441 312.62401)">5,594 endpoints</text>
+    <text style="fill: #0b0b0b; font: 12.5px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(222.602441 325.092955)">on 3 hosts</text>
+   </g>
+  </g>
+  <g id="text_11">
+   <text style="fill: #0b0b0b; font: 700 15px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'; text-anchor: start" x="25.92" y="22.464" transform="rotate(-0 25.92 22.464)">Endpoints by the size of the host that serves them</text>
+  </g>
+  <g id="text_12">
+   <text style="fill: #52514e; font: 12.5px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(25.92 46.650937)">31,720 live remote MCP endpoints on 22,919 hosts; rows group hosts by how many</text>
+   <text style="fill: #52514e; font: 12.5px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(25.92 60.3525)">registry endpoints each one serves (14 Dec 2026)</text>
+  </g>
+  <g id="text_13">
+   <text style="fill: #52514e; font: 12px 'Helvetica', 'Arial Unicode MS', 'DejaVu Sans'; text-anchor: start" x="25.92" y="80.496" transform="rotate(-0 25.92 80.496)">endpoints per host</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1b348e0cf5">
+   <rect x="155.52" y="82.368" width="321.408" height="262.08"/>
+  </clipPath>
+ </defs>
+</svg>

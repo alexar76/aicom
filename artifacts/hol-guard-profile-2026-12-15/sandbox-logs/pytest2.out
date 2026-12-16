@@ -1,0 +1,1931 @@
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                                [100%]
+==================================== ERRORS ====================================
+_______ ERROR at setup of test_webcrawl_launch_package_is_version_pinned _______
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_webcrawl_launch_package_is_version_pinned>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_webcrawl_unlisted_tools_require_review_once_locally_enabled _
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_webcrawl_unlisted_tools_require_review_once_locally_enabled>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_dataranger_remote_warehouse_and_unlisted_tools_require_review _
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_dataranger_remote_warehouse_and_unlisted_tools_require_review>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+______ ERROR at setup of test_rei_skills_launch_package_is_version_pinned ______
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_rei_skills_launch_package_is_version_pinned>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+___ ERROR at setup of test_rei_skills_tool_defaults_preserve_review_boundary ___
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_rei_skills_tool_defaults_preserve_review_boundary>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+______ ERROR at setup of test_lienzo_ui_launch_package_is_version_pinned _______
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_lienzo_ui_launch_package_is_version_pinned>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_lienzo_ui_export_and_its_hidden_alias_require_review __
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_lienzo_ui_export_and_its_hidden_alias_require_review>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+________ ERROR at setup of test_tether_contribution_is_external_opt_in _________
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_tether_contribution_is_external_opt_in>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+___ ERROR at setup of test_agentic_linkedin_launch_package_is_version_pinned ___
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_agentic_linkedin_launch_package_is_version_pinned>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_____ ERROR at setup of test_agentic_linkedin_private_reads_require_review _____
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_agentic_linkedin_private_reads_require_review>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_agentic_linkedin_stays_inert_until_local_admin_enable _
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_agentic_linkedin_stays_inert_until_local_admin_enable>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_tether_declares_every_memory_tool_with_inherited_policy _
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_tether_declares_every_memory_tool_with_inherited_policy>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+__________ ERROR at setup of test_tether_unknown_tool_inherits_policy __________
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_tether_unknown_tool_inherits_policy>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+________ ERROR at setup of test_dev_mcp_contribution_is_external_opt_in ________
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_dev_mcp_contribution_is_external_opt_in>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+________ ERROR at setup of test_dev_mcp_sensitive_tools_require_review _________
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_dev_mcp_sensitive_tools_require_review>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_______ ERROR at setup of test_dev_mcp_unlisted_tools_default_to_review ________
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_dev_mcp_unlisted_tools_default_to_review>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_njc_chain_reads_contribution_is_external_opt_in_remote _
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_njc_chain_reads_contribution_is_external_opt_in_remote>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+______ ERROR at setup of test_krusch_skylight_local_writes_require_review ______
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_krusch_skylight_local_writes_require_review>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+____ ERROR at setup of test_lienzo_ui_stays_inert_until_local_admin_enable _____
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_lienzo_ui_stays_inert_until_local_admin_enable>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_______ ERROR at setup of test_njc_chain_reads_paid_tools_require_review _______
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_njc_chain_reads_paid_tools_require_review>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+___ ERROR at setup of test_njc_chain_reads_unlisted_tools_default_to_review ____
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_njc_chain_reads_unlisted_tools_default_to_review>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_njc_chain_reads_stays_inert_until_local_admin_enable __
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_njc_chain_reads_stays_inert_until_local_admin_enable>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_filesystem_contribution_cannot_self_declare_trusted_library _
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_filesystem_contribution_cannot_self_declare_trusted_library>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+________ ERROR at setup of test_mcp_contribution_rejects_svg_ref_icons _________
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_mcp_contribution_rejects_svg_ref_icons>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_____ ERROR at setup of test_mcp_contribution_requires_safer_alternatives ______
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_mcp_contribution_requires_safer_alternatives>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_mcp_contribution_rejects_whitespace_aliased_tool_names _
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_mcp_contribution_rejects_whitespace_aliased_tool_names>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_________ ERROR at setup of test_mcp_contribution_rejects_unknown_icon _________
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_mcp_contribution_rejects_unknown_icon>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+________ ERROR at setup of test_duplicate_launch_packages_are_rejected _________
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_duplicate_launch_packages_are_rejected>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_frozen_mcp_payloads_fail_closed_without_package_data __
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_frozen_mcp_payloads_fail_closed_without_package_data>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_apple_docs_only_inherits_policy_for_tools_in_the_pinned_release _
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_apple_docs_only_inherits_policy_for_tools_in_the_pinned_release>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_cairnmind_contribution_is_external_opt_in_and_gates_stateful_tools _
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_cairnmind_contribution_is_external_opt_in_and_gates_stateful_tools>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+____ ERROR at setup of test_cairnmind_stays_inert_until_local_admin_enable _____
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_cairnmind_stays_inert_until_local_admin_enable>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_obscrawl_pack_requires_review_after_local_enablement __
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_obscrawl_pack_requires_review_after_local_enablement>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_tisty_contribution_is_external_opt_in_and_gates_tools _
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_tisty_contribution_is_external_opt_in_and_gates_tools>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+______ ERROR at setup of test_tisty_stays_inert_until_local_admin_enable _______
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_tisty_stays_inert_until_local_admin_enable>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_agent_inception_contribution_is_external_opt_in_remote _
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_agent_inception_contribution_is_external_opt_in_remote>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_agent_inception_destructive_and_catalog_tools_require_review _
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_agent_inception_destructive_and_catalog_tools_require_review>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_agent_inception_stays_inert_until_local_admin_enable __
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_agent_inception_stays_inert_until_local_admin_enable>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_design_guard_contribution_is_external_opt_in_and_version_pinned _
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_design_guard_contribution_is_external_opt_in_and_version_pinned>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+______ ERROR at setup of test_design_guard_tools_and_unknown_tool_review _______
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_design_guard_tools_and_unknown_tool_review>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+_ ERROR at setup of test_design_guard_local_opt_in_and_device_local_grant_precedence _
+
+request = <SubRequest 'native_mcp_catalog_admission' for <Function test_design_guard_local_opt_in_and_device_local_grant_precedence>>
+
+    @pytest.fixture(autouse=True)
+    def native_mcp_catalog_admission(request):
+        modules = {
+            "test_guard_mcp_server_grants",
+            "test_guard_mcp_mail_server_policy",
+            "test_guard_ftp_mcp_contribution",
+            "test_guard_gmail_mcp_contribution",
+            "test_guard_smithguard_mcp_contribution",
+            "test_guard_remote_mcp_contributions",
+            "test_guard_remote_mcp_endpoint_contract",
+            "test_guard_remote_mcp_url_safety",
+            "test_guard_remote_mcp_server_name_fallback",
+            "test_guard_kranz_mcp_contribution",
+            "test_guard_contributed_mcp_native",
+            "test_guard_mcp_server_contribution",
+            "test_guard_direct_mcp_contribution",
+            "test_guard_beesum_mcp_contribution",
+        }
+        if request.module.__name__.rsplit(".", 1)[-1] not in modules:
+            yield
+            return
+>       _DELIVERY[:] = [request.getfixturevalue("mcp_policy_delivery")]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/mcp_policy_catalog_fixture.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/mcp_policy_catalog_fixture.py:19: in mcp_policy_inventory
+    return _build_inventory.__wrapped__(tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7ee3c8412570>, _basetemp=PosixPath('/tmp/pytest-of-root/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def inventory(tmp_path_factory):
+>       assert BINARY.is_file(), "pin the compiled candidate with HOL_GUARD_NATIVE_BINARY"
+E       AssertionError: pin the compiled candidate with HOL_GUARD_NATIVE_BINARY
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('.').is_file
+
+tests/test_native_pack_preparation.py:47: AssertionError
+=========================== short test summary info ============================
+ERROR tests/test_guard_mcp_server_contribution.py::test_webcrawl_launch_package_is_version_pinned
+ERROR tests/test_guard_mcp_server_contribution.py::test_webcrawl_unlisted_tools_require_review_once_locally_enabled
+ERROR tests/test_guard_mcp_server_contribution.py::test_dataranger_remote_warehouse_and_unlisted_tools_require_review
+ERROR tests/test_guard_mcp_server_contribution.py::test_rei_skills_launch_package_is_version_pinned
+ERROR tests/test_guard_mcp_server_contribution.py::test_rei_skills_tool_defaults_preserve_review_boundary
+ERROR tests/test_guard_mcp_server_contribution.py::test_lienzo_ui_launch_package_is_version_pinned
+ERROR tests/test_guard_mcp_server_contribution.py::test_lienzo_ui_export_and_its_hidden_alias_require_review
+ERROR tests/test_guard_mcp_server_contribution.py::test_tether_contribution_is_external_opt_in
+ERROR tests/test_guard_mcp_server_contribution.py::test_agentic_linkedin_launch_package_is_version_pinned
+ERROR tests/test_guard_mcp_server_contribution.py::test_agentic_linkedin_private_reads_require_review
+ERROR tests/test_guard_mcp_server_contribution.py::test_agentic_linkedin_stays_inert_until_local_admin_enable
+ERROR tests/test_guard_mcp_server_contribution.py::test_tether_declares_every_memory_tool_with_inherited_policy
+ERROR tests/test_guard_mcp_server_contribution.py::test_tether_unknown_tool_inherits_policy
+ERROR tests/test_guard_mcp_server_contribution.py::test_dev_mcp_contribution_is_external_opt_in
+ERROR tests/test_guard_mcp_server_contribution.py::test_dev_mcp_sensitive_tools_require_review
+ERROR tests/test_guard_mcp_server_contribution.py::test_dev_mcp_unlisted_tools_default_to_review
+ERROR tests/test_guard_mcp_server_contribution.py::test_njc_chain_reads_contribution_is_external_opt_in_remote
+ERROR tests/test_guard_mcp_server_contribution.py::test_krusch_skylight_local_writes_require_review
+ERROR tests/test_guard_mcp_server_contribution.py::test_lienzo_ui_stays_inert_until_local_admin_enable
+ERROR tests/test_guard_mcp_server_contribution.py::test_njc_chain_reads_paid_tools_require_review
+ERROR tests/test_guard_mcp_server_contribution.py::test_njc_chain_reads_unlisted_tools_default_to_review
+ERROR tests/test_guard_mcp_server_contribution.py::test_njc_chain_reads_stays_inert_until_local_admin_enable
+ERROR tests/test_guard_mcp_server_contribution.py::test_filesystem_contribution_cannot_self_declare_trusted_library
+ERROR tests/test_guard_mcp_server_contribution.py::test_mcp_contribution_rejects_svg_ref_icons
+ERROR tests/test_guard_mcp_server_contribution.py::test_mcp_contribution_requires_safer_alternatives
+ERROR tests/test_guard_mcp_server_contribution.py::test_mcp_contribution_rejects_whitespace_aliased_tool_names
+ERROR tests/test_guard_mcp_server_contribution.py::test_mcp_contribution_rejects_unknown_icon
+ERROR tests/test_guard_mcp_server_contribution.py::test_duplicate_launch_packages_are_rejected
+ERROR tests/test_guard_mcp_server_contribution.py::test_frozen_mcp_payloads_fail_closed_without_package_data
+ERROR tests/test_guard_mcp_server_contribution.py::test_apple_docs_only_inherits_policy_for_tools_in_the_pinned_release
+ERROR tests/test_guard_mcp_server_contribution.py::test_cairnmind_contribution_is_external_opt_in_and_gates_stateful_tools
+ERROR tests/test_guard_mcp_server_contribution.py::test_cairnmind_stays_inert_until_local_admin_enable
+ERROR tests/test_guard_mcp_server_contribution.py::test_obscrawl_pack_requires_review_after_local_enablement
+ERROR tests/test_guard_mcp_server_contribution.py::test_tisty_contribution_is_external_opt_in_and_gates_tools
+ERROR tests/test_guard_mcp_server_contribution.py::test_tisty_stays_inert_until_local_admin_enable
+ERROR tests/test_guard_mcp_server_contribution.py::test_agent_inception_contribution_is_external_opt_in_remote
+ERROR tests/test_guard_mcp_server_contribution.py::test_agent_inception_destructive_and_catalog_tools_require_review
+ERROR tests/test_guard_mcp_server_contribution.py::test_agent_inception_stays_inert_until_local_admin_enable
+ERROR tests/test_guard_mcp_server_contribution.py::test_design_guard_contribution_is_external_opt_in_and_version_pinned
+ERROR tests/test_guard_mcp_server_contribution.py::test_design_guard_tools_and_unknown_tool_review
+ERROR tests/test_guard_mcp_server_contribution.py::test_design_guard_local_opt_in_and_device_local_grant_precedence
+41 errors in 3.26s

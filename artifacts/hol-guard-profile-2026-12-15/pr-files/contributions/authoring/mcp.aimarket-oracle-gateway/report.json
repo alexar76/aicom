@@ -1,0 +1,358 @@
+{
+  "activeProtectionChanged": false,
+  "binaryIdentityVerified": false,
+  "coverageMeaning": "Enumerated metadata only; not a security certification or proof of runtime completeness.",
+  "discoveredOperations": 36,
+  "discoveryDigest": "983e4a1d48051cb85b9e9f53084e676e74fb7c1baa446717e1cc35cbd10e06e7",
+  "limitations": [
+    "mcp-inventory-is-snapshot",
+    "mcp-schemas-fingerprinted-not-executed",
+    "mcp-tool-annotations-untrusted",
+    "metadata-is-not-semantics"
+  ],
+  "operations": [
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-db1d6aa0f6fbea8a",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "aestus_open",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-de01cabcc23ec0b5",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "aestus_seal",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-397fecddae278762",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "aestus_verify",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-cffbd504b63d7f9f",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "aggregate_values",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-f88e1ad75bfff017",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "analyze_cascade_risk",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-f95a75a6b4d0e076",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "analyze_network_resilience",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-c9babce87217399d",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "ask_oracle",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-b83b271b04d24e81",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "audit_compute_cost",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-81358c2839116253",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "betti_distance",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-50c2fbfc523c51e9",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "betti_homology",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-accf8cb056835a37",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "compute_least_time_route",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-77ef8b5d36d55b7f",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "compute_vdf",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-92a0cc7c74349061",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "fourier_spectrum",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-0142f8b73f70d894",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "fourier_verify",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-db4971018b042e49",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "gauss_field",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-a139d0d5653e271f",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "gauss_suggest",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-33bd35848cc2a149",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "gauss_verify",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-64d7bfb8844455b0",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "get_agent_trust",
+      "untrustedHints": [
+        "read-name"
+      ]
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-5ca2d7f1901e3f4e",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "get_blue_noise",
+      "untrustedHints": [
+        "read-name"
+      ]
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-96f9b6fe67c091e0",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "get_quasirandom_sequence",
+      "untrustedHints": [
+        "read-name"
+      ]
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-295083a52611bb32",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "get_random",
+      "untrustedHints": [
+        "read-name"
+      ]
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-5a314e0423bf7a21",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "get_randomness_beacon",
+      "untrustedHints": [
+        "read-name"
+      ]
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-293d756b07afbcad",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "get_reputation_scores",
+      "untrustedHints": [
+        "read-name"
+      ]
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-fa3a2def062e0289",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "kantor_transport",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-26fa936d69aae2a4",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "kantor_verify",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-73b314bfd04234dc",
+      "path": [],
+      "reviewed": true,
+      "state": "inherit",
+      "toolName": "list_oracle_capabilities",
+      "untrustedHints": [
+        "read-name"
+      ]
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-ed0986ff594101b4",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "optimize_route",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-500dae4da47fd432",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "sortes_draw",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-e1e8f363cecf7597",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "sortes_verify",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-7b8e62ea6777aacb",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "verify_cascade_risk",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-db0adccb099b6ebf",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "verify_compute_cost",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-7609103154cfce7d",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "verify_least_time_route",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-1c68f6ca02cb37a8",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "verify_network_resilience",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-3caff11c7591891a",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "verify_random",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-689e8f258a39be96",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "verify_reputation",
+      "untrustedHints": []
+    },
+    {
+      "exactSafeInvocations": [],
+      "id": "tool-45bbc81dc48b07ef",
+      "path": [],
+      "reviewed": true,
+      "state": "review",
+      "toolName": "verify_vdf",
+      "untrustedHints": []
+    }
+  ],
+  "reviewedOperations": 36,
+  "revisionDigest": "b1846d9e67d0ee2c92ef5cd7934ef8d2aee6d7e23175d6b8e242afc6862007d6",
+  "schemaVersion": "guard.extension-coverage-report.v1",
+  "unknownOperationBehavior": "inherit",
+  "upstreamVersion": "0.4.0"
+}

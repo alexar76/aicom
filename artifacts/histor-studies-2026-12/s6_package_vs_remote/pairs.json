@@ -1,0 +1,44 @@
+{
+ "snapshot": "2026-12-14T14:02Z",
+ "names": 911,
+ "verdicts": [
+  [
+   "identical",
+   262
+  ],
+  [
+   "same names, other text or schemas",
+   228
+  ],
+  [
+   "package has more tools",
+   130
+  ],
+  [
+   "overlap, each has tools the other lacks",
+   127
+  ],
+  [
+   "remote has more tools",
+   110
+  ],
+  [
+   "no tool in common",
+   54
+  ]
+ ],
+ "same_names_other_text": {
+  "names": 228,
+  "tools_compared": 4661,
+  "tools_differing_by_field": {
+   "description": 1279,
+   "inputSchema": 1381,
+   "outputSchema": 476
+  },
+  "names_differing_by_field": {
+   "description": 182,
+   "inputSchema": 177,
+   "outputSchema": 50
+  }
+ }
+}
