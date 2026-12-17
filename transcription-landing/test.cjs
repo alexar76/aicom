@@ -72,6 +72,15 @@ const origin = 'https://modelmarket.dev', route = '/services/transcription';
     await page.click('[data-mode="curl"]');
     await page.click('[data-copy="example"]');
     assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/transcribe_audio/);
+    for (const tag of ['devto-transcript','devto-buyers','devto-survey','devto-sellers','x','speechischeap','bluesky','untrusted']) {
+      await page.goto(origin+route+'?from='+tag);
+      await page.click('#sample');
+      const sent = page.waitForRequest(r=>r.url().includes('action=quoted'));
+      await page.click('#submit');
+      const safe = tag === 'untrusted' ? 'other' : tag;
+      assert.equal(new URL((await sent).url()).searchParams.get('from'),safe);
+      assert.equal(new URLSearchParams(calls.at(-1).query).get('from'),safe);
+    }
     assert.deepEqual(errors,[]);
     console.log('PASS desktop/mobile, quotes, expiry, rates, input, errors, source labels and clipboard');
   } finally {await browser.close();}

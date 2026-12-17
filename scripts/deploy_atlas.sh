@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Deploy ATLAS — physical sensor map — Docker + nginx + Let's Encrypt (auto-renew).
 #
-# On the web host:
+# Live update on the web host:
+#   sudo ./scripts/deploy_atlas.sh --handoff /root/atlas-handoff-RELEASE
+# First installation on the web host:
 #   sudo ./scripts/deploy_atlas.sh
 #   sudo CERTBOT_EMAIL=you@x.dev ./scripts/deploy_atlas.sh
 #   sudo ./scripts/deploy_atlas.sh --no-tls
@@ -14,6 +16,23 @@
 #   * Docker + compose, nginx, certbot
 # Public UI: no password / no basic auth.
 set -euo pipefail
+
+if [[ "${1:-}" == --handoff ]]; then
+  # A staged production kit is private to root and contains the validated
+  # candidate, rollback and site digests. Never fall through to compose up.
+  if [[ $# != 2 || ! "$2" =~ ^/root/atlas-handoff-[a-zA-Z0-9._-]+$ || $(id -u) != 0 ]]; then
+    echo "Expected --handoff /root/atlas-handoff-RELEASE on the ATLAS host" >&2
+    exit 2
+  fi
+  cd -- "$2"
+  [[ "$(pwd -P)" == "$2" && "$(stat -c '%u:%a' .)" == 0:700 ]]
+  for item in plan.json tested.json backup-ok.json check.py switch.py gaia_handoff.py atlas_handoff.py; do
+    [[ -f "$item" && ! -L "$item" && "$(stat -c '%u' "$item")" == 0 ]]
+  done
+  [[ ! -e start.json && ! -e switched.json ]]
+  umask 077
+  exec python3 -EB switch.py
+fi
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DOMAIN="${ATLAS_PUBLIC_DOMAIN:-atlas.modelmarket.dev}"
@@ -170,7 +189,7 @@ if hosted:
 
 smoke_local() {
   echo "── smoke ──"
-  curl -fsS "http://127.0.0.1:9330/health" | head -c 200
+  curl -fsS "http://127.0.0.1:9330/ready" | head -c 200
   echo
   om_licence_report
   curl -fsS "http://127.0.0.1:9330/.well-known/ai-market.json" | head -c 240
@@ -191,6 +210,12 @@ smoke_local() {
 install_on_host() {
   if [[ "$(id -u)" -ne 0 ]]; then
     echo "Run as root: sudo $0" >&2
+    exit 1
+  fi
+  # A live instance needs the staged two-port path. Never let Compose
+  # first stop the only listener on 9330 during an update.
+  if [[ -e /run/nginx-pq/atlas-handoff.bridge ]] || ss -Hln 'sport = :9330' | grep -q . || docker ps --filter label=com.docker.compose.service=atlas -q | grep -q .; then
+    echo "ATLAS is running. Use --handoff with a prepared release kit. See atlas/docs/ROLLING-DEPLOY.md." >&2
     exit 1
   fi
   load_dotenv_keys
@@ -214,16 +239,16 @@ install_on_host() {
   fi
   docker compose -f "$compose" "${env_args[@]}" up -d --build
 
-  echo -n "Waiting for atlas health on 127.0.0.1:9330 "
-  for _ in $(seq 1 60); do
-    if curl -fsS "http://127.0.0.1:9330/health" >/dev/null 2>&1; then
+  echo -n "Waiting for atlas readiness on 127.0.0.1:9330 "
+  for _ in $(seq 1 180); do
+    if curl -fsS "http://127.0.0.1:9330/ready" >/dev/null 2>&1; then
       echo " ok"
       break
     fi
     echo -n "."
     sleep 1
   done
-  curl -fsS "http://127.0.0.1:9330/health" >/dev/null \
+  curl -fsS "http://127.0.0.1:9330/ready" >/dev/null \
     || { echo; echo "atlas did not become healthy; check: docker compose -f $compose logs atlas" >&2; exit 1; }
 
   install_nginx_http

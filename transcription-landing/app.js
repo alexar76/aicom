@@ -2,7 +2,11 @@
 const byId = id => document.getElementById(id);
 const url = byId("url"), seconds = byId("seconds"), audio = byId("clip");
 const source = new URLSearchParams(location.search).get("from");
-const from = ["blog-transcript", "blog-sellers", "blog-survey", "blog-buyers"].includes(source) ? source : "other";
+const sources = [
+  "blog-transcript", "blog-sellers", "blog-survey", "blog-buyers",
+  "devto-transcript", "devto-sellers", "devto-survey", "devto-buyers", "x", "speechischeap", "bluesky", "audio", "services", "podcast"
+];
+const from = sources.includes(source) ? source : "other";
 const endpoint = "https://modelmarket.dev/tools/mcp/x402";
 const sample = { input_url: audio.src, input_duration: 11, language: "en" };
 const rpc = args => ({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "transcribe_audio", arguments: args } });
@@ -77,6 +81,10 @@ function update() {
   const duration = seconds.valueAsNumber;
   byId("cost").textContent = seconds.validity.valid ? (Math.ceil(duration / 300) / 100).toFixed(2) + " USDC" : "—";
   document.querySelectorAll("[data-sec]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.sec) === duration)));
+}
+const lengthHint = location.hash.match(/^#duration=(\d{1,5})$/);
+if (["audio", "podcast"].includes(from) && lengthHint && Number(lengthHint[1]) >= 6 && Number(lengthHint[1]) <= 86400) {
+  seconds.value = lengthHint[1];
 }
 byId("quote").oninput = update;
 document.querySelectorAll("[data-sec]").forEach(b => b.onclick = () => { seconds.value = b.dataset.sec; update(); });

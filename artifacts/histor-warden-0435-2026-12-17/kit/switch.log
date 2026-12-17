@@ -1,0 +1,17 @@
+WAITING since 2026-12-17T04:48:03Z
+04:48:03Z HISTOR busy (unfinished runs: crawl); retry switch when idle
+05:00:38Z HISTOR busy (unfinished runs: crawl); retry switch when idle
+05:13:22Z HISTOR busy (unfinished runs: crawl); retry switch when idle
+05:26:48Z HISTOR busy (unfinished runs: crawl); retry switch when idle
+05:40:11Z HISTOR busy (unfinished runs: crawl); retry switch when idle
+05:53:33Z HISTOR busy (unfinished runs: crawl); retry switch when idle
+time="2026-12-17T06:57:49+01:00" level=warning msg="volume \"histor_histor-data\" already exists but was not created by Docker Compose. Use `external: true` to use an existing volume"
+time="2026-12-17T06:57:49+01:00" level=warning msg="volume \"histor_histor-pg\" already exists but was not created by Docker Compose. Use `external: true` to use an existing volume"
+ Container histor-histor-1 Recreate 
+ Container histor-histor-1 Recreated 
+ Container histor-histor-1 Starting 
+ Container histor-histor-1 Started 
+checks passed: head 5138950 -> 5138952
+scanner: @aimarket/warden@0.43.5 pattern_set=sha256-6TYQvu42pmxVhU4Qv1eq377fYegNzBOXTLjSxSSMBZ0= scans_under_new_set>=50 scanner_failures_in_log=0
+HISTOR LIVE sha256:2f76be258a327fd925569c65389df6f544c39b3880d438cc99dccb5b588ba093 health=healthy restarts=0
+SWITCHED 2026-12-17T05:58:47Z

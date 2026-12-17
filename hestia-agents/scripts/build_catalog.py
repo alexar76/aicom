@@ -767,6 +767,21 @@ def _num(value) -> str:
     return f"{value:g}" if isinstance(value, float) else str(value)
 
 
+JAPAN_COMPARISON = {
+    '': ('Compare Japan eSIMs from Tutu and Atli · 1 GB total for 7 days', 'Buy directly from the provider. ModelMarket may earn a commission through Atli.'),
+    '.ru': ('Сравнить eSIM для Японии от Tutu и Atli · 1 ГБ на 7 дней', 'Покупка у оператора. При покупке через Atli сервис ModelMarket может получить комиссию.'),
+    '.es': ('Compara las eSIM de Tutu y Atli para Japón · 1 GB en total para 7 días', 'Compra directamente al proveedor. ModelMarket puede recibir una comisión por las compras en Atli.'),
+    '.fr': ('Comparer les eSIM de Tutu et d’Atli pour le Japon · 1 Go au total pour 7 jours', 'Achetez auprès du fournisseur. ModelMarket peut toucher une commission sur les achats chez Atli.'),
+    '.zh': ('比较 Tutu 和 Atli 的日本 eSIM 价格 · 7 天共 1 GB', '请直接向供应商购买。通过 Atli 购买时，ModelMarket 可能会获得佣金。'),
+}
+
+
+def japan_comparison(lang: str) -> str:
+    label, note = JAPAN_COMPARISON[lang]
+    return (f'<p class="japan-comparison"><a href="https://modelmarket.dev/services/esim/japan?from=hestia">{html.escape(label)} ↗</a>'
+            f'<br><small>{html.escape(note)}</small></p>')
+
+
 def page(lang: str, cards: list[dict], lim: dict) -> str:
     t = {**T[lang], **T_LIVE[lang], **T_UI[lang]}
     if len(LIMIT_LABELS[lang]) != len(lim):
@@ -803,10 +818,13 @@ def page(lang: str, cards: list[dict], lim: dict) -> str:
         tests = ", ".join(f'<a href="{x["file"]}"><code>{x["file"]}</code></a> ({x["tests"]})'
                           for x in card["tests"]) or "—"
         data = ", ".join(f'<a href="{d}"><code>{d}</code></a>' for d in card["data"]) or "—"
+        description = markdown(text)
+        if slug == "esim-prices":
+            description += "\n" + japan_comparison(lang)
         body.append(f"""<section class="agent" id="{slug}" data-agent="{slug}" data-sha="{card['handler_sha256']}">
 <header class="agent-head"><div><h3>{slug}</h3><code>{card['capability_id']}</code></div>
 <div class="tags">{price_tag}{lang_tag}<span class="chip" data-live="{slug}">{t['live_wait']}</span></div></header>
-{markdown(text)}
+{description}
 <dl class="facts">
 <dt>{t['network']}</dt><dd>{net}</dd>
 <dt>{t['sandbox']}</dt><dd>{html.escape(t['sandbox_text'].format(runtime=runtime, timeout=lim['timeout_s'],

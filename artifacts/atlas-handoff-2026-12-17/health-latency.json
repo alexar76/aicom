@@ -1,0 +1,825 @@
+{
+  "app_commit": "e7293c7fd699e3b92dd0a237490eee159226f65d",
+  "control": {
+    "after": {
+      "direct /health": {
+        "failures": {},
+        "max_ms": 853.69,
+        "ok": 21,
+        "p50_ms": 3.1,
+        "p95_ms": 11.01,
+        "samples": 21,
+        "timing": {
+          "tcp_phase_p95_ms": 0.79,
+          "tls_phase_p95_ms": 0,
+          "total_phase_p95_ms": 0.46,
+          "ttfb_phase_p95_ms": 10.65
+        }
+      },
+      "nginx /api/v1/snapshot": {
+        "failures": {},
+        "max_ms": 220.21,
+        "ok": 2,
+        "p50_ms": 215.11,
+        "p95_ms": 220.21,
+        "samples": 2,
+        "timing": {
+          "tcp_phase_p95_ms": 0.21,
+          "tls_phase_p95_ms": 53.18,
+          "total_phase_p95_ms": 6.69,
+          "ttfb_phase_p95_ms": 162.21
+        }
+      },
+      "nginx /health": {
+        "failures": {},
+        "max_ms": 849.85,
+        "ok": 21,
+        "p50_ms": 40.3,
+        "p95_ms": 64.95,
+        "samples": 21,
+        "timing": {
+          "tcp_phase_p95_ms": 0.25,
+          "tls_phase_p95_ms": 44.12,
+          "total_phase_p95_ms": 0.06,
+          "ttfb_phase_p95_ms": 7.27
+        }
+      },
+      "public /health": {
+        "failures": {
+          "curl_28_http_0_response_headers": 1
+        },
+        "max_ms": 400.85,
+        "ok": 17,
+        "p50_ms": 386.18,
+        "p95_ms": 400.85,
+        "samples": 18,
+        "timing": {
+          "tcp_phase_p95_ms": 133.49,
+          "tls_phase_p95_ms": 146.4,
+          "total_phase_p95_ms": 0.09,
+          "ttfb_phase_p95_ms": 140.43
+        }
+      }
+    },
+    "application_errors": {
+      "bridge": {
+        "ConnectTimeout": 0,
+        "ERROR:": 0,
+        "ReadTimeout": 0,
+        "TimeoutError": 0,
+        "Traceback": 0,
+        "fleet poll failed": 0,
+        "upstream timed out": 0
+      },
+      "primary": {
+        "ConnectTimeout": 0,
+        "ERROR:": 0,
+        "ReadTimeout": 0,
+        "TimeoutError": 0,
+        "Traceback": 0,
+        "fleet poll failed": 0,
+        "upstream timed out": 0
+      }
+    },
+    "before": {
+      "direct /health": {
+        "failures": {},
+        "max_ms": 5.1,
+        "ok": 26,
+        "p50_ms": 3.17,
+        "p95_ms": 4.92,
+        "samples": 26,
+        "timing": {
+          "tcp_phase_p95_ms": 0.41,
+          "tls_phase_p95_ms": 0,
+          "total_phase_p95_ms": 0.62,
+          "ttfb_phase_p95_ms": 4.37
+        }
+      },
+      "nginx /api/v1/snapshot": {
+        "failures": {},
+        "max_ms": 795.41,
+        "ok": 3,
+        "p50_ms": 212.61,
+        "p95_ms": 795.41,
+        "samples": 3,
+        "timing": {
+          "tcp_phase_p95_ms": 0.15,
+          "tls_phase_p95_ms": 42.16,
+          "total_phase_p95_ms": 11.12,
+          "ttfb_phase_p95_ms": 748.92
+        }
+      },
+      "nginx /health": {
+        "failures": {},
+        "max_ms": 203.48,
+        "ok": 26,
+        "p50_ms": 40.98,
+        "p95_ms": 202.32,
+        "samples": 26,
+        "timing": {
+          "tcp_phase_p95_ms": 0.28,
+          "tls_phase_p95_ms": 53.08,
+          "total_phase_p95_ms": 0.09,
+          "ttfb_phase_p95_ms": 160.29
+        }
+      },
+      "public /health": {
+        "failures": {
+          "curl_28_http_0_response_headers": 1
+        },
+        "max_ms": 894.62,
+        "ok": 14,
+        "p50_ms": 385.23,
+        "p95_ms": 894.62,
+        "samples": 15,
+        "timing": {
+          "tcp_phase_p95_ms": 377.18,
+          "tls_phase_p95_ms": 232.11,
+          "total_phase_p95_ms": 0.77,
+          "ttfb_phase_p95_ms": 635.7
+        }
+      }
+    },
+    "during": {
+      "direct /health": {
+        "failures": {},
+        "max_ms": 650.09,
+        "ok": 240,
+        "p50_ms": 3.09,
+        "p95_ms": 8.32,
+        "samples": 240,
+        "timing": {
+          "tcp_phase_p95_ms": 0.81,
+          "tls_phase_p95_ms": 0,
+          "total_phase_p95_ms": 0.64,
+          "ttfb_phase_p95_ms": 7.61
+        }
+      },
+      "nginx /api/v1/snapshot": {
+        "failures": {},
+        "max_ms": 787.32,
+        "ok": 28,
+        "p50_ms": 241.99,
+        "p95_ms": 771.78,
+        "samples": 28,
+        "timing": {
+          "tcp_phase_p95_ms": 1.07,
+          "tls_phase_p95_ms": 54.98,
+          "total_phase_p95_ms": 12.36,
+          "ttfb_phase_p95_ms": 730.14
+        }
+      },
+      "nginx /health": {
+        "failures": {},
+        "max_ms": 781.58,
+        "ok": 240,
+        "p50_ms": 42.56,
+        "p95_ms": 237.8,
+        "samples": 240,
+        "timing": {
+          "tcp_phase_p95_ms": 0.38,
+          "tls_phase_p95_ms": 57.34,
+          "total_phase_p95_ms": 0.08,
+          "ttfb_phase_p95_ms": 194.99
+        }
+      },
+      "public /health": {
+        "failures": {
+          "curl_28_http_0_response_headers": 1
+        },
+        "max_ms": 972.43,
+        "ok": 136,
+        "p50_ms": 387.05,
+        "p95_ms": 579.1,
+        "samples": 137,
+        "timing": {
+          "tcp_phase_p95_ms": 129.38,
+          "tls_phase_p95_ms": 144.75,
+          "total_phase_p95_ms": 0.09,
+          "ttfb_phase_p95_ms": 316.7
+        }
+      }
+    },
+    "finished": "2026-12-17T07:31:40Z",
+    "http_502": 0,
+    "nginx_access_sample_counts": {
+      "after local /api/v1/snapshot 200": 2,
+      "after local /health 200": 21,
+      "before local /api/v1/snapshot 200": 25,
+      "before local /health 200": 213,
+      "before local /health 499": 1,
+      "before local /ready 200": 2,
+      "during local /api/v1/snapshot 200": 28,
+      "during local /health 200": 240,
+      "during local /ready 200": 4
+    },
+    "nginx_upstream_errors": 0,
+    "outbound_status": {
+      "bridge": {
+        "200": 87
+      },
+      "primary": {
+        "200": 106
+      }
+    },
+    "started": "2026-12-17T07:29:50Z",
+    "switch_1": {
+      "direct /health": {
+        "failures": {},
+        "max_ms": 78.94,
+        "ok": 11,
+        "p50_ms": 3.17,
+        "p95_ms": 78.94,
+        "samples": 11,
+        "timing": {
+          "tcp_phase_p95_ms": 0.79,
+          "tls_phase_p95_ms": 0,
+          "total_phase_p95_ms": 3.78,
+          "ttfb_phase_p95_ms": 75.02
+        }
+      },
+      "nginx /api/v1/snapshot": {
+        "failures": {},
+        "max_ms": 300.89,
+        "ok": 2,
+        "p50_ms": 252.19,
+        "p95_ms": 300.89,
+        "samples": 2,
+        "timing": {
+          "tcp_phase_p95_ms": 2.18,
+          "tls_phase_p95_ms": 47.11,
+          "total_phase_p95_ms": 14.0,
+          "ttfb_phase_p95_ms": 240.08
+        }
+      },
+      "nginx /health": {
+        "failures": {},
+        "max_ms": 289.02,
+        "ok": 11,
+        "p50_ms": 47.85,
+        "p95_ms": 289.02,
+        "samples": 11,
+        "timing": {
+          "tcp_phase_p95_ms": 2.74,
+          "tls_phase_p95_ms": 49.72,
+          "total_phase_p95_ms": 0.06,
+          "ttfb_phase_p95_ms": 240.08
+        }
+      },
+      "public /health": {
+        "failures": {},
+        "max_ms": 579.1,
+        "ok": 6,
+        "p50_ms": 385.57,
+        "p95_ms": 579.1,
+        "samples": 6,
+        "timing": {
+          "tcp_phase_p95_ms": 129.49,
+          "tls_phase_p95_ms": 134.18,
+          "total_phase_p95_ms": 0.06,
+          "ttfb_phase_p95_ms": 316.7
+        }
+      }
+    },
+    "switch_2": {
+      "direct /health": {
+        "failures": {},
+        "max_ms": 523.11,
+        "ok": 14,
+        "p50_ms": 2.85,
+        "p95_ms": 523.11,
+        "samples": 14,
+        "timing": {
+          "tcp_phase_p95_ms": 1.21,
+          "tls_phase_p95_ms": 0,
+          "total_phase_p95_ms": 0.64,
+          "ttfb_phase_p95_ms": 522.53
+        }
+      },
+      "nginx /api/v1/snapshot": {
+        "failures": {},
+        "max_ms": 267.12,
+        "ok": 2,
+        "p50_ms": 240.24,
+        "p95_ms": 267.12,
+        "samples": 2,
+        "timing": {
+          "tcp_phase_p95_ms": 0.43,
+          "tls_phase_p95_ms": 44.91,
+          "total_phase_p95_ms": 8.04,
+          "ttfb_phase_p95_ms": 213.72
+        }
+      },
+      "nginx /health": {
+        "failures": {},
+        "max_ms": 522.46,
+        "ok": 14,
+        "p50_ms": 42.25,
+        "p95_ms": 522.46,
+        "samples": 14,
+        "timing": {
+          "tcp_phase_p95_ms": 2.17,
+          "tls_phase_p95_ms": 61.27,
+          "total_phase_p95_ms": 0.08,
+          "ttfb_phase_p95_ms": 484.41
+        }
+      },
+      "public /health": {
+        "failures": {},
+        "max_ms": 530.83,
+        "ok": 8,
+        "p50_ms": 391.28,
+        "p95_ms": 530.83,
+        "samples": 8,
+        "timing": {
+          "tcp_phase_p95_ms": 134.31,
+          "tls_phase_p95_ms": 143.18,
+          "total_phase_p95_ms": 0.1,
+          "ttfb_phase_p95_ms": 158.52
+        }
+      }
+    },
+    "transfers": [
+      {
+        "drain_and_activate_s": 1.828,
+        "from_port": 9330,
+        "old_exit": 143,
+        "route_s": 0.278,
+        "to_port": 19330,
+        "utc": "2026-12-17T07:30:45Z",
+        "warm_s": 52.589
+      },
+      {
+        "drain_and_activate_s": 3.222,
+        "from_port": 19330,
+        "old_exit": 143,
+        "route_s": 0.097,
+        "to_port": 9330,
+        "utc": "2026-12-17T07:31:40Z",
+        "warm_s": 51.829
+      }
+    ]
+  },
+  "deployment": {
+    "after": {
+      "direct /health": {
+        "failures": {},
+        "max_ms": 5.74,
+        "ok": 23,
+        "p50_ms": 2.9,
+        "p95_ms": 4.91,
+        "samples": 23,
+        "timing": {
+          "tcp_phase_p95_ms": 0.46,
+          "tls_phase_p95_ms": 0,
+          "total_phase_p95_ms": 0.5,
+          "ttfb_phase_p95_ms": 4.4
+        }
+      },
+      "nginx /api/v1/snapshot": {
+        "failures": {},
+        "max_ms": 657.17,
+        "ok": 3,
+        "p50_ms": 229.86,
+        "p95_ms": 657.17,
+        "samples": 3,
+        "timing": {
+          "tcp_phase_p95_ms": 0.22,
+          "tls_phase_p95_ms": 37.9,
+          "total_phase_p95_ms": 10.45,
+          "ttfb_phase_p95_ms": 613.06
+        }
+      },
+      "nginx /health": {
+        "failures": {},
+        "max_ms": 218.95,
+        "ok": 23,
+        "p50_ms": 41.71,
+        "p95_ms": 54.16,
+        "samples": 23,
+        "timing": {
+          "tcp_phase_p95_ms": 0.23,
+          "tls_phase_p95_ms": 48.69,
+          "total_phase_p95_ms": 0.06,
+          "ttfb_phase_p95_ms": 4.86
+        }
+      },
+      "public /health": {
+        "failures": {},
+        "max_ms": 418.87,
+        "ok": 14,
+        "p50_ms": 388.68,
+        "p95_ms": 418.87,
+        "samples": 14,
+        "timing": {
+          "tcp_phase_p95_ms": 140.14,
+          "tls_phase_p95_ms": 140.25,
+          "total_phase_p95_ms": 0.07,
+          "ttfb_phase_p95_ms": 152.85
+        }
+      }
+    },
+    "application_errors": {
+      "bridge": {
+        "ConnectTimeout": 0,
+        "ERROR:": 0,
+        "ReadTimeout": 0,
+        "TimeoutError": 0,
+        "Traceback": 0,
+        "fleet poll failed": 0,
+        "upstream timed out": 0
+      },
+      "primary": {
+        "ConnectTimeout": 0,
+        "ERROR:": 0,
+        "ReadTimeout": 0,
+        "TimeoutError": 0,
+        "Traceback": 0,
+        "fleet poll failed": 0,
+        "upstream timed out": 0
+      }
+    },
+    "before": {
+      "direct /health": {
+        "failures": {
+          "curl_28_http_0_response_headers": 16,
+          "curl_28_http_200_response_body": 6
+        },
+        "max_ms": 975.02,
+        "ok": 156,
+        "p50_ms": 193.06,
+        "p95_ms": 780.44,
+        "samples": 178,
+        "timing": {
+          "tcp_phase_p95_ms": 1.08,
+          "tls_phase_p95_ms": 0,
+          "total_phase_p95_ms": 188.53,
+          "ttfb_phase_p95_ms": 710.74
+        }
+      },
+      "nginx /api/v1/snapshot": {
+        "failures": {
+          "curl_28_http_0_response_headers": 8,
+          "curl_28_http_200_response_body": 2
+        },
+        "max_ms": 965.9,
+        "ok": 16,
+        "p50_ms": 151.72,
+        "p95_ms": 965.9,
+        "samples": 26,
+        "timing": {
+          "tcp_phase_p95_ms": 0.96,
+          "tls_phase_p95_ms": 85.15,
+          "total_phase_p95_ms": 16.76,
+          "ttfb_phase_p95_ms": 904.98
+        }
+      },
+      "nginx /health": {
+        "failures": {
+          "curl_28_http_0_response_headers": 31
+        },
+        "max_ms": 973.69,
+        "ok": 147,
+        "p50_ms": 192.67,
+        "p95_ms": 807.24,
+        "samples": 178,
+        "timing": {
+          "tcp_phase_p95_ms": 0.95,
+          "tls_phase_p95_ms": 55.27,
+          "total_phase_p95_ms": 0.11,
+          "ttfb_phase_p95_ms": 759.08
+        }
+      },
+      "public /health": {
+        "failures": {
+          "curl_28_http_0_response_headers": 44
+        },
+        "max_ms": 951.74,
+        "ok": 76,
+        "p50_ms": 436.58,
+        "p95_ms": 819.43,
+        "samples": 120,
+        "timing": {
+          "tcp_phase_p95_ms": 140.11,
+          "tls_phase_p95_ms": 145.59,
+          "total_phase_p95_ms": 0.09,
+          "ttfb_phase_p95_ms": 564.6
+        }
+      }
+    },
+    "during": {
+      "direct /health": {
+        "failures": {
+          "curl_28_http_0_response_headers": 2,
+          "curl_28_http_200_response_body": 2
+        },
+        "max_ms": 982.8,
+        "ok": 238,
+        "p50_ms": 3.56,
+        "p95_ms": 435.13,
+        "samples": 242,
+        "timing": {
+          "tcp_phase_p95_ms": 0.87,
+          "tls_phase_p95_ms": 0,
+          "total_phase_p95_ms": 2.68,
+          "ttfb_phase_p95_ms": 263.68
+        }
+      },
+      "nginx /api/v1/snapshot": {
+        "failures": {
+          "curl_28_http_0_response_headers": 1,
+          "curl_28_http_200_response_body": 1
+        },
+        "max_ms": 986.47,
+        "ok": 27,
+        "p50_ms": 225.95,
+        "p95_ms": 731.73,
+        "samples": 29,
+        "timing": {
+          "tcp_phase_p95_ms": 0.38,
+          "tls_phase_p95_ms": 62.44,
+          "total_phase_p95_ms": 14.53,
+          "ttfb_phase_p95_ms": 685.04
+        }
+      },
+      "nginx /health": {
+        "failures": {
+          "curl_28_http_0_response_headers": 7
+        },
+        "max_ms": 983.53,
+        "ok": 235,
+        "p50_ms": 44.79,
+        "p95_ms": 627.22,
+        "samples": 242,
+        "timing": {
+          "tcp_phase_p95_ms": 0.45,
+          "tls_phase_p95_ms": 56.81,
+          "total_phase_p95_ms": 0.09,
+          "ttfb_phase_p95_ms": 588.8
+        }
+      },
+      "public /health": {
+        "failures": {
+          "curl_28_http_0_dns_or_connect": 1,
+          "curl_28_http_0_response_headers": 12
+        },
+        "max_ms": 916.1,
+        "ok": 130,
+        "p50_ms": 388.96,
+        "p95_ms": 762.82,
+        "samples": 143,
+        "timing": {
+          "tcp_phase_p95_ms": 150.3,
+          "tls_phase_p95_ms": 139.99,
+          "total_phase_p95_ms": 0.1,
+          "ttfb_phase_p95_ms": 444.68
+        }
+      }
+    },
+    "finished": "2026-12-17T07:29:07Z",
+    "http_502": 0,
+    "nginx_access_sample_counts": {
+      "after local /api/v1/snapshot 200": 3,
+      "after local /health 200": 23,
+      "before local /api/v1/snapshot 200": 18,
+      "before local /api/v1/snapshot 499": 8,
+      "before local /health 200": 146,
+      "before local /health 499": 31,
+      "during local /api/v1/snapshot 200": 28,
+      "during local /api/v1/snapshot 499": 1,
+      "during local /health 200": 236,
+      "during local /health 499": 7,
+      "during local /ready 200": 2
+    },
+    "nginx_upstream_errors": 0,
+    "outbound_status": {
+      "bridge": {
+        "200": 84
+      },
+      "primary": {
+        "200": 56
+      }
+    },
+    "started": "2026-12-17T07:27:08Z",
+    "switch_1": {
+      "direct /health": {
+        "failures": {},
+        "max_ms": 652.35,
+        "ok": 10,
+        "p50_ms": 3.49,
+        "p95_ms": 652.35,
+        "samples": 10,
+        "timing": {
+          "tcp_phase_p95_ms": 1.03,
+          "tls_phase_p95_ms": 0,
+          "total_phase_p95_ms": 4.48,
+          "ttfb_phase_p95_ms": 647.29
+        }
+      },
+      "nginx /api/v1/snapshot": {
+        "failures": {},
+        "max_ms": 78.19,
+        "ok": 1,
+        "p50_ms": 78.19,
+        "p95_ms": 78.19,
+        "samples": 1,
+        "timing": {
+          "tcp_phase_p95_ms": 0.59,
+          "tls_phase_p95_ms": 61.11,
+          "total_phase_p95_ms": 7.76,
+          "ttfb_phase_p95_ms": 8.71
+        }
+      },
+      "nginx /health": {
+        "failures": {},
+        "max_ms": 650.33,
+        "ok": 10,
+        "p50_ms": 45.56,
+        "p95_ms": 650.33,
+        "samples": 10,
+        "timing": {
+          "tcp_phase_p95_ms": 1.13,
+          "tls_phase_p95_ms": 50.09,
+          "total_phase_p95_ms": 0.08,
+          "ttfb_phase_p95_ms": 601.99
+        }
+      },
+      "public /health": {
+        "failures": {},
+        "max_ms": 893.54,
+        "ok": 6,
+        "p50_ms": 383.76,
+        "p95_ms": 893.54,
+        "samples": 6,
+        "timing": {
+          "tcp_phase_p95_ms": 123.54,
+          "tls_phase_p95_ms": 132.17,
+          "total_phase_p95_ms": 0.07,
+          "ttfb_phase_p95_ms": 640.18
+        }
+      }
+    },
+    "switch_2": {
+      "direct /health": {
+        "failures": {},
+        "max_ms": 5.74,
+        "ok": 11,
+        "p50_ms": 2.85,
+        "p95_ms": 5.74,
+        "samples": 11,
+        "timing": {
+          "tcp_phase_p95_ms": 1.71,
+          "tls_phase_p95_ms": 0,
+          "total_phase_p95_ms": 0.63,
+          "ttfb_phase_p95_ms": 5.51
+        }
+      },
+      "nginx /api/v1/snapshot": {
+        "failures": {},
+        "max_ms": 198.82,
+        "ok": 1,
+        "p50_ms": 198.82,
+        "p95_ms": 198.82,
+        "samples": 1,
+        "timing": {
+          "tcp_phase_p95_ms": 0.12,
+          "tls_phase_p95_ms": 41.52,
+          "total_phase_p95_ms": 12.79,
+          "ttfb_phase_p95_ms": 144.39
+        }
+      },
+      "nginx /health": {
+        "failures": {},
+        "max_ms": 82.83,
+        "ok": 11,
+        "p50_ms": 43.32,
+        "p95_ms": 82.83,
+        "samples": 11,
+        "timing": {
+          "tcp_phase_p95_ms": 0.31,
+          "tls_phase_p95_ms": 53.75,
+          "total_phase_p95_ms": 0.83,
+          "ttfb_phase_p95_ms": 47.08
+        }
+      },
+      "public /health": {
+        "failures": {},
+        "max_ms": 432.86,
+        "ok": 5,
+        "p50_ms": 385.12,
+        "p95_ms": 432.86,
+        "samples": 5,
+        "timing": {
+          "tcp_phase_p95_ms": 165.86,
+          "tls_phase_p95_ms": 138.38,
+          "total_phase_p95_ms": 0.07,
+          "ttfb_phase_p95_ms": 127.33
+        }
+      }
+    },
+    "transfers": [
+      {
+        "drain_and_activate_s": 2.004,
+        "from_port": 9330,
+        "old_exit": 143,
+        "route_s": 0.092,
+        "to_port": 19330,
+        "utc": "2026-12-17T07:28:02Z",
+        "warm_s": 51.257
+      },
+      {
+        "drain_and_activate_s": 1.703,
+        "from_port": 19330,
+        "old_exit": 143,
+        "route_s": 0.09,
+        "to_port": 9330,
+        "utc": "2026-12-17T07:28:56Z",
+        "warm_s": 51.967
+      }
+    ]
+  },
+  "health_microbenchmark": {
+    "after": {
+      "max_ms": 0.005541,
+      "median_ms": 0.000708,
+      "p95_ms": 0.001
+    },
+    "before": {
+      "max_ms": 14.379959,
+      "median_ms": 6.580125000000001,
+      "p95_ms": 8.591458
+    },
+    "cached_readings": 845,
+    "configured_stations": 1162,
+    "fixture_updates": 895,
+    "iterations": 100,
+    "stations": 1162
+  },
+  "initial_baseline": {
+    "direct direct": {
+      "failures": {},
+      "max_ms": 899.96,
+      "ok": 72,
+      "p50_ms": 192.24,
+      "p95_ms": 853.37,
+      "samples": 72,
+      "timing": {
+        "tcp_phase_p95_ms": 0.89,
+        "tls_phase_p95_ms": 0,
+        "total_phase_p95_ms": 179.61,
+        "ttfb_phase_p95_ms": 750.65
+      }
+    },
+    "nginx nginx": {
+      "failures": {},
+      "max_ms": 988.49,
+      "ok": 72,
+      "p50_ms": 196.08,
+      "p95_ms": 871.99,
+      "samples": 72,
+      "timing": {
+        "tcp_phase_p95_ms": 0.47,
+        "tls_phase_p95_ms": 49.64,
+        "total_phase_p95_ms": 0.09,
+        "ttfb_phase_p95_ms": 832.41
+      }
+    },
+    "public public": {
+      "failures": {
+        "curl_28_http_0_dns_or_connect": 1,
+        "curl_28_http_0_response_headers": 3
+      },
+      "max_ms": 811.8,
+      "ok": 51,
+      "p50_ms": 565.34,
+      "p95_ms": 747.44,
+      "samples": 55,
+      "timing": {
+        "tcp_phase_p95_ms": 153.14,
+        "tls_phase_p95_ms": 149.77,
+        "total_phase_p95_ms": 0.25,
+        "ttfb_phase_p95_ms": 443.45
+      }
+    }
+  },
+  "integrity": {
+    "accounts_retained": true,
+    "compose_services": 2,
+    "database_quick_check": true,
+    "databases": 4,
+    "radar_first_retained": true,
+    "restarts": 0,
+    "schema_unchanged": true,
+    "verified": true
+  },
+  "public_validation": {
+    "layers": 71,
+    "ok": true,
+    "poll_progress": {
+      "poll_count": 1,
+      "poll_errors": 0
+    },
+    "stations": 1162
+  }
+}

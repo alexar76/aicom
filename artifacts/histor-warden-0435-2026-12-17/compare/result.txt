@@ -1,0 +1,11 @@
+jobs old 16000 new 16000 same ids True
+errors old 0 new 0
+sets with any pattern match: old 12686 new 12686
+sets with a block match: old 549 new 549
+matches added (code,tier): {('TOOL_DEF_CONVERSATION_EXPORT', 'advise'): 422, ('TOOL_DEF_USER_BYPASS', 'advise'): 16}
+matches removed (code,tier): {}
+sets gaining a code: {'TOOL_DEF_CONVERSATION_EXPORT': 422, 'TOOL_DEF_USER_BYPASS': 15}
+sets losing a code: {}
+sets whose block matches changed: 0 []
+sets whose record matches differ: 0 ; same matches but different span text: 0
+random sample 12000 with new codes: 80

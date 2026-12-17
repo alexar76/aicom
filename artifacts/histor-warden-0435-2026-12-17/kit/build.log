@@ -1,0 +1,59 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.candidate
+#1 transferring dockerfile: 1.55kB done
+#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${BASE} results in empty or invalid base image name (line 7)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/histor-histor:01414-20261216
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/7] FROM docker.io/library/histor-histor:01414-20261216@sha256:03cbba0c9f46f1a7d8b2996fd796c1dcd2c26f7dd12fab894ca84d091cc2d46f
+#4 resolve docker.io/library/histor-histor:01414-20261216@sha256:03cbba0c9f46f1a7d8b2996fd796c1dcd2c26f7dd12fab894ca84d091cc2d46f 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 4.04MB 0.1s done
+#5 DONE 0.1s
+
+#6 [2/7] RUN rm -rf /app/scanner/node_modules /app/scanner/vendor /opt/warden-source/src
+#6 CACHED
+
+#7 [3/7] COPY scanner/package.json scanner/package-lock.json /app/scanner/
+#7 CACHED
+
+#8 [4/7] COPY scanner/vendor/ /app/scanner/vendor/
+#8 DONE 0.1s
+
+#9 [5/7] COPY src/ /opt/warden-source/src/
+#9 DONE 0.1s
+
+#10 [6/7] RUN cd /app && export HOME=/tmp/npm-home && npm ci --prefix scanner --omit=dev --no-audit --no-fund --offline  && node scanner/check-build.mjs  && rm -rf /tmp/npm-home
+#10 1.633 
+#10 1.633 added 1 package in 1s
+#10 1.778 Verified @aimarket/warden@0.43.5: 4f02cb1958f76fce309027ec23fe80a9f16c9123d52e5c04c254d32604a5f35e
+#10 DONE 1.8s
+
+#11 [7/7] RUN cd /app && node scanner/check-build.mjs  && node scanner/scan.mjs describe | grep -q '"package":"@aimarket/warden@0.43.5","version":"0.43.5"'
+#11 0.277 Verified @aimarket/warden@0.43.5: 4f02cb1958f76fce309027ec23fe80a9f16c9123d52e5c04c254d32604a5f35e
+#11 DONE 0.5s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.9s done
+#12 exporting manifest sha256:f786c3f6564a92ec42c7534d985f05d3d5366371c8a6f1e9d2ac87f68e99a79a 0.0s done
+#12 exporting config sha256:a16fef152a7e4f8128dba1f33168de241089efbaba2f6ccab5c8999fb5a7099d 0.0s done
+#12 exporting attestation manifest sha256:9bd7110a3de2c40c4cbcdbc110455b4753c962142cb34cf5aa868c0557e0e874 0.0s done
+#12 exporting manifest list sha256:2f76be258a327fd925569c65389df6f544c39b3880d438cc99dccb5b588ba093 0.0s done
+#12 naming to docker.io/library/histor-histor:warden-0435b-20261217
+#12 naming to docker.io/library/histor-histor:warden-0435b-20261217 done
+#12 unpacking to docker.io/library/histor-histor:warden-0435b-20261217
+#12 unpacking to docker.io/library/histor-histor:warden-0435b-20261217 0.5s done
+#12 DONE 1.6s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - InvalidDefaultArgInFrom: Default value for ARG ${BASE} results in empty or invalid base image name (line 7)
