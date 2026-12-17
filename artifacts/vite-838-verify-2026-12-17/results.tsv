@@ -1,0 +1,91 @@
+# pass 1 (trees alone)
+new	ai-service-mesh/frontend	install	0
+new	ai-service-mesh/frontend	versions	vite 8.3.8 
+new	ai-service-mesh/frontend	build	0
+new	aimarket-hub/hephaestus/studio	install	0
+new	aimarket-hub/hephaestus/studio	versions	vite 8.3.8 
+new	aimarket-hub/hephaestus/studio	build	1
+new	aimarket-sdks/typescript	install	0
+new	aimarket-sdks/typescript	versions	vite 8.3.8 vitest 5.1.0
+new	aimarket-sdks/typescript	build	0
+new	aimarket-sdks/typescript	vitest	1
+new	alien-monitor/frontend	install	0
+new	alien-monitor/frontend	versions	vite 8.3.8 vitest 5.0.5
+new	alien-monitor/frontend	build	0
+new	alien-monitor/frontend	vitest	0
+new	apps/pulse-terminal	install	0
+new	apps/pulse-terminal	versions	vite 8.3.8 vitest 5.0.5
+new	apps/pulse-terminal	build	0
+new	apps/pulse-terminal	vitest	0
+new	cite-desks/emberline/frontend	install	0
+new	cite-desks/emberline/frontend	versions	vite 8.3.8 vitest 5.0.5
+new	cite-desks/emberline/frontend	build	0
+new	cite-desks/emberline/frontend	vitest	0
+new	gaia/frontend	install	0
+new	gaia/frontend	versions	vite 8.3.8 
+new	gaia/frontend	build	0
+new	gaia/frontend	typecheck	0
+new	hephaestus	install	0
+new	hephaestus	versions	vite 8.3.8 vitest 5.0.5
+new	hephaestus	vitest	0
+new	hephaestus/studio	install	0
+new	hephaestus/studio	versions	vite 8.3.8 
+new	hephaestus/studio	build	0
+new	logos/frontend	install	0
+new	logos/frontend	versions	vite 8.3.8 
+new	logos/frontend	build	0
+new	momus/frontend	install	0
+new	momus/frontend	versions	vite 8.3.8 
+new	momus/frontend	build	0
+new	momus/frontend	typecheck	0
+new	oracles/frontend	install	0
+new	oracles/frontend	versions	vite 8.3.8 
+new	oracles/frontend	build	0
+new	oracles/frontend	typecheck	0
+new	oracles/oracles/platon/frontend	install	0
+new	oracles/oracles/platon/frontend	versions	vite 8.3.8 vitest 5.0.5
+new	oracles/oracles/platon/frontend	build	0
+new	oracles/oracles/platon/frontend	vitest	0
+new	platon/frontend	install	0
+new	platon/frontend	versions	vite 8.3.8 vitest 5.0.5
+new	platon/frontend	build	0
+new	platon/frontend	vitest	0
+new	signal-hunt/frontend	install	0
+new	signal-hunt/frontend	versions	vite 8.3.8 
+new	signal-hunt/frontend	build	0
+new	web/frontend	install	0
+new	web/frontend	versions	vite 8.3.8 vitest 4.1.12
+new	web/frontend	vitest	1
+new	web/frontend	typecheck	2
+new finished 2026-12-17T07:36:51Z
+old	aimarket-hub/hephaestus/studio	install	0
+old	aimarket-hub/hephaestus/studio	versions	vite 8.3.6 
+old	aimarket-hub/hephaestus/studio	build	1
+old	aimarket-sdks/typescript	install	0
+old	aimarket-sdks/typescript	versions	vite 8.3.6 vitest 5.1.0
+old	aimarket-sdks/typescript	build	0
+old	aimarket-sdks/typescript	vitest	1
+old	web/frontend	install	0
+old	web/frontend	versions	vite 8.3.5 vitest 4.1.12
+old	web/frontend	vitest	1
+old	web/frontend	typecheck	2
+old finished 2026-12-17T07:38:46Z
+# pass 2 (two trees with the sibling files their tests read)
+new	aimarket-sdks/typescript	install	0
+new	aimarket-sdks/typescript	versions	vite 8.3.8 vitest 5.1.0
+new	aimarket-sdks/typescript	build	0
+new	aimarket-sdks/typescript	vitest	0
+new	web/frontend	install	0
+new	web/frontend	versions	vite 8.3.8 vitest 4.1.12
+new	web/frontend	vitest	0
+new	web/frontend	typecheck	0
+new finished 2026-12-17T07:40:41Z
+old	aimarket-sdks/typescript	install	0
+old	aimarket-sdks/typescript	versions	vite 8.3.6 vitest 5.1.0
+old	aimarket-sdks/typescript	build	0
+old	aimarket-sdks/typescript	vitest	0
+old	web/frontend	install	0
+old	web/frontend	versions	vite 8.3.5 vitest 4.1.12
+old	web/frontend	vitest	0
+old	web/frontend	typecheck	0
+old finished 2026-12-17T07:42:07Z
