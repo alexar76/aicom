@@ -1,0 +1,6 @@
+files base 11646 candidate 11768
+outside the scanner paths: only base [] only candidate [] differ []
+changed inside the allowed paths: 311 of which outside node_modules/@aimarket/warden and /opt/warden-source: ['app/scanner/node_modules/.package-lock.json', 'app/scanner/package-lock.json', 'app/scanner/package.json', 'app/scanner/vendor/aimarket-warden-0.39.0.tgz', 'app/scanner/vendor/aimarket-warden-0.43.5.tgz', 'app/scanner/vendor/warden-build.json']
+candidate warden 0.43.5 dist js 93 buildDigest 4f02cb1958f76fce309027ec23fe80a9f16c9123d52e5c04c254d32604a5f35e
+source files 92
+VERIFY-OK

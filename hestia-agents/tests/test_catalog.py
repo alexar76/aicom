@@ -157,3 +157,15 @@ def test_local_build_paths_are_removed_whole() -> None:
     assert (
         b"someone" not in out and b"/home/" not in out and out.count(b"[local path removed]") == 2
     )
+
+
+@pytest.mark.parametrize("lang", build_catalog.LANGS)
+def test_japan_comparison_only_in_price_history(fresh, lang):
+    for tree in (fresh, COMMITTED):
+        if not tree.is_dir():
+            continue
+        page = (tree / f"index{lang}.html").read_text()
+        link = "https://modelmarket.dev/services/esim/japan?from=hestia"
+        assert page.count(link) == 1
+        section = page.split('id="esim-prices"', 1)[1].split("</section>", 1)[0]
+        assert link in section and build_catalog.japan_comparison(lang) in section

@@ -78,10 +78,14 @@ def locked(directory):
         os.close(fd)
 
 
-def inspect(ident, directory, port):
+def inspect(ident, directory, port, incumbent=None):
     require(re.fullmatch("[0-9a-f]{64}", ident), "full container ID required")
     c = json.loads(run("docker", "inspect", "--type", "container", ident))[0]
-    require(c["Id"] == ident and c["RestartCount"] == 0, "container changed or restarted")
+    # Only the original process may have a previously audited restart.
+    # Pin its start time too, including the final inspection after stop.
+    stable = (c["RestartCount"] == 0 if incumbent is None else
+              incumbent == (ident, c["RestartCount"], c["State"]["StartedAt"]))
+    require(c["Id"] == ident and stable, "container changed or restarted")
     require(c["HostConfig"]["PortBindings"] == {
         "9320/tcp": [{"HostIp": "127.0.0.1", "HostPort": str(port)}]
     }, "unexpected GAIA port mapping")
@@ -131,11 +135,11 @@ def routed(marker):
     return any(line.lower() == f"x-gaia-standby: {marker}" for line in headers.splitlines())
 
 
-def transfer(old, new, directory, site, expected, src, dst, devices, *, legacy=False):
+def transfer(old, new, directory, site, expected, src, dst, devices, *, legacy=False, incumbent=None):
     """Warm the staged instance, route traffic, drain and transfer ownership."""
     updated = route(expected, src, dst)
     require(site.read_bytes() == expected, "nginx drift")
-    require(inspect(old, directory, src)["Running"], "no incumbent")
+    require(inspect(old, directory, src, incumbent)["Running"], "no incumbent")
     require(inspect(new, directory, dst)["Status"] == "created", "candidate already used")
     baseline = health(src)
     require(baseline["devices"] == devices and baseline["status"] == "ok", "unexpected fleet")
@@ -159,7 +163,7 @@ def transfer(old, new, directory, site, expected, src, dst, devices, *, legacy=F
     while not listening():
         require(time.monotonic() < deadline, "standby did not finish fleet validation")
         time.sleep(2)
-    require(inspect(old, directory, src)["Running"] and locked(directory), "lost incumbent")
+    require(inspect(old, directory, src, incumbent)["Running"] and locked(directory), "lost incumbent")
     require(serving(src, baseline), "incumbent preflight failed")
     row, marker = probe(dst)
     require(row == baseline and re.fullmatch("[0-9a-f]{24}", marker or ""), "standby lost")
@@ -175,7 +179,7 @@ def transfer(old, new, directory, site, expected, src, dst, devices, *, legacy=F
         raise
     draining = time.monotonic()
     run("docker", "stop", "-t", "75", old, timeout=95)
-    exited = inspect(old, directory, src)
+    exited = inspect(old, directory, src, incumbent)
     require(exited["Status"] == "exited" and exited["ExitCode"] in (0, 143)
             and not exited["OOMKilled"], "unclean exit")
     wait(lambda: serving(dst, baseline) and locked(directory), 15, "new owner not healthy")
@@ -188,7 +192,8 @@ def transfer(old, new, directory, site, expected, src, dst, devices, *, legacy=F
     }
 
 
-def promote(old, bridge, new, directory, site, expected, devices, *, legacy=False, event=print):
+def promote(old, bridge, new, directory, site, expected, devices, *, legacy=False, event=print,
+            incumbent=None):
     """Serve the verified image on a temporary port, then restore port 9320.
 
     Both destinations are staged and verified by the release kit. The bridge
@@ -206,7 +211,8 @@ def promote(old, bridge, new, directory, site, expected, devices, *, legacy=Fals
         ):
             try:
                 result = transfer(source, target, directory, site, original, src, dst,
-                                  devices, legacy=legacy and source == old)
+                                  devices, legacy=legacy and source == old,
+                                  incumbent=incumbent if source == old else None)
                 results.append(result)
                 event(result)
             except BaseException:

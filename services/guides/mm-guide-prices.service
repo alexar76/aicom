@@ -1,0 +1,21 @@
+[Unit]
+Description=Compare public retail eSIM prices for ModelMarket travel guides
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=mm-guide-prices
+Group=mm-guide-prices
+WorkingDirectory=/opt/mm-guide-prices
+ExecStart=/usr/bin/python3 -B prices.py /var/www/modelmarket-services/prices
+ReadWritePaths=/var/www/modelmarket-services/prices
+UMask=0022
+TimeoutStartSec=5min
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=

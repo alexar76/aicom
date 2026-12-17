@@ -1,0 +1,966 @@
+{
+  "cold_restart": {
+    "first_ok": "2026-12-17T05:58:43Z",
+    "probe_outcomes": {
+      "200": 25,
+      "502": 5,
+      "AssertionError": 28
+    },
+    "ready_s": 54.24,
+    "started": "2026-12-17T05:57:49Z"
+  },
+  "fast": {
+    "active_writers": 1,
+    "api": {
+      "layers": 71,
+      "progress": {
+        "poll_count": 2,
+        "poll_errors": 0
+      },
+      "stations": 1162,
+      "tools": 17,
+      "verified": true
+    },
+    "application_errors": {
+      "bridge": {
+        "ConnectTimeout": 0,
+        "ERROR:": 0,
+        "ReadTimeout": 0,
+        "TimeoutError": 0,
+        "Traceback": 0,
+        "fleet poll failed": 0,
+        "upstream timed out": 0
+      },
+      "primary": {
+        "ConnectTimeout": 0,
+        "ERROR:": 0,
+        "ReadTimeout": 0,
+        "TimeoutError": 0,
+        "Traceback": 0,
+        "fleet poll failed": 0,
+        "upstream timed out": 0
+      }
+    },
+    "check": {
+      "accounts_retained": true,
+      "database_quick_check": true,
+      "databases": 4,
+      "radar_first_retained": true,
+      "schema_unchanged": true
+    },
+    "compose_hash_verified": true,
+    "env_match": true,
+    "files": 156,
+    "first_ok": "2026-12-17T07:02:22Z",
+    "hybrid_verified": true,
+    "log_check_end": "2026-12-17T07:02:47.257664+00:00",
+    "main": "85dda6caed341d75e798f18a26e3fe5c48101640",
+    "measurements": {
+      "after": {
+        "nginx_health_1s": {
+          "max_ok_ms": 680.9,
+          "n": 23,
+          "ok": 23,
+          "outcomes": {
+            "200": 23
+          },
+          "p95_ok_ms": 678.3,
+          "standby_ok": 0
+        },
+        "nginx_snapshot_1s": {
+          "max_ok_ms": 76.2,
+          "n": 2,
+          "ok": 2,
+          "outcomes": {
+            "200": 2
+          },
+          "p95_ok_ms": 76.2,
+          "standby_ok": 0
+        },
+        "public_fresh_6s": {
+          "max_ok_ms": 1136.5,
+          "n": 1,
+          "ok": 1,
+          "outcomes": {
+            "200": 1
+          },
+          "p95_ok_ms": 1136.5,
+          "standby_ok": 0
+        },
+        "public_keepalive_2s": {
+          "max_ok_ms": 130.5,
+          "n": 1,
+          "ok": 1,
+          "outcomes": {
+            "200": 1
+          },
+          "p95_ok_ms": 130.5,
+          "standby_ok": 0
+        }
+      },
+      "baseline": {
+        "nginx_health_1s": {
+          "max_ok_ms": 997.0,
+          "n": 189,
+          "ok": 185,
+          "outcomes": {
+            "200": 185,
+            "CalledProcessError": 4
+          },
+          "p95_ok_ms": 828.2,
+          "standby_ok": 0
+        },
+        "nginx_snapshot_1s": {
+          "max_ok_ms": 836.2,
+          "n": 22,
+          "ok": 22,
+          "outcomes": {
+            "200": 22
+          },
+          "p95_ok_ms": 448.3,
+          "standby_ok": 0
+        },
+        "public_fresh_6s": {
+          "max_ok_ms": 2081.2,
+          "n": 49,
+          "ok": 49,
+          "outcomes": {
+            "200": 49
+          },
+          "p95_ok_ms": 1876.2,
+          "standby_ok": 0
+        },
+        "public_keepalive_2s": {
+          "max_ok_ms": 2823.9,
+          "n": 93,
+          "ok": 93,
+          "outcomes": {
+            "200": 93
+          },
+          "p95_ok_ms": 1027.8,
+          "standby_ok": 0
+        }
+      },
+      "cutover_1": {
+        "nginx_health_1s": {
+          "max_ok_ms": 475.4,
+          "n": 15,
+          "ok": 15,
+          "outcomes": {
+            "200": 15
+          },
+          "p95_ok_ms": 475.4,
+          "standby_ok": 3
+        },
+        "nginx_snapshot_1s": {
+          "max_ok_ms": 87.9,
+          "n": 3,
+          "ok": 3,
+          "outcomes": {
+            "200": 3
+          },
+          "p95_ok_ms": 87.9,
+          "standby_ok": 2
+        },
+        "public_fresh_6s": {
+          "max_ok_ms": 1046.9,
+          "n": 3,
+          "ok": 3,
+          "outcomes": {
+            "200": 3
+          },
+          "p95_ok_ms": 1046.9,
+          "standby_ok": 1
+        },
+        "public_keepalive_2s": {
+          "max_ok_ms": 513.3,
+          "n": 6,
+          "ok": 5,
+          "outcomes": {
+            "200": 5,
+            "RemoteDisconnected": 1
+          },
+          "p95_ok_ms": 513.3,
+          "standby_ok": 0
+        }
+      },
+      "cutover_2": {
+        "nginx_health_1s": {
+          "max_ok_ms": 825.2,
+          "n": 10,
+          "ok": 10,
+          "outcomes": {
+            "200": 10
+          },
+          "p95_ok_ms": 825.2,
+          "standby_ok": 4
+        },
+        "nginx_snapshot_1s": {
+          "max_ok_ms": 218.7,
+          "n": 3,
+          "ok": 3,
+          "outcomes": {
+            "200": 3
+          },
+          "p95_ok_ms": 218.7,
+          "standby_ok": 2
+        },
+        "public_fresh_6s": {
+          "max_ok_ms": 813.6,
+          "n": 3,
+          "ok": 3,
+          "outcomes": {
+            "200": 3
+          },
+          "p95_ok_ms": 813.6,
+          "standby_ok": 1
+        },
+        "public_keepalive_2s": {
+          "max_ok_ms": 874.1,
+          "n": 5,
+          "ok": 5,
+          "outcomes": {
+            "200": 5
+          },
+          "p95_ok_ms": 874.1,
+          "standby_ok": 1
+        }
+      },
+      "rollout": {
+        "nginx_health_1s": {
+          "max_ok_ms": 1001.1,
+          "n": 256,
+          "ok": 255,
+          "outcomes": {
+            "200": 255,
+            "CalledProcessError": 1
+          },
+          "p95_ok_ms": 827.5,
+          "standby_ok": 7
+        },
+        "nginx_snapshot_1s": {
+          "max_ok_ms": 919.1,
+          "n": 32,
+          "ok": 32,
+          "outcomes": {
+            "200": 32
+          },
+          "p95_ok_ms": 463.4,
+          "standby_ok": 4
+        },
+        "public_fresh_6s": {
+          "max_ok_ms": 1705.8,
+          "n": 67,
+          "ok": 67,
+          "outcomes": {
+            "200": 67
+          },
+          "p95_ok_ms": 1465.0,
+          "standby_ok": 2
+        },
+        "public_keepalive_2s": {
+          "max_ok_ms": 1299.8,
+          "n": 122,
+          "ok": 121,
+          "outcomes": {
+            "200": 121,
+            "RemoteDisconnected": 1
+          },
+          "p95_ok_ms": 939.0,
+          "standby_ok": 1
+        }
+      }
+    },
+    "nginx_probes": {
+      "during local /api/v1/snapshot 200": 32,
+      "during local /health 200": 255,
+      "during local /health 499": 1,
+      "during local /ready 200": 4,
+      "during outside /health 200": 188
+    },
+    "nginx_upstream_errors": 0,
+    "outbound_http": {
+      "bridge": {
+        "200": 81
+      },
+      "primary": {
+        "200": 54
+      }
+    },
+    "packages": 31,
+    "restarts": 0,
+    "rollback": {
+      "active_writers": 1,
+      "backups_preserved": true,
+      "compose_labels": 0,
+      "compose_services": 1,
+      "matching_files": 156,
+      "original_image_retained": true,
+      "pin_verified": true,
+      "settings_equal": true,
+      "verified": true,
+      "volume_preserved": true
+    },
+    "settings_match": true,
+    "site_restored": true,
+    "started": "2026-12-17T07:00:32Z",
+    "transfers": [
+      {
+        "drain_and_activate_s": 1.774,
+        "from_port": 9330,
+        "old_exit": 143,
+        "reload_s": 0.936,
+        "to_port": 19330,
+        "utc": "2026-12-17T07:01:27Z",
+        "warm_s": 51.804
+      },
+      {
+        "drain_and_activate_s": 1.654,
+        "from_port": 19330,
+        "old_exit": 143,
+        "reload_s": 0.978,
+        "to_port": 9330,
+        "utc": "2026-12-17T07:02:22Z",
+        "warm_s": 52.539
+      }
+    ],
+    "utc": "2026-12-17T07:02:33Z"
+  },
+  "first": {
+    "active_writers": 1,
+    "api": {
+      "layers": 71,
+      "progress": {
+        "poll_count": 2,
+        "poll_errors": 0
+      },
+      "stations": 1162,
+      "tools": 17,
+      "verified": true
+    },
+    "application_errors": {
+      "bridge": {
+        "ConnectTimeout": 0,
+        "ERROR:": 0,
+        "ReadTimeout": 0,
+        "TimeoutError": 0,
+        "Traceback": 0,
+        "fleet poll failed": 0,
+        "upstream timed out": 0
+      },
+      "primary": {
+        "ConnectTimeout": 0,
+        "ERROR:": 0,
+        "ReadTimeout": 0,
+        "TimeoutError": 0,
+        "Traceback": 0,
+        "fleet poll failed": 0,
+        "upstream timed out": 0
+      }
+    },
+    "check": {
+      "accounts_retained": true,
+      "database_quick_check": true,
+      "databases": 4,
+      "radar_first_retained": true,
+      "schema_unchanged": true
+    },
+    "compose_hash_verified": true,
+    "env_match": true,
+    "files": 156,
+    "first_ok": "2026-12-17T06:52:07Z",
+    "hybrid_verified": true,
+    "log_check_end": "2026-12-17T06:52:39.152628+00:00",
+    "main": "ec11d72d6926d39106666401d36e854e8c2e2e9e",
+    "measurements": {
+      "after": {
+        "nginx_health_1s": {
+          "max_ok_ms": 689.2,
+          "n": 24,
+          "ok": 24,
+          "outcomes": {
+            "200": 24
+          },
+          "p95_ok_ms": 672.2,
+          "standby_ok": 0
+        },
+        "nginx_snapshot_1s": {
+          "max_ok_ms": 85.9,
+          "n": 2,
+          "ok": 2,
+          "outcomes": {
+            "200": 2
+          },
+          "p95_ok_ms": 85.9,
+          "standby_ok": 0
+        },
+        "public_fresh_6s": {
+          "max_ok_ms": null,
+          "n": 0,
+          "ok": 0,
+          "outcomes": {},
+          "p95_ok_ms": null,
+          "standby_ok": 0
+        },
+        "public_keepalive_2s": {
+          "max_ok_ms": 127.4,
+          "n": 1,
+          "ok": 1,
+          "outcomes": {
+            "200": 1
+          },
+          "p95_ok_ms": 127.4,
+          "standby_ok": 0
+        }
+      },
+      "baseline": {
+        "nginx_health_1s": {
+          "max_ok_ms": 996.9,
+          "n": 192,
+          "ok": 180,
+          "outcomes": {
+            "200": 180,
+            "CalledProcessError": 12
+          },
+          "p95_ok_ms": 823.2,
+          "standby_ok": 0
+        },
+        "nginx_snapshot_1s": {
+          "max_ok_ms": 982.1,
+          "n": 25,
+          "ok": 25,
+          "outcomes": {
+            "200": 25
+          },
+          "p95_ok_ms": 507.3,
+          "standby_ok": 0
+        },
+        "public_fresh_6s": {
+          "max_ok_ms": 3455.6,
+          "n": 57,
+          "ok": 57,
+          "outcomes": {
+            "200": 57
+          },
+          "p95_ok_ms": 1760.8,
+          "standby_ok": 0
+        },
+        "public_keepalive_2s": {
+          "max_ok_ms": 1551.9,
+          "n": 106,
+          "ok": 103,
+          "outcomes": {
+            "200": 103,
+            "RemoteDisconnected": 2,
+            "timeout": 1
+          },
+          "p95_ok_ms": 981.0,
+          "standby_ok": 0
+        }
+      },
+      "cutover_1": {
+        "nginx_health_1s": {
+          "max_ok_ms": 326.9,
+          "n": 13,
+          "ok": 10,
+          "outcomes": {
+            "200": 10,
+            "CalledProcessError": 3
+          },
+          "p95_ok_ms": 326.9,
+          "standby_ok": 4
+        },
+        "nginx_snapshot_1s": {
+          "max_ok_ms": 928.0,
+          "n": 4,
+          "ok": 4,
+          "outcomes": {
+            "200": 4
+          },
+          "p95_ok_ms": 928.0,
+          "standby_ok": 2
+        },
+        "public_fresh_6s": {
+          "max_ok_ms": 3808.7,
+          "n": 4,
+          "ok": 4,
+          "outcomes": {
+            "200": 4
+          },
+          "p95_ok_ms": 3808.7,
+          "standby_ok": 1
+        },
+        "public_keepalive_2s": {
+          "max_ok_ms": 1023.2,
+          "n": 6,
+          "ok": 4,
+          "outcomes": {
+            "200": 4,
+            "RemoteDisconnected": 1,
+            "timeout": 1
+          },
+          "p95_ok_ms": 1023.2,
+          "standby_ok": 1
+        }
+      },
+      "cutover_2": {
+        "nginx_health_1s": {
+          "max_ok_ms": 667.5,
+          "n": 12,
+          "ok": 10,
+          "outcomes": {
+            "200": 10,
+            "CalledProcessError": 2
+          },
+          "p95_ok_ms": 667.5,
+          "standby_ok": 4
+        },
+        "nginx_snapshot_1s": {
+          "max_ok_ms": 774.8,
+          "n": 4,
+          "ok": 4,
+          "outcomes": {
+            "200": 4
+          },
+          "p95_ok_ms": 774.8,
+          "standby_ok": 2
+        },
+        "public_fresh_6s": {
+          "max_ok_ms": 3029.0,
+          "n": 4,
+          "ok": 4,
+          "outcomes": {
+            "200": 4
+          },
+          "p95_ok_ms": 3029.0,
+          "standby_ok": 1
+        },
+        "public_keepalive_2s": {
+          "max_ok_ms": 1121.8,
+          "n": 6,
+          "ok": 5,
+          "outcomes": {
+            "200": 5,
+            "timeout": 1
+          },
+          "p95_ok_ms": 1121.8,
+          "standby_ok": 2
+        }
+      },
+      "rollout": {
+        "nginx_health_1s": {
+          "max_ok_ms": 1006.3,
+          "n": 230,
+          "ok": 219,
+          "outcomes": {
+            "200": 219,
+            "CalledProcessError": 11
+          },
+          "p95_ok_ms": 872.3,
+          "standby_ok": 8
+        },
+        "nginx_snapshot_1s": {
+          "max_ok_ms": 928.0,
+          "n": 34,
+          "ok": 32,
+          "outcomes": {
+            "200": 32,
+            "CalledProcessError": 2
+          },
+          "p95_ok_ms": 774.8,
+          "standby_ok": 4
+        },
+        "public_fresh_6s": {
+          "max_ok_ms": 3808.7,
+          "n": 69,
+          "ok": 69,
+          "outcomes": {
+            "200": 69
+          },
+          "p95_ok_ms": 1385.3,
+          "standby_ok": 2
+        },
+        "public_keepalive_2s": {
+          "max_ok_ms": 1450.6,
+          "n": 123,
+          "ok": 120,
+          "outcomes": {
+            "200": 120,
+            "RemoteDisconnected": 1,
+            "timeout": 2
+          },
+          "p95_ok_ms": 1048.3,
+          "standby_ok": 3
+        }
+      }
+    },
+    "nginx_probes": {
+      "during local /api/v1/snapshot 200": 34,
+      "during local /health 200": 219,
+      "during local /health 499": 11,
+      "during local /ready 200": 3,
+      "during local /ready 404": 1,
+      "during outside /health 200": 190,
+      "during outside /health 499": 2
+    },
+    "nginx_upstream_errors": 0,
+    "outbound_http": {
+      "bridge": {
+        "200": 80
+      },
+      "primary": {
+        "200": 64
+      }
+    },
+    "packages": 31,
+    "restarts": 0,
+    "rollback": {
+      "active_writers": 1,
+      "backups_preserved": true,
+      "compose_labels": 0,
+      "compose_services": 1,
+      "matching_files": 156,
+      "original_image_retained": true,
+      "pin_verified": true,
+      "settings_equal": true,
+      "verified": true,
+      "volume_preserved": true
+    },
+    "settings_match": true,
+    "site_restored": true,
+    "started": "2026-12-17T06:50:10Z",
+    "transfers": [
+      {
+        "drain_and_activate_s": 5.392,
+        "from_port": 9330,
+        "old_exit": 143,
+        "reload_s": 0.939,
+        "to_port": 19330,
+        "utc": "2026-12-17T06:51:09Z",
+        "warm_s": 52.032
+      },
+      {
+        "drain_and_activate_s": 4.543,
+        "from_port": 19330,
+        "old_exit": 143,
+        "reload_s": 2.036,
+        "to_port": 9330,
+        "utc": "2026-12-17T06:52:07Z",
+        "warm_s": 51.462
+      }
+    ],
+    "utc": "2026-12-17T06:52:22Z"
+  },
+  "restart": {
+    "active_writers": 1,
+    "api": {
+      "layers": 71,
+      "progress": {
+        "poll_count": 2,
+        "poll_errors": 0
+      },
+      "stations": 1162,
+      "tools": 17,
+      "verified": true
+    },
+    "app_commit": "85dda6caed341d75e798f18a26e3fe5c48101640",
+    "application_errors": {
+      "bridge": {
+        "ConnectTimeout": 0,
+        "ERROR:": 0,
+        "ReadTimeout": 0,
+        "TimeoutError": 0,
+        "Traceback": 0,
+        "fleet poll failed": 0,
+        "upstream timed out": 0
+      },
+      "primary": {
+        "ConnectTimeout": 0,
+        "ERROR:": 0,
+        "ReadTimeout": 0,
+        "TimeoutError": 0,
+        "Traceback": 0,
+        "fleet poll failed": 0,
+        "upstream timed out": 0
+      }
+    },
+    "check": {
+      "accounts_retained": true,
+      "database_quick_check": true,
+      "databases": 4,
+      "radar_first_retained": true,
+      "schema_unchanged": true
+    },
+    "first_ok": "2026-12-17T07:13:45Z",
+    "log_check_end": "2026-12-17T07:14:15.647819+00:00",
+    "main": "4bc11827dc3b324471f333f607be61add1211517",
+    "measurements": {
+      "after": {
+        "nginx_health_1s": {
+          "max_ok_ms": 1002.9,
+          "n": 25,
+          "ok": 25,
+          "outcomes": {
+            "200": 25
+          },
+          "p95_ok_ms": 711.2,
+          "standby_ok": 0
+        },
+        "nginx_snapshot_1s": {
+          "max_ok_ms": 87.1,
+          "n": 2,
+          "ok": 2,
+          "outcomes": {
+            "200": 2
+          },
+          "p95_ok_ms": 87.1,
+          "standby_ok": 0
+        },
+        "public_fresh_6s": {
+          "max_ok_ms": 650.8,
+          "n": 3,
+          "ok": 3,
+          "outcomes": {
+            "200": 3
+          },
+          "p95_ok_ms": 650.8,
+          "standby_ok": 0
+        },
+        "public_keepalive_2s": {
+          "max_ok_ms": 713.5,
+          "n": 5,
+          "ok": 5,
+          "outcomes": {
+            "200": 5
+          },
+          "p95_ok_ms": 713.5,
+          "standby_ok": 0
+        }
+      },
+      "baseline": {
+        "nginx_health_1s": {
+          "max_ok_ms": 1015.9,
+          "n": 615,
+          "ok": 605,
+          "outcomes": {
+            "200": 605,
+            "CalledProcessError": 10
+          },
+          "p95_ok_ms": 772.3,
+          "standby_ok": 0
+        },
+        "nginx_snapshot_1s": {
+          "max_ok_ms": 953.2,
+          "n": 71,
+          "ok": 69,
+          "outcomes": {
+            "200": 69,
+            "CalledProcessError": 2
+          },
+          "p95_ok_ms": 536.1,
+          "standby_ok": 0
+        },
+        "public_fresh_6s": {
+          "max_ok_ms": 5119.2,
+          "n": 154,
+          "ok": 154,
+          "outcomes": {
+            "200": 154
+          },
+          "p95_ok_ms": 1916.8,
+          "standby_ok": 0
+        },
+        "public_keepalive_2s": {
+          "max_ok_ms": 1747.2,
+          "n": 293,
+          "ok": 293,
+          "outcomes": {
+            "200": 293
+          },
+          "p95_ok_ms": 1047.1,
+          "standby_ok": 0
+        }
+      },
+      "cutover_1": {
+        "nginx_health_1s": {
+          "max_ok_ms": 262.0,
+          "n": 13,
+          "ok": 13,
+          "outcomes": {
+            "200": 13
+          },
+          "p95_ok_ms": 262.0,
+          "standby_ok": 4
+        },
+        "nginx_snapshot_1s": {
+          "max_ok_ms": 170.1,
+          "n": 3,
+          "ok": 3,
+          "outcomes": {
+            "200": 3
+          },
+          "p95_ok_ms": 170.1,
+          "standby_ok": 2
+        },
+        "public_fresh_6s": {
+          "max_ok_ms": 769.1,
+          "n": 3,
+          "ok": 3,
+          "outcomes": {
+            "200": 3
+          },
+          "p95_ok_ms": 769.1,
+          "standby_ok": 0
+        },
+        "public_keepalive_2s": {
+          "max_ok_ms": 196.5,
+          "n": 6,
+          "ok": 6,
+          "outcomes": {
+            "200": 6
+          },
+          "p95_ok_ms": 196.5,
+          "standby_ok": 1
+        }
+      },
+      "cutover_2": {
+        "nginx_health_1s": {
+          "max_ok_ms": 807.2,
+          "n": 11,
+          "ok": 11,
+          "outcomes": {
+            "200": 11
+          },
+          "p95_ok_ms": 807.2,
+          "standby_ok": 4
+        },
+        "nginx_snapshot_1s": {
+          "max_ok_ms": 102.1,
+          "n": 3,
+          "ok": 3,
+          "outcomes": {
+            "200": 3
+          },
+          "p95_ok_ms": 102.1,
+          "standby_ok": 3
+        },
+        "public_fresh_6s": {
+          "max_ok_ms": 734.7,
+          "n": 3,
+          "ok": 3,
+          "outcomes": {
+            "200": 3
+          },
+          "p95_ok_ms": 734.7,
+          "standby_ok": 1
+        },
+        "public_keepalive_2s": {
+          "max_ok_ms": 969.7,
+          "n": 5,
+          "ok": 5,
+          "outcomes": {
+            "200": 5
+          },
+          "p95_ok_ms": 969.7,
+          "standby_ok": 1
+        }
+      },
+      "rollout": {
+        "nginx_health_1s": {
+          "max_ok_ms": 973.0,
+          "n": 213,
+          "ok": 210,
+          "outcomes": {
+            "200": 210,
+            "CalledProcessError": 3
+          },
+          "p95_ok_ms": 844.1,
+          "standby_ok": 8
+        },
+        "nginx_snapshot_1s": {
+          "max_ok_ms": 1005.6,
+          "n": 29,
+          "ok": 29,
+          "outcomes": {
+            "200": 29
+          },
+          "p95_ok_ms": 805.2,
+          "standby_ok": 5
+        },
+        "public_fresh_6s": {
+          "max_ok_ms": 2903.7,
+          "n": 55,
+          "ok": 55,
+          "outcomes": {
+            "200": 55
+          },
+          "p95_ok_ms": 2122.0,
+          "standby_ok": 1
+        },
+        "public_keepalive_2s": {
+          "max_ok_ms": 1634.7,
+          "n": 106,
+          "ok": 106,
+          "outcomes": {
+            "200": 106
+          },
+          "p95_ok_ms": 1053.5,
+          "standby_ok": 2
+        }
+      }
+    },
+    "nginx_probes": {
+      "during local /api/v1/snapshot 200": 29,
+      "during local /health 200": 212,
+      "during local /health 499": 2,
+      "during local /ready 200": 4,
+      "during outside /health 200": 161
+    },
+    "nginx_upstream_errors": 0,
+    "outbound_http": {
+      "bridge": {
+        "200": 81
+      },
+      "primary": {
+        "200": 112
+      }
+    },
+    "restarts": 0,
+    "rollback": {
+      "active_writers": 1,
+      "backups_preserved": true,
+      "compose_labels": 0,
+      "compose_services": 1,
+      "matching_files": 156,
+      "original_image_retained": true,
+      "pin_verified": true,
+      "settings_equal": true,
+      "verified": true,
+      "volume_preserved": true
+    },
+    "site_restored": true,
+    "site_sha256": "4b244d8016a207157b3575a881b84d7f90c890e94628ad7e69796859a90e62a4",
+    "started": "2026-12-17T07:11:57Z",
+    "transfers": [
+      {
+        "drain_and_activate_s": 1.928,
+        "from_port": 9330,
+        "old_exit": 143,
+        "route_s": 0.089,
+        "to_port": 19330,
+        "utc": "2026-12-17T07:12:51Z",
+        "warm_s": 51.935
+      },
+      {
+        "drain_and_activate_s": 1.912,
+        "from_port": 19330,
+        "old_exit": 143,
+        "route_s": 0.104,
+        "to_port": 9330,
+        "utc": "2026-12-17T07:13:45Z",
+        "warm_s": 51.833
+      }
+    ],
+    "utc": "2026-12-17T07:13:45Z"
+  }
+}

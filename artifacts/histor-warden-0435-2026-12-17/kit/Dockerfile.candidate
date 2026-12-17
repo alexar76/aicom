@@ -1,0 +1,23 @@
+# WARDEN 0.43.5 (build 4f02cb19) into HISTOR's scanner. Base: the image production runs.
+# The scanner folder becomes what a full build from main gives: package.json, package-lock.json and vendor/ of
+# histor/scanner, node_modules installed by `npm ci` from the vendored release archive (sha256 c891fea9…, the archive
+# npm serves), checked by HISTOR's own check-build. WARDEN's source at the release commit goes to /opt/warden-source/src
+# for the MOMUS promotion. Nothing of HISTOR's own code changes.
+ARG BASE
+FROM ${BASE}
+USER 0:0
+RUN rm -rf /app/scanner/node_modules /app/scanner/vendor /opt/warden-source/src
+COPY scanner/package.json scanner/package-lock.json /app/scanner/
+COPY scanner/vendor/ /app/scanner/vendor/
+COPY src/ /opt/warden-source/src/
+RUN cd /app && export HOME=/tmp/npm-home && npm ci --prefix scanner --omit=dev --no-audit --no-fund --offline \
+ && node scanner/check-build.mjs \
+ && rm -rf /tmp/npm-home
+LABEL skopos.source.commit="e8b417abc0dae763d977527376d81fde629839e9" \
+      aicom.histor.overlay="warden-0435-histor-20261217" \
+      org.aimarket.release.candidate="warden-0.43.5" \
+      org.aimarket.release.tarball-sha256="c891fea921a13ca71880d6b8fc62ae8c2073e614969c603f17c477e0773acd2f" \
+      org.aimarket.release.warden-build="4f02cb1958f76fce309027ec23fe80a9f16c9123d52e5c04c254d32604a5f35e"
+USER 65532:65532
+RUN cd /app && node scanner/check-build.mjs \
+ && node scanner/scan.mjs describe | grep -q '"package":"@aimarket/warden@0.43.5","version":"0.43.5"'

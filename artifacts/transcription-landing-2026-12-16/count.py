@@ -7,7 +7,10 @@ from pathlib import Path
 from urllib.parse import parse_qs
 
 PAGE = "/services/transcription"
-SOURCES = {"blog-transcript", "blog-survey", "blog-sellers", "blog-buyers"}
+SOURCES = {
+    "blog-transcript", "blog-survey", "blog-sellers", "blog-buyers",
+    "devto-transcript", "devto-survey", "devto-sellers", "devto-buyers", "x", "speechischeap", "bluesky", "audio", "services", "podcast",
+}
 CLIPS = {"sample", "custom"}
 LINE = re.compile(r'^(\S+) \S+ \S+ \[([^\]]+)\] "(GET|POST) (\S+) [^"]*" (\d+) \S+ "[^"]*" "([^"]*)"')
 BOT = re.compile(r'bot|crawl|spider|slurp|preview|cardyb|headless|lighthouse|facebookexternalhit|curl|wget|python|go-http|node', re.I)

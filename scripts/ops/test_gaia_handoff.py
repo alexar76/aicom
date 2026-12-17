@@ -170,3 +170,19 @@ def test_stop_requires_tls_marker_and_activation_requires_its_removal(tmp_path, 
         with pytest.raises(RuntimeError, match="workers"):
             h.transfer(*args)
         assert "stop" not in events and site.read_bytes() == SITE
+
+
+def test_incumbent_restart_requires_audited_id_count_and_time(tmp_path, monkeypatch):
+    ident = "a" * 64
+    info = {
+        "Id": ident, "RestartCount": 1, "State": {"StartedAt": "verified"},
+        "HostConfig": {"PortBindings": {
+            "9320/tcp": [{"HostIp": "127.0.0.1", "HostPort": "9320"}]}},
+        "Mounts": [{"Source": str(tmp_path), "Destination": "/data", "RW": True}],
+        "Config": {"Env": ["ORACLE_DATA_DIR=/data"], "Cmd": ["python", "-m", "gaia.main"]},
+    }
+    monkeypatch.setattr(h, "run", lambda *args: h.json.dumps([info]))
+    for pin in (None, ("b" * 64, 1, "verified"), (ident, 2, "verified"), (ident, 1, "other")):
+        with pytest.raises(RuntimeError, match="restarted"):
+            h.inspect(ident, tmp_path, 9320, pin)
+    assert h.inspect(ident, tmp_path, 9320, (ident, 1, "verified")) == info["State"]

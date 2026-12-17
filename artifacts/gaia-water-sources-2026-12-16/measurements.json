@@ -1,0 +1,727 @@
+{
+  "GAIA_memory_samples": [
+    {
+      "memory": "336.1MiB / 11.65GiB",
+      "utc": "2026-12-16T12:40:37Z"
+    },
+    {
+      "memory": "698.3MiB / 11.65GiB",
+      "utc": "2026-12-16T12:51:54Z"
+    }
+  ],
+  "advisories": {
+    "osv": {
+      "active_records_with_pypi": 26636,
+      "checked": "Wed, 16 Dec 2026 12:32:31 GMT",
+      "matches": 0,
+      "modified": "Wed, 16 Dec 2026 08:33:38 GMT",
+      "sha256": "111870dde71c777c5c79aa24c97041d4982cd2963b3bcdc628553dfacf1d196b",
+      "unresolved": 0,
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip"
+    },
+    "vulnesis": {
+      "active_records_with_pypi": 2953,
+      "checked": "Wed, 16 Dec 2026 12:32:37 GMT",
+      "matches": 0,
+      "modified": "2026-12-16T06:51:45Z",
+      "sha256": "9237eec87990cd1343ea6c3f894cda28cd6f496181daa670a5b5e961eb4505bb",
+      "unresolved": 0,
+      "url": "https://github.com/Vulnesis/advisory-database/tree/460e2c7ff446192f335ede18f5d74cf7b9404df2"
+    }
+  },
+  "atlas": {
+    "gaia_invoke": {
+      "200": 1060
+    },
+    "log_markers": {},
+    "nginx_timeouts": 0,
+    "ready": "2026-12-16T12:36:55Z",
+    "transition": {
+      "200": 381
+    },
+    "transition_errors": {},
+    "utc": "2026-12-16T12:52:15Z"
+  },
+  "client_card_checks": {
+    "count": 37,
+    "has_reading": 23,
+    "received": 29,
+    "timeouts": [
+      "ea-tide-e72639",
+      "ea-tide-e73839",
+      "hubeau-bordeaux-01",
+      "hubeau-bretagne-01",
+      "hubeau-rhone-v352-01",
+      "hubeau-rhone-v501-01",
+      "hubeau-verdun-01",
+      "snow-mammoth"
+    ]
+  },
+  "device_count": 1155,
+  "direct_after": {
+    "aurn": {
+      "duration_s": 7.002372,
+      "exit": 28,
+      "http": "000"
+    },
+    "ea": {
+      "duration_s": 0.330115,
+      "exit": 0,
+      "http": "200"
+    },
+    "flow": {
+      "duration_s": 0.524355,
+      "exit": 0,
+      "http": "200"
+    },
+    "snow": {
+      "duration_s": 0.079434,
+      "exit": 7,
+      "http": "000"
+    },
+    "sta": {
+      "duration_s": 7.002434,
+      "exit": 28,
+      "http": "000"
+    },
+    "stage": {
+      "duration_s": 0.290689,
+      "exit": 0,
+      "http": "206"
+    }
+  },
+  "direct_before": {
+    "aurn": {
+      "duration_s": 7.002208,
+      "exit": 28,
+      "http": "000"
+    },
+    "ea": {
+      "duration_s": 0.329372,
+      "exit": 0,
+      "http": "200"
+    },
+    "flow": {
+      "duration_s": 0.441,
+      "exit": 0,
+      "http": "200"
+    },
+    "snow": {
+      "duration_s": 0.079712,
+      "exit": 7,
+      "http": "000"
+    },
+    "sta": {
+      "duration_s": 7.002341,
+      "exit": 28,
+      "http": "000"
+    },
+    "stage": {
+      "duration_s": 0.270289,
+      "exit": 0,
+      "http": "206"
+    }
+  },
+  "edge": {
+    "full_window": true,
+    "hostwide_5xx": {
+      "during": {},
+      "ready": {}
+    },
+    "invokes": {
+      "during": {
+        "200": 435
+      },
+      "ready": {
+        "200": 1073,
+        "402": 15
+      }
+    },
+    "nginx_upstream_errors": {},
+    "restarts": 0,
+    "utc": "2026-12-16T12:52:13Z"
+  },
+  "files_changed": [
+    "gaia/gaia/devices/_catalog_refresh.py",
+    "gaia/gaia/devices/_live_base.py",
+    "gaia/gaia/devices/base.py",
+    "gaia/gaia/devices/live.py",
+    "gaia/gaia/devices/live_p1.py",
+    "gaia/gaia/devices/live_p4.py",
+    "gaia/gaia/devices/live_p9.py",
+    "gaia/gaia/devices/live_water_ext.py",
+    "gaia/gaia/main.py"
+  ],
+  "handoff": {
+    "active_writers": 1,
+    "compose_labels": 0,
+    "compose_services": 1,
+    "copy_state": "created",
+    "database_quick_check": true,
+    "device_files": 2311,
+    "first_ok": "2026-12-16T12:36:55Z",
+    "log_advanced": true,
+    "old_exit": 0,
+    "original_image_retained": true,
+    "pin_verified": true,
+    "previous": "6920ea4a2d42",
+    "primary": "6bb9e475a212",
+    "rollback": "1276a2c1de63",
+    "schema_unchanged": true,
+    "settings_equal": true,
+    "site_restored": true,
+    "started": "2026-12-16T12:31:25Z",
+    "transfers": [
+      {
+        "drain_and_activate_s": 11.927,
+        "from_port": 9320,
+        "old_exit": 0,
+        "reload_s": 0.556,
+        "standby_health": 200,
+        "to_port": 19320,
+        "utc": "2026-12-16T12:34:15Z",
+        "warm_s": 157.967
+      },
+      {
+        "drain_and_activate_s": 1.287,
+        "from_port": 19320,
+        "old_exit": 0,
+        "reload_s": 0.528,
+        "standby_health": 200,
+        "to_port": 9320,
+        "utc": "2026-12-16T12:36:55Z",
+        "warm_s": 157.756
+      }
+    ],
+    "volume_preserved": true
+  },
+  "image": "sha256:5f5dfa7ba2233aeed554e98bba697a1f8032361544a7e429820098466013a4b2",
+  "inventory_sha256": "18303b1f7caef1c781c516028409b58a2fd1630aecc215522a2533d59ea0c5db",
+  "main": "fa55adf14cd9be84ebce9cbeb8786698395b2d69",
+  "non200_after": [
+    [
+      "gaia.bikeshare.read@v1",
+      402,
+      "payment_required",
+      1
+    ],
+    [
+      "gaia.fire.perimeters.read@v1",
+      402,
+      "payment_required",
+      1
+    ],
+    [
+      "gaia.hf.absorption.read@v1",
+      402,
+      "payment_required",
+      1
+    ],
+    [
+      "gaia.ocean.drifters.read@v1",
+      402,
+      "payment_required",
+      1
+    ],
+    [
+      "gaia.power.outages.read@v1",
+      402,
+      "payment_required",
+      1
+    ],
+    [
+      "gaia.radiation.ambient.read@v1",
+      402,
+      "payment_required",
+      1
+    ],
+    [
+      "gaia.rail.read@v1",
+      402,
+      "payment_required",
+      2
+    ],
+    [
+      "gaia.road.events.read@v1",
+      402,
+      "payment_required",
+      1
+    ],
+    [
+      "gaia.storm.reports.read@v1",
+      402,
+      "payment_required",
+      1
+    ],
+    [
+      "gaia.volcanic.ash.read@v1",
+      402,
+      "payment_required",
+      1
+    ],
+    [
+      "gaia.volcano.read@v1",
+      402,
+      "payment_required",
+      1
+    ],
+    [
+      "gaia.weather.read@v1",
+      402,
+      "payment_required",
+      3
+    ]
+  ],
+  "other_slow_through_1247": {
+    "slow": [
+      [
+        "gaia.ocean.drifters.read@v1",
+        "aoml-drifters-01",
+        12273,
+        "failed"
+      ],
+      [
+        "gaia.ocean.drifters.read@v1",
+        "aoml-drifters-01",
+        12230,
+        "failed"
+      ],
+      [
+        "gaia.fire.hotspots.read@v1",
+        "dea-hotspots-01",
+        6001,
+        "failed"
+      ],
+      [
+        "gaia.fire.hotspots.read@v1",
+        "dea-hotspots-01",
+        6001,
+        "failed"
+      ],
+      [
+        "gaia.aviation.read@v1",
+        "metar-eddf-01",
+        5309,
+        "ok"
+      ],
+      [
+        "gaia.radar.status.read@v1",
+        "nexrad-status-01",
+        5229,
+        "ok"
+      ],
+      [
+        "gaia.uv.read@v1",
+        "epa-uv-01",
+        5036,
+        "ok"
+      ]
+    ],
+    "total": 7
+  },
+  "probes": {
+    "clients": {
+      "pool": {
+        "max_ms": 494.4,
+        "n": 654,
+        "outcome": {
+          "RemoteProtocolError": 2,
+          "ok": 652
+        },
+        "over1s": 0,
+        "p95_ms": 260.7,
+        "standby": 20
+      },
+      "raw": {
+        "max_ms": 489.6,
+        "n": 655,
+        "outcome": {
+          "RemoteDisconnected": 4,
+          "ok": 651
+        },
+        "over1s": 0,
+        "p95_ms": 257.6,
+        "standby": 18
+      }
+    },
+    "loop": {
+      "GET": {
+        "max_ms": 517.8,
+        "n": 1135,
+        "outcome": {
+          "ok": 1135
+        },
+        "over1s": 0,
+        "p95_ms": 166.2,
+        "standby": 26
+      },
+      "POST": {
+        "max_ms": 458.9,
+        "n": 59,
+        "outcome": {
+          "ok": 59
+        },
+        "over1s": 0,
+        "p95_ms": 441.6,
+        "standby": 0
+      }
+    },
+    "samples": {
+      "max_ms": 1010,
+      "n": 395,
+      "outcome": {
+        "ok": 395
+      },
+      "over1s": 1,
+      "p95_ms": 521,
+      "standby": 12
+    },
+    "strict": {
+      "max_ms": 885.6,
+      "n": 120,
+      "outcome": {
+        "ok": 120
+      },
+      "over1s": 0,
+      "p95_ms": 511.6,
+      "standby": 0
+    },
+    "strict-during": {
+      "max_ms": 632.8,
+      "n": 120,
+      "outcome": {
+        "ok": 120
+      },
+      "over1s": 0,
+      "p95_ms": 553.2,
+      "standby": 0
+    },
+    "strict2": {
+      "max_ms": 878.7,
+      "n": 120,
+      "outcome": {
+        "28": 1,
+        "ok": 119
+      },
+      "over1s": 0,
+      "p95_ms": 506.6,
+      "standby": 0
+    }
+  },
+  "production": {
+    "after": {
+      "aurn-": {
+        "devices": 5,
+        "max_ms": 601.1,
+        "n": 5,
+        "non200": 0,
+        "ok": 0,
+        "over1s": 0,
+        "over5s": 0,
+        "p95_ms": 601.1,
+        "reasons": [
+          [
+            "‹input›: upstream unreachable (ConnectTimeout)",
+            3
+          ],
+          [
+            "catalog refresh still in progress",
+            2
+          ]
+        ]
+      },
+      "ea-tide-": {
+        "devices": 5,
+        "max_ms": 203.1,
+        "n": 5,
+        "non200": 0,
+        "ok": 5,
+        "over1s": 0,
+        "over5s": 0,
+        "p95_ms": 203.1,
+        "reasons": []
+      },
+      "hubeau-": {
+        "devices": 20,
+        "max_ms": 409.2,
+        "n": 40,
+        "non200": 0,
+        "ok": 40,
+        "over1s": 0,
+        "over5s": 0,
+        "p95_ms": 281.9,
+        "reasons": []
+      },
+      "snotel-": {
+        "devices": 0,
+        "max_ms": null,
+        "n": 0,
+        "non200": 0,
+        "ok": 0,
+        "over1s": 0,
+        "over5s": 0,
+        "p95_ms": null,
+        "reasons": []
+      },
+      "snow-": {
+        "devices": 6,
+        "max_ms": 106.2,
+        "n": 6,
+        "non200": 0,
+        "ok": 6,
+        "over1s": 0,
+        "over5s": 0,
+        "p95_ms": 106.2,
+        "reasons": []
+      },
+      "sta-": {
+        "devices": 1,
+        "max_ms": 601.6,
+        "n": 2,
+        "non200": 0,
+        "ok": 0,
+        "over1s": 0,
+        "over5s": 0,
+        "p95_ms": 601.6,
+        "reasons": [
+          [
+            "‹input›: upstream unreachable (ConnectTimeout)",
+            1
+          ],
+          [
+            "catalog refresh still in progress",
+            1
+          ]
+        ]
+      }
+    },
+    "before24h": {
+      "aurn-": {
+        "devices": 5,
+        "max_ms": 2684.6,
+        "n": 403,
+        "non200": 0,
+        "ok": 0,
+        "over1s": 403,
+        "over5s": 0,
+        "p95_ms": 2176.5,
+        "reasons": [
+          [
+            "‹input›: upstream unreachable (ConnectTimeout)",
+            403
+          ]
+        ]
+      },
+      "ea-tide-": {
+        "devices": 5,
+        "max_ms": 6357.5,
+        "n": 371,
+        "non200": 0,
+        "ok": 230,
+        "over1s": 247,
+        "over5s": 163,
+        "p95_ms": 6007.1,
+        "reasons": [
+          [
+            "upstream read deadline exceeded",
+            141
+          ]
+        ]
+      },
+      "hubeau-": {
+        "devices": 20,
+        "max_ms": 18823.6,
+        "n": 1496,
+        "non200": 0,
+        "ok": 1493,
+        "over1s": 694,
+        "over5s": 137,
+        "p95_ms": 7333.3,
+        "reasons": [
+          [
+            "‹input›: Hub'Eau has no usable Q/H for H503011001",
+            1
+          ],
+          [
+            "‹input›: Hub'Eau has no usable Q/H for O200004001",
+            1
+          ],
+          [
+            "‹input›: Hub'Eau has no usable Q/H for A061005051",
+            1
+          ]
+        ]
+      },
+      "snotel-": {
+        "devices": 2,
+        "max_ms": 5596.9,
+        "n": 148,
+        "non200": 0,
+        "ok": 144,
+        "over1s": 7,
+        "over5s": 1,
+        "p95_ms": 970.7,
+        "reasons": [
+          [
+            "‹input›: upstream HTTP 403",
+            2
+          ],
+          [
+            "‹input›: upstream HTTP 500",
+            2
+          ]
+        ]
+      },
+      "snow-": {
+        "devices": 6,
+        "max_ms": 5323.4,
+        "n": 436,
+        "non200": 0,
+        "ok": 0,
+        "over1s": 134,
+        "over5s": 1,
+        "p95_ms": 2164.0,
+        "reasons": [
+          [
+            "‹input›: upstream unreachable (ConnectError)",
+            394
+          ],
+          [
+            "‹input›: upstream unreachable (ConnectTimeout)",
+            42
+          ]
+        ]
+      },
+      "sta-": {
+        "devices": 1,
+        "max_ms": 2470.8,
+        "n": 112,
+        "non200": 0,
+        "ok": 0,
+        "over1s": 112,
+        "over5s": 0,
+        "p95_ms": 2310.0,
+        "reasons": [
+          [
+            "‹input›: upstream unreachable (ConnectTimeout)",
+            112
+          ]
+        ]
+      }
+    },
+    "prior": {
+      "aurn-": {
+        "devices": 1,
+        "max_ms": 2102.3,
+        "n": 1,
+        "non200": 0,
+        "ok": 0,
+        "over1s": 1,
+        "over5s": 0,
+        "p95_ms": 2102.3,
+        "reasons": [
+          [
+            "‹input›: upstream unreachable (ConnectTimeout)",
+            1
+          ]
+        ]
+      },
+      "ea-tide-": {
+        "devices": 0,
+        "max_ms": null,
+        "n": 0,
+        "non200": 0,
+        "ok": 0,
+        "over1s": 0,
+        "over5s": 0,
+        "p95_ms": null,
+        "reasons": []
+      },
+      "hubeau-": {
+        "devices": 20,
+        "max_ms": 10592.3,
+        "n": 20,
+        "non200": 0,
+        "ok": 20,
+        "over1s": 20,
+        "over5s": 3,
+        "p95_ms": 10158.9,
+        "reasons": []
+      },
+      "snotel-": {
+        "devices": 0,
+        "max_ms": null,
+        "n": 0,
+        "non200": 0,
+        "ok": 0,
+        "over1s": 0,
+        "over5s": 0,
+        "p95_ms": null,
+        "reasons": []
+      },
+      "snow-": {
+        "devices": 0,
+        "max_ms": null,
+        "n": 0,
+        "non200": 0,
+        "ok": 0,
+        "over1s": 0,
+        "over5s": 0,
+        "p95_ms": null,
+        "reasons": []
+      },
+      "sta-": {
+        "devices": 1,
+        "max_ms": 2366.3,
+        "n": 1,
+        "non200": 0,
+        "ok": 0,
+        "over1s": 1,
+        "over5s": 0,
+        "p95_ms": 2366.3,
+        "reasons": [
+          [
+            "‹input›: upstream unreachable (ConnectTimeout)",
+            1
+          ]
+        ]
+      }
+    },
+    "ready": "2026-12-16T12:36:55Z",
+    "seconds": 900,
+    "utc": "2026-12-16T12:52:14Z"
+  },
+  "public": {
+    "delta": {
+      "cached_readings": 2,
+      "hotspots": {
+        "gnss-ga-01": 0,
+        "usdm-01": 0
+      },
+      "poll_count": 15,
+      "poll_errors": 0
+    },
+    "finished_utc": "2026-12-16T12:38:31.778646+00:00",
+    "ok": true,
+    "warnings": [],
+    "within_phase": {
+      "poll_count": 1,
+      "poll_errors": 0
+    }
+  },
+  "runtime_files": 156,
+  "runtime_packages": 58,
+  "snow": {
+    "archive_date": "2026-12-15",
+    "bytes": 17551360,
+    "expires": "2026-12-18T00:00:00Z",
+    "sha256": "b045b0be575e3281e083d6a02cd5875065de41b11cac06faf544599503471547"
+  },
+  "tests": {
+    "driver": 12,
+    "gaia": 1202
+  },
+  "tools": 79,
+  "wheel_files": 109,
+  "wheel_sha256": "bbda50fa53b564935e026c39f67b8921fa2678b2b79fbd173611a7da9e636244"
+}

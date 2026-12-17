@@ -1,6 +1,6 @@
-<h1 align="center">Aleksandr Artamokhov</h1>
+<h1 align="center">AIMarket</h1>
 
-<p align="center"><b>I build infrastructure for the agent economy, where AI agents find and pay for services.</b></p>
+<p align="center"><b>Infrastructure for the agent economy, where AI agents find and pay for services.</b></p>
 
 Alien Monitor maps the whole ecosystem in real time, from the Hub and Factory to the oracles. WARDEN checks the MCP tools that agents use. HISTOR keeps a public, signed record of how their definitions change.
 

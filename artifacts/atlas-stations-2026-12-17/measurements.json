@@ -1,0 +1,698 @@
+{
+  "activation": {
+    "accounts_retained": true,
+    "active_writers": 1,
+    "compose_labels": 0,
+    "compose_services": 1,
+    "copy_state": "created",
+    "database_quick_check": true,
+    "databases": 4,
+    "first_ok": "2026-12-17T05:58:43Z",
+    "matching_files": 156,
+    "old_exit": 143,
+    "original_image_retained": true,
+    "pin_verified": true,
+    "previous": "94eae9b63c30",
+    "primary": "c78e7c763b12",
+    "ready_after_s": 54.24,
+    "restarts": 0,
+    "rollback": "bfe8ded47a78",
+    "schema_unchanged": true,
+    "settings_equal": true,
+    "started": "2026-12-17T05:57:49Z",
+    "volume_preserved": true
+  },
+  "atlas": {
+    "docker": "healthy",
+    "gaia_invoke": {
+      "200": 415
+    },
+    "health": {
+      "cached_readings": 281,
+      "ok": true,
+      "poll_count": 9,
+      "poll_errors": 0,
+      "stale": false,
+      "stations": 1162,
+      "status": "ok",
+      "version": "0.5.2"
+    },
+    "log_markers": {},
+    "nginx_timeouts": 0,
+    "ready": "2026-12-17T05:58:43Z",
+    "restarts": 0,
+    "transition": {
+      "200": 52
+    },
+    "transition_errors": {},
+    "utc": "2026-12-17T06:04:36Z"
+  },
+  "cards": {
+    "after": {
+      "errors": [
+        {
+          "device": "ea-tide-e70739",
+          "error": "RemoteDisconnected"
+        }
+      ],
+      "summary": {
+        "all": {
+          "above1s": 0,
+          "data": 0,
+          "max_ms": 905.0,
+          "median_ms": 529.5,
+          "n": 37,
+          "p95_ms": 834.0,
+          "refreshing": 32,
+          "responses": 36,
+          "stale": 0,
+          "timeouts": 0
+        },
+        "aurn-": {
+          "above1s": 0,
+          "data": 0,
+          "max_ms": 824.5,
+          "median_ms": 269.5,
+          "n": 5,
+          "p95_ms": 824.5,
+          "refreshing": 2,
+          "responses": 5,
+          "stale": 0,
+          "timeouts": 0
+        },
+        "ea-tide-": {
+          "above1s": 0,
+          "data": 0,
+          "max_ms": 905.0,
+          "median_ms": 529.3,
+          "n": 5,
+          "p95_ms": 905.0,
+          "refreshing": 4,
+          "responses": 4,
+          "stale": 0,
+          "timeouts": 0
+        },
+        "hubeau-": {
+          "above1s": 0,
+          "data": 0,
+          "max_ms": 834.0,
+          "median_ms": 529.5,
+          "n": 20,
+          "p95_ms": 592.6,
+          "refreshing": 20,
+          "responses": 20,
+          "stale": 0,
+          "timeouts": 0
+        },
+        "snow-": {
+          "above1s": 0,
+          "data": 0,
+          "max_ms": 535.7,
+          "median_ms": 529.6,
+          "n": 6,
+          "p95_ms": 535.7,
+          "refreshing": 6,
+          "responses": 6,
+          "stale": 0,
+          "timeouts": 0
+        },
+        "sta-": {
+          "above1s": 0,
+          "data": 0,
+          "max_ms": 125.9,
+          "median_ms": 125.9,
+          "n": 1,
+          "p95_ms": 125.9,
+          "refreshing": 0,
+          "responses": 1,
+          "stale": 0,
+          "timeouts": 0
+        }
+      }
+    },
+    "before": {
+      "errors": [
+        {
+          "device": "aurn-westminster-01",
+          "error": "TimeoutError"
+        },
+        {
+          "device": "ea-tide-e70039",
+          "error": "TimeoutError"
+        },
+        {
+          "device": "ea-tide-e70539",
+          "error": "TimeoutError"
+        },
+        {
+          "device": "hubeau-dore-01",
+          "error": "TimeoutError"
+        },
+        {
+          "device": "hubeau-grenoble-01",
+          "error": "TimeoutError"
+        },
+        {
+          "device": "hubeau-rouen-01",
+          "error": "TimeoutError"
+        },
+        {
+          "device": "snow-rainier",
+          "error": "TimeoutError"
+        },
+        {
+          "device": "snow-rockies",
+          "error": "TimeoutError"
+        },
+        {
+          "device": "snow-tahoe",
+          "error": "TimeoutError"
+        }
+      ],
+      "summary": {
+        "all": {
+          "above1s": 37,
+          "data": 25,
+          "max_ms": 6315.5,
+          "median_ms": 3550.4,
+          "n": 37,
+          "p95_ms": 6274.5,
+          "refreshing": 0,
+          "responses": 28,
+          "stale": 0,
+          "timeouts": 9
+        },
+        "aurn-": {
+          "above1s": 5,
+          "data": 2,
+          "max_ms": 6002.0,
+          "median_ms": 3713.9,
+          "n": 5,
+          "p95_ms": 6002.0,
+          "refreshing": 0,
+          "responses": 4,
+          "stale": 0,
+          "timeouts": 1
+        },
+        "ea-tide-": {
+          "above1s": 5,
+          "data": 3,
+          "max_ms": 6315.5,
+          "median_ms": 5008.1,
+          "n": 5,
+          "p95_ms": 6315.5,
+          "refreshing": 0,
+          "responses": 3,
+          "stale": 0,
+          "timeouts": 2
+        },
+        "hubeau-": {
+          "above1s": 20,
+          "data": 17,
+          "max_ms": 6260.8,
+          "median_ms": 3323.1,
+          "n": 20,
+          "p95_ms": 6002.2,
+          "refreshing": 0,
+          "responses": 17,
+          "stale": 0,
+          "timeouts": 3
+        },
+        "snow-": {
+          "above1s": 6,
+          "data": 3,
+          "max_ms": 6274.5,
+          "median_ms": 3550.4,
+          "n": 6,
+          "p95_ms": 6274.5,
+          "refreshing": 0,
+          "responses": 3,
+          "stale": 0,
+          "timeouts": 3
+        },
+        "sta-": {
+          "above1s": 1,
+          "data": 0,
+          "max_ms": 2730.5,
+          "median_ms": 2730.5,
+          "n": 1,
+          "p95_ms": 2730.5,
+          "refreshing": 0,
+          "responses": 1,
+          "stale": 0,
+          "timeouts": 0
+        }
+      }
+    },
+    "warm": {
+      "errors": [],
+      "summary": {
+        "all": {
+          "above1s": 1,
+          "data": 32,
+          "max_ms": 1226.9,
+          "median_ms": 529.4,
+          "n": 37,
+          "p95_ms": 840.9,
+          "refreshing": 37,
+          "responses": 37,
+          "stale": 32,
+          "timeouts": 0
+        },
+        "aurn-": {
+          "above1s": 0,
+          "data": 2,
+          "max_ms": 802.3,
+          "median_ms": 530.3,
+          "n": 5,
+          "p95_ms": 802.3,
+          "refreshing": 5,
+          "responses": 5,
+          "stale": 2,
+          "timeouts": 0
+        },
+        "ea-tide-": {
+          "above1s": 0,
+          "data": 4,
+          "max_ms": 840.9,
+          "median_ms": 580.6,
+          "n": 5,
+          "p95_ms": 840.9,
+          "refreshing": 5,
+          "responses": 5,
+          "stale": 4,
+          "timeouts": 0
+        },
+        "hubeau-": {
+          "above1s": 1,
+          "data": 20,
+          "max_ms": 1226.9,
+          "median_ms": 529.4,
+          "n": 20,
+          "p95_ms": 694.5,
+          "refreshing": 20,
+          "responses": 20,
+          "stale": 20,
+          "timeouts": 0
+        },
+        "snow-": {
+          "above1s": 0,
+          "data": 6,
+          "max_ms": 534.0,
+          "median_ms": 527.5,
+          "n": 6,
+          "p95_ms": 534.0,
+          "refreshing": 6,
+          "responses": 6,
+          "stale": 6,
+          "timeouts": 0
+        },
+        "sta-": {
+          "above1s": 0,
+          "data": 0,
+          "max_ms": 526.4,
+          "median_ms": 526.4,
+          "n": 1,
+          "p95_ms": 526.4,
+          "refreshing": 1,
+          "responses": 1,
+          "stale": 0,
+          "timeouts": 0
+        }
+      }
+    }
+  },
+  "deadline": {
+    "deadline": {
+      "all_requests": {
+        "above1s": 4,
+        "data": 132,
+        "max_ms": 1002.6,
+        "median_ms": 155.7,
+        "n": 140,
+        "p95_ms": 797.9,
+        "refreshing": 117,
+        "responses": 136,
+        "stale": 58,
+        "timeouts": 4
+      },
+      "errors": [
+        {
+          "attempt": 3,
+          "error": "TimeoutError",
+          "id": "hubeau-seine-f490-01",
+          "ms": 1002.6,
+          "start": 1797487339.515627
+        },
+        {
+          "attempt": 0,
+          "error": "TimeoutError",
+          "id": "snow-rainier",
+          "ms": 1002.1,
+          "start": 1797487339.9662132
+        },
+        {
+          "attempt": 2,
+          "error": "TimeoutError",
+          "id": "hubeau-toulouse-01",
+          "ms": 1002.4,
+          "start": 1797487340.045302
+        },
+        {
+          "attempt": 1,
+          "error": "TimeoutError",
+          "id": "snow-mammoth",
+          "ms": 1002.4,
+          "start": 1797487340.16242
+        }
+      ],
+      "first_requests": {
+        "above1s": 1,
+        "data": 32,
+        "max_ms": 1002.1,
+        "median_ms": 533.5,
+        "n": 37,
+        "p95_ms": 843.4,
+        "refreshing": 32,
+        "responses": 36,
+        "stale": 32,
+        "timeouts": 1
+      },
+      "last_requests": {
+        "above1s": 4,
+        "data": 29,
+        "max_ms": 1002.6,
+        "median_ms": 135.7,
+        "n": 37,
+        "p95_ms": 1002.4,
+        "refreshing": 14,
+        "responses": 33,
+        "stale": 5,
+        "timeouts": 4
+      }
+    },
+    "repeat": {
+      "all_requests": {
+        "above1s": 0,
+        "data": 148,
+        "max_ms": 980.4,
+        "median_ms": 530.2,
+        "n": 156,
+        "p95_ms": 579.5,
+        "refreshing": 142,
+        "responses": 156,
+        "stale": 84,
+        "timeouts": 0
+      },
+      "errors": [],
+      "first_requests": {
+        "above1s": 0,
+        "data": 33,
+        "max_ms": 980.4,
+        "median_ms": 533.7,
+        "n": 37,
+        "p95_ms": 726.6,
+        "refreshing": 34,
+        "responses": 37,
+        "stale": 33,
+        "timeouts": 0
+      },
+      "last_requests": {
+        "above1s": 0,
+        "data": 33,
+        "max_ms": 835.3,
+        "median_ms": 135.8,
+        "n": 37,
+        "p95_ms": 591.9,
+        "refreshing": 23,
+        "responses": 37,
+        "stale": 8,
+        "timeouts": 0
+      }
+    }
+  },
+  "files_changed": [
+    "atlas/_static/assets/atlas.js",
+    "atlas/aggregator.py",
+    "atlas/ecosystem_context.py",
+    "atlas/fleet.py",
+    "frontend/public/assets/atlas.js"
+  ],
+  "focused_tests": 63,
+  "gaia": {
+    "after": {
+      "aurn-": {
+        "devices": 5,
+        "max_ms": 354.8,
+        "n": 11,
+        "non200": 0,
+        "ok": 8,
+        "over1s": 0,
+        "over5s": 0,
+        "p95_ms": 354.8,
+        "reasons": [
+          [
+            "‹input›: AURN returned no measured DAQI",
+            3
+          ]
+        ]
+      },
+      "ea-tide-": {
+        "devices": 5,
+        "max_ms": 389.7,
+        "n": 19,
+        "non200": 0,
+        "ok": 19,
+        "over1s": 0,
+        "over5s": 0,
+        "p95_ms": 389.7,
+        "reasons": []
+      },
+      "hubeau-": {
+        "devices": 20,
+        "max_ms": 636.4,
+        "n": 68,
+        "non200": 0,
+        "ok": 68,
+        "over1s": 0,
+        "over5s": 0,
+        "p95_ms": 311.5,
+        "reasons": []
+      },
+      "snotel-": {
+        "devices": 0,
+        "max_ms": null,
+        "n": 0,
+        "non200": 0,
+        "ok": 0,
+        "over1s": 0,
+        "over5s": 0,
+        "p95_ms": null,
+        "reasons": []
+      },
+      "snow-": {
+        "devices": 6,
+        "max_ms": 439.1,
+        "n": 23,
+        "non200": 0,
+        "ok": 23,
+        "over1s": 0,
+        "over5s": 0,
+        "p95_ms": 314.9,
+        "reasons": []
+      },
+      "sta-": {
+        "devices": 1,
+        "max_ms": 601.5,
+        "n": 3,
+        "non200": 0,
+        "ok": 0,
+        "over1s": 0,
+        "over5s": 0,
+        "p95_ms": 601.5,
+        "reasons": [
+          [
+            "‹input›: upstream unreachable (ConnectTimeout)",
+            2
+          ],
+          [
+            "catalog refresh still in progress",
+            1
+          ]
+        ]
+      }
+    },
+    "elapsed": 354.0391662120819,
+    "utc": "2026-12-17T06:04:37Z"
+  },
+  "image": "sha256:a293450154bf227c5b1f276f27ad4e86644f8d75f11997a22b93444172db1a7e",
+  "installed_packages": 31,
+  "main": "9b9603f2e044cea029d98baa3c85944e07dedcc9",
+  "main_files_compared": 127,
+  "probe": {
+    "http200_not_ready": 28,
+    "http502": 5,
+    "n": 58,
+    "success": 25
+  },
+  "public": {
+    "finished_utc": "2026-12-17T06:00:54.515202+00:00",
+    "ok": true,
+    "within_phase": {
+      "poll_count": 2,
+      "poll_errors": 0
+    }
+  },
+  "stations": {
+    "aurn-01": {
+      "online": true,
+      "reading": true
+    },
+    "aurn-camden-01": {
+      "online": false,
+      "reading": false
+    },
+    "aurn-hackney-01": {
+      "online": false,
+      "reading": false
+    },
+    "aurn-towerhamlets-01": {
+      "online": true,
+      "reading": true
+    },
+    "aurn-westminster-01": {
+      "online": false,
+      "reading": false
+    },
+    "ea-tide-e70039": {
+      "online": true,
+      "reading": true
+    },
+    "ea-tide-e70539": {
+      "online": true,
+      "reading": true
+    },
+    "ea-tide-e70739": {
+      "online": true,
+      "reading": true
+    },
+    "ea-tide-e72639": {
+      "online": true,
+      "reading": true
+    },
+    "ea-tide-e73839": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-bordeaux-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-bretagne-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-correze-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-dore-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-grenoble-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-lyon-rhone-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-meuse-sm-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-orleans-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-paris-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-rhone-v352-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-rhone-v501-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-rhone-v504-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-rouen-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-saone-lyon-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-seine-f466-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-seine-f490-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-strasbourg-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-tarn-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-toulouse-01": {
+      "online": true,
+      "reading": true
+    },
+    "hubeau-verdun-01": {
+      "online": true,
+      "reading": true
+    },
+    "snow-mammoth": {
+      "online": true,
+      "reading": true
+    },
+    "snow-rainier": {
+      "online": true,
+      "reading": true
+    },
+    "snow-rockies": {
+      "online": true,
+      "reading": true
+    },
+    "snow-tahoe": {
+      "online": true,
+      "reading": true
+    },
+    "snow-teton": {
+      "online": true,
+      "reading": true
+    },
+    "snow-washington": {
+      "online": true,
+      "reading": true
+    },
+    "sta-01": {
+      "online": false,
+      "reading": false
+    }
+  },
+  "wheel_entries": 89,
+  "wheel_sha256": "39424695ee1022c099a899acbab4a9f291a0fc0091dd7474889e138ab8615450"
+}
