@@ -17,12 +17,42 @@ ACTIONS = {
 # Keep this script standalone for running on the log host over stdin.
 ROUTES = {PAGE if k=="home" else PAGE+"/"+k:k for k in ACTIONS}
 ROUTES.update({"/services/esim":"esim", "/services/esim/japan":"japan", "/services/transcription":"transcription"})
-for slug in ('france', 'germany', 'indonesia', 'italy', 'portugal', 'south-korea', 'spain', 'thailand', 'turkey', 'uae', 'uk', 'usa'):
+for slug in ('france', 'germany', 'indonesia', 'italy', 'netherlands', 'portugal', 'south-korea', 'spain', 'thailand', 'turkey', 'uae', 'uk', 'usa'):
     ROUTES[PAGE+"/esim/"+slug] = slug
     ACTIONS[slug] = {"tutu","atli"}
 for slug, section in {'srt-to-text': 'audio', 'podcast-transcription-cost': 'audio', 'image-to-pdf': 'documents', 'remove-line-breaks': 'documents', 'clean-tracking-links': 'research', 'compare-text': 'research'}.items():
     ROUTES[PAGE+"/"+section+"/"+slug] = slug
     ACTIONS[slug] = {"copy","download"}
+for name, group in {'scan-to-text':'documents','pdf-info':'documents','prepaid-budget':'travel','web-search':'research','interview-transcription':'audio'}.items():
+    ROUTES[PAGE+'/'+group+'/'+name]=name
+    ACTIONS[name]=ACTIONS[group] | {'ocr-local','pdf-local','copy','external-search','laso'}
+ROUTES[PAGE+'/widgets']='widgets'
+BASE_ROUTES = ROUTES.copy()
+for lang in ('ru','es','fr','zh'):
+    ROUTES.update({PAGE+'/'+lang+path.removeprefix(PAGE):key for path,key in BASE_ROUTES.items()})
+# Entry channels, the same list as in funnel.py and portal.js.
+PLACEMENTS = set(
+    "school metis portal market examples free-tools mcp-tools argus-chat community widget partner "
+    "telegram youtube pinterest bluesky x qiita speechischeap "
+    "shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases "
+    "blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers "
+    "devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript "
+    "devto-sellers devto-buyers japan-guide podcast-quote".split()
+)
+
+
+def placement(target, section):
+    if section == "japan":
+        return "-"
+    args = parse_qs(target.partition("?")[2], keep_blank_values=True)
+    # Our own links keep the entry channel in ch; the outside link has it in from.
+    for key in ("ch", "from"):
+        values = args.get(key, [])
+        if len(values) == 1 and values[0] in PLACEMENTS:
+            return values[0]
+    return "-"
+
+
 LINE = re.compile(r'^(\S+) \S+ \S+ \[([^\]]+)\] "(GET|POST) (\S+) [^"]*" (\d+) \S+ "([^"]*)" "([^"]*)"')
 BOT = re.compile(r'bot|crawl|spider|slurp|preview|cardyb|headless|lighthouse|facebookexternalhit|curl|wget|python|go-http|node', re.I)
 
@@ -82,8 +112,13 @@ def main():
                 if day < "2026-12-17":
                     continue
                 audience = "excluded" if ip in own or "mozilla" not in ua.lower() or BOT.search(ua) else "browser"
-                counts[(day, audience, *event, source(referrer) if event[1]=="view" else "-")] += 1
-    print("utc_day audience section event referrer count")
+                lang = re.match(r'^/services/(ru|es|fr|zh)(?:/|[?]|$)',target)
+                locale = lang[1] if lang else 'en'
+                if event[1] != 'view':
+                    value = parse_qs(target.partition('?')[2]).get('lang',['en'])[0]
+                    locale = value if value in ('ru','es','fr','zh') else 'en'
+                counts[(day, audience, locale, *event, source(referrer) if event[1]=="view" else "-", placement(target, event[0]))] += 1
+    print("utc_day audience language section event referrer placement count")
     for key, n in sorted(counts.items()):
         print(*key, n)
 

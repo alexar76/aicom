@@ -1,0 +1,5 @@
+wheel: 85 files outside dist-info, 85 equal to HEAD, differing: []; dist-info: 5
+sdist: 512 files besides PKG-INFO, 512 equal to HEAD, differing: []
+sdist top level: {'.dockerignore': 1, '.env.example': 1, 'CHANGELOG.md': 1, 'Dockerfile': 1, 'Makefile': 1, 'docs': 137, 'examples': 22, 'histor': 85, 'sandbox': 9, 'scanner': 9, 'tests': 241, '.gitignore': 1, 'LICENSE': 1, 'README.md': 1, 'pyproject.toml': 1}
+sdist vendor: ['scanner/vendor/aimarket-warden-0.43.5.tgz', 'scanner/vendor/warden-build.json']
+METADATA: ['Name: aimarket-histor', 'Version: 0.14.14', 'License: MIT', 'License-File: LICENSE', 'Requires-Python: >=3.11'] True

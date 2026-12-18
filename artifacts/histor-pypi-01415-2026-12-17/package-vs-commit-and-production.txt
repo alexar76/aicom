@@ -1,0 +1,5 @@
+wheel: 85 files outside dist-info, 85 equal to HEAD, differing: []
+wheel against the production container (/app/histor, 85 files): differing files: ['__init__.py', 'lineage.py', 'signed_revisions.py']
+sdist: 512 files besides PKG-INFO, 512 equal to HEAD, differing: []
+sdist vendor: ['scanner/vendor/aimarket-warden-0.43.5.tgz', 'scanner/vendor/warden-build.json']
+METADATA: ['Name: aimarket-histor', 'Version: 0.14.15', 'Requires-Python: >=3.11'] mcp-name present: True

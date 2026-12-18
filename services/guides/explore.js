@@ -1,8 +1,11 @@
 'use strict';
 const byId = id => document.getElementById(id);
 const tool = document.body.dataset.tool;
+// portal.js checks the entry channel and tags the links. Read its result when an event fires.
 function eventHit(action) {
   const params = new URLSearchParams({page:tool,action});
+  if (window.mmPlacement) params.set('from',window.mmPlacement);
+  if(document.documentElement.lang!=='en') params.set('lang',document.documentElement.lang);
   fetch('/services/event?' + params, {keepalive:true, credentials:'omit', cache:'no-store'}).catch(()=>{});
 }
 

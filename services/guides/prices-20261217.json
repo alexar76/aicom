@@ -823,5 +823,74 @@
     "networks": [
       "T-mobile"
     ]
+  },
+  "netherlands": {
+    "checked": "2026-12-17 09:38 UTC",
+    "plans": [
+      {
+        "gb": 1,
+        "days": 7,
+        "tutu": [
+          269,
+          "YES-f92bf824f229c8d899afec8701438751"
+        ],
+        "atli": [
+          399,
+          "1728a9c7-af81-4124-969e-7a8f15d482a0"
+        ]
+      },
+      {
+        "gb": 3,
+        "days": 30,
+        "tutu": [
+          439,
+          "CKH009"
+        ],
+        "atli": [
+          599,
+          "37a1c450-ec19-4e1c-8f6b-442987774793"
+        ]
+      },
+      {
+        "gb": 5,
+        "days": 30,
+        "tutu": [
+          569,
+          "CKH010"
+        ],
+        "atli": [
+          899,
+          "cacb8f38-d9da-4e9d-a984-00d87a3d6908"
+        ]
+      },
+      {
+        "gb": 10,
+        "days": 30,
+        "tutu": [
+          879,
+          "CKH235"
+        ],
+        "atli": [
+          1599,
+          "8befd89b-76c7-44d5-aa73-a49b1357e3b5"
+        ]
+      },
+      {
+        "gb": 20,
+        "days": 30,
+        "tutu": [
+          1879,
+          "YES-23e3d8be0112b164386bbdf48ad263ca"
+        ],
+        "atli": [
+          1999,
+          "d1a06213-e699-4d48-8ab9-6a906040051c"
+        ]
+      }
+    ],
+    "networks": [
+      "KPN",
+      "Vodafone"
+    ]
   }
 }

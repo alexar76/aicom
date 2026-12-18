@@ -248,6 +248,45 @@ class CollectTest(unittest.TestCase):
         finally:
             del os.environ["SIGNALS_REFERRER_URLS"]
 
+    def test_the_portal_funnel_is_a_section_of_counts_and_never_news(self):
+        import os
+        url = "https://modelmarket.dev/.aicom/funnel.json"
+        os.environ["SIGNALS_FUNNEL_URL"] = url
+        try:
+            world, state = World(), {}
+            self.run_once(world, state)
+            world.routes[url] = (200, {"type": "aicom.portal-funnel/v1", "day": "2026-12-02", "noScriptViews": 40, "sweepViews": 297, "excludedViews": 7,
+                "views": [{"channel": "pinterest", "area": "audio", "view": 3, "offer": 2},
+                          {"channel": "pinterest", "area": "travel", "view": 1, "offer": 0},
+                          {"channel": "-", "area": "audio", "view": 0, "offer": 1}],
+                "videoEntries": [{"video": "korea-data", "views": 2}],
+                "sellers": [{"seller": "speech-is-cheap", "channel": "pinterest", "asked": 1, "auto": 0, "shown": 1, "failed": 0, "handoff": 0},
+                            {"seller": "tutu", "channel": "-", "asked": 0, "auto": 2, "shown": 2, "failed": 0, "handoff": 1}]})
+            facts = self.run_once(world, state)
+            self.assertEqual(facts["new"], {"mentions": 0, "integrations": 0, "listings": 0})
+            text = c.render(facts)
+            self.assertIn("## 4. Воронка портала", text)
+            self.assertIn("- канал pinterest: страниц инструментов 4, страниц с ценой 2", text)
+            self.assertIn("- канал без метки: страниц инструментов 0, страниц с ценой 1", text)
+            self.assertIn("- продавец speech-is-cheap, канал pinterest: запросов цены 1, цена показана 1", text)
+            self.assertIn("- продавец tutu, канал без метки: автозапросов при открытии 2, цена показана 2, переходов к продавцу 1", text)
+            self.assertIn("- ролик YouTube korea-data: открытий посадочной страницы 2", text)
+            self.assertIn("Не посчитаны: 40 загрузок страниц без скриптов (роботы с подписью браузера), 297 страниц в обходах", text)
+            # A quiet day is said in words; a stale or broken summary is a source that did not answer.
+            world.routes[url] = (200, {"type": "aicom.portal-funnel/v1", "day": "2026-12-02", "views": [], "sellers": []})
+            text = c.render(self.run_once(world, state))
+            self.assertIn("Просмотров из браузеров не было.", text)
+            self.assertIn("Шагов у продавцов", text)
+            world.routes[url] = (200, {"type": "aicom.portal-funnel/v1", "day": "2026-11-30", "views": [], "sellers": []})
+            facts = self.run_once(world, state)
+            self.assertEqual(facts["funnel"], {})
+            self.assertNotIn("Воронка портала", c.render(facts))
+            self.assertTrue(any(e.startswith("funnel: сводка за 2026-11-30") for e in facts["sourceErrors"]))
+            world.routes[url] = (403, "")
+            self.assertIn("funnel: HTTP 403", self.run_once(world, state)["sourceErrors"])
+        finally:
+            del os.environ["SIGNALS_FUNNEL_URL"]
+
     def test_visits_from_search_are_a_count_and_a_summary_that_stopped_is_named_not_read(self):
         import os
         url = "https://histor.modelmarket.dev/.aicom/referrers.json"

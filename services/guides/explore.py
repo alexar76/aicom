@@ -62,7 +62,7 @@ def destinations():
 
 
 def menu(group=''):
-    entries = [('travel','esim','Compare eSIMs in 13 countries')] + [(v[0], k, v[1]) for k,v in TASKS.items()]
+    entries = [('travel','esim','Compare eSIMs in 14 countries')] + [(v[0], k, v[1]) for k,v in TASKS.items()]
     return '<section class="library"><h2>'+('More to try' if group else 'Find a tool by task')+'</h2><div>'+''.join(
         f'<a href="/services/{k if k=="esim" else g+"/"+k}"><span class="tag">{LABELS[g]}</span>{name} →</a>'
         for g,k,name in entries if not group or group==g)+'</div></section>'
@@ -127,7 +127,8 @@ def country_page(slug, info):
 <p>For this example, {days} days × {daily} MB + {extra} MB comes to {total:,} MB. Your phone’s usage history is a better starting point than a generic estimate.</p>
 <h3>Before you pay</h3><p>{'Atli lists these networks for '+name+' — '+networks+'. ' if networks else ''}Check local coverage on your route, hotspot limits and when the clock starts with your chosen provider. Network lists can change by plan.</p>
 </article></div><h2 class="more">Travelling elsewhere?</h2>{destinations()}"""
-    return shell('travel','esim/'+slug,name+' eSIM prices',name+' eSIM prices and data calculator | Tutu vs Atli',
+    headline = {'thailand':'How much data for a week in Thailand?', 'turkey':'Turkey eSIMs for an Istanbul weekend'}.get(slug, name+' eSIM prices')
+    return shell('travel','esim/'+slug,headline,name+' eSIM prices and data calculator | Tutu vs Atli',
                  f'Compare Tutu and Atli for {name}. Try a {days}-day itinerary and see which packages cover your dates and data use.',body,tag)
 
 
@@ -158,7 +159,7 @@ def task_page(slug):
     if slug=='srt-to-text':
         action+='<button id="download">Save TXT</button>'
     if slug=='podcast-transcription-cost':
-        action+='<a id="episode" class="button" href="/services/transcription?from=podcast">Quote the first episode →</a>'
+        action+='<a id="episode" class="button" href="/services/transcription?from=podcast-quote">Get a Speech is Cheap quote for the first episode →</a>'
     form=f"""<div class="columns"><div class="tool"><h2>{tool}</h2>
 <small>Processed in this browser. Your input stays on this device.</small>
 {fields[slug]}{action}<p id="status" role="status"></p><button id="clear">Clear</button></div>

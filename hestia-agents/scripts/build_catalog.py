@@ -776,10 +776,24 @@ JAPAN_COMPARISON = {
 }
 
 
+RETAIL_EXAMPLES = {
+    '': ('Compare retail plans for 20 GB over 30 days', 'France', 'Germany', 'Spain', 'All 13 destinations'),
+    '.ru': ('Сравнить розничные тарифы на 20 ГБ на 30 дней', 'Франция', 'Германия', 'Испания', 'Все 13 стран'),
+    '.es': ('Comparar precios al público de 20 GB para 30 días', 'Francia', 'Alemania', 'España', 'Los 13 destinos'),
+    '.fr': ('Comparer les prix de détail pour 20 Go sur 30 jours', 'France', 'Allemagne', 'Espagne', 'Les 13 destinations'),
+    '.zh': ('比较 30 天 20 GB 套餐的零售价', '法国', '德国', '西班牙', '全部 13 个目的地'),
+}
+
+
 def japan_comparison(lang: str) -> str:
     label, note = JAPAN_COMPARISON[lang]
+    prompt, *names = RETAIL_EXAMPLES[lang]
+    links = " · ".join(
+        f'<a href="https://modelmarket.dev/services/esim{path}?from=hestia">{html.escape(name)}</a>'
+        for path, name in zip(("/france", "/germany", "/spain", ""), names)
+    )
     return (f'<p class="japan-comparison"><a href="https://modelmarket.dev/services/esim/japan?from=hestia">{html.escape(label)} ↗</a>'
-            f'<br><small>{html.escape(note)}</small></p>')
+            f'<br>{html.escape(prompt)} · {links}<br><small>{html.escape(note)}</small></p>')
 
 
 def page(lang: str, cards: list[dict], lim: dict) -> str:

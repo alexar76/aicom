@@ -33,7 +33,7 @@ const atli = {...base, seller: 'Atli', price: '4.99', plan_id: id,
         return route.fulfill({json: {fetched_at: new Date().toISOString(),
           expires_at: new Date(Date.now()+86400000).toISOString(), ...quote}});
       }
-      return route.fulfill({path: path.join(__dirname, p === landing ? 'index.html' : path.basename(p))});
+      return route.fulfill({path: path.join(__dirname, p === landing ? 'index.html' : p === '/services/portal.js' ? '../guides/portal.js' : path.basename(p))});
     });
     const check = async (label, lower) => {
       await page.waitForSelector('#refresh:enabled', {timeout: 5000});
@@ -81,6 +81,15 @@ const atli = {...base, seller: 'Atli', price: '4.99', plan_id: id,
     await reload(null, {...atli, checkout_url:'https://example.org/'}, 'Prices unavailable');
     assert.equal(await page.locator('.cta[href]').count(), 0);
     quotes = {tutu, atli};
+    // The entry channel stays in our own requests and links. Seller links never get it.
+    await page.goto(host + landing + '?from=travel&ch=pinterest');
+    await check('Tutu costs $1.50 less','tutu');
+    assert.deepEqual(requests.at(-1), {via:'japan', from:'travel', mode:'auto', ch:'pinterest'});
+    assert.equal(events.at(-1).ch, 'pinterest');
+    assert.equal(await page.getAttribute('#tutu a','href'), tutu.checkout_url);
+    assert.equal(await page.getAttribute('a[hreflang=ru]','href'), '/services/ru/esim/japan');
+    await page.keyboard.press('Shift');
+    assert.match(await page.getAttribute('a[hreflang=ru]','href'), /japan[?]from=pinterest&ch=pinterest$/);
     await page.goto(host + landing + '?from=random-value');
     await check('Tutu costs $1.50 less','tutu');
     assert.equal(requests.at(-1).from, 'other');

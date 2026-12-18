@@ -47,6 +47,9 @@ input::placeholder{color:#8798b3}
 .price{margin-top:22px;border-top:1px solid #2a3750;padding-top:18px;font-size:15px}
 output{font:bold 20px var(--mono);color:var(--cyan)}
 .fine,#offer{font-size:13px;line-height:1.5;margin-top:8px}
+#direct{margin-top:22px;padding-top:16px;border-top:1px solid #24424d;font-size:14px;line-height:1.5}
+#direct h3{margin:0 0 6px;font-size:16px}
+#direct p{margin:6px 0}
 .primary{display:flex;justify-content:center;align-items:center;gap:12px;width:100%;height:51px;border-radius:10px;background:var(--cyan);color:#04262e;font-weight:700;margin:22px 0 14px}
 .primary:hover{background:#9dfbf8}
 .primary span{font-size:22px}

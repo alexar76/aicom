@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Audio transcription for AI agents · Free x402 quote | ModelMarket</title>
-<meta name="description" content="Estimate transcription costs for audio or video, play a real sample, and get a free Speech is Cheap quote via MCP. Pay the provider in USDC on Base with x402.">
+<title>Podcast Transcription Cost · Free Quote | ModelMarket</title>
+<meta name="description" content="Estimate podcast transcription costs by episode length. Listen to a sample and get a free Speech is Cheap quote for a public audio or video link.">
 <link rel="canonical" href="https://modelmarket.dev/services/transcription">
 <meta name="referrer" content="no-referrer">
 <meta property="og:image" content="https://modelmarket.dev/blog/one-cent-for-eleven-seconds-of-speech-an-x402-transcription-from-402-to-transcript/og.jpg">
 <link rel="stylesheet" href="/services/transcription/style.css">
-<script defer src="/services/transcription/app.js"></script>
-</head>
+<script defer src="/services/portal.js"></script><script defer src="/services/transcription/app.js"></script>
+<link rel="alternate" hreflang="en" href="https://modelmarket.dev/services/transcription"><link rel="alternate" hreflang="ru" href="https://modelmarket.dev/services/ru/transcription"><link rel="alternate" hreflang="es" href="https://modelmarket.dev/services/es/transcription"><link rel="alternate" hreflang="fr" href="https://modelmarket.dev/services/fr/transcription"><link rel="alternate" hreflang="zh" href="https://modelmarket.dev/services/zh/transcription"><link rel="alternate" hreflang="x-default" href="https://modelmarket.dev/services/transcription"></head>
 <body>
 <header><nav class="wrap" aria-label="Main">
 <a class="brand" href="/"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 23V9l7 10 6-14 6 14 7-10v14" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>ModelMarket</a>
 <a class="desktop" href="/services/audio">Audio calculator</a><a href="#integration">Connect MCP <span aria-hidden="true">↘</span></a>
 </nav></header>
-<main class="wrap">
+<div class="wrap"><div class="langs"><a lang="en" hreflang="en" href="/services/transcription" aria-current="page">English</a> · <a lang="ru" hreflang="ru" href="/services/ru/transcription">Русский</a> · <a lang="es" hreflang="es" href="/services/es/transcription">Español</a> · <a lang="fr" hreflang="fr" href="/services/fr/transcription">Français</a> · <a lang="zh" hreflang="zh" href="/services/zh/transcription">中文</a></div></div><main class="wrap">
 <div class="hero">
 <section class="intro">
 <div class="label"><i></i> Speech is Cheap &nbsp; / &nbsp; x402</div>
-<h1>Audio to text<br><span>for AI agents</span></h1>
-<p>Turn a public audio or video link into a transcript in 100+ languages, from 0.01 USDC per job. Your agent pays the provider directly on Base.</p>
+<h1>Podcast transcription<br><span>cost and quote</span></h1>
+<p><a id="podcast-calculator" href="/services/audio/podcast-transcription-cost">Estimate costs from episode lengths</a>, then get a free Speech is Cheap quote for a public recording. Transcription starts at 0.01 USDC per job.</p>
 <div class="sample">
 <div class="row"><strong>Sample transcript</strong><a href="/blog/one-cent-for-eleven-seconds-of-speech-an-x402-transcription-from-402-to-transcript/">View paid test ↗</a></div>
 <div class="player">
@@ -58,6 +58,9 @@
 </section>
 <p class="fine">Only use public links. Requesting a quote shares the URL and duration with ModelMarket and Speech is Cheap. This page never charges you.</p>
 </form>
+<div id="direct"><h3>No public link or wallet?</h3>
+<p><a data-out="free" rel="noopener" href="https://speechischeap.com/free-transcription/">Speech is Cheap’s free page for clips up to three minutes ↗</a> A file from your device or a recording, no account.</p>
+<p><a data-out="pricing" rel="noopener" href="https://speechischeap.com/pricing/">Pay-as-you-go plan ↗</a> For a whole recording: $0.002 per audio minute by card, used with an API key. Speech is Cheap’s terms apply. Checked 17 Dec 2026.</p></div>
 </section>
 </div>
 <section id="integration">
@@ -72,7 +75,7 @@
 <section class="faq"><h2>Before you submit a job</h2>
 <details><summary>Which links work?</summary><p>Use a direct public HTTP or HTTPS link to a prerecorded file, 6 seconds to 24 hours long. Avoid private recordings, temporary access tokens and links that require a login. The provider detects the language automatically.</p></details>
 <details><summary>How do I find the duration?</summary><p>Read the length in your media player or run <code>ffprobe -v error -show_entries format=duration -of csv=p=0 recording.mp3</code> locally. Round fractional seconds up. A recording longer than the duration paid for fails and is refunded by the provider.</p></details>
-<details><summary>How are referrals counted?</summary><p>We count visits, plays, quote requests and copies of code by article. During the pilot ending 23 December 2026 at 00:00 UTC, ModelMarket tags quote requests so Speech is Cheap can count paid jobs referred by ModelMarket.</p></details>
+<details><summary>How are referrals counted?</summary><p>We count visits, plays, quote requests and copies of code by the article or post that linked to ModelMarket. During the pilot ending 23 December 2026 at 00:00 UTC, ModelMarket tags quote requests so Speech is Cheap can count paid jobs referred by ModelMarket.</p></details>
 <details><summary>What happens after payment?</summary><p>If the response is pending, replay the identical signed request until the provider returns a job ID. Use the ID to fetch the completed transcript. See the <a href="/blog/one-cent-for-eleven-seconds-of-speech-an-x402-transcription-from-402-to-transcript/">worked example and receipt</a>.</p></details>
 </section>
 </main>

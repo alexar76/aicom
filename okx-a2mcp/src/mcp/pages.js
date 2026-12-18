@@ -26,6 +26,7 @@ export function renderMcpDocs(origin) {
 <p class="tagline">Remote MCP servers over Streamable HTTP: live weather and air quality, business facts from official public registers, MCP security checks, domain availability, and checks for coding agents before they install a package or connect a server. No account, no API key, no OAuth. Every tool is read-only and free. One server quotes paid jobs (transcription) that your agent pays the provider for from its own wallet; that server holds no funds.</p>
 </header>
 <section class="section">
+<p class="section-note"><a href="/services/transcription?from=mcp-tools">Try an 11-second transcription quote</a> · <a href="/services/audio/podcast-transcription-cost?from=mcp-tools">Estimate a podcast season</a></p>
 <h2 class="section-title">Connect</h2>
 <p class="section-note">In Claude: Settings → Connectors → Add custom connector, and paste one of the addresses below. In Cursor, VS Code or any client that takes a JSON config:</p>
 <pre><code>${esc(configJson(origin, "weather"))}</code></pre>

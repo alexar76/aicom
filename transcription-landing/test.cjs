@@ -27,7 +27,7 @@ const origin = 'https://modelmarket.dev', route = '/services/transcription';
           pay_and_run:{method:'POST',url:'https://api.speechischeap.com/v2/x402/jobs/?purchase_id=example',body:body.params.arguments}};
         return r.fulfill({json:{result:{structuredContent:data}}});
       }
-      const file = {[route]:'index.html',[route+'/style.css']:'style.css',[route+'/app.js']:'app.js'}[u.pathname];
+      const file = {[route]:'index.html',[route+'/style.css']:'style.css',[route+'/app.js']:'app.js','/services/portal.js':'../services/guides/portal.js'}[u.pathname];
       return file ? r.fulfill({path:path.join(__dirname,file)}) : r.abort();
     });
     for (const width of [1440,390,320]) {
@@ -81,7 +81,40 @@ const origin = 'https://modelmarket.dev', route = '/services/transcription';
       assert.equal(new URL((await sent).url()).searchParams.get('from'),safe);
       assert.equal(new URLSearchParams(calls.at(-1).query).get('from'),safe);
     }
+    // The entry channel arrives in ch from the calculator and is logged with the request, the quote and the copy.
+    for (const [ch, kept] of [['pinterest','pinterest'],['untrusted',null],['pinterest&ch=youtube',null]]) {
+      await page.goto(origin+route+'?from=interview&ch='+ch+'#duration=3600');
+      assert.equal(await page.inputValue('#seconds'),'3600');
+      await page.click('#sample');
+      const sent = page.waitForRequest(r=>r.url().includes('action=quoted'));
+      await page.click('#submit');
+      const quoted = new URL((await sent).url()).searchParams, asked = new URLSearchParams(calls.at(-1).query);
+      await page.waitForSelector('#offer');
+      await page.click('#offer summary');
+      const copied = page.waitForRequest(r=>r.url().includes('action=copy'));
+      await page.click('[data-copy="payload"]');
+      for (const q of [asked, quoted, new URL((await copied).url()).searchParams]) {
+        assert.equal(q.get('from'),'interview');
+        assert.equal(q.get('ch'),kept);
+      }
+      assert.ok(!JSON.stringify(calls.at(-1).body).includes('pinterest'));
+      // Links back to the portal keep the channel. A link inside the page stays a plain anchor.
+      assert.equal(new URL(await page.getAttribute('footer a[href*="/services/audio"]','href'),origin).searchParams.get('ch'),kept);
+      assert.equal(await page.locator('a[href="#integration"]').count(),1);
+    }
+    // The provider's own pages for a person: fixed addresses, no label of ours in them, the click is counted.
+    await page.goto(origin+route+'?from=interview&ch=pinterest');
+    for (const [kind, href] of [['free','https://speechischeap.com/free-transcription/'],['pricing','https://speechischeap.com/pricing/']]) {
+      const link = page.locator('[data-out="'+kind+'"]');
+      assert.equal(await link.getAttribute('href'),href);
+      await link.evaluate(a=>a.addEventListener('click',e=>e.preventDefault()));
+      const sent = page.waitForRequest(r=>r.url().includes('action=outbound'));
+      await link.click();
+      assert.equal(new URL((await sent).url()).search,'?from=interview&action=outbound&kind='+kind+'&ch=pinterest');
+      assert.equal(await link.getAttribute('href'),href);
+    }
+    assert.equal(await page.getAttribute('meta[name=referrer]','content'),'no-referrer');
     assert.deepEqual(errors,[]);
-    console.log('PASS desktop/mobile, quotes, expiry, rates, input, errors, source labels and clipboard');
+    console.log('PASS desktop/mobile, quotes, expiry, rates, input, errors, source labels, entry channel and clipboard');
   } finally {await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

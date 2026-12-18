@@ -47,3 +47,11 @@ Four new jobs from copies of the four scripts (`*-shots.yaml`), screens rotated 
 
 They went **public** on upload (07:19–07:27 UTC): `HELIOS_AUTO_APPROVE=1` in the live environment, not 0 as recorded
 on 11-05; checked only after the upload. Frames of the 12-17 re-render: five different ARGUS screens.
+
+## Old videos deleted (owner «Да, удали все 4 старых видео ARGUS»)
+
+`delete_old.py` (inside helios-worker, the channel's own token) first checked that each replacement was public,
+processed and had the same title, then deleted 2w8OBgg_Ono, bHt7OnFvc10, nKTQ-bcgyzs and tCnLaUCHfgw (~08:40 UTC).
+A minute later `videos.list` returned none of the four and the oEmbed page of tCnLaUCHfgw answered 404; the four
+replacements are public. The old queue jobs keep their old video ids as history. The two earlier ARGUS videos
+(XJfXnogf0XY "Anatomy", and "WARDEN Gate Chain") were not part of the request and stay.

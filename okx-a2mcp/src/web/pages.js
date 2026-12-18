@@ -153,6 +153,13 @@ export function renderIndex(lang, { origin, verification = "" }) {
 <span class="eyebrow">${esc(t.index.eyebrow)}</span>
 <h1><span class="grad">${esc(t.index.h1)}</span></h1>
 <p class="tagline">${esc(t.index.lead)}</p>
+<p class="section-note"><a href="/services${lang === 'en' ? '' : '/'+lang}?from=free-tools">${esc({
+  en:"Everyday tools for travel, recordings, documents and research",
+  ru:"Для путешествий, аудиозаписей, документов и поиска",
+  es:"Herramientas para viajes, grabaciones, documentos e investigación",
+  fr:"Outils pour les voyages, les enregistrements, les documents et la recherche",
+  zh:"旅行、录音、文档和研究工具"
+}[lang])} →</a></p>
 </header>
 <section class="tool-grid" aria-label="${esc(t.site.tools)}">
 ${cards}

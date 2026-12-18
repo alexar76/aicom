@@ -10,10 +10,10 @@ Alien Monitor 实时展示整个生态系统，涵盖 Hub、Factory 和预言机
 
 <p align="center">
   <a href="README.md">English</a> ·
+  <a href="README.zh.md"><b>中文</b></a> ·
   <a href="README.ru.md">Русский</a> ·
   <a href="README.es.md">Español</a> ·
   <a href="README.fr.md">Français</a> ·
-  <a href="README.zh.md"><b>中文</b></a> ·
   <a href="https://github.com/alexar76/aicom/blob/main/docs/localization-glossary.md">术语表</a>
 </p>
 

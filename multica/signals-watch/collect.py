@@ -10,6 +10,8 @@ Three questions, answered from public sources once a day, with no model in the l
    there: the fields a known outside page reads, the documented fields of each public answer, and
    the addresses outsiders fetch.
 3. Listings — where a registry entry or a GitHub release is behind what is on npm and PyPI.
+4. Portal funnel — yesterday's page views by entry channel and the steps at each seller, from the web
+   host's own summary of its access log (counts, never news).
 
 The agent only reads the two files this writes (facts.md, facts.json) and writes the owner's summary.
 Reads go from the host, not from the agent's sandbox: its egress allowlist stays as it is and it gets
@@ -371,6 +373,45 @@ def referrers(get: Get, today: str = "") -> tuple[list[dict[str, Any]], list[str
     return out, errors, bool(urls) and not errors, search
 
 
+def funnel(get: Get, today: str = "") -> tuple[dict[str, Any], list[str]]:
+    """Yesterday's portal funnel (SIGNALS_FUNNEL_URL; written on the web host by aicom-funnel.timer with
+    services/guides/funnel.py --yesterday --json): page views by entry channel and the steps at each seller, for
+    browsers that drew the page. Counts of fixed labels, never news. Not set up → nothing; a summary more than two
+    days old is named and not read."""
+    url = os.environ.get("SIGNALS_FUNNEL_URL", "")
+    if not url:
+        return {}, []
+    status, doc = _json(get, url)
+    if not isinstance(doc, dict) or doc.get("type") != "aicom.portal-funnel/v1" or \
+            not isinstance(doc.get("views"), list) or not isinstance(doc.get("sellers"), list):
+        return {}, [f"funnel: HTTP {status}"]
+    day = str(doc.get("day") or "")
+    if today and day < (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=2)).strftime("%Y-%m-%d"):
+        return {}, [f"funnel: сводка за {day or '?'}, свежей нет (таймер aicom-funnel на хосте)"]
+
+    def number(row: dict[str, Any], key: str) -> int:
+        return int(row.get(key) or 0) if isinstance(row.get(key), (int, float)) else 0
+
+    channels: dict[str, dict[str, int]] = {}
+    for row in doc["views"]:
+        if isinstance(row, dict):
+            total = channels.setdefault(clean(row.get("channel"), 24), {"view": 0, "offer": 0})
+            total["view"] += number(row, "view")
+            total["offer"] += number(row, "offer")
+    sellers = [{"seller": clean(row.get("seller"), 24), "channel": clean(row.get("channel"), 24),
+                **{k: number(row, k) for k in ("asked", "auto", "shown", "failed", "handoff")}}
+               for row in doc["sellers"] if isinstance(row, dict)]
+    video_rows = doc.get("videoEntries", [])
+    if not isinstance(video_rows, list):
+        video_rows = []
+    videos = [{"video": clean(row.get("video"), 40), "views": number(row, "views")}
+              for row in video_rows if isinstance(row, dict) and number(row, "views") > 0]
+    return {"day": clean(day, 24), "channels": channels, "sellers": sellers,
+            "videos": videos,
+            "noScript": number(doc, "noScriptViews"), "sweep": number(doc, "sweepViews"),
+            "excluded": number(doc, "excludedViews")}, []
+
+
 # ── 2. integrations ──────────────────────────────────────────────────────────────────────────────
 
 def integrations(get: Get, state: dict[str, Any]) -> dict[str, Any]:
@@ -533,6 +574,8 @@ def collect(get: Get, state: dict[str, Any], *, now: datetime, pause: float = 7.
     errors += err
     refs, err, refs_read, from_search = referrers(get, today)
     errors += err
+    portal, err = funnel(get, today)
+    errors += err
     integ = integrations(get, state)
     lists = listings(get, state, today)
     errors += lists.pop("errors")
@@ -558,7 +601,7 @@ def collect(get: Get, state: dict[str, Any], *, now: datetime, pause: float = 7.
     }
     return {"type": "aicom.outside-signals/v1", "generatedAt": state["last_run"], "firstRun": first_run,
             "weekday": now.strftime("%A"), "new": counts, "mentions": mentions, "integrations": integ,
-            "listings": {**lists, "new": [row["key"] for row in new_stale]}, "sourceErrors": errors}
+            "listings": {**lists, "new": [row["key"] for row in new_stale]}, "funnel": portal, "sourceErrors": errors}
 
 
 def render(facts: dict[str, Any]) -> str:
@@ -618,6 +661,25 @@ def render(facts: dict[str, Any]) -> str:
                        f"(с {row['since']}) — {row['action']}")
     else:
         out.append("Отставаний нет.")
+    portal = facts.get("funnel")
+    if portal:
+        name = lambda channel: "без метки" if channel == "-" else channel
+        out += ["", "## 4. Воронка портала", "",
+                f"За {portal['day']} (UTC), браузеры, которые загрузили скрипты страницы. Это счётчики запросов, не люди и не продажи."]
+        out += [f"- канал {name(c)}: страниц инструментов {n['view']}, страниц с ценой {n['offer']}"
+                for c, n in sorted(portal["channels"].items(), key=lambda item: -(item[1]["view"] + item[1]["offer"]))] \
+            or ["Просмотров из браузеров не было."]
+        for row in portal["sellers"]:
+            steps = [f"{label} {row[key]}" for key, label in (("asked", "запросов цены"), ("auto", "автозапросов при открытии"),
+                     ("shown", "цена показана"), ("failed", "цена не получена"), ("handoff", "переходов к продавцу")) if row[key]]
+            out.append(f"- продавец {row['seller']}, канал {name(row['channel'])}: {', '.join(steps)}")
+        if not portal["sellers"]:
+            out.append("Шагов у продавцов (запрос цены, показ цены, переход) не было.")
+        for row in portal.get("videos", ()):
+            out.append(f"- ролик YouTube {row['video']}: открытий посадочной страницы {row['views']}")
+        out.append(f"Не посчитаны: {portal['noScript']} загрузок страниц без скриптов (роботы с подписью браузера), "
+                   f"{portal['sweep']} страниц в обходах (десять и больше разных страниц за день с одного адреса), "
+                   f"{portal['excluded']} наших и явных роботов.")
     if facts["sourceErrors"]:
         out += ["", "## Источники, которые не ответили", ""] + [f"- {e}" for e in facts["sourceErrors"]]
     return "\n".join(out) + "\n"

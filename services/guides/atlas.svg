@@ -1,0 +1,23 @@
+<svg viewBox="0 0 510 370" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M0 23V0H23" fill="none" stroke="#90b4a3" opacity=".6"/></pattern>
+<clipPath id="window"><rect x="55" y="12" width="407" height="344" rx="157"/></clipPath>
+</defs>
+<g clip-path="url(#window)">
+<path fill="#d2eadf" d="M0 0h510v370H0z"/><path fill="url(#grid)" d="M0 0h510v370H0z"/>
+<circle cx="347" cy="142" r="85" fill="#ffb75a"/>
+<path fill="#92c8bf" d="M0 245L217 76 510 297V370H0"/>
+<path fill="#fffdf3" d="M153 126L217 76 287 129 234 110 221 127 203 107"/>
+<path fill="#347f74" d="M0 170Q101 126 237 222T510 135V370H0"/>
+<path fill="#173f40" d="M0 259Q170 295 281 219T510 158V370H0"/>
+<path fill="#ebf6e1" d="M0 266H510V370H0"/>
+<path fill="#4a9a89" d="M0 281H350L181 302 404 320 0 364M510 272H395L260 301 452 310 198 365H510"/>
+<path stroke="#173f40" stroke-width="8" d="M0 249H500M130 249v25m90-25v25m90-25v25m90-25v25"/>
+<path d="M-5 245V215H259Q299 215 315 245Z" fill="#f3f1dc"/>
+<path d="M0 241H307" stroke="#ec6237" stroke-width="6"/><path d="M0 227H263" stroke="#173f40" stroke-dasharray="14 5" stroke-width="9"/>
+<path d="M119 215v30m93-30v30" stroke="#173f40" stroke-width="4"/>
+</g>
+<path d="M22 182Q-10 86 135 66T373 74Q459 90 481 48" fill="none" stroke="#173f40" stroke-width="2" stroke-dasharray="5 7"/>
+<circle cx="22" cy="182" r="8" fill="#ea653a"/>
+<path fill="#173f40" d="M439 30L501 13 479 67 469 43Z"/><path fill="#fff" d="M469 43L492 22 464 41"/>
+</svg>

@@ -42,7 +42,7 @@ Whenever you change `scripts/profile-readme/README.md` **or anything in `assets/
 
 ## Verify
 
-- [ ] Language bar EN · RU · ES · FR · ZH appears under the tagline
+- [ ] Language bar EN · ZH · RU · ES · FR appears under the tagline
 - [ ] https://github.com/alexar76 first screen is **Playground · Alien Monitor · School** (no `git clone` above the fold), then the heroes + ecosystem SVG, then a 5-row audience table, then repo catalog
 - [ ] `https://raw.githubusercontent.com/alexar76/alexar76/main/assets/alien-monitor-hero.png` loads (no 404)
 - [ ] `https://raw.githubusercontent.com/alexar76/alexar76/main/assets/oracles-hero.png` loads (no 404)

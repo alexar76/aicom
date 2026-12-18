@@ -1,10 +1,14 @@
 'use strict';
 
-const sources = new Set(['blog-kit', 'blog-prices', 'blog-argus',
-  'devto-kit', 'devto-prices', 'devto-argus', 'devto-pilots', 'bluesky',
-  'qiita', 'shop-home', 'shop-jp', 'operator-kit', 'hestia', 'services', 'travel', 'destinations']);
-const tag = new URLSearchParams(location.search).get('from');
+// Entry channels, the same list as in services/guides/portal.js.
+const channels = 'school metis portal market examples free-tools mcp-tools argus-chat community widget partner telegram youtube pinterest bluesky x qiita speechischeap shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript devto-sellers devto-buyers japan-guide podcast-quote'.split(' ');
+const sources = new Set(['services', 'travel', 'destinations', ...channels]);
+const query = new URLSearchParams(location.search);
+const tag = query.get('from');
 const source = sources.has(tag) ? tag : 'other';
+// Our own links carry the entry channel in ch. It stays in our access log; seller links never get it.
+const entry = query.getAll('ch');
+const channel = entry.length === 1 && channels.includes(entry[0]) ? entry[0] : '';
 const providers = ['tutu', 'atli'];
 const plans = new Map();
 const refresh = document.querySelector('#refresh');
@@ -14,6 +18,7 @@ let expiryTimer;
 
 function logEvent(provider, action) {
   const params = new URLSearchParams({from: source, action, provider});
+  if (channel) params.set('ch', channel);
   fetch('/services/esim/japan/event?' + params, {keepalive: true, cache: 'no-store'}).catch(() => {});
 }
 
@@ -91,6 +96,7 @@ async function requestPlan(provider, mode) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
   const query = new URLSearchParams({via: 'japan', from: source, mode});
+  if (channel) query.set('ch', channel);
   try {
     const response = await fetch('/ai-market/v2/external-services/' + provider + '-esim/quote?' + query,
       {signal: controller.signal, cache: 'no-store'});

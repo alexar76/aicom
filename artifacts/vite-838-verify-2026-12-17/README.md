@@ -63,3 +63,16 @@ and `web/frontend` keep one moderate entry (`semver`), which their previous lock
 - Whether Dependabot closed the alerts: that needs the mirrors of the affected repositories.
 
 The sandbox folder and container on the host were removed after the run.
+
+## Afterwards: the tree that could not build was removed
+
+Owner, the same day: «надо чтобы не падала… разберись», then «ну удали её». `aimarket-hub/hephaestus/studio` was six
+files from the first studio commit of 21 August (`index.html`, `package.json`, the lock, `tsconfig.json`,
+`vite.config.ts`, `src/main.tsx`): the configuration of the studio without `App` or any other source, and with an
+alias to a `../src` that the hub folder never had. It never built. Nothing used it: the production hub image builds
+the studio from `hephaestus/studio` at the repository root (`aimarket-hub/Dockerfile`), and the standalone hub image
+builds no studio. It went to the public hub mirror, where the hub's "studio is not built" page told people to run the
+build in exactly that folder. The folder is removed, and that page now says where the studio's source is
+(`studio` in `alexar76/hephaestus`). Hub tests `test_page_chrome.py` and `test_studio_run.py`: 50 passed;
+`tests/test_npm_security_coverage.py` and `tests/test_satellite_local_exports.py`: 31 passed. The hub mirror loses the
+folder at its next sync; the wording reaches a running hub with its next roll.

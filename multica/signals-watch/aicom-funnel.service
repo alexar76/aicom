@@ -1,0 +1,15 @@
+[Unit]
+Description=Yesterday's portal funnel by entry channel and seller (services/guides/funnel.py)
+
+[Service]
+Type=oneshot
+# Reads the nginx access log and the list of our own addresses; writes counts of fixed labels only.
+ExecStart=/usr/bin/python3 -I /opt/aicom-referrers/funnel.py --yesterday --json /var/www/aicom-referrers/funnel.json
+TimeoutStartSec=600
+Nice=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/www/aicom-referrers

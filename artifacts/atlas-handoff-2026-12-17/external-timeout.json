@@ -1,0 +1,1311 @@
+{
+  "application_count_commit": "af90e6556",
+  "application_memory_commit": "2d3c84a64",
+  "count_image_checks": {
+    "failures": [
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.002726,
+          "status": 0,
+          "tcp": 0.125286,
+          "tls": 0.255679,
+          "total": 1.006471,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "1b107b4b8c5649b2b60e3b93",
+        "series": "desktop",
+        "server": {
+          "at": "1797499837.001",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.000",
+          "header_s": "-",
+          "probe": "1b107b4b8c5649b2b60e3b93",
+          "request_s": "0.750",
+          "status": 499,
+          "upstream_s": "0.750"
+        },
+        "time": "2026-12-17T09:30:35.889+00:00",
+        "where": "awaiting_upstream_headers"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.00258,
+          "status": 0,
+          "tcp": 0.143045,
+          "tls": 0.394259,
+          "total": 1.005348,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "f4f2d246110c4e27a3ff0347",
+        "series": "desktop",
+        "server": {
+          "at": "1797499849.493",
+          "backend": "atlas_app",
+          "bytes": 199,
+          "connect_s": "0.000",
+          "header_s": "0.003",
+          "probe": "f4f2d246110c4e27a3ff0347",
+          "request_s": "0.003",
+          "status": 200,
+          "upstream_s": "0.003"
+        },
+        "time": "2026-12-17T09:30:48.259+00:00",
+        "where": "server_completed_response"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.00243,
+          "status": 0,
+          "tcp": 0.27347,
+          "tls": 0.587142,
+          "total": 1.005246,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "0b728eef2b154d8a8c816fc7",
+        "series": "desktop",
+        "server": {
+          "at": "1797499850.395",
+          "backend": "atlas_app",
+          "bytes": 199,
+          "connect_s": "0.000",
+          "header_s": "0.003",
+          "probe": "0b728eef2b154d8a8c816fc7",
+          "request_s": "0.003",
+          "status": 200,
+          "upstream_s": "0.003"
+        },
+        "time": "2026-12-17T09:30:49.368+00:00",
+        "where": "server_completed_response"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.003078,
+          "status": 0,
+          "tcp": 0.0,
+          "tls": 0.0,
+          "total": 1.005397,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "1034f06cf8c44c08ad5a7677",
+        "series": "desktop",
+        "server": null,
+        "time": "2026-12-17T09:30:50.478+00:00",
+        "where": "before_tcp_connected"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.002392,
+          "status": 0,
+          "tcp": 0.124017,
+          "tls": 0.256964,
+          "total": 1.005914,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "77b1e900e3af4d4ead65fe52",
+        "series": "desktop",
+        "server": {
+          "at": "1797499877.763",
+          "backend": "atlas_app",
+          "bytes": 199,
+          "connect_s": "0.000",
+          "header_s": "0.655",
+          "probe": "77b1e900e3af4d4ead65fe52",
+          "request_s": "0.655",
+          "status": 200,
+          "upstream_s": "0.655"
+        },
+        "time": "2026-12-17T09:31:16.745+00:00",
+        "where": "server_completed_response"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.005862,
+          "status": 0,
+          "tcp": 0.131941,
+          "tls": 0.259219,
+          "total": 1.00646,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "8d5bce20596341f1a90ed871",
+        "series": "desktop",
+        "server": {
+          "at": "1797499931.599",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.000",
+          "header_s": "-",
+          "probe": "8d5bce20596341f1a90ed871",
+          "request_s": "0.751",
+          "status": 499,
+          "upstream_s": "0.751"
+        },
+        "time": "2026-12-17T09:32:10.484+00:00",
+        "where": "awaiting_upstream_headers"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.004763,
+          "status": 0,
+          "tcp": 0.0,
+          "tls": 0.0,
+          "total": 1.00587,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "fa79b124930c4b9bb474e525",
+        "series": "desktop",
+        "server": null,
+        "time": "2026-12-17T09:32:18.172+00:00",
+        "where": "before_tcp_connected"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.002248,
+          "status": 0,
+          "tcp": 0.0,
+          "tls": 0.0,
+          "total": 1.006867,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "dc3445aee38f47fca0266887",
+        "series": "desktop",
+        "server": null,
+        "time": "2026-12-17T09:32:28.932+00:00",
+        "where": "before_tcp_connected"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.003954,
+          "status": 0,
+          "tcp": 0.0,
+          "tls": 0.0,
+          "total": 1.003929,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "458d7652bb6c4435b5d8d9b6",
+        "series": "desktop",
+        "server": null,
+        "time": "2026-12-17T09:32:30.040+00:00",
+        "where": "before_tcp_connected"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.015062,
+          "status": 0,
+          "tcp": 0.203583,
+          "tls": 0.526468,
+          "total": 1.005586,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "60a08df4c556423e9d62e007",
+        "series": "desktop",
+        "server": {
+          "at": "1797499981.651",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.000",
+          "header_s": "-",
+          "probe": "60a08df4c556423e9d62e007",
+          "request_s": "0.000",
+          "status": 499,
+          "upstream_s": "0.000"
+        },
+        "time": "2026-12-17T09:33:00.117+00:00",
+        "where": "awaiting_upstream_headers"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.002079,
+          "status": 0,
+          "tcp": 0.124467,
+          "tls": 0.254733,
+          "total": 1.002447,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "278e8dab3916463e8c547ce2",
+        "series": "desktop",
+        "server": {
+          "at": "1797500135.631",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.001",
+          "header_s": "-",
+          "probe": "278e8dab3916463e8c547ce2",
+          "request_s": "0.745",
+          "status": 499,
+          "upstream_s": "0.745"
+        },
+        "time": "2026-12-17T09:35:34.528+00:00",
+        "where": "awaiting_upstream_headers"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.008519,
+          "status": 0,
+          "tcp": 0.009029,
+          "tls": 0.07463,
+          "total": 1.001983,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "a1f604c3670747d89c6661cd",
+        "series": "attested",
+        "server": {
+          "at": "1797499837.153",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.001",
+          "header_s": "-",
+          "probe": "a1f604c3670747d89c6661cd",
+          "request_s": "0.929",
+          "status": 499,
+          "upstream_s": "0.928"
+        },
+        "time": "2026-12-17T09:30:36.137+00:00",
+        "where": "awaiting_upstream_headers"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.010248,
+          "status": 0,
+          "tcp": 0.010932,
+          "tls": 0.073243,
+          "total": 1.002634,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "782e8f8e949341d681ea47c2",
+        "series": "attested",
+        "server": {
+          "at": "1797499932.179",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.000",
+          "header_s": "-",
+          "probe": "782e8f8e949341d681ea47c2",
+          "request_s": "0.930",
+          "status": 499,
+          "upstream_s": "0.930"
+        },
+        "time": "2026-12-17T09:32:11.166+00:00",
+        "where": "awaiting_upstream_headers"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 1.6e-05,
+          "status": 0,
+          "tcp": 0.000749,
+          "tls": 0.049555,
+          "total": 1.003224,
+          "ttfb": 0.0
+        },
+        "path": "/api/v1/snapshot",
+        "phase": "full",
+        "probe": "155de03cdf984dee9b2012b9",
+        "series": "nginx",
+        "server": null,
+        "time": "2026-12-17T09:30:35.737+00:00",
+        "where": "no_matching_nginx_health_record"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 1.3e-05,
+          "status": 0,
+          "tcp": 0.000115,
+          "tls": 0.072226,
+          "total": 1.001902,
+          "ttfb": 0.0
+        },
+        "path": "/api/v1/snapshot",
+        "phase": "full",
+        "probe": "f2a0009741b74dcb8f78d78c",
+        "series": "nginx",
+        "server": null,
+        "time": "2026-12-17T09:30:56.220+00:00",
+        "where": "no_matching_nginx_health_record"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 2.5e-05,
+          "status": 0,
+          "tcp": 0.000167,
+          "tls": 0.036363,
+          "total": 1.002101,
+          "ttfb": 0.0
+        },
+        "path": "/api/v1/snapshot",
+        "phase": "full",
+        "probe": "a48b33f048e841d6ac9c789a",
+        "series": "nginx",
+        "server": null,
+        "time": "2026-12-17T09:31:16.711+00:00",
+        "where": "no_matching_nginx_health_record"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 2.1e-05,
+          "status": 0,
+          "tcp": 0.000706,
+          "tls": 0.060486,
+          "total": 1.002743,
+          "ttfb": 0.0
+        },
+        "path": "/api/v1/snapshot",
+        "phase": "full",
+        "probe": "211bae076d504ffd9dd762b0",
+        "series": "nginx",
+        "server": null,
+        "time": "2026-12-17T09:31:57.937+00:00",
+        "where": "no_matching_nginx_health_record"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 2.4e-05,
+          "status": 0,
+          "tcp": 0.000184,
+          "tls": 0.0,
+          "total": 1.000534,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "5daaba1062b949af87ad040e",
+        "series": "direct",
+        "server": null,
+        "time": "2026-12-17T09:32:10.748+00:00",
+        "where": "no_matching_nginx_health_record"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 1.5e-05,
+          "status": 0,
+          "tcp": 0.000166,
+          "tls": 0.038215,
+          "total": 1.001958,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "bf560accfc1d4712a965bf76",
+        "series": "nginx",
+        "server": {
+          "at": "1797499931.762",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.000",
+          "header_s": "-",
+          "probe": "bf560accfc1d4712a965bf76",
+          "request_s": "0.965",
+          "status": 499,
+          "upstream_s": "0.964"
+        },
+        "time": "2026-12-17T09:32:10.748+00:00",
+        "where": "awaiting_upstream_headers"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 1.8e-05,
+          "status": 200,
+          "tcp": 0.000251,
+          "tls": 0.070864,
+          "total": 1.002063,
+          "ttfb": 0.991676
+        },
+        "path": "/api/v1/snapshot",
+        "phase": "full",
+        "probe": "67e1020e6f3f4b018373a687",
+        "series": "nginx",
+        "server": null,
+        "time": "2026-12-17T09:33:07.250+00:00",
+        "where": "no_matching_nginx_health_record"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 1.6e-05,
+          "status": 0,
+          "tcp": 0.000715,
+          "tls": 0.069915,
+          "total": 1.001981,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "facd72801131474199227e91",
+        "series": "nginx",
+        "server": {
+          "at": "1797500135.702",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.000",
+          "header_s": "-",
+          "probe": "facd72801131474199227e91",
+          "request_s": "0.932",
+          "status": 499,
+          "upstream_s": "0.932"
+        },
+        "time": "2026-12-17T09:35:34.679+00:00",
+        "where": "awaiting_upstream_headers"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.000331,
+          "status": 0,
+          "tcp": 0.000599,
+          "tls": 0.059449,
+          "total": 1.002338,
+          "ttfb": 0.0
+        },
+        "path": "/api/v1/snapshot",
+        "phase": "full",
+        "probe": "4f64e53524af46d6b6744880",
+        "series": "nginx",
+        "server": null,
+        "time": "2026-12-17T09:35:34.680+00:00",
+        "where": "no_matching_nginx_health_record"
+      }
+    ],
+    "series": {
+      "full attested /health": {
+        "http_502": 0,
+        "max_ms": 916.0,
+        "ok": 284,
+        "p95_ms": 299.2,
+        "proxy_matches": 286,
+        "samples": 286,
+        "upstream_header_p95_ms": 234.0
+      },
+      "full desktop /health": {
+        "http_502": 0,
+        "max_ms": 945.4,
+        "ok": 393,
+        "p95_ms": 588.6,
+        "proxy_matches": 400,
+        "samples": 404,
+        "upstream_header_p95_ms": 153.0
+      },
+      "full direct /health": {
+        "http_502": 0,
+        "max_ms": 761.8,
+        "ok": 712,
+        "p95_ms": 10.8,
+        "proxy_matches": 0,
+        "samples": 713,
+        "upstream_header_p95_ms": null
+      },
+      "full nginx /api/v1/snapshot": {
+        "http_502": 0,
+        "max_ms": 969.7,
+        "ok": 75,
+        "p95_ms": 404.2,
+        "proxy_matches": 0,
+        "samples": 81,
+        "upstream_header_p95_ms": null
+      },
+      "full nginx /health": {
+        "http_502": 0,
+        "max_ms": 960.0,
+        "ok": 711,
+        "p95_ms": 274.8,
+        "proxy_matches": 713,
+        "samples": 713,
+        "upstream_header_p95_ms": 229.0
+      }
+    }
+  },
+  "current_application_commit": "e7293c7fd",
+  "final_checks": {
+    "failures": [
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.002662,
+          "status": 0,
+          "tcp": 0.126266,
+          "tls": 0.254155,
+          "total": 1.006357,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "239f8362610d4a7198095592",
+        "series": "desktop",
+        "server": {
+          "at": "1797500320.079",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.001",
+          "header_s": "-",
+          "probe": "239f8362610d4a7198095592",
+          "request_s": "0.753",
+          "status": 499,
+          "upstream_s": "0.753"
+        },
+        "time": "2026-12-17T09:38:38.966+00:00",
+        "where": "awaiting_upstream_headers"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.002858,
+          "status": 0,
+          "tcp": 0.127093,
+          "tls": 0.256877,
+          "total": 1.003659,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "67cfdcce3fca480d9b03813f",
+        "series": "desktop",
+        "server": {
+          "at": "1797500340.465",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.000",
+          "header_s": "-",
+          "probe": "67cfdcce3fca480d9b03813f",
+          "request_s": "0.747",
+          "status": 499,
+          "upstream_s": "0.747"
+        },
+        "time": "2026-12-17T09:38:59.353+00:00",
+        "where": "awaiting_upstream_headers"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.002163,
+          "status": 0,
+          "tcp": 0.196562,
+          "tls": 0.374761,
+          "total": 1.006211,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "b3ab35987c7a4e40b4329a9f",
+        "series": "desktop",
+        "server": {
+          "at": "1797500349.166",
+          "backend": "atlas_app",
+          "bytes": 199,
+          "connect_s": "0.000",
+          "header_s": "0.004",
+          "probe": "b3ab35987c7a4e40b4329a9f",
+          "request_s": "0.004",
+          "status": 200,
+          "upstream_s": "0.004"
+        },
+        "time": "2026-12-17T09:39:08.683+00:00",
+        "where": "server_completed_response"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.002702,
+          "status": 0,
+          "tcp": 0.0,
+          "tls": 0.0,
+          "total": 1.003411,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "cff5efd747004f008572b2b9",
+        "series": "desktop",
+        "server": null,
+        "time": "2026-12-17T09:39:09.801+00:00",
+        "where": "before_tcp_connected"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.004545,
+          "status": 0,
+          "tcp": 0.126454,
+          "tls": 0.26634,
+          "total": 1.006575,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "50c0e50ddb0e460faa83828c",
+        "series": "desktop",
+        "server": {
+          "at": "1797500360.913",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.001",
+          "header_s": "-",
+          "probe": "50c0e50ddb0e460faa83828c",
+          "request_s": "0.740",
+          "status": 499,
+          "upstream_s": "0.740"
+        },
+        "time": "2026-12-17T09:39:19.797+00:00",
+        "where": "awaiting_upstream_headers"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 1.9e-05,
+          "status": 0,
+          "tcp": 0.000203,
+          "tls": 0.037094,
+          "total": 1.00235,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "8ee3eddc499f4c429502a19b",
+        "series": "nginx",
+        "server": {
+          "at": "1797500320.152",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.000",
+          "header_s": "-",
+          "probe": "8ee3eddc499f4c429502a19b",
+          "request_s": "0.967",
+          "status": 499,
+          "upstream_s": "0.967"
+        },
+        "time": "2026-12-17T09:38:39.139+00:00",
+        "where": "awaiting_upstream_headers"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 1.2e-05,
+          "status": 0,
+          "tcp": 0.000131,
+          "tls": 0.035351,
+          "total": 1.002653,
+          "ttfb": 0.0
+        },
+        "path": "/api/v1/snapshot",
+        "phase": "full",
+        "probe": "91811dea0b4c4953b0748b9a",
+        "series": "nginx",
+        "server": null,
+        "time": "2026-12-17T09:38:39.139+00:00",
+        "where": "no_matching_nginx_health_record"
+      }
+    ],
+    "series": {
+      "full attested /health": {
+        "http_502": 0,
+        "max_ms": 978.6,
+        "ok": 81,
+        "p95_ms": 329.9,
+        "proxy_matches": 81,
+        "samples": 81,
+        "upstream_header_p95_ms": 250.0
+      },
+      "full desktop /health": {
+        "http_502": 0,
+        "max_ms": 871.8,
+        "ok": 74,
+        "p95_ms": 540.7,
+        "proxy_matches": 78,
+        "samples": 79,
+        "upstream_header_p95_ms": 138.0
+      },
+      "full direct /health": {
+        "http_502": 0,
+        "max_ms": 217.2,
+        "ok": 141,
+        "p95_ms": 5.8,
+        "proxy_matches": 0,
+        "samples": 141,
+        "upstream_header_p95_ms": null
+      },
+      "full nginx /api/v1/snapshot": {
+        "http_502": 0,
+        "max_ms": 979.6,
+        "ok": 15,
+        "p95_ms": 979.6,
+        "proxy_matches": 0,
+        "samples": 16,
+        "upstream_header_p95_ms": null
+      },
+      "full nginx /health": {
+        "http_502": 0,
+        "max_ms": 344.1,
+        "ok": 140,
+        "p95_ms": 222.3,
+        "proxy_matches": 141,
+        "samples": 141,
+        "upstream_header_p95_ms": 186.0
+      }
+    }
+  },
+  "fixture": {
+    "after": {
+      "max_ms": 11.65675,
+      "p50_ms": 9.275
+    },
+    "before": {
+      "max_ms": 29.98225,
+      "p50_ms": 26.700292
+    },
+    "drap_rows": 8100,
+    "gnss_rows": 2498,
+    "identical": true,
+    "stations": 1163
+  },
+  "manifest_checks": {
+    "poll_count": 1,
+    "poll_errors": 0
+  },
+  "nginx_commit": "b635d79eb",
+  "preview": {
+    "history_readonly": true,
+    "id": "ca642f57792196c6b8330e1e2de177b955e4d1f21db4716f05c0f0e285122750",
+    "layers": 71,
+    "min_available_kib": 729124,
+    "seconds": 49.503,
+    "stations": 1162,
+    "utc": "2026-12-17T09:38:50Z",
+    "verified": true,
+    "working_volume_isolated": true
+  },
+  "profiler": {
+    "main_thread_function_sample_seconds": {
+      "_cell_shape": 0.92,
+      "integrity_counts": 0.6,
+      "is_fresh_cluster_observation": 0.92
+    },
+    "rate": 25,
+    "seconds": 64.52
+  },
+  "proxy_change_checks": {
+    "failures": [
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.005637,
+          "status": 0,
+          "tcp": 0.128919,
+          "tls": 0.260831,
+          "total": 1.006456,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "7cc357265e4f4f5d9c24d818",
+        "series": "desktop",
+        "server": {
+          "at": "1797499211.818",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.000",
+          "header_s": "-",
+          "probe": "7cc357265e4f4f5d9c24d818",
+          "request_s": "0.746",
+          "status": 499,
+          "upstream_s": "0.746"
+        },
+        "time": "2026-12-17T09:20:10.701+00:00",
+        "where": "awaiting_upstream_headers"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.002843,
+          "status": 0,
+          "tcp": 0.124692,
+          "tls": 0.253808,
+          "total": 1.002044,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "298f762a6361470fb3be2261",
+        "series": "desktop",
+        "server": {
+          "at": "1797499236.249",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.000",
+          "header_s": "-",
+          "probe": "298f762a6361470fb3be2261",
+          "request_s": "0.747",
+          "status": 499,
+          "upstream_s": "0.747"
+        },
+        "time": "2026-12-17T09:20:35.145+00:00",
+        "where": "awaiting_upstream_headers"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.005431,
+          "status": 0,
+          "tcp": 0.137364,
+          "tls": 0.269889,
+          "total": 1.004455,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "092d197cd28645b6a922b721",
+        "series": "desktop",
+        "server": {
+          "at": "1797499329.744",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.012",
+          "header_s": "-",
+          "probe": "092d197cd28645b6a922b721",
+          "request_s": "0.736",
+          "status": 499,
+          "upstream_s": "0.736"
+        },
+        "time": "2026-12-17T09:22:08.631+00:00",
+        "where": "awaiting_upstream_headers"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.004303,
+          "status": 0,
+          "tcp": 0.127682,
+          "tls": 0.258452,
+          "total": 1.001953,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "50bf734863ca47c7a1bbf0cf",
+        "series": "desktop",
+        "server": {
+          "at": "1797499334.945",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.000",
+          "header_s": "0.247",
+          "probe": "50bf734863ca47c7a1bbf0cf",
+          "request_s": "0.743",
+          "status": 499,
+          "upstream_s": "0.743"
+        },
+        "time": "2026-12-17T09:22:13.831+00:00",
+        "where": "response_not_completed"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.002508,
+          "status": 0,
+          "tcp": 0.0,
+          "tls": 0.0,
+          "total": 1.00055,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "57a141ac09c540eeb746a660",
+        "series": "desktop",
+        "server": null,
+        "time": "2026-12-17T09:22:46.330+00:00",
+        "where": "before_tcp_connected"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.003224,
+          "status": 0,
+          "tcp": 0.0,
+          "tls": 0.0,
+          "total": 1.005792,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "edab642c336d42e484d86c08",
+        "series": "desktop",
+        "server": null,
+        "time": "2026-12-17T09:22:47.436+00:00",
+        "where": "before_tcp_connected"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.002079,
+          "status": 0,
+          "tcp": 0.555926,
+          "tls": 0.801901,
+          "total": 1.002305,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "72429761640b4fb48bba4c14",
+        "series": "desktop",
+        "server": {
+          "at": "1797499369.617",
+          "backend": "atlas_app",
+          "bytes": 199,
+          "connect_s": "0.000",
+          "header_s": "0.003",
+          "probe": "72429761640b4fb48bba4c14",
+          "request_s": "0.003",
+          "status": 200,
+          "upstream_s": "0.003"
+        },
+        "time": "2026-12-17T09:22:48.550+00:00",
+        "where": "server_completed_response"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.0,
+          "status": 0,
+          "tcp": 0.0,
+          "tls": 0.0,
+          "total": 1.001046,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "efb0857bfe0e4167b6809e1e",
+        "series": "attested",
+        "server": null,
+        "time": "2026-12-17T09:21:56.242+00:00",
+        "where": "before_tcp_connected"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.0,
+          "status": 0,
+          "tcp": 0.0,
+          "tls": 0.0,
+          "total": 1.000394,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "8fac8e75a1614874b01b16bf",
+        "series": "attested",
+        "server": null,
+        "time": "2026-12-17T09:21:57.335+00:00",
+        "where": "before_tcp_connected"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.0,
+          "status": 0,
+          "tcp": 0.0,
+          "tls": 0.0,
+          "total": 1.000583,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "8f720c7d3a854051ad1ecf80",
+        "series": "attested",
+        "server": null,
+        "time": "2026-12-17T09:21:58.431+00:00",
+        "where": "before_tcp_connected"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.0,
+          "status": 0,
+          "tcp": 0.0,
+          "tls": 0.0,
+          "total": 1.001006,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "f546ff0b74e840eaa8acbbc6",
+        "series": "attested",
+        "server": null,
+        "time": "2026-12-17T09:21:59.524+00:00",
+        "where": "before_tcp_connected"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 0.008581,
+          "status": 0,
+          "tcp": 0.012257,
+          "tls": 0.049264,
+          "total": 1.00277,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "7c4dd92cf9ad41cdbd6759d7",
+        "series": "attested",
+        "server": {
+          "at": "1797499329.736",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.001",
+          "header_s": "-",
+          "probe": "7c4dd92cf9ad41cdbd6759d7",
+          "request_s": "0.956",
+          "status": 499,
+          "upstream_s": "0.956"
+        },
+        "time": "2026-12-17T09:22:08.722+00:00",
+        "where": "awaiting_upstream_headers"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 1.4e-05,
+          "status": 0,
+          "tcp": 0.001142,
+          "tls": 0.043775,
+          "total": 1.002777,
+          "ttfb": 0.0
+        },
+        "path": "/api/v1/snapshot",
+        "phase": "full",
+        "probe": "5043c5763fb54950838387a3",
+        "series": "nginx",
+        "server": null,
+        "time": "2026-12-17T09:20:10.878+00:00",
+        "where": "no_matching_nginx_health_record"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 1.9e-05,
+          "status": 0,
+          "tcp": 0.000229,
+          "tls": 0.074129,
+          "total": 1.001908,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "b0444adce2514b9ebfea993b",
+        "series": "nginx",
+        "server": {
+          "at": "1797499236.438",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.000",
+          "header_s": "-",
+          "probe": "b0444adce2514b9ebfea993b",
+          "request_s": "0.929",
+          "status": 499,
+          "upstream_s": "0.929"
+        },
+        "time": "2026-12-17T09:20:35.410+00:00",
+        "where": "awaiting_upstream_headers"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 3.4e-05,
+          "status": 0,
+          "tcp": 0.000448,
+          "tls": 0.061659,
+          "total": 1.002595,
+          "ttfb": 0.0
+        },
+        "path": "/api/v1/snapshot",
+        "phase": "full",
+        "probe": "e947503b1ac8413293e5048b",
+        "series": "nginx",
+        "server": null,
+        "time": "2026-12-17T09:20:35.412+00:00",
+        "where": "no_matching_nginx_health_record"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 6.1e-05,
+          "status": 0,
+          "tcp": 0.000533,
+          "tls": 0.0,
+          "total": 1.001782,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "e0efe2cd2e9e4a8dba72e551",
+        "series": "direct",
+        "server": null,
+        "time": "2026-12-17T09:22:08.648+00:00",
+        "where": "no_matching_nginx_health_record"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 2.1e-05,
+          "status": 0,
+          "tcp": 0.000202,
+          "tls": 0.046252,
+          "total": 1.002353,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "b18c06e9bb4d4e6c823972d0",
+        "series": "nginx",
+        "server": {
+          "at": "1797499329.666",
+          "backend": "atlas_app",
+          "bytes": 0,
+          "connect_s": "0.000",
+          "header_s": "-",
+          "probe": "b18c06e9bb4d4e6c823972d0",
+          "request_s": "0.958",
+          "status": 499,
+          "upstream_s": "0.958"
+        },
+        "time": "2026-12-17T09:22:08.648+00:00",
+        "where": "awaiting_upstream_headers"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 1.7e-05,
+          "status": 0,
+          "tcp": 0.000201,
+          "tls": 0.050594,
+          "total": 1.000817,
+          "ttfb": 0.0
+        },
+        "path": "/health",
+        "phase": "full",
+        "probe": "c1edfedfbb584d4db2871333",
+        "series": "nginx",
+        "server": {
+          "at": "1797499335.209",
+          "backend": "atlas_app",
+          "bytes": 199,
+          "connect_s": "0.000",
+          "header_s": "0.948",
+          "probe": "c1edfedfbb584d4db2871333",
+          "request_s": "0.948",
+          "status": 200,
+          "upstream_s": "0.948"
+        },
+        "time": "2026-12-17T09:22:14.198+00:00",
+        "where": "server_completed_response"
+      },
+      {
+        "client": {
+          "curl": 28,
+          "dns": 1.6e-05,
+          "status": 200,
+          "tcp": 0.000978,
+          "tls": 0.040309,
+          "total": 0.99906,
+          "ttfb": 0.987817
+        },
+        "path": "/api/v1/snapshot",
+        "phase": "full",
+        "probe": "335590bd120f46a2a3d2fa78",
+        "series": "nginx",
+        "server": null,
+        "time": "2026-12-17T09:22:14.201+00:00",
+        "where": "no_matching_nginx_health_record"
+      }
+    ],
+    "series": {
+      "full attested /health": {
+        "http_502": 0,
+        "max_ms": 830.4,
+        "ok": 228,
+        "p95_ms": 293.5,
+        "proxy_matches": 229,
+        "samples": 233,
+        "upstream_header_p95_ms": 178.0
+      },
+      "full desktop /health": {
+        "http_502": 0,
+        "max_ms": 971.9,
+        "ok": 293,
+        "p95_ms": 594.3,
+        "proxy_matches": 298,
+        "samples": 300,
+        "upstream_header_p95_ms": 149.0
+      },
+      "full direct /health": {
+        "http_502": 0,
+        "max_ms": 984.1,
+        "ok": 528,
+        "p95_ms": 6.5,
+        "proxy_matches": 0,
+        "samples": 529,
+        "upstream_header_p95_ms": null
+      },
+      "full nginx /api/v1/snapshot": {
+        "http_502": 0,
+        "max_ms": 961.9,
+        "ok": 57,
+        "p95_ms": 893.6,
+        "proxy_matches": 0,
+        "samples": 60,
+        "upstream_header_p95_ms": null
+      },
+      "full nginx /health": {
+        "http_502": 0,
+        "max_ms": 994.6,
+        "ok": 526,
+        "p95_ms": 265.6,
+        "proxy_matches": 529,
+        "samples": 529,
+        "upstream_header_p95_ms": 216.0
+      }
+    }
+  }
+}
