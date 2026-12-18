@@ -18,7 +18,7 @@ Run the counter from the repository root.
 ssh -o BatchMode=yes factory-vps 'nice -n 15 python3 -' < services/guides/count.py
 ```
 
-Compare browser rows by UTC day and landing page. Count recognised search referrers on views separately from unknown, external and internal sources. Browser privacy settings and the site's no-referrer policy can hide sources. Counts include repeat visits and may include undetected bots. Actions are aggregate counts per page. They cannot be attributed to individual search visits. Keep excluded rows out of demand reports.
+Compare browser rows by UTC day and landing page. Count recognised search referrers on views separately from unknown, external and internal sources. Browser privacy settings and the site's no-referrer policy can hide sources. Counts include repeat visits and may include undetected bots. Actions are aggregate counts per page. From 09:23 UTC on 17 December, [content placements](../esim-sources-2026-12-17/README.md) also carry a source label. They cannot be attributed to individual search visits. Keep excluded rows out of demand reports.
 
 ## Operations
 

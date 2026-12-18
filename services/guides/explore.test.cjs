@@ -7,9 +7,9 @@ const out=path.resolve(process.argv[2]);
 const live=process.argv.includes('--live');
 const root='https://modelmarket.dev/services/';
 const urls=[...fs.readFileSync(path.join(out,'sitemap.xml'),'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-const pages=urls.filter(u=>u!==root+'esim/japan' && (u===root+'esim'||u.slice(root.length).includes('/')));
-assert.equal(new Set(urls).size,26);
-assert.equal(pages.length,19);
+const pages=urls.filter(u=>u!==root+'esim/japan' && (u===root+'esim'||/^(esim\/|audio\/(srt|podcast)|documents\/(remove|image)|research\/(compare|clean))/.test(u.slice(root.length))));
+assert.equal(new Set(urls).size,165);
+assert.equal(pages.length,20);
 (async()=>{
  const browser=await chromium.launch();
  try {
@@ -24,11 +24,12 @@ assert.equal(pages.length,19);
     if (u.protocol==='blob:') return r.continue();
     if (!u.href.startsWith(root)||req.method()!=='GET') throw Error(u.href);
     if(u.pathname==='/services/event'){
-      assert.match(u.search,/^\?page=[a-z-]+&action=(download|copy|tutu|atli)$/);
+      assert.match(u.search,/^\?page=[a-z-]+&action=(download|copy|tutu|atli)(&from=shop-home)?$/);
       events.push(u.search);
       return r.fulfill({status:204});
     }
-    assert.equal(u.search,'');
+    if(u.search) assert.ok(['/services/esim','/services/esim/france','/services/research/compare-text'].includes(u.pathname));
+    u.search='';
     assert.ok(pages.includes(u.href)||/\.(css|js|svg)$/.test(u.href),u.href);
     if(live) return r.continue();
     return r.fulfill({path:path.join(out,u.href.slice(root.length)+(pages.includes(u.href)?'.html':''))});
@@ -57,7 +58,7 @@ assert.equal(pages.length,19);
         await page.screenshot({path:path.join(path.dirname(out),key.split('/').pop()+width+'.png')});
     }
     if(key.startsWith('esim/')){
-      assert.equal(await page.locator('.countries a').count(),13);
+      assert.equal(await page.locator('.countries a').count(),14);
       assert.ok(await page.locator('td.match').count(),key);
       await page.fill('#days','8'); await page.fill('#daily','5'); await page.fill('#extra','0');
       assert.match(await val('pick'),/30 days/);
@@ -76,7 +77,7 @@ assert.equal(pages.length,19);
     } else if(key.endsWith('podcast-transcription-cost')){
       assert.match(await val('output'),/0.42 USDC/);
       await page.fill('#input','05:01\n0:00:06'); assert.match(await val('output'),/0.03 USDC/);
-      assert.match(await page.getAttribute('#episode','href'),/podcast#duration=301$/);
+      assert.match(await page.getAttribute('#episode','href'),/podcast-quote#duration=301$/);
       await page.fill('#input','24:00:01'); assert.ok(await page.isHidden('#episode'));
     } else if(key.endsWith('remove-line-breaks')){
       await page.check('#hyphens'); assert.match(await val('output'),/2046\n\nPlease confirm your interview/);
@@ -99,9 +100,30 @@ assert.equal(pages.length,19);
       await page.click('#clear'); assert.ok(await page.isDisabled('#download'));
     }
   }
+  await page.goto(root+'esim?from=shop-home');
+  assert.ok(!(await page.locator('.countries a[href*="/france"]').getAttribute('href')).includes('?'));
+  await page.keyboard.press('Shift');
+  const france=page.locator('.countries a[href*="/france"]');
+  assert.match(await france.getAttribute('href'),/france[?]from=shop-home&ch=shop-home$/);
+  assert.match(await page.getAttribute('.countries a[href*="/japan"]','href'),/japan[?]from=destinations&ch=shop-home$/);
+  await france.click();
+  const offer=page.locator('a[data-action=atli]').first();
+  assert.ok(!(await offer.getAttribute('href')).includes('shop-home'));
+  await offer.evaluate(a=>a.addEventListener('click',e=>e.preventDefault()));
+  const hit=page.waitForRequest(r=>r.url().endsWith('page=france&action=atli&from=shop-home'));
+  await offer.click();
+  await hit;
+  // A free tool outside the travel section reports the channel too.
+  await page.goto(root+'research/compare-text?from=shop-home');
+  await page.fill('#input','one');await page.fill('#second','two');
+  const copied=page.waitForRequest(r=>r.url().endsWith('page=compare-text&action=copy&from=shop-home'));
+  await page.click('#copy');
+  await copied;
+  await page.goto(root+'esim/france?from=shop-home&from=private');
+  assert.ok(!(await page.getAttribute('.countries a[href*="/germany"]','href')).includes('?'));
   assert.ok(events.some(e=>e.endsWith('=download')));
   assert.ok(events.some(e=>e.endsWith('=tutu')));
   assert.deepEqual(errors,[]);
-  console.log('PASS 19 pages, four widths, canonical URLs, prices, six tools, file privacy and events');
+  console.log('PASS 20 pages, four widths, canonical URLs, prices, six tools, file privacy and events');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

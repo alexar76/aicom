@@ -37,6 +37,21 @@ on 2026-12-03. Since that day it is read daily:
   environment and stay on the host in `/etc/aicom-referrers.env`); `nginx_include.py` adds the include line.
 - `test_referrers.py` — `python3 -m unittest multica/signals-watch/test_referrers.py`.
 
+## Portal funnel from the modelmarket.dev host's log
+
+Owner, 2026-12-17: a daily line by entry channel and seller, so that nobody has to read the numbers over ssh.
+
+- `services/guides/funnel.py --yesterday --json …` runs on the modelmarket.dev host (`aicom-funnel.timer`, 07:25 UTC)
+  and writes `/var/www/aicom-referrers/funnel.json`: page views by entry channel and area, and the steps at each
+  seller (price asked, shown, failed, handoff), for browsers that loaded a page script or sent a page event that
+  day. Fetchers with a browser's user agent that loaded no script are one number, `noScriptViews`; visits that drew ten or
+  more different pages in the day (crawlers that run scripts, test runs) are another, `sweepViews`.
+- nginx serves it at `/.aicom/funnel.json` to the collector's host only, from the same host-local snippet.
+- `collect.py` reads it (`SIGNALS_FUNNEL_URL` in the unit) into section 4 of the facts. It is never news; the agent
+  sends it as its own short message every day. A summary more than two days old is named among the sources that
+  did not answer.
+- `install_funnel.sh <ssh arguments…>` installs the host side.
+
 Limits: a browser sends only the site's origin for most cross-site visits, so the page is often just `https://site/`;
 a site already seen is not reported again when another of its pages links to us; a visit whose Referer is withheld
 (`noreferrer`, apps, mail) is invisible.

@@ -18,6 +18,11 @@ how many times. What does not: client addresses, user agents, query strings, and
   answered with the price, which is the route working).
 
 Search and answer engines are counted apart (``search``): a visit from one is not a link to report.
+A visit from a search engine is counted only when the same client also loaded something a page needs that day
+(a script, a style, a font or an image). A Referer costs nothing to forge: from 8 to 17 December 2026 one block of
+addresses sent HISTOR 15,296 "visits from Google" and drew a page in 38 of 4,070 cases. Those are counted in
+``counted.searchNotDrawn`` and nowhere else. Outside pages are not held to this: a page that calls our API or shows
+our badge loads nothing more.
 
     referrers.py --logs /var/log/nginx --site histor.modelmarket.dev --out /var/www/aicom-referrers/referrers.json
 
@@ -83,6 +88,10 @@ def utc_day(stamp: str) -> str | None:
     return day
 
 
+# What a browser fetches when it draws one of our pages.
+PAGE_ASSET = re.compile(r"\.(?:js|mjs|css|woff2?|png|jpe?g|webp|svg|ico)$", re.I)
+
+
 def engine_of(host: str) -> str | None:
     if host == "gemini.google.com":
         return "gemini"
@@ -98,6 +107,7 @@ def summarize(lines: Iterable[str], *, day: str, site: str, own_domains: tuple[s
     requests: Counter[str] = Counter()
     refused: Counter[str] = Counter()
     candidates: list[tuple[str, str, str, str]] = []   # client, referring page, referring host, our path
+    drew: set[str] = set()
     for line in lines:
         m = LINE.match(line)
         if not m:
@@ -108,6 +118,8 @@ def summarize(lines: Iterable[str], *, day: str, site: str, own_domains: tuple[s
         requests[client] += 1
         if status.startswith("4"):
             refused[client] += 1
+        if method == "GET" and status in ("200", "304") and PAGE_ASSET.search(target.split("?", 1)[0]):
+            drew.add(client)
         if method != "GET" or status not in VISIT or not referer or referer == "-":
             continue
         if client.startswith(own_clients) if own_clients else False:
@@ -127,11 +139,15 @@ def summarize(lines: Iterable[str], *, day: str, site: str, own_domains: tuple[s
     hosts: dict[str, str] = {}
     search_hits: Counter[str] = Counter()
     search_visitors: dict[str, set[str]] = defaultdict(set)
+    not_drawn = 0
     for client, page, host, path in candidates:
         if client in scanners:
             continue
         engine = engine_of(host)
         if engine:
+            if client not in drew:
+                not_drawn += 1
+                continue
             search_hits[engine] += 1
             search_visitors[engine].add(client)
             continue
@@ -144,7 +160,7 @@ def summarize(lines: Iterable[str], *, day: str, site: str, own_domains: tuple[s
         "type": "aicom.referrers/v1", "host": site, "day": day,
         "referrers": rows[:MAX_ROWS],
         "search": {name: {"hits": hits, "visitors": len(search_visitors[name])} for name, hits in search_hits.most_common()},
-        "counted": {"requests": sum(requests.values()), "clients": len(requests), "scannersDropped": len(scanners),
+        "counted": {"requests": sum(requests.values()), "clients": len(requests), "scannersDropped": len(scanners), "searchNotDrawn": not_drawn,
                     "referringPages": len(rows), "referringSites": len(set(hosts.values()))},
     }
 

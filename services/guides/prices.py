@@ -18,13 +18,15 @@ TRIPS = {
         'Download both sets of maps before leaving. Check coverage at each overnight stop, especially if you need the connection to find a driver.'),
     'italy': ('it','Italy','Rome, Florence and Venice', 10, 210, 600,
         'Museum audio guides can be one-off downloads. Check their sizes on your phone and count only the ones you will download over mobile data.'),
+    'netherlands': ('nl','Netherlands','Amsterdam and Rotterdam by rail', 5, 135, 250,
+        'Save your journey planner and rail tickets for offline access where possible. Count live route updates and a separate map download for Rotterdam if you are changing trains.'),
     'portugal': ('pt','Portugal','A working week in Lisbon and Porto', 8, 320, 900,
         'If your accommodation has unreliable Wi-Fi, include one backup call in the allowance. Use the data counter from a similar call to estimate it.'),
     'south-korea': ('kr','South Korea','Seoul and Busan with a translation app', 7, 115, 160,
         'Download your translation language pack on Wi-Fi. Keep a little spare data for live map searches and addresses that need online translation.'),
     'spain': ('es','Spain','Barcelona to Madrid with friends', 7, 200, 400,
         'If everyone shares one connection, add up the group’s daily use. Confirm hotspot permission and remember that people who split up will need their own connection.'),
-    'thailand': ('th','Thailand','Bangkok and an island stay', 14, 190, 500,
+    'thailand': ('th','Thailand','Bangkok and an island stay', 7, 190, 500,
         'Save ferry confirmations and the location of your accommodation before boarding. Count the transfer days too, even if you expect Wi-Fi at both ends.'),
     'turkey': ('tr','Turkey','An Istanbul stopover', 3, 210, 200,
         'Save installation instructions and your hotel address before flying. Check the activation rule before installing early, particularly if you are stopping elsewhere first.'),
@@ -97,10 +99,12 @@ def refresh(out):
             raw = download(TUTU+slug+'/')
             stamp = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
             info = pair(slug,raw,data,stamp)
-            p = out/(slug+'.html')
-            temp = p.with_suffix('.next')
-            temp.write_text(country_page(slug,info),encoding='utf-8')
-            temp.replace(p)
+            from portal import country_versions
+            for filename, body in country_versions(slug, info, country_page(slug, info)).items():
+                p = out/filename
+                temp = p.with_suffix('.next')
+                temp.write_text(body,encoding='utf-8')
+                temp.replace(p)
             print(slug, stamp, len(info['plans']))
         except (ValueError, KeyError, TypeError, subprocess.SubprocessError) as err:
             print(slug,'keeping last verified page',type(err).__name__,file=sys.stderr)

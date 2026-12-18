@@ -1,5 +1,6 @@
 """Offline checks for matching retail offers and aggregate reporting."""
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 import tempfile
@@ -84,6 +85,29 @@ class SearchTests(unittest.TestCase):
                 self.assertTrue(all(a.get("rel") == "sponsored" for a in plans))
                 self.assertIn(f"{TUTU}{slug}/?src=aimarket", [a["href"] for a in links.links])
                 self.assertNotIn("mmq=", html)
+
+    def test_placement(self):
+        for label in count.PLACEMENTS:
+            self.assertEqual(count.placement("/services/esim?from="+label, "esim"), label)
+            self.assertEqual(count.placement("/services/event?page=uk&action=tutu&from="+label, "uk"), label)
+            self.assertEqual(count.placement("/services/esim/japan?from="+label, "japan"), "-")
+        for value in ("private", "qiita&from=", "qiita&from=blog-kit", ""):
+            self.assertEqual(count.placement("/services/esim/usa?from="+value, "usa"), "-")
+
+    def test_the_host_generator_gets_every_module_it_loads(self):
+        # prices.py runs on the host from its own copy of these files (install_prices.sh).
+        here = Path(__file__).resolve().parent
+        listed = set(re.search(r'^MODULES="([^"]+)"', (here / "install_prices.sh").read_text(), re.M)[1].split())
+        need, todo = set(), ["prices.py"]
+        while todo:
+            name = todo.pop()
+            if name in need:
+                continue
+            need.add(name)
+            for module in re.findall(r"^\s*(?:import|from) (\w+)", (here / name).read_text(), re.M):
+                if (here / (module + ".py")).exists():
+                    todo.append(module + ".py")
+        self.assertEqual(listed, need)
 
     def test_reporting(self):
         with tempfile.TemporaryDirectory() as d:

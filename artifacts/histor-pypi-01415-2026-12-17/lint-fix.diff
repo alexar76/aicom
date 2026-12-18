@@ -1,0 +1,84 @@
+commit 2fa60b14f20d95392b356025bc73e6b4f00f11d0
+Author: aleksandr.artamokhov <alexar76@rambler.ru>
+Date:   Thu Dec 17 17:34:02 2026 +0100
+
+    HISTOR 0.14.15: the five lint findings that kept the GitHub CI red since 14 December (owner: «Чини, 0.14.15»). Import order in histor/lineage.py, histor/signed_revisions.py and deploy/histor_offhost_backup.py, and datetime.UTC in that host script (the HISTOR host runs Python 3.12). The CI stops at ruff, so its tests had not run. No behaviour changes; the version is raised because two of the files are package code and production runs 0.14.14. pyproject, __init__, server.json, uv.lock and the changelog name 0.14.15. ruff passes; unit tests 1920 passed, integration 6 passed, scanner 5 of 5. Production is not switched by this commit.
+
+diff --git a/histor/deploy/histor_offhost_backup.py b/histor/deploy/histor_offhost_backup.py
+index 03aa3f2e1..e5ec26d65 100644
+--- a/histor/deploy/histor_offhost_backup.py
++++ b/histor/deploy/histor_offhost_backup.py
+@@ -2,18 +2,18 @@
+ """Encrypted, HISTOR-only off-host backup; no whole-host or VPN roots."""
+ from __future__ import annotations
+ 
+-from concurrent.futures import ThreadPoolExecutor
+-from datetime import datetime, timezone
+ import fcntl
+ import hashlib
+ import json
+ import os
+-from pathlib import Path
+ import re
+ import shutil
+ import subprocess
+ import tarfile
+ import tempfile
++from concurrent.futures import ThreadPoolExecutor
++from datetime import UTC, datetime
++from pathlib import Path
+ 
+ CONFIG = Path('/etc/histor-backup/config.json')
+ REVIEWED_REPO_FILE = Path('/etc/histor-backup/reviewed-repo')
+@@ -23,7 +23,7 @@ SECONDARY_BORG = '/usr/local/sbin/histor-borg-secondary'
+ 
+ 
+ def utc_now() -> str:
+-    return datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')
++    return datetime.now(UTC).isoformat().replace('+00:00', 'Z')
+ 
+ 
+ def run(args: list[str], *, timeout: int = 120, check: bool = True) -> subprocess.CompletedProcess:
+@@ -208,7 +208,7 @@ def main() -> int:
+         (stage / 'snapshot.json').write_text(json.dumps(manifest, indent=2) + '\n')
+         (stage / 'snapshot.json').chmod(0o600)
+         roots = backup_roots()
+-        archive = 'files-' + datetime.now(timezone.utc).strftime('%Y-%m-%dT%H%M%SZ')
++        archive = 'files-' + datetime.now(UTC).strftime('%Y-%m-%dT%H%M%SZ')
+         args = [BORG, 'create', '--json', '--lock-wait', '600', '--compression', 'zstd,6', '--exclude-caches']
+         for pattern in ['sh:**/.venv', 'sh:**/venv', 'sh:**/node_modules', 'sh:**/__pycache__', 'sh:**/*.pyc', 'sh:**/.git', 'sh:**/.cache']:
+             args += ['--exclude', pattern]
+diff --git a/histor/histor/lineage.py b/histor/histor/lineage.py
+index f6229aff3..2fe59f4cc 100644
+--- a/histor/histor/lineage.py
++++ b/histor/histor/lineage.py
+@@ -36,7 +36,6 @@ from typing import Any
+ 
+ from awr import SigningKey, issue_verification_verdict
+ 
+-from histor.labels import ISSUER_NAME
+ from histor.checkpoint import (
+     Checkpoint,
+     Note,
+@@ -48,6 +47,7 @@ from histor.checkpoint import (
+     verify_cosignature,
+     verify_log_signature,
+ )
++from histor.labels import ISSUER_NAME
+ 
+ SUCCESSOR = "urn:histor:tlog:2:method:successor-log"
+ PREDECESSOR = "urn:histor:tlog:2:method:predecessor-log"
+diff --git a/histor/histor/signed_revisions.py b/histor/histor/signed_revisions.py
+index d95361d72..163f54a30 100644
+--- a/histor/histor/signed_revisions.py
++++ b/histor/histor/signed_revisions.py
+@@ -26,8 +26,8 @@ from histor.db import Tx
+ from histor.logbook import sign_document, utcnow
+ from histor.mcpclient import USER_AGENT
+ from histor.netguard import BlockedAddress, resolve_public
+-from histor.tls import client_context
+ from histor.store import Store, dumps
++from histor.tls import client_context
+ 
+ log = logging.getLogger("histor.signed_revisions")
+ 

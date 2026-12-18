@@ -10,10 +10,10 @@ Alien Monitor показывает всю экосистему в реально
 
 <p align="center">
   <a href="README.md">English</a> ·
+  <a href="README.zh.md">中文</a> ·
   <a href="README.ru.md"><b>Русский</b></a> ·
   <a href="README.es.md">Español</a> ·
   <a href="README.fr.md">Français</a> ·
-  <a href="README.zh.md">中文</a> ·
   <a href="https://github.com/alexar76/aicom/blob/main/docs/localization-glossary.md">Глоссарий</a>
 </p>
 

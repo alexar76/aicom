@@ -78,7 +78,7 @@ nav,footer{min-height:58px;font-size:13px;gap:12px}
 .eyebrow{font-size:10px;letter-spacing:1.1px;gap:8px}
 .flag{width:20px;height:14px}
 h1{font-size:clamp(34px,8.5vw,47px);margin:13px 0 15px}
-.hero p{display:none}
+.hero p{margin-bottom:14px}
 .spec{margin:0;gap:5px}
 .spec span{font-size:12px;padding:3px 9px;background:#12243fdb}
 .bar{margin:16px 0 12px;gap:8px}

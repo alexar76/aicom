@@ -8,7 +8,7 @@ from urllib.parse import parse_qs
 
 PAGE = "/services/esim/japan"
 SOURCES = {"blog-kit", "blog-argus", "blog-prices", "devto-kit", "devto-argus", "devto-prices", "devto-pilots", "bluesky",
-  "qiita", "shop-home", "shop-jp", "operator-kit", "hestia", "services", "travel", "destinations"}
+  "qiita", "shop-home", "shop-jp", "operator-kit", "hestia", "services", "travel", "destinations", "widget", "portal", "blog-home", "market", "free-tools", "argus-chat", "youtube", "telegram", "pinterest", "partner", "examples", "kit-cases", "kit-integrations", "community"}
 PROVIDERS = {"tutu", "atli"}
 LINE = re.compile(r'^(\S+) \S+ \S+ \[([^\]]+)\] "(GET|POST) (\S+) [^"]*" (\d+) \S+ "[^"]*" "([^"]*)"')
 BOT = re.compile(r'bot|crawl|spider|slurp|preview|cardyb|headless|lighthouse|facebookexternalhit|curl|wget|python|go-http|node', re.I)
@@ -21,7 +21,7 @@ def classify(method, target, status):
     source = source if source in SOURCES else "other"
     if method != "GET":
         return
-    if path == PAGE and status in ("200", "304"):
+    if re.sub(r"^/services/(ru|es|fr|zh)/", "/services/", path) == PAGE and status in ("200", "304"):
         return source, "view"
     if path == PAGE + "/event" and status == "204":
         action = args.get("action", [""])[0]
@@ -45,7 +45,7 @@ def main():
         reader = gzip.open if path.suffix == ".gz" else open
         with reader(path, "rt", errors="ignore") as lines:
             for line in lines:
-                if PAGE not in line and "via=japan" not in line:
+                if "/services/" not in line and "via=japan" not in line:
                     continue
                 hit = LINE.match(line)
                 if not hit:

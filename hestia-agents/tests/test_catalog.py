@@ -169,3 +169,6 @@ def test_japan_comparison_only_in_price_history(fresh, lang):
         assert page.count(link) == 1
         section = page.split('id="esim-prices"', 1)[1].split("</section>", 1)[0]
         assert link in section and build_catalog.japan_comparison(lang) in section
+        for suffix in ("/france", "/germany", "/spain", ""):
+            url = f"https://modelmarket.dev/services/esim{suffix}?from=hestia"
+            assert page.count(url) == 1 and url in section

@@ -9,7 +9,7 @@ from urllib.parse import parse_qs
 PAGE = "/services/transcription"
 SOURCES = {
     "blog-transcript", "blog-survey", "blog-sellers", "blog-buyers",
-    "devto-transcript", "devto-survey", "devto-sellers", "devto-buyers", "x", "speechischeap", "bluesky", "audio", "services", "podcast",
+    "devto-transcript", "devto-survey", "devto-sellers", "devto-buyers", "x", "speechischeap", "bluesky", "audio", "services", "podcast", "interview", "widget", "mcp-tools", "market", "argus-chat", "blog-home", "portal", "youtube", "telegram", "community", "partner",
 }
 CLIPS = {"sample", "custom"}
 LINE = re.compile(r'^(\S+) \S+ \S+ \[([^\]]+)\] "(GET|POST) (\S+) [^"]*" (\d+) \S+ "[^"]*" "([^"]*)"')
@@ -22,7 +22,7 @@ def classify(method, target, status):
     source = args.get("from", [""])[0]
     source = source if source in SOURCES else "other"
     kind = args.get("kind", [""])[0]
-    if path == PAGE and method == "GET" and status in ("200", "304"):
+    if re.sub(r"^/services/(ru|es|fr|zh)/", "/services/", path) == PAGE and method == "GET" and status in ("200", "304"):
         return source, "view"
     if path == "/tools/mcp/x402" and method == "POST" and args.get("via") == ["transcription"] and kind in CLIPS:
         return source, "request_" + kind

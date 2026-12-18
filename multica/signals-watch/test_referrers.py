@@ -52,7 +52,7 @@ class Referrers(unittest.TestCase):
     def test_a_scanner_with_a_forged_referer_is_dropped_whole(self):
         scanner = [line("192.0.2.66", f"/{n}/.env", "https://duckduckgo.com/", status=404) for n in range(40)]
         scanner += [line("192.0.2.66", "/", "https://duckduckgo.com/"), line("192.0.2.66", "/", "https://evil.example.com/")]
-        doc = summary(scanner + [line("203.0.113.7", "/datasets/", "https://duckduckgo.com/")])
+        doc = summary(scanner + [line("203.0.113.7", "/datasets/", "https://duckduckgo.com/"), line("203.0.113.7", "/assets/desk.js")])
         self.assertEqual(doc["referrers"], [])
         self.assertEqual(doc["search"], {"duckduckgo": {"hits": 1, "visitors": 1}})
         self.assertEqual(doc["counted"]["scannersDropped"], 1)
@@ -70,11 +70,26 @@ class Referrers(unittest.TestCase):
             line("203.0.113.3", "/", "https://www.bing.com/search?q=histor"),
             line("203.0.113.4", "/", "https://m.baidu.com/from=844b"),
             line("203.0.113.5", "/", "https://chatgpt.com/"),
-        ])
+        ] + [line(f"203.0.113.{n}", "/assets/desk.js") for n in range(1, 6)])
         self.assertEqual(doc["referrers"], [])
         self.assertEqual(doc["search"]["google"], {"hits": 2, "visitors": 1})
         self.assertEqual({k: v["hits"] for k, v in doc["search"].items()},
                          {"google": 2, "gemini": 1, "bing": 1, "baidu": 1, "chatgpt": 1})
+
+    def test_a_search_visit_counts_only_when_the_client_drew_a_page(self):
+        # A forged Referer: many addresses, a page each, nothing a browser would fetch next.
+        farm = [line(f"198.51.100.{n}", f"/s/{n}", "https://www.google.com/") for n in range(60)]
+        reader = [line("203.0.113.9", "/s/7", "https://www.google.com/"), line("203.0.113.9", "/assets/desk.js"),
+                  line("203.0.113.9", "/assets/desk.css", status=304)]
+        # A script that was refused, or fetched on another day, draws nothing.
+        other = [line("203.0.113.10", "/", "https://www.bing.com/"), line("203.0.113.10", "/assets/desk.js", status=404),
+                 line("203.0.113.11", "/", "https://www.bing.com/"), line("203.0.113.11", "/assets/desk.js", stamp="01/Dec/2026:12:00:00 +0000")]
+        # An outside page that only calls the API is still a referring page.
+        api = [line("203.0.113.12", "/api/v1/stats", "https://example.org/dashboard")]
+        doc = summary(farm + reader + other + api)
+        self.assertEqual(doc["search"], {"google": {"hits": 1, "visitors": 1}})
+        self.assertEqual(doc["counted"]["searchNotDrawn"], 62)
+        self.assertEqual([row["host"] for row in doc["referrers"]], ["example.org"])
 
     def test_crawlers_failed_requests_and_other_methods_are_not_visits(self):
         doc = summary([

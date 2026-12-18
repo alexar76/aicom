@@ -1,6 +1,8 @@
 """Generate static service guides, independent of the hub and payment flows."""
 import shutil
 import explore
+import pilots
+import portal
 import sys
 from html import escape
 from pathlib import Path
@@ -33,7 +35,7 @@ CONTENT = {
 </div>
 <label>Extra data for the trip (MB)<input type="number" min="0" max="1000000" step="any" id="extra" value="100"></label>
 <div class="result" aria-live="polite"><strong id="total">940 MB</strong><meter id="meter" min="0" max="1000" value="940" aria-label="Estimated share of 1 GB"></meter><span id="reserve">60 MB left out of 1,000 MB.</span></div>
-<a class="button" href="/services/esim/japan?from=travel">Compare Tutu and Atli ↗</a>
+<a class="button" href="/services/esim/japan?from=japan-guide">Compare Japan eSIM prices for 7 days ↗</a>
 <small>Both Japan plans include 1 GB for seven days. ModelMarket may earn a commission through Atli.</small>
 </div>
 <article>
@@ -138,7 +140,7 @@ def page(key):
     else:
         body = f'<div class="columns">{CONTENT[key]}</div>{explore.menu(key)}<h2 class="more">More tools</h2><div class="grid related">{cards}</div>'
     if key == "travel":
-        body = '<p><a href="/services/esim">Compare eSIM plans in 13 countries →</a></p>' + body
+        body = '<p><a href="/services/esim">Compare eSIM plans in 14 countries →</a></p>' + body
     return f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -162,7 +164,7 @@ def build(out):
     shutil.copytree(HERE/'art',out/'art',dirs_exist_ok=True)
     shutil.copyfile(HERE.parents[1]/'artifacts/halowerk-ocr-pilot-2026-11-26/sample.pdf',out/'sample.pdf')
     extra = explore.build(out)
-    urls = [SITE] + [f'{SITE}/{k}' for k in [*SECTIONS, 'esim/japan','transcription', *extra]]
+    urls = portal.build(out, [*SECTIONS, 'esim/japan','transcription', *extra, *pilots.build(out,CONTENT)])
     (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 
 if __name__ == '__main__':

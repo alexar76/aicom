@@ -1,0 +1,9 @@
+1:Resolved 'aimarket-histor' → monorepo path histor/
+2:== Build Python: Python 3.12.13 (the script's own build environment) ==
+3:== Freshness gate (histor) ==
+8:== Build histor ==
+27:== Secret gate ==
+28:OK distribution contents inspected
+29:OK distribution contents inspected
+30:OK no key material, .env, database or .gitignore in aimarket_histor-0.14.15-py3-none-any.whl aimarket_histor-0.14.15.tar.gz 
+31:OK dry-run — dist/ ready:

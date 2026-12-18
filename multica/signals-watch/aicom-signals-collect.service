@@ -10,6 +10,9 @@ ExecStart=/usr/bin/python3 -I /opt/aicom-signals/collect.py --state /var/lib/aic
 # Yesterday's outside referrers, written on each web host by aicom-referrers.timer at 07:20 UTC (referrers.py); the
 # hosts answer only this host's address.
 Environment="SIGNALS_REFERRER_URLS=https://histor.modelmarket.dev/.aicom/referrers.json https://modelmarket.dev/.aicom/referrers.json"
+# Yesterday's portal funnel by entry channel and seller, written on the modelmarket.dev host by aicom-funnel.timer at
+# 07:25 UTC (services/guides/funnel.py); the host answers only this host's address.
+Environment="SIGNALS_FUNNEL_URL=https://modelmarket.dev/.aicom/funnel.json"
 EnvironmentFile=-/etc/aicom-signals.env
 TimeoutStartSec=900
 Nice=10

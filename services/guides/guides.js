@@ -10,11 +10,13 @@ const format = n => n.toLocaleString('en-US');
 
 // Count fixed actions only. Never log text, file names, URLs or document contents.
 function count(action) {
-  const params = new URLSearchParams({page, action});
+  const params = new URLSearchParams({page:document.body.dataset.tool || page, action});
+  if(window.mmPlacement) params.set("from",window.mmPlacement);
+  if(document.documentElement.lang!=='en') params.set('lang',document.documentElement.lang);
   fetch('/services/event?' + params, {keepalive:true, credentials:'omit', cache:'no-store'}).catch(() => {});
 }
 document.querySelectorAll('[data-event]').forEach(a => a.onclick = () => count(a.dataset.event));
-if (page === 'travel') {
+if (page === 'travel' && byId('used')) {
   function estimate() {
     const ok = valid('used','days','extra');
     const mb = Math.ceil(number('used') * 7 / number('days') + number('extra'));
@@ -37,7 +39,7 @@ if (page === 'audio') {
     byId('duration').textContent = ok ? format(sec) + ' seconds · ' + Math.ceil(sec/300) + ' five-minute billing block' + (sec > 300 ? 's' : '') :
       'Use whole minutes and seconds, from 6 seconds to 24 hours.';
     quote.hidden = !ok;
-    if (ok) quote.href = '/services/transcription?from=audio#duration=' + sec;
+    if (ok) quote.hash = 'duration=' + sec;
   }
   let pending;
   function cancel() {
@@ -91,8 +93,16 @@ function publicUrl(input) {
 
 function updateCode() {
   const pdf = page === 'documents';
-  const scan = pdf && !byId('scan').hidden;
-  const input = byId(pdf ? 'pdf' : 'query').value.trim();
+  const scan = pdf && byId('scan') && !byId('scan').hidden;
+  let input = scan ? '' : byId(pdf ? 'pdf' : 'query').value.trim();
+  if (byId('site')) {
+    const domain=byId('site').value.trim();
+    const validSite=!domain || /^(?:[a-z0-9-]+[.])+[a-z]{2,63}$/i.test(domain);
+    input = input && validSite ? input+(domain?' site:'+domain:'') : '';
+    byId('searchWeb').hidden=!input;
+    if(input) byId('searchWeb').href='https://duckduckgo.com/?q='+encodeURIComponent(input);
+    else byId('searchWeb').removeAttribute('href');
+  }
   const endpoint = pdf ? 'https://agent402.tools/api/pdf-info' : 'https://x402.tavily.com/search';
   const body = JSON.stringify(pdf ? {url:input} : {query:input});
   const ok = scan || (pdf ? publicUrl(input) : !!input);
@@ -109,15 +119,15 @@ function updateCode() {
 }
 
 if (page === 'documents') {
-  for (const id of ['info','ocr']) byId(id).onclick = () => {
+  if(byId('info')) for (const id of ['info','ocr']) byId(id).onclick = () => {
     byId('scan').hidden = id !== 'ocr';
     byId('meta').hidden = id === 'ocr';
     for (const b of ['info','ocr']) byId(b).setAttribute('aria-pressed',String(id === b));
     updateCode();
   };
-  byId('pdf').oninput = updateCode;
+  if(byId('pdf')) byId('pdf').oninput = updateCode;
   updateCode();
-  byId('ocrQuote').onclick = async function () {
+  if(byId('ocrQuote')) byId('ocrQuote').onclick = async function () {
     const status = byId('ocrStatus');
     this.disabled = true;
     status.textContent = 'Checking the price…';
@@ -148,6 +158,7 @@ if (page === 'documents') {
   };
 }
 if (page === 'research') {
+  if(byId('site')) byId('site').oninput = updateCode;
   byId('query').oninput = updateCode;
   updateCode();
 }
@@ -167,6 +178,6 @@ document.querySelectorAll('[data-copy]').forEach(button => button.onclick = asyn
     await navigator.clipboard.writeText(text);
     status.textContent = 'Copied.';
     count(cite ? 'citation' : page === 'research' ? 'search-command' :
-      byId('scan').hidden ? 'info-command' : 'ocr-command');
+      (!byId('scan') || byId('scan').hidden) ? 'info-command' : 'ocr-command');
   } catch { status.textContent = cite ? text : 'Select the command above and copy it manually.'; }
 });
