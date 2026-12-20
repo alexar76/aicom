@@ -103,6 +103,20 @@ const origin = 'https://modelmarket.dev', route = '/services/transcription';
       assert.equal(await page.locator('a[href="#integration"]').count(),1);
     }
     // The provider's own pages for a person: fixed addresses, no label of ours in them, the click is counted.
+    const episodeMedia = 'https://example.org/public.mp3?chapter=2';
+    const episodeHash = new URLSearchParams({duration:'420',media:episodeMedia});
+    const beforeEpisode = calls.length;
+    await page.goto(origin+route+'?from=podcast&ch=youtube#'+episodeHash);
+    assert.equal(await page.inputValue('#url'),episodeMedia);
+    assert.equal(await page.inputValue('#seconds'),'420');
+    assert.equal(calls.length,beforeEpisode,'opening the form must not send a quote');
+    await page.click('#submit');
+    await page.waitForSelector('#offer');
+    assert.equal(calls.at(-1).body.params.arguments.input_url,episodeMedia);
+    assert.equal(calls.at(-1).body.params.arguments.input_duration,420);
+    assert.match(calls.at(-1).query,/from=podcast&kind=custom&ch=youtube/);
+    await page.goto(origin+route+'?from=podcast#duration=420&media='+encodeURIComponent('https://user:pass@example.org/mp3'));
+    assert.equal(await page.inputValue('#url'),'');
     await page.goto(origin+route+'?from=interview&ch=pinterest');
     for (const [kind, href] of [['free','https://speechischeap.com/free-transcription/'],['pricing','https://speechischeap.com/pricing/']]) {
       const link = page.locator('[data-out="'+kind+'"]');

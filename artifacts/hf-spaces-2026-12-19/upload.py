@@ -1,5 +1,5 @@
 """Create the five static Spaces under alexar76 and upload them. One attempt; receipts.json stops a second run.
-HF_TOKEN must hold a token with write access to Spaces; it is read from the environment and never printed.
+The token (HF_TOKEN, else ~/.cache/huggingface/token) needs "create repos and manage repos created by this token"; never printed.
 uv run --no-project --with huggingface_hub python -I upload.py"""
 import json, os, sys, time
 from pathlib import Path
@@ -9,7 +9,7 @@ here = Path(__file__).resolve().parent
 receipts = here / 'receipts.json'
 if receipts.exists():
     sys.exit('already uploaded: ' + receipts.read_text())
-api = HfApi(token=os.environ['HF_TOKEN'])
+api = HfApi(token=os.environ.get('HF_TOKEN'))  # else ~/.cache/huggingface/token
 owner = api.whoami()['name']
 assert owner == 'alexar76', 'wrong account: ' + owner
 done = {}

@@ -17,6 +17,7 @@ function count(action) {
 }
 document.querySelectorAll('[data-event]').forEach(a => a.onclick = () => count(a.dataset.event));
 if (page === 'travel' && byId('used')) {
+  let estimated = false;
   function estimate() {
     const ok = valid('used','days','extra');
     const mb = Math.ceil(number('used') * 7 / number('days') + number('extra'));
@@ -26,12 +27,16 @@ if (page === 'travel' && byId('used')) {
     byId('reserve').textContent = !ok ? 'Use non-negative amounts and 1 to 365 whole days.' :
       mb > 1000 ? format(mb - 1000) + ' MB over this plan. Consider more data or plan for Wi-Fi.' :
       format(1000 - mb) + ' MB left out of 1,000 MB.';
+    return ok;
   }
-  document.querySelector('.tool').oninput = estimate;
+  document.querySelector('.tool').oninput = event => {
+    if (estimate() && event.isTrusted && !estimated) { estimated = true; count('estimate'); }
+  };
   estimate();
 }
 if (page === 'audio') {
   const quote = byId('quote');
+  let estimated = false;
   function estimate() {
     const sec = number('minutes') * 60 + number('seconds');
     const ok = valid('minutes','seconds') && sec >= 6 && sec <= 86400;
@@ -40,6 +45,7 @@ if (page === 'audio') {
       'Use whole minutes and seconds, from 6 seconds to 24 hours.';
     quote.hidden = !ok;
     if (ok) quote.hash = 'duration=' + sec;
+    return ok;
   }
   let pending;
   function cancel() {
@@ -70,18 +76,18 @@ if (page === 'audio') {
       byId('seconds').value = sec%60;
       byId('message').textContent = 'Duration read locally, rounded up to whole seconds.';
       cancel();
-      estimate();
+      if (estimate() && e.isTrusted && !estimated) { estimated = true; count('estimate'); }
     };
     // An object URL for the chosen file is always blob:<this origin>/…; refuse anything else.
     const local = URL.createObjectURL(file);
     if (!local.startsWith('blob:')) return media.onerror();
     media.src = local;
   };
-  document.querySelector('.inputs').oninput = () => {
+  document.querySelector('.inputs').oninput = event => {
     cancel();
     byId('file').value = '';
     byId('message').textContent = '';
-    estimate();
+    if (estimate() && event.isTrusted && !estimated) { estimated = true; count('estimate'); }
   };
   estimate();
 }

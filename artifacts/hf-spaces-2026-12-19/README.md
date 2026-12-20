@@ -15,12 +15,14 @@ prices, transcription quote, OCR and PDF info (engines), web search.
 - On a Space the anonymous usage event (`/services/event`) goes to the Space's own host and gets a 404. Nothing is sent
   to modelmarket.dev from there; visits show up in our funnel only when someone follows a `from=hf` link.
 
-## Upload (waits for a token)
+## Upload
 
-The only Hugging Face token we hold is the owner's fine-grained token for the HISTOR dataset (`/etc/histor-hf/token`,
-admin-vps). It was not used for this. Uploading needs a token with write access to Spaces for `alexar76`:
+2026-12-20: the owner made a fine-grained token for this (name `podcast`; repo permissions: read, and create repos and
+manage the repos this token creates, nothing else) and saved it to `~/.cache/huggingface/token` on the Mac. It cannot
+write to the HISTOR dataset or any older repo. Spaces rebuilt the same day from main (eSIM count 38, country widget fix),
+5 PASS.
 
-    HF_TOKEN=… uv run --no-project --with huggingface_hub python -I upload.py
+    uv run --no-project --with huggingface_hub python -I upload.py
 
 It checks the account, creates the five Spaces, uploads each folder, reads the file list back and writes
-`receipts.json`. A second run stops at the receipt.
+`receipts.json`. A second run stops at the receipt. The token is read by huggingface_hub and never printed.

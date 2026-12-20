@@ -201,7 +201,7 @@ server {
     # The original log lives under /log/ (its origin is histor.modelmarket.dev/log): its API, by tree size and by label,
     # as /log/api/v1/… (and a server's record, which v2's desk shows as its earlier history), and its checkpoint and tiles as before. Frozen at its final head, still cosigned by its
     # witnesses. Read-only; nothing else of the old app is reachable.
-    location ~ "^/log(/api/v1/(log/(sth|sth/[0-9]+|checkpoint/cosigned|checkpoint/[0-9]+|proof/inclusion|proof/consistency|entries)|labels/[^/]+|labels/[^/]+/proof|servers/[0-9a-f]{16}|issuer))$" {
+    location ~ "^/log(/api/v1/(log/(sth|sth/[0-9]+|checkpoint/cosigned|checkpoint/[0-9]+|proof/inclusion|proof/consistency|entries)|labels/[^/]+|labels/[^/]+/proof|servers/[0-9a-f]{16}|changes/[0-9]+(/cost)?|issuer))$" {
         limit_except GET { deny all; }
         limit_req zone=histor_read burst=60 nodelay;
         rewrite ^/log(/.*)$ $1 break;
@@ -228,6 +228,15 @@ server {
     # The receipts log (receipt anchors of modelmarket.dev's provenance key) is a separate log in the original
     # container; the successor leaf does not freeze it. It stays there, with its issuers and its data.
     location ^~ /api/v1/receipts/ {
+        limit_req zone=histor_read burst=60 nodelay;
+        proxy_pass http://histor_v1;
+    }
+
+    # Change ids: the original log numbered its changes 1..436,980 (frozen); v2 numbers from 1,000,000 (its sequence
+    # was moved there on 20 Dec, before its first change). Old links such as /api/v1/changes/65074 keep opening the
+    # original log's change, and can never land on a v2 change.
+    location ~ "^/api/v1/changes/[0-9]{1,6}(/cost)?$" {
+        limit_except GET { deny all; }
         limit_req zone=histor_read burst=60 nodelay;
         proxy_pass http://histor_v1;
     }

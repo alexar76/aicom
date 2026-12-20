@@ -1,0 +1,11 @@
+--- histor.modelmarket.dev
++++ histor.modelmarket.dev
+@@ -271,0 +272,8 @@
++    # HISTOR research navigation. Retire when the upstream ships the research-link markup.
++    location = / {
++        limit_req zone=histor_read burst=60 nodelay;
++        proxy_pass http://histor_app;
++        sub_filter '<link href="assets/histor.css" rel="stylesheet"/>' '<link rel="stylesheet" href="assets/histor.css"/>\n<style>\n/* Keep a direct link visible beside the collapsed menu. The desk sets html.lang. */\n.research-link{font-size:14px;color:var(--obs);line-height:1.25;text-align:center}\n.research-link a{display:none;text-decoration:none;padding:10px 0}\n.research-link a:hover{text-decoration:underline;text-underline-offset:4px}\nhtml:lang(en) .research-link [lang=en],html:lang(ru) .research-link [lang=ru],\nhtml:lang(es) .research-link [lang=es],html:lang(fr) .research-link [lang=fr],\nhtml:lang(zh) .research-link [lang=zh]{display:block}\n@media (min-width:981px) and (max-width:1160px){\n  nav .row{gap:12px}\n  .nav-links{gap:12px}\n}\n@media (min-width:981px) and (max-width:1070px){\n  nav .row,.nav-links{gap:9px}\n  .nav-links a,.research-link{font-size:13px}\n  .langs-bar button{padding-inline:5px}\n}\n@media (max-width:980px){\n  .research-link{margin-left:auto}\n  nav .burger{margin-left:0}\n}\n@media (max-width:420px){\n  nav .row{gap:10px;padding:0 12px}\n  .research-link{font-size:13px}\n}\n</style>';
++        sub_filter '<div class="langs langs-bar" role="group" aria-label="Language">' '<div class="research-link">\n      <a lang="en" href="https://histor.modelmarket.dev/datasets/research/">Research &amp; Adoption</a>\n      <a lang="ru" href="https://histor.modelmarket.dev/datasets/research/ru.html">Исследования и интеграции</a>\n      <a lang="es" href="https://histor.modelmarket.dev/datasets/research/es.html">Investigación y adopción</a>\n      <a lang="fr" href="https://histor.modelmarket.dev/datasets/research/fr.html">Recherche et intégrations</a>\n      <a lang="zh" href="https://histor.modelmarket.dev/datasets/research/zh.html">研究与应用</a>\n    </div>\n    <div role="group" class="langs langs-bar" aria-label="Language">';
++    }
++

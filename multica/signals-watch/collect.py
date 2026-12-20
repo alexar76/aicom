@@ -406,8 +406,14 @@ def funnel(get: Get, today: str = "") -> tuple[dict[str, Any], list[str]]:
         video_rows = []
     videos = [{"video": clean(row.get("video"), 40), "views": number(row, "views")}
               for row in video_rows if isinstance(row, dict) and number(row, "views") > 0]
+    use_rows = doc.get("toolUses", [])
+    if not isinstance(use_rows, list):
+        use_rows = []
+    uses = [{"channel": clean(row.get("channel"), 24), "tool": clean(row.get("tool"), 60),
+             "actions": number(row, "actions")}
+            for row in use_rows if isinstance(row, dict) and number(row, "actions") > 0]
     return {"day": clean(day, 24), "channels": channels, "sellers": sellers,
-            "videos": videos,
+            "videos": videos, "uses": uses,
             "noScript": number(doc, "noScriptViews"), "sweep": number(doc, "sweepViews"),
             "excluded": number(doc, "excludedViews")}, []
 
@@ -677,6 +683,8 @@ def render(facts: dict[str, Any]) -> str:
             out.append("Шагов у продавцов (запрос цены, показ цены, переход) не было.")
         for row in portal.get("videos", ()):
             out.append(f"- ролик YouTube {row['video']}: открытий посадочной страницы {row['views']}")
+        for row in portal.get("uses", ()):
+            out.append(f"- инструмент {row['tool']}, канал {name(row['channel'])}: действий {row['actions']}")
         out.append(f"Не посчитаны: {portal['noScript']} загрузок страниц без скриптов (роботы с подписью браузера), "
                    f"{portal['sweep']} страниц в обходах (десять и больше разных страниц за день с одного адреса), "
                    f"{portal['excluded']} наших и явных роботов.")

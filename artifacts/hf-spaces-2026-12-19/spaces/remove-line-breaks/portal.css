@@ -26,6 +26,7 @@ fieldset,iframe{border:0;padding:0;margin:0}
 .widget{padding:18px 0}
 .widget h2{font-size:24px;margin:6px 0}
 .widget a,.widget strong{display:block;margin-top:8px}
+.widget a[hidden]{display:none}
 canvas,select,iframe,article svg{max-width:100%}
 select,textarea{width:100%;font:inherit;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
 #facts,#output{white-space:pre-wrap;overflow-wrap:anywhere}

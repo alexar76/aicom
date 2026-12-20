@@ -44,6 +44,7 @@ FEED_SECONDS = 20
 CACHE_SECONDS = 6 * 3600
 CACHE_MAX = 500
 MAX_DURATION = 24 * 3600
+RECENT_EPISODES = 5
 ITUNES_NS = "{http://www.itunes.com/dtds/podcast-1.0.dtd}"
 X402_PER_BLOCK, BLOCK_SECONDS = 1, 300      # cents per started five minutes of one file
 CARD_PER_MINUTE = 0.2                       # cents per audio minute
@@ -159,7 +160,7 @@ def duration_seconds(text: str | None) -> int | None:
 
 
 def read_feed(raw: bytes) -> dict:
-    lengths, missing, dates, title = [], 0, [], ""
+    lengths, missing, dates, title, recent = [], 0, [], "", []
     try:
         for _event, elem in ET.iterparse(io.BytesIO(raw), events=("end",)):
             if elem.tag == "item":
@@ -169,11 +170,21 @@ def read_feed(raw: bytes) -> dict:
                 else:
                     lengths.append(seconds)
                 date = elem.findtext("pubDate")
+                published = ""
                 if date:
                     try:
-                        dates.append(parsedate_to_datetime(date.strip()).date().isoformat())
+                        published = parsedate_to_datetime(date.strip()).date().isoformat()
+                        dates.append(published)
                     except (TypeError, ValueError, IndexError):
                         pass
+                enclosure = elem.find("enclosure")
+                if seconds is not None and seconds >= 6 and enclosure is not None:
+                    media = enclosure.get("url", "").strip()
+                    label = (elem.findtext("title") or "").strip()[:200]
+                    if label and media_url(media):
+                        recent.append({"title": label, "date": published, "seconds": seconds, "url": media})
+                        recent.sort(key=lambda episode: episode["date"], reverse=True)
+                        del recent[RECENT_EPISODES:]
                 elem.clear()
             elif elem.tag == "title" and not title:
                 title = (elem.text or "").strip()[:200]
@@ -181,7 +192,26 @@ def read_feed(raw: bytes) -> dict:
         raise Refused("the feed is not valid RSS") from exc
     if not lengths and not missing:
         raise Refused("the feed lists no episodes")
-    return {"lengths": lengths, "missing": missing, "dates": sorted(dates), "title": title}
+    return {"lengths": lengths, "missing": missing, "dates": sorted(dates), "title": title, "recent": recent}
+
+
+def media_url(url: str) -> bool:
+    """An enclosure is only a suggested link; no audio is fetched by this service."""
+    if not url or len(url) > 2000 or any(c.isspace() or ord(c) < 32 for c in url):
+        return False
+    try:
+        parts = urlsplit(url)
+        if parts.scheme not in ("http", "https") or not parts.hostname or parts.username or parts.password or parts.fragment:
+            return False
+        if parts.port not in (None, 80, 443):
+            return False
+    except ValueError:
+        return False
+    try:
+        address = ipaddress.ip_address(parts.hostname)
+    except ValueError:
+        return "." in parts.hostname and not parts.hostname.endswith((".local", ".localhost", ".internal"))
+    return address.is_global and not address.is_multicast
 
 
 def prices(lengths: list[int]) -> dict:
@@ -236,6 +266,7 @@ def show(show_id: str) -> dict:
               "episodes": len(feed["lengths"]) + feed["missing"], "with_length": len(feed["lengths"]),
               "missing": feed["missing"], "first": feed["dates"][0] if feed["dates"] else None,
               "last": feed["dates"][-1] if feed["dates"] else None, "checked": time.strftime("%Y-%m-%d", time.gmtime()),
+              "recent": feed["recent"],
               **prices(feed["lengths"])}
     with _cache_lock:
         if len(_cache) >= CACHE_MAX:

@@ -67,8 +67,8 @@ else. The shop's other files stay as they ran: 17 files are behind main by an ea
 
 ## Not done
 
-- **The eSIM door for agents** (`/tools/mcp/esim`) still answers for 14 countries. Its tool description lists the
-  countries, so adding them changes the signed tool definition and the registry entry.
+- **The eSIM door for agents** (`/tools/mcp/esim`): done the same evening, 38 countries and registry entry 1.0.1
+  (`../esim-registry-2026-12-20/`).
 - Search Console: nothing was requested there; Google will read the sitemap. Positions can only be judged in a few
   weeks, from the same export.
 - The demo shop's own titles still end in «· demo» and its pages for countries without a comparison still lead nowhere.

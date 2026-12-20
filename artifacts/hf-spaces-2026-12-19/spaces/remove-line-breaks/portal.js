@@ -61,7 +61,10 @@
     addEventListener('pageshow',filter);
   }
   const country=id('widget-country'), minutes=id('widget-minutes'),go=id('widget-go');
-  if(country){country.onchange=()=>go.href=country.value;country.onchange()}
+  if(country){
+    country.onchange=()=>document.querySelectorAll('.widget-go').forEach((a,i)=>{a.hidden=i!==country.selectedIndex});
+    country.onchange();
+  }
   if(minutes){
     minutes.oninput=()=>{
       const ok=minutes.value && minutes.validity.valid;

@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "schemaVersion": "guard.extension-integration-plan.v1",
+  "contributionId": "mcp.aimarket-oracle-gateway",
+  "revisionDigest": "7e3537d42172864a5aa34ca6153f39b6b914177326afb507979287cada59955f",
+  "activeProtectionChanged": false,
+  "files": [
+    {
+      "path": "contracts/extensions/trust/command.mcp-aimarket-oracle-gateway.v1.json",
+      "action": "create",
+      "beforeSha256": null,
+      "afterSha256": "f01465e961eb5a8322713c960ecbec1181e79de1733d0923d8794c30922aea75"
+    },
+    {
+      "path": "contributions/authoring/mcp.aimarket-oracle-gateway/README.md",
+      "action": "create",
+      "beforeSha256": null,
+      "afterSha256": "b88d8bc4712e2d0bd868ea0c9daedb410340d08f42b5ad4fa1342a6077b63bb2"
+    },
+    {
+      "path": "contributions/authoring/mcp.aimarket-oracle-gateway/discovery.json",
+      "action": "create",
+      "beforeSha256": null,
+      "afterSha256": "bc1128258231384a34fa6fad17b3341bc3f597713fd2d7bd3cd18674e4abbe8c"
+    },
+    {
+      "path": "contributions/authoring/mcp.aimarket-oracle-gateway/record.json",
+      "action": "create",
+      "beforeSha256": null,
+      "afterSha256": "5044f9cd1237d06b0a8e7706d9f4e6eac48d9ff955b07e5e1b9aa91710640e82"
+    },
+    {
+      "path": "contributions/authoring/mcp.aimarket-oracle-gateway/report.json",
+      "action": "create",
+      "beforeSha256": null,
+      "afterSha256": "3d17cb7bf5966db5248fe19e8ade48afb3c1c17cfed101ec9b787162b92bf62b"
+    },
+    {
+      "path": "contributions/authoring/mcp.aimarket-oracle-gateway/review.json",
+      "action": "create",
+      "beforeSha256": null,
+      "afterSha256": "aed946c7168988ef6f5aaf3f05dcbdcd1642534342ac9fa70474419d6731af01"
+    },
+    {
+      "path": "contributions/mcp-servers/mcp.aimarket-oracle-gateway.json",
+      "action": "create",
+      "beforeSha256": null,
+      "afterSha256": "5ebb23134b9cfaf0007e34d259bdbff0475df88704179e6f7216dd81bdec3d7f"
+    },
+    {
+      "path": "pyproject.toml",
+      "action": "unchanged",
+      "beforeSha256": "aefb72d103fe0eb833c5abde5ff0b36bb9d384b552a02d3e461b1525be2b1eeb",
+      "afterSha256": "aefb72d103fe0eb833c5abde5ff0b36bb9d384b552a02d3e461b1525be2b1eeb"
+    },
+    {
+      "path": "scripts/release/stage_guard_cloud_review_artifacts.py",
+      "action": "unchanged",
+      "beforeSha256": "b5fe3bfbe409d21be22c4f0ddcfb36030a5c415a320d2c6fb634f58041e0c642",
+      "afterSha256": "b5fe3bfbe409d21be22c4f0ddcfb36030a5c415a320d2c6fb634f58041e0c642"
+    }
+  ],
+  "planDigest": "b3b00726f382b7787a0d4a72ea670b2525e44801d8e7b2e23606fe917258c287",
+  "written": false
+}

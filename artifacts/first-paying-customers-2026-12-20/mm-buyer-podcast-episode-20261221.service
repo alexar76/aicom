@@ -1,0 +1,13 @@
+[Unit]
+Description=ModelMarket buyer acquisition post (podcast-episode)
+After=docker.service network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=30min
+StartLimitBurst=4
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /root/mm-buyer-social-20261220/run.sh podcast-episode
+TimeoutStartSec=90
+Restart=on-failure
+RestartSec=180

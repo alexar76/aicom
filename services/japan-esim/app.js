@@ -1,7 +1,7 @@
 'use strict';
 
 // Entry channels, the same list as in services/guides/portal.js.
-const channels = 'school metis portal market examples free-tools mcp-tools argus-chat community widget partner telegram youtube pinterest bluesky x qiita speechischeap shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript devto-sellers devto-buyers japan-guide podcast-quote share'.split(' ');
+const channels = 'school metis portal market examples free-tools mcp-tools argus-chat community widget partner telegram youtube pinterest bluesky x qiita kaggle speechischeap shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript devto-sellers devto-buyers japan-guide podcast-quote share'.split(' ');
 const sources = new Set(['services', 'travel', 'destinations', ...channels]);
 const query = new URLSearchParams(location.search);
 const tag = query.get('from');
@@ -313,7 +313,14 @@ async function loadCatalogue() {
   if (age > 2 * 86400000) checked.textContent += ' · ' + 'These prices are over two days old. Check both sellers for current offers.';
   const fields = ['#days', '#daily', '#extra'].map(id => plansBox.querySelector(id));
   tripFromLink(fields);
-  for (const field of fields) field.addEventListener('input', fitPlan);
+  let estimated = false;
+  for (const field of fields) field.addEventListener('input', event => {
+    fitPlan();
+    if (event.isTrusted && !estimated && plansBox.querySelector('#budget').textContent) {
+      estimated = true;
+      logEvent('-', 'estimate');
+    }
+  });
   plansBox.querySelector('#shareTrip')?.addEventListener('click', () => shareTrip(fields, '#176753', () => {
     const params = new URLSearchParams({page: 'japan', action: 'share-trip', from: source});
     if (channel) params.set('ch', channel);

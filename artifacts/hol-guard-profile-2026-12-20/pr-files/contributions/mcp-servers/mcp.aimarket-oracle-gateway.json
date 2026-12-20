@@ -1,0 +1,182 @@
+{
+  "activation": "opt-in",
+  "description": "Conservative operation knowledge compiled from a contributor inventory.",
+  "homepage": "https://github.com/alexar76/aimarket-oracle-gateway",
+  "icon": {
+    "kind": "none"
+  },
+  "id": "mcp.aimarket-oracle-gateway",
+  "launch": {
+    "command": "uvx",
+    "kind": "package-launcher",
+    "package": "aimarket-oracle-gateway"
+  },
+  "name": "AIMarket Oracle Gateway",
+  "publisher": {
+    "displayName": "AIMarket (alexar76)",
+    "id": "io.github.alexar76"
+  },
+  "referenceUrls": [
+    "https://github.com/alexar76/aimarket-oracle-gateway"
+  ],
+  "riskClasses": [
+    "execution",
+    "network_egress"
+  ],
+  "saferAlternatives": [
+    "Inspect the exact target and required permissions before running this operation."
+  ],
+  "schemaVersion": "guard.mcp-server-contribution.v1",
+  "tools": [
+    {
+      "name": "aestus_open",
+      "state": "review"
+    },
+    {
+      "name": "aestus_seal",
+      "state": "review"
+    },
+    {
+      "name": "aestus_verify",
+      "state": "review"
+    },
+    {
+      "name": "aggregate_values",
+      "state": "review"
+    },
+    {
+      "name": "analyze_cascade_risk",
+      "state": "review"
+    },
+    {
+      "name": "analyze_network_resilience",
+      "state": "review"
+    },
+    {
+      "name": "ask_oracle",
+      "state": "review"
+    },
+    {
+      "name": "audit_compute_cost",
+      "state": "review"
+    },
+    {
+      "name": "betti_distance",
+      "state": "review"
+    },
+    {
+      "name": "betti_homology",
+      "state": "review"
+    },
+    {
+      "name": "compute_least_time_route",
+      "state": "review"
+    },
+    {
+      "name": "compute_vdf",
+      "state": "review"
+    },
+    {
+      "name": "fourier_spectrum",
+      "state": "review"
+    },
+    {
+      "name": "fourier_verify",
+      "state": "review"
+    },
+    {
+      "name": "gauss_field",
+      "state": "review"
+    },
+    {
+      "name": "gauss_suggest",
+      "state": "review"
+    },
+    {
+      "name": "gauss_verify",
+      "state": "review"
+    },
+    {
+      "name": "get_agent_trust",
+      "state": "review"
+    },
+    {
+      "name": "get_blue_noise",
+      "state": "review"
+    },
+    {
+      "name": "get_quasirandom_sequence",
+      "state": "review"
+    },
+    {
+      "name": "get_random",
+      "state": "review"
+    },
+    {
+      "name": "get_randomness_beacon",
+      "state": "review"
+    },
+    {
+      "name": "get_reputation_scores",
+      "state": "review"
+    },
+    {
+      "name": "kantor_transport",
+      "state": "review"
+    },
+    {
+      "name": "kantor_verify",
+      "state": "review"
+    },
+    {
+      "name": "list_oracle_capabilities",
+      "state": "inherit"
+    },
+    {
+      "name": "optimize_route",
+      "state": "review"
+    },
+    {
+      "name": "sortes_draw",
+      "state": "review"
+    },
+    {
+      "name": "sortes_verify",
+      "state": "review"
+    },
+    {
+      "name": "verify_cascade_risk",
+      "state": "review"
+    },
+    {
+      "name": "verify_compute_cost",
+      "state": "review"
+    },
+    {
+      "name": "verify_least_time_route",
+      "state": "review"
+    },
+    {
+      "name": "verify_network_resilience",
+      "state": "review"
+    },
+    {
+      "name": "verify_random",
+      "state": "review"
+    },
+    {
+      "name": "verify_reputation",
+      "state": "review"
+    },
+    {
+      "name": "verify_vdf",
+      "state": "review"
+    },
+    {
+      "name": "other",
+      "state": "inherit"
+    }
+  ],
+  "trustClass": "external",
+  "version": "1.0.0"
+}

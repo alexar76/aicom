@@ -5,7 +5,9 @@ const path = require('node:path');
 const origin = 'https://modelmarket.dev', route = '/services/podcast-catalogue';
 const show = {id: 1434243584, name: 'Lex Fridman Podcast', artist: 'Lex Fridman', artwork: '', episodes: 506, with_length: 500,
   missing: 6, first: '2018-08-26', last: '2026-12-01', checked: '2026-12-19', seconds: 4783798, hours: 1328.8,
-  x402_usd: 161.97, card_usd: 159.46, longest_minutes: 636, average_minutes: 158};
+  x402_usd: 161.97, card_usd: 159.46, longest_minutes: 636, average_minutes: 158,
+  recent: [{title:'Recent episode',seconds:601,url:'https://example.org/audio.mp3?ref=public'},
+           {title:'Earlier episode',seconds:420,url:'https://example.org/older.mp3'}]};
 (async () => {
   const browser = await chromium.launch();
   try {
@@ -47,6 +49,14 @@ const show = {id: 1434243584, name: 'Lex Fridman Podcast', artist: 'Lex Fridman'
     assert.match(await page.textContent('#facts'), /6 episodes, not counted/);
     assert.equal(new URL(page.url()).searchParams.get('id'), String(show.id));
     assert.equal(new URL(page.url()).searchParams.get('from'), 'youtube');
+    assert.ok(await page.isVisible('#episodeOptions'));
+    await page.selectOption('#episode','1');
+    const episodeTarget = new URL(await page.getAttribute('#episodeQuote','href'));
+    assert.equal(episodeTarget.searchParams.get('ch'),'youtube');
+    assert.equal(new URLSearchParams(episodeTarget.hash.slice(1)).get('duration'),'420');
+    assert.equal(new URLSearchParams(episodeTarget.hash.slice(1)).get('media'),'https://example.org/older.mp3');
+    await page.locator('#episodeQuote').evaluate(a => a.addEventListener('click', e => e.preventDefault()));
+    await page.click('#episodeQuote');
     // No system share sheet in this browser: the text and link go to the clipboard, and the card can be downloaded.
     await page.evaluate(() => { delete Navigator.prototype.share; delete Navigator.prototype.canShare; });
     await page.click('#share');
@@ -57,7 +67,7 @@ const show = {id: 1434243584, name: 'Lex Fridman Podcast', artist: 'Lex Fridman'
     await out.evaluate(a => a.addEventListener('click', e => e.preventDefault()));
     await out.click();
     await page.waitForTimeout(100);
-    assert.deepEqual(events.map(e => e.action + ':' + e.kind), ['search:name', 'search:name', 'result:catalogue', 'share:card', 'outbound:pricing']);
+    assert.deepEqual(events.map(e => e.action + ':' + e.kind), ['search:name', 'search:name', 'result:catalogue', 'episode:quote', 'share:card', 'outbound:pricing']);
     assert.ok(events.every(e => e.from === 'youtube'));
     assert.ok(!JSON.stringify(events).includes('lex'), 'what was typed never reaches the event log');
     // A shared link opens the result directly; an unknown show says so.

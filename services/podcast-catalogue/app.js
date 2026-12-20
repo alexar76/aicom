@@ -3,7 +3,7 @@
 // show in Apple's directory and adds up its episodes; this page shows the result and makes a card to share.
 const $ = s => document.querySelector(s);
 // Entry channels, the same list as in services/guides/portal.js.
-const channels = 'school metis portal market examples free-tools mcp-tools argus-chat community widget partner telegram youtube pinterest bluesky x qiita speechischeap shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript devto-sellers devto-buyers japan-guide podcast-quote share'.split(' ');
+const channels = 'school metis portal market examples free-tools mcp-tools argus-chat community widget partner telegram youtube pinterest bluesky x qiita kaggle speechischeap shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript devto-sellers devto-buyers japan-guide podcast-quote share'.split(' ');
 const query = new URLSearchParams(location.search);
 const from = channels.includes(query.get('from')) ? query.get('from') : 'other';
 const entry = query.getAll('ch');
@@ -115,12 +115,32 @@ function render(show) {
     dd.textContent = v;
     return [dt, dd];
   }));
+  const recent = Array.isArray(show.recent) ? show.recent : [];
+  $('#episodeOptions').hidden = !recent.length;
+  const select = $('#episode');
+  select.replaceChildren(...recent.map((episode, index) => {
+    const option = document.createElement('option');
+    option.value = index;
+    option.textContent = episode.title + ' · ' + Math.ceil(episode.seconds / 60) + ' min';
+    return option;
+  }));
+  const updateEpisode = () => {
+    const episode = recent[Number(select.value)];
+    if (!episode) return;
+    const target = new URL('/services/transcription?from=podcast', location.origin);
+    if (channel || from !== 'other') target.searchParams.set('ch', channel || from);
+    target.hash = new URLSearchParams({duration: episode.seconds, media: episode.url}).toString();
+    $('#episodeQuote').href = target.href;
+  };
+  select.onchange = updateEpisode;
+  if (recent.length) updateEpisode();
   $('#fine').textContent = 'Lengths as the feed declares them, read ' + show.checked +
     '. Speech is Cheap’s prices checked 17 December 2026; the price at the time of the job applies. Nothing is transcribed or charged here.';
   $('#download').hidden = true;
   $('#shareStatus').textContent = '';
   $('#result').hidden = false;
 }
+$('#episodeQuote').addEventListener('click', () => hit('episode', 'quote'));
 
 function lines(ctx, text, width) {
   const out = [];
