@@ -8,8 +8,8 @@ const live=process.argv.includes('--live');
 const root='https://modelmarket.dev/services/';
 const urls=[...fs.readFileSync(path.join(out,'sitemap.xml'),'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const pages=urls.filter(u=>u!==root+'esim/japan' && (u===root+'esim'||/^(esim\/|audio\/(srt|podcast)|documents\/(remove|image)|research\/(compare|clean))/.test(u.slice(root.length))));
-assert.equal(new Set(urls).size,165);
-assert.equal(pages.length,20);
+assert.equal(new Set(urls).size,286);
+assert.equal(pages.length,44);
 (async()=>{
  const browser=await chromium.launch();
  try {
@@ -24,7 +24,7 @@ assert.equal(pages.length,20);
     if (u.protocol==='blob:') return r.continue();
     if (!u.href.startsWith(root)||req.method()!=='GET') throw Error(u.href);
     if(u.pathname==='/services/event'){
-      assert.match(u.search,/^\?page=[a-z-]+&action=(download|copy|tutu|atli)(&from=shop-home)?$/);
+      assert.match(u.search,/^\?page=[a-z-]+&action=(download|copy|tutu|atli|share-trip)(&from=shop-home)?$/);
       events.push(u.search);
       return r.fulfill({status:204});
     }
@@ -58,7 +58,7 @@ assert.equal(pages.length,20);
         await page.screenshot({path:path.join(path.dirname(out),key.split('/').pop()+width+'.png')});
     }
     if(key.startsWith('esim/')){
-      assert.equal(await page.locator('.countries a').count(),14);
+      assert.equal(await page.locator('.countries a').count(),38);
       assert.ok(await page.locator('td.match').count(),key);
       await page.fill('#days','8'); await page.fill('#daily','5'); await page.fill('#extra','0');
       assert.match(await val('pick'),/30 days/);
@@ -124,6 +124,6 @@ assert.equal(pages.length,20);
   assert.ok(events.some(e=>e.endsWith('=download')));
   assert.ok(events.some(e=>e.endsWith('=tutu')));
   assert.deepEqual(errors,[]);
-  console.log('PASS 20 pages, four widths, canonical URLs, prices, six tools, file privacy and events');
+  console.log('PASS',pages.length,'pages, four widths, canonical URLs, prices, six tools, file privacy and events');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

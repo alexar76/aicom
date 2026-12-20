@@ -1,7 +1,7 @@
 'use strict';
 
 // Entry channels, the same list as in services/guides/portal.js.
-const channels = 'school metis portal market examples free-tools mcp-tools argus-chat community widget partner telegram youtube pinterest bluesky x qiita speechischeap shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript devto-sellers devto-buyers japan-guide podcast-quote'.split(' ');
+const channels = 'school metis portal market examples free-tools mcp-tools argus-chat community widget partner telegram youtube pinterest bluesky x qiita speechischeap shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript devto-sellers devto-buyers japan-guide podcast-quote share'.split(' ');
 const sources = new Set(['services', 'travel', 'destinations', ...channels]);
 const query = new URLSearchParams(location.search);
 const tag = query.get('from');
@@ -133,7 +133,198 @@ for (const provider of providers) {
   link.addEventListener('click', track);
   link.addEventListener('auxclick', track);
 }
+// A trip plan to pass on (2026-12-19): the plan's figures travel in the link, so whoever opens it sees the same
+// calculation, and a picture of it goes to a messenger where the system share sheet allows files.
+function tripFromLink(fields) {
+  const q = new URLSearchParams(location.search);
+  fields.forEach(f => {
+    const v = q.get(f.id);
+    if (v && /^\d{1,6}$/.test(v)) f.value = v;
+  });
+}
+
+function tripCard(title, budget, pick, link, accent) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 1080;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#f8f7f1';
+  ctx.fillRect(0, 0, 1080, 1080);
+  ctx.fillStyle = accent;
+  ctx.fillRect(0, 0, 1080, 18);
+  const wrap = (text, font, y, step, max) => {
+    ctx.font = font;
+    let line = '', n = 0;
+    for (const word of text.split(' ')) {
+      const next = line ? line + ' ' + word : word;
+      if (ctx.measureText(next).width > 900 && line) {
+        ctx.fillText(line, 90, y);
+        y += step;
+        line = word;
+        if (++n >= max) return y;
+      } else {
+        line = next;
+      }
+    }
+    if (line) {
+      ctx.fillText(line, 90, y);
+      y += step;
+    }
+    return y;
+  };
+  ctx.fillStyle = '#172e31';
+  let y = wrap(title, '500 84px Georgia, serif', 220, 96, 3);
+  ctx.fillStyle = accent;
+  y = wrap(budget, '700 70px -apple-system, "Segoe UI", Arial, sans-serif', y + 70, 84, 2);
+  ctx.fillStyle = '#465e60';
+  wrap(pick, '500 46px -apple-system, "Segoe UI", Arial, sans-serif', y + 30, 60, 4);
+  ctx.fillStyle = accent;
+  ctx.font = '700 38px -apple-system, "Segoe UI", Arial, sans-serif';
+  ctx.fillText(link.replace(/^https:\/\//, '').split('?')[0], 90, 1000, 900);
+  return new Promise(resolve => c.toBlob(resolve, 'image/png'));
+}
+
+async function shareTrip(fields, accent, onEvent) {
+  const status = document.getElementById('shareTripStatus');
+  const params = new URLSearchParams();
+  fields.forEach(f => params.set(f.id, f.value));
+  params.set('from', 'share');
+  const link = location.origin + location.pathname + '?' + params;
+  const title = document.querySelector('h1').textContent.trim();
+  const budget = document.getElementById('budget').textContent;
+  const pick = document.getElementById('pick').textContent;
+  const text = title + ' · ' + budget + ' · ' + pick;
+  onEvent();
+  const blob = await tripCard(title, budget, pick, link, accent).catch(() => null);
+  const file = blob && new File([blob], 'trip-plan.png', {type: 'image/png'});
+  try {
+    if (file && navigator.canShare?.({files: [file]})) {
+      await navigator.share({files: [file], title, text: text + ' ' + link});
+      return;
+    }
+    if (navigator.share) {
+      await navigator.share({title, text, url: link});
+      return;
+    }
+    await navigator.clipboard.writeText(text + ' ' + link);
+    status.textContent = 'Link copied';
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+    status.textContent = link;
+  }
+}
+
+// Plans from 1 to 20 GB, and the cheapest one that covers the trip (2026-12-19). The live quote above covers 1 GB for
+// seven days only, and a visitor with a longer trip or more data had nothing to choose. services/guides/prices.py
+// writes plans.json twice a day from the sellers' public catalogues, the same source as the other country pages.
+const plansBox = document.querySelector('#plans');
+const PLAN_LINKS = {tutu: 'https://tutuesim.com/en/esim/japan/?src=aimarket&plan=', atli: 'https://app.heyatli.com/explore/jp/'};
+let catalogue = [];
+
+function plainPlan(raw) {
+  if (!Number.isInteger(raw.gb) || !Number.isInteger(raw.days) || raw.gb < 1 || raw.days < 1) throw Error('Unexpected plan');
+  const plan = {gb: raw.gb, days: raw.days};
+  for (const provider of providers) {
+    const offer = raw[provider];
+    if (!offer) continue;
+    const ok = Number.isInteger(offer.cents) && offer.cents > 0 && typeof offer.url === 'string' &&
+      offer.url.startsWith(PLAN_LINKS[provider]) && (provider === 'tutu' || offer.url.endsWith('?referral=MODELMARKET'));
+    if (!ok) throw Error('Unexpected offer');
+    plan[provider] = offer;
+  }
+  return plan;
+}
+
+function fitPlan() {
+  const [days, daily, extra] = ['#days', '#daily', '#extra'].map(id => Number(plansBox.querySelector(id).value));
+  const budget = plansBox.querySelector('#budget');
+  const pick = plansBox.querySelector('#pick');
+  for (const cell of plansBox.querySelectorAll('.fits')) cell.classList.remove('fits');
+  if (![days, daily, extra].every(Number.isInteger) || days < 1 || daily < 1 || extra < 0) {
+    budget.textContent = '';
+    pick.textContent = 'Use whole numbers for days and data. Enter zero if there are no downloads.';
+    return;
+  }
+  const total = days * daily + extra;
+  budget.textContent = total.toLocaleString('en-US') + ' MB · ' + days + ' days';
+  let best = null;
+  for (const plan of catalogue) {
+    if (plan.gb * 1000 < total || plan.days < days) continue;
+    for (const provider of providers) {
+      const offer = plan[provider];
+      if (offer && (!best || offer.cents < best.offer.cents)) best = {offer, plan, provider};
+    }
+  }
+  if (!best) {
+    pick.textContent = 'No single plan shown covers this trip. Check longer or larger packages with the sellers.';
+    return;
+  }
+  pick.textContent = 'Lowest listed price that fits · $' + (best.offer.cents / 100).toFixed(2) + ' · ' +
+    (best.provider === 'tutu' ? 'Tutu' : 'Atli') + ' ' + best.plan.gb + ' GB / ' + best.plan.days + ' days';
+  const row = plansBox.querySelector('tr[data-gb="' + best.plan.gb + '"][data-days="' + best.plan.days + '"]');
+  row?.querySelector('th').classList.add('fits');
+  row?.querySelector('td[data-provider="' + best.provider + '"]').classList.add('fits');
+}
+
+async function loadCatalogue() {
+  let data;
+  try {
+    const response = await fetch('/services/esim/japan/plans.json', {cache: 'no-cache'});
+    if (!response.ok) return;
+    data = await response.json();
+    if (!Array.isArray(data.plans) || typeof data.checked !== 'string') return;
+    catalogue = data.plans.map(plainPlan);
+  } catch {
+    return;
+  }
+  const body = plansBox.querySelector('tbody');
+  body.replaceChildren();
+  for (const plan of catalogue) {
+    const row = document.createElement('tr');
+    row.dataset.gb = plan.gb;
+    row.dataset.days = plan.days;
+    const head = document.createElement('th');
+    head.scope = 'row';
+    const sub = document.createElement('span');
+    sub.textContent = plan.days + ' days';
+    head.append(plan.gb + ' GB', sub);
+    row.append(head);
+    for (const provider of providers) {
+      const cell = document.createElement('td');
+      cell.dataset.provider = provider;
+      const offer = plan[provider];
+      if (offer) {
+        const link = document.createElement('a');
+        link.href = offer.url;
+        link.target = '_blank';
+        link.rel = provider === 'atli' ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
+        link.textContent = money(offer.cents) + ' ↗';
+        link.addEventListener('click', () => logEvent(provider, 'outbound'));
+        cell.append(link);
+      } else {
+        cell.textContent = '—';
+      }
+      row.append(cell);
+    }
+    body.append(row);
+  }
+  const checked = plansBox.querySelector('#plans-checked');
+  checked.textContent = data.checked;
+  const age = Date.now() - Date.parse(data.checked.replace(' UTC', 'Z').replace(' ', 'T'));
+  if (age > 2 * 86400000) checked.textContent += ' · ' + 'These prices are over two days old. Check both sellers for current offers.';
+  const fields = ['#days', '#daily', '#extra'].map(id => plansBox.querySelector(id));
+  tripFromLink(fields);
+  for (const field of fields) field.addEventListener('input', fitPlan);
+  plansBox.querySelector('#shareTrip')?.addEventListener('click', () => shareTrip(fields, '#176753', () => {
+    const params = new URLSearchParams({page: 'japan', action: 'share-trip', from: source});
+    if (channel) params.set('ch', channel);
+    fetch('/services/event?' + params, {keepalive: true, cache: 'no-store', credentials: 'omit'}).catch(() => {});
+  }));
+  plansBox.hidden = false;
+  fitPlan();
+}
+
 window.addEventListener('pageshow', render);
 document.addEventListener('visibilitychange', render);
 refresh.addEventListener('click', () => loadPrices('refresh'));
 loadPrices('auto');
+if (plansBox) loadCatalogue();

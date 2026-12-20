@@ -32,15 +32,17 @@ BATCH = 10_000  # the protocol's limit per request
 # file sits in. HISTOR's own pages only here: its ~62k per-server pages go out a day's portion at a
 # time from scripts/indexnow_histor_servers.py (timer aicom-indexnow-histor on the HISTOR host),
 # because five weeks of sitemap alone left Bing knowing 5 HISTOR pages (29 Nov 2026).
-# modelmarket.dev keeps its key in /blog/ (modelmarket-blog/build.py writes it), and IndexNow
-# then takes only URLs under /blog/.
+# modelmarket.dev serves the key at its root through snippets/service-guides.conf, so every page of the apex can be
+# sent: the tools, the blog and the service pages (pilots). Until 2026-12-19 it was sent with the copy of the key in
+# /blog/, which IndexNow honours only for URLs under /blog/: the 165 service pages had never been sent.
+# A site may name several sitemaps.
 SITES = {
     "histor.modelmarket.dev": ("/sitemap-site.xml", ("/datasets/",), ""),
     "ecosystem.modelmarket.dev": ("/sitemap.xml", (), ""),
     "modeldev.modelmarket.dev": ("/sitemap.xml", (), ""),
     "edu.modelmarket.dev": ("/sitemap.xml", (), ""),
     "esim.modelmarket.dev": ("/sitemap.xml", (), ""),
-    "modelmarket.dev": ("/blog/sitemap.xml", (), "/blog"),
+    "modelmarket.dev": (("/tools/sitemap.xml", "/blog/sitemap.xml", "/services/sitemap.xml"), ("/",), ""),
 }
 
 
@@ -124,12 +126,15 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{host}: key file not served at {key_location(host, key, key_dir)} — skipped")
             failed.append(host)
             continue
-        status, xml = fetch(f"https://{host}{sitemap}")
-        urls = sitemap_urls(xml, host) if status == 200 else []
+        urls: list[str] = []
+        for one in (sitemap,) if isinstance(sitemap, str) else sitemap:
+            status, xml = fetch(f"https://{host}{one}")
+            if status != 200:
+                print(f"{host}: sitemap {one} answered HTTP {status}; its pages are left out")
+                continue
+            urls += [u for u in sitemap_urls(xml, host) if u not in urls]
         urls += [u for u in (f"https://{host}{p}" for p in extra) if u not in urls]
         urls = [u for u in urls if u.startswith(f"https://{host}{key_dir}/")]
-        if status != 200:
-            print(f"{host}: sitemap {sitemap} answered HTTP {status}; sending only {len(urls)} listed pages")
         if not (urls and submit(host, key, urls, args.dry_run, key_dir)):
             failed.append(host)
     if failed:

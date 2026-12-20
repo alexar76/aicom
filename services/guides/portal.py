@@ -100,9 +100,13 @@ def country_versions(slug, info, english):
 <article class="planner"><h2>{t('planner')}</h2><p>{t(slug+'-trip')}</p><p>{t('method')}</p>
 <div class="inputs">{num('days',t('duration'),days,1,90)}{num('daily',t('daily'),daily,1,50000)}</div>
 {num('extra',t('extra'),extra,0,100000)}
-<div class="result" aria-live="polite"><strong id="budget"></strong><span id="pick"></span></div></article></div>
+<div class="result" aria-live="polite"><strong id="budget"></strong><span id="pick"></span></div>
+<p class="share"><button id="shareTrip" type="button">{t('shareTrip')}</button> <span id="shareTripStatus" role="status"></span></p></article></div>
 <h2 class="more">{t('choose')}</h2>{destinations(lang)}"""
-        pages[lang+'-'+slug+'.html']=shell(lang,route,'travel',t(slug)+' · eSIM · '+t('compare'),t('intro'),body,('explore',))
+        # The title and the first line name the country and the lowest 1 GB price: that is what a person searches for.
+        low=min(row[v][0] for row in info['plans'][:1] for v in ('tutu','atli') if v in row)
+        pages[lang+'-'+slug+'.html']=shell(lang,route,'travel',t('country-title').format(country=t(slug)),
+                                           t('country-lead').format(country=t(slug),price=f'{low/100:.2f}'.replace('.',',' if lang=='fr' else '.')),body,('explore',))
     return pages
 
 
@@ -115,7 +119,13 @@ def japan(lang):
     cards=''.join(f"""<div class="tool" id="{seller.lower()}"><h2>{seller}</h2><small class="badge" hidden>{t('lower')}</small>
 <div class="result rate"><strong>—</strong><span></span></div><p class="checked"></p>
 <a class="button cta" aria-disabled="true" rel="sponsored">{t('open')} {seller} ↗</a></div>""" for seller in ('Tutu','Atli'))
-    body=f'<p><a id="trip-planner" href="{url(lang,"travel")}">{t("trip-data-link")}</a></p><p>{t("ad")}</p><h2 id="summary" aria-live="polite"></h2><button id="refresh">{t("refresh")}</button><div class="columns">{cards}</div>'+destinations(lang)
+    # Plans from 1 to 20 GB and the cheapest that fits the trip, filled by esim/japan/app.js from plans.json (2026-12-19).
+    plans=f"""<section id="plans" class="tool prices" hidden><h2>{t('compare')}</h2><p class="checked">{t('checked')} <time id="plans-checked"></time></p>
+<table><thead><tr><th>{t('allowance')}</th><th>Tutu</th><th>Atli</th></tr></thead><tbody></tbody></table><small>{t('ad')}</small>
+<h3>{t('planner')}</h3><div class="inputs">{num('days',t('duration'),7,1,90)}{num('daily',t('daily'),150,1,50000)}</div>{num('extra',t('extra'),250,0,100000)}
+<div class="result" aria-live="polite"><strong id="budget"></strong><span id="pick"></span></div>
+<p class="share"><button id="shareTrip" type="button">{t('shareTrip')}</button> <span id="shareTripStatus" role="status"></span></p></section>"""
+    body=f'<p><a id="trip-planner" href="{url(lang,"travel")}">{t("trip-data-link")}</a></p><p>{t("ad")}</p><h2 id="summary" aria-live="polite"></h2><button id="refresh">{t("refresh")}</button><div class="columns">{cards}</div>'+plans+destinations(lang)
     return shell(lang,'esim/japan','travel',t('japan')+' · eSIM · 1 '+t('gb')+' / 7 '+t('days'),t('jpNote'),body,('esim/japan/app',))
 
 
@@ -147,14 +157,15 @@ def speech(lang):
     block=re.search('<blockquote>.*?</blockquote>',sample,re.S)[0]
     audio=re.search('<audio .*?</audio>',sample)[0]
     return f"""<p><a id="podcast-calculator" href="{url(lang,PATHS['podcast-transcription-cost'])}">{t('podcast-transcription-cost')}</a></p>
-<div class="columns"><div class="tool"><form id="quote"><fieldset id="fields">
+<p class="share"><button id="share" type="button">{t('share')}</button> <span id="shareStatus" role="status"></span></p>
+<div class="columns"><div class="tool"><h2>{t('human')}</h2><p><a class="button" data-out="free" rel="noopener" href="https://speechischeap.com/free-transcription/">{t('humanFree')} ↗</a></p><p>{t('humanFreeNote')}</p>
+<p><a data-out="pricing" rel="noopener" href="https://speechischeap.com/pricing/">{t('humanPaid')} ↗</a> {t('humanPaidNote')}</p><hr><form id="quote"><fieldset id="fields">
 <label>{t('public')}<input id="url" type="url" required></label>{num('seconds',t('seconds'),3600,6,86400)}
 <button type="button" id="sample">{t('demo')}</button><div class="result" id="cost"></div>
 <p>{t('consent')}</p><button id="submit">{t('quote')} →</button></fieldset></form>
 <p id="error" role="status"></p><section hidden id="offer"><h3 id="confirmed"></h3><div id="validity"></div>
 <pre id="payload"></pre><button data-copy="payload">{t('copy')}</button></section>
-<h3>{t('human')}</h3><p><a data-out="free" rel="noopener" href="https://speechischeap.com/free-transcription/">{t('humanFree')} ↗</a> {t('humanFreeNote')}</p>
-<p><a data-out="pricing" rel="noopener" href="https://speechischeap.com/pricing/">{t('humanPaid')} ↗</a> {t('humanPaidNote')}</p></div>
+</div>
 <article><h2>{t('paid')}</h2>{audio}<svg viewBox="0 0 480 64" aria-hidden="true"><defs><linearGradient id="tint"><stop stop-color="#543ea8"/></linearGradient></defs><g id="wave"></g></svg>
 <button id="play" aria-label="{t('play')}"><svg width="20" height="20" viewBox="0 0 24 24"><path id="icon" fill="currentColor" d="M6 3L21 12L6 21Z"/></svg> <span id="clock">0:11</span></button><p id="audioError"></p>{block}
 <button data-mode="mcp" aria-pressed="true">MCP</button><button data-mode="curl">curl</button><button data-mode="python">Python</button>
@@ -183,7 +194,7 @@ def controls(lang,key):
 <label>{t('finding')}<textarea id="finding" required></textarea></label><button data-copy="citation">{t('copy')}</button><p role="status"></p>
 <a data-event="tavily" href="https://docs.tavily.com/documentation/machine-payments/x402">Tavily · {t('guide')} ↗</a>{command}"""
     meta=f'<section id="meta"><h3>Agent402</h3><label>PDF · HTTPS<input id="pdf" type="url" maxlength="2000" value="https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"></label><a data-event="agent402" href="https://agent402.tools/tools/pdf-info">Agent402 ↗</a></section>'
-    scan=f'<section id="scan"><h3>HALOWERK</h3><p>{t("ocr")}</p><a href="/services/sample.pdf">{t("demo")} PDF</a> <button id="ocrQuote">{t("quote")}</button><p id="ocrStatus" role="status"></p><a data-event="halowerk" href="https://doc.halowerk.com/llms.txt">HALOWERK API ↗</a></section>'
+    scan=f'<section id="scan"><h3>HALOWERK</h3><p>{t("ocr")}</p><a href="/services/sample.pdf">{t("demo")} PDF</a> <button id="ocrQuote">{t("quote")}</button><p id="ocrStatus" role="status"></p><a data-event="halowerk" href="https://doc.halowerk.com/">HALOWERK API ↗</a></section>'
     if key=='documents':
         return f'<div class="switch"><button id="info" aria-pressed="true">{t("pdf-info")}</button><button id="ocr" aria-pressed="false">{t("scan-to-text")}</button></div>'+meta+scan.replace('id="scan"','id="scan" hidden')+command
     if key=='pdf-info':
@@ -214,11 +225,16 @@ def widgets(out,lang):
     for key in ('esim','transcription'):
         route='embed/'+key
         if key=='esim':
-            form=f'<label>{t("choose")}<select id="widget-country">'+''.join(f'<option value="{url(lang,"esim/"+k)}?from=widget">{t(k)}</option>' for k in COUNTRIES)+'</select></label>'
+            # One fixed link per country; the script only shows the chosen one. No URL is built
+            # from the select's value (CodeQL js/xss-through-dom, aicom #517).
+            form=(f'<label>{t("choose")}<select id="widget-country">'+''.join(f'<option value="{i}">{t(k)}</option>' for i,k in enumerate(COUNTRIES))+'</select></label>'
+                  +''.join(f'<a class="widget-go" data-i="{i}" target="_blank" rel="noopener" href="{url(lang,"esim/"+k)}?from=widget"{"" if i==0 else " hidden"}>{t("open")} ↗</a>' for i,k in enumerate(COUNTRIES)))
+            go=''
         else:
             form=num('widget-minutes',t('minutes'),60,1,1440)+'<strong id="widget-price"></strong>'
+            go=f'<a id="widget-go" target="_blank" rel="noopener" href="{url(lang,key)}?from=widget">{t("open")} ↗</a>'
         title=t(key)
-        inner=f'<div class="widget"><b>ModelMarket</b><h2>{title}</h2>{form}<a id="widget-go" target="_blank" rel="noopener" href="{url(lang,key)}?from=widget">{t("open")} ↗</a></div>'
+        inner=f'<div class="widget"><b>ModelMarket</b><h2>{title}</h2>{form}{go}</div>'
         write(out,lang,route,shell(lang,route,TOOLS[key],title,title,inner,embed=True))
         code=f'<iframe title="{title}" src="{ROOT}{url(lang,route)}" width="100%" height="340" loading="lazy" referrerpolicy="no-referrer"></iframe>'
         body+=f'<article><h2>{title}</h2><label>HTML<textarea readonly rows="5">{esc(code)}</textarea></label>{code}</article>'

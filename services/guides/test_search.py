@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import tempfile
 import unittest
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 from xml.etree import ElementTree
 
 import build
@@ -76,7 +76,8 @@ class SearchTests(unittest.TestCase):
                 expected = []
                 for row in info["plans"]:
                     if "tutu" in row:
-                        code = row["tutu"][1]
+                        # A code with "@" goes into the link encoded, as Tutu writes it on its own pages.
+                        code = quote(row["tutu"][1], safe="")
                         expected.append(("tutu", f"{TUTU}{slug}/?src=aimarket&plan={code}"))
                     if "atli" in row:
                         code = row["atli"][1]

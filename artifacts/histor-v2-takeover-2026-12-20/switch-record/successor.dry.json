@@ -1,0 +1,66 @@
+{
+  "dryRun": true,
+  "document": {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://verify.modelmarket.dev/ns/awr/v2"
+    ],
+    "id": "urn:uuid:4722993c-07cc-489b-9359-1f27e68307f5",
+    "type": [
+      "VerifiableCredential",
+      "VerificationVerdict",
+      "HistorLogLineage"
+    ],
+    "issuer": {
+      "id": "did:key:z6Mkw1CVxsPj9utYp7VXWEbuuGM9Ev47itwKu1UfKd5ByxR9",
+      "name": "HISTOR (histor.modelmarket.dev)"
+    },
+    "validFrom": "2026-12-20T16:23:57Z",
+    "awrVersion": "2.0.0",
+    "credentialSubject": {
+      "verifiedWork": {
+        "id": "https://logs.modelmarket.dev/log/v2",
+        "digestSRI": "sha256-d1vPzZTdgRrM7vXZzslVvcgDSSe0RwjDbbLUjAgstV8="
+      },
+      "verdict": "pass",
+      "method": {
+        "id": "urn:histor:tlog:2:method:successor-log",
+        "name": "histor-tlog/2 successor log"
+      },
+      "evidence": [
+        {
+          "kind": "tlog-checkpoint",
+          "digestSRI": "sha256-+clHU6T5Aq2vof2VSLn4LNftF1C+7Egu+Ak8RY0Cbl8="
+        }
+      ],
+      "historLineage": {
+        "relation": "successor",
+        "observedAt": "2026-12-20T16:23:57Z",
+        "log": {
+          "origin": "logs.modelmarket.dev/log/v2",
+          "vkeys": [
+            "logs.modelmarket.dev/log/v2+029c1018+AX82UMMn49ALancRfpcUuCmmwbQqNkw4QgrjY6PgutHE"
+          ]
+        },
+        "checkpoint": {
+          "treeSize": 58,
+          "rootHash": "dpZR80aYnR1aCP7lRm8C0PFmxfKBH5Gid3wHq1Df5tA=",
+          "note": "logs.modelmarket.dev/log/v2\n58\ndpZR80aYnR1aCP7lRm8C0PFmxfKBH5Gid3wHq1Df5tA=\n\n— logs.modelmarket.dev/log/v2 ApwQGDY2MAeI5tmYr9k0LjkNDFQEybn3PGhjYxZslIB+cz4xm8cUppW+XkY67b5FLHdrWKOqiMzPfmYFmT3Dz7QMgAA=\n— crawlcheck.io/witness 9rBW4gAAAABrJ/uLuoOtzXdOowAwrIokLkkPCxvPxUf6EJamgMpVj/Ev1ckQcNn1yIynCGDLZLz9YYObtvqNi8ysRDdPp//2X08oBQ==\n— krabbel.ct.ipng.ch SxDb2AAAAABrJ/uMuQLeQI+ccEsU+Pvd9Pox46p5VmJQJq+dRfKB8Em9s5VxePvDtLJF44CqEN6+z9AIQTISIVeaYonSxqKA5SWIBA==\n— markovianprotocol.com/witness QbiCfwAAAABrJ/uKLPJFHBkhQSY6AtbBwGHRwFwk3ReZB02WjkL8W7nLr1HJQfgFOF+XLN1gWcQOSGFiSpoIrfBUM0RNyV+88PhHDg==\n— staging.witness.transparency.goog/ring-any-bells LhqNyQAAAABrJ/uKTDNpnu8a7W45tblUBQFc12qSczi2JbNbzmKIljLcHy9k6dOsv28C6mTNOorjbdazM+mkn4uBUp8Pn9/U0G+LAg==\n— staging.witness.transparency.goog/ring-any-bells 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\n— witness.gdbsecurity.com oTmPcwAAAABrJ/uMST57uc53DVA+jorZmQNvSiPdR9II2n4/SAgy8wDMgSmyUou9oyGKim5uY+3CtSoDfHlzSmiCjjqQLy8ej3CsCw==\n— witness.navigli.sunlight.geomys.org o+AP4gAAAABrJ/uMZ9MJ+6NVnw57ZRUoZ1WSQfrW3khk1IW3V/xGttpd+h1tRKHM0cRfQQUePFDLADo4xBorRrgOJmwijwiS5G34CA==\n— witness.stagemole.eu Z/euoAAAAABrJ/uKD+s0WHn9Sc81K08Ms6TIjvMUu3MY9Mxta7b7bJjZImmtdrEI/uhmeh8difpzt62dvZ9fFUw1FXbSCqT0+P3QCA==\n"
+        },
+        "scope": "This log appends nothing after this leaf: the head over it is its final head. Its history continues in the log named by log.origin, under the verifier keys in log.vkeys; checkpoint is a head that log signed when this leaf was issued, verified with log.vkeys[0]. Entries already in this log stay as they are and keep their proofs."
+      }
+    },
+    "proof": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://verify.modelmarket.dev/ns/awr/v2"
+      ],
+      "type": "DataIntegrityProof",
+      "cryptosuite": "eddsa-jcs-2022",
+      "created": "2026-12-20T16:23:57Z",
+      "verificationMethod": "did:key:z6Mkw1CVxsPj9utYp7VXWEbuuGM9Ev47itwKu1UfKd5ByxR9#z6Mkw1CVxsPj9utYp7VXWEbuuGM9Ev47itwKu1UfKd5ByxR9",
+      "proofPurpose": "assertionMethod",
+      "proofValue": "zMqEvUtLkwqH9vfTJoFh9bNXJEUTgeqQFsYfgk8TgJG2ozMUBQuYE7YC2ARQpghHEKFzULjMVSUZSuMMEN1uJC94"
+    }
+  }
+}

@@ -9,8 +9,89 @@ function eventHit(action) {
   fetch('/services/event?' + params, {keepalive:true, credentials:'omit', cache:'no-store'}).catch(()=>{});
 }
 
+// A trip plan to pass on (2026-12-19): the plan's figures travel in the link, so whoever opens it sees the same
+// calculation, and a picture of it goes to a messenger where the system share sheet allows files.
+function tripFromLink(fields) {
+  const q = new URLSearchParams(location.search);
+  fields.forEach(f => {
+    const v = q.get(f.id);
+    if (v && /^\d{1,6}$/.test(v)) f.value = v;
+  });
+}
+
+function tripCard(title, budget, pick, link, accent) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 1080;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#f8f7f1';
+  ctx.fillRect(0, 0, 1080, 1080);
+  ctx.fillStyle = accent;
+  ctx.fillRect(0, 0, 1080, 18);
+  const wrap = (text, font, y, step, max) => {
+    ctx.font = font;
+    let line = '', n = 0;
+    for (const word of text.split(' ')) {
+      const next = line ? line + ' ' + word : word;
+      if (ctx.measureText(next).width > 900 && line) {
+        ctx.fillText(line, 90, y);
+        y += step;
+        line = word;
+        if (++n >= max) return y;
+      } else {
+        line = next;
+      }
+    }
+    if (line) {
+      ctx.fillText(line, 90, y);
+      y += step;
+    }
+    return y;
+  };
+  ctx.fillStyle = '#172e31';
+  let y = wrap(title, '500 84px Georgia, serif', 220, 96, 3);
+  ctx.fillStyle = accent;
+  y = wrap(budget, '700 70px -apple-system, "Segoe UI", Arial, sans-serif', y + 70, 84, 2);
+  ctx.fillStyle = '#465e60';
+  wrap(pick, '500 46px -apple-system, "Segoe UI", Arial, sans-serif', y + 30, 60, 4);
+  ctx.fillStyle = accent;
+  ctx.font = '700 38px -apple-system, "Segoe UI", Arial, sans-serif';
+  ctx.fillText(link.replace(/^https:\/\//, '').split('?')[0], 90, 1000, 900);
+  return new Promise(resolve => c.toBlob(resolve, 'image/png'));
+}
+
+async function shareTrip(fields, accent, onEvent) {
+  const status = document.getElementById('shareTripStatus');
+  const params = new URLSearchParams();
+  fields.forEach(f => params.set(f.id, f.value));
+  params.set('from', 'share');
+  const link = location.origin + location.pathname + '?' + params;
+  const title = document.querySelector('h1').textContent.trim();
+  const budget = document.getElementById('budget').textContent;
+  const pick = document.getElementById('pick').textContent;
+  const text = title + ' · ' + budget + ' · ' + pick;
+  onEvent();
+  const blob = await tripCard(title, budget, pick, link, accent).catch(() => null);
+  const file = blob && new File([blob], 'trip-plan.png', {type: 'image/png'});
+  try {
+    if (file && navigator.canShare?.({files: [file]})) {
+      await navigator.share({files: [file], title, text: text + ' ' + link});
+      return;
+    }
+    if (navigator.share) {
+      await navigator.share({title, text, url: link});
+      return;
+    }
+    await navigator.clipboard.writeText(text + ' ' + link);
+    status.textContent = 'Link copied';
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+    status.textContent = link;
+  }
+}
+
 function planner() {
   const fields = ['days','daily','extra'].map(byId);
+  tripFromLink(fields);
   const cells = [...document.querySelectorAll('td[data-cents]')];
   const checked = Date.parse(document.querySelector('time').dateTime);
   function update() {
@@ -43,6 +124,8 @@ function planner() {
   }
   fields.forEach(f=>f.oninput=update);
   cells.forEach(c=>c.querySelector('a').onclick=e=>eventHit(e.currentTarget.dataset.action));
+  const accent = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#176753';
+  byId('shareTrip')?.addEventListener('click', () => shareTrip(fields, accent, () => eventHit('share-trip')));
   update();
 }
 

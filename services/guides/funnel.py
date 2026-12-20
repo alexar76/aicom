@@ -27,7 +27,7 @@ CHANNELS = set(
     "shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases "
     "blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers "
     "devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript "
-    "devto-sellers devto-buyers japan-guide podcast-quote".split()
+    "devto-sellers devto-buyers japan-guide podcast-quote share".split()
 )
 YOUTUBE_LANDINGS = {
     "japan-activation": "esim/japan", "korea-data": "esim/south-korea", "france-eight-days": "esim/france",
@@ -39,8 +39,10 @@ YOUTUBE_LANDINGS = {
 # Labels our own pages put in from on a link to an offer page: the last step before it.
 STEPS = {"services", "travel", "destinations", "audio", "podcast", "interview", "prepaid", "japan-guide", "podcast-quote"}
 
-COUNTRIES = "france germany indonesia italy netherlands portugal south-korea spain thailand turkey uae uk usa".split()
+COUNTRIES = ("france germany indonesia italy netherlands portugal south-korea spain thailand turkey uae uk usa "
+             "india saudi-arabia pakistan rwanda bhutan timor-leste dominica tajikistan south-africa guinea-bissau morocco french-guiana hungary malawi martinique canada azerbaijan kazakhstan mozambique hong-kong vietnam argentina peru china").split()
 PAGES = {"": "portal", "widgets": "portal", "embed/esim": "travel", "embed/transcription": "audio",
+         "podcast-catalogue": "audio",
          "travel": "travel", "esim": "travel", "esim/japan": "travel", "travel/prepaid-budget": "travel",
          "audio": "audio", "transcription": "audio", "documents": "documents", "research": "research"}
 PAGES.update({"esim/" + c: "travel" for c in COUNTRIES})
@@ -57,7 +59,8 @@ ACTIONS = {
     "agent402": ("agent402", "handoff"), "tavily": ("tavily", "handoff"), "laso": ("laso", "handoff"),
     "ocr-quoted": ("halowerk", "price_shown"), "ocr-unavailable": ("halowerk", "price_failed"),
     "ocr-command": ("halowerk", "use"), "info-command": ("agent402", "use"), "search-command": ("tavily", "use"),
-    **{k: ("-", "use") for k in ("citation", "copy", "download", "ocr-local", "pdf-local", "external-search")},
+    **{k: ("-", "use") for k in ("citation", "copy", "download", "ocr-local", "pdf-local", "external-search",
+                                 "share-trip")},
 }
 
 LINE = re.compile(r'^(\S+) \S+ \S+ \[([^\]]+)\] "(GET|POST) (\S+) [^"]*" (\d+) \S+ "[^"]*" "([^"]*)"')
@@ -106,11 +109,20 @@ def classify(method, target, status):
         action = one(args, "action")
         stage = {("quoted", "sample"): "price_shown", ("quoted", "custom"): "price_shown", ("play", "sample"): "use",
                  ("copy", "request"): "handoff", ("copy", "mcp"): "use", ("copy", "curl"): "use",
-                 ("copy", "python"): "use",
+                 ("copy", "python"): "use", ("share", "page"): "use",
                  # The provider's own pages for a person: the free clip page and the plan paid by card.
                  ("outbound", "free"): "handoff", ("outbound", "pricing"): "handoff"}.get((action, kind))
         if stage:
             return channel, via, "audio", "speech-is-cheap", stage, kind if action == "quoted" else action + "-" + kind
+        return None
+    if path == "/services/podcast-catalogue/event" and status == "204":
+        # What a whole podcast would cost (2026-12-19): the estimate is the price shown, Speech is Cheap's pages the
+        # handoff, a search or a shared card a use of the tool.
+        stage = {("result", "catalogue"): "price_shown", ("outbound", "free"): "handoff",
+                 ("outbound", "pricing"): "handoff", ("share", "card"): "use", ("search", "name"): "use"}.get(
+            (one(args, "action"), kind))
+        if stage:
+            return channel, via, "audio", "speech-is-cheap", stage, "catalogue-" + one(args, "action")
         return None
     if path == "/services/esim/japan/event" and status == "204":
         stage = {"ready": "price_shown", "unavailable": "price_failed", "outbound": "handoff"}.get(one(args, "action"))

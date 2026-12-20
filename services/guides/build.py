@@ -1,6 +1,7 @@
 """Generate static service guides, independent of the hub and payment flows."""
 import shutil
 import explore
+import structured
 import pilots
 import portal
 import sys
@@ -86,7 +87,7 @@ CONTENT = {
 <div class="result"><strong>MM-TEST-2046</strong>Reference read from the sample on 26 Nov 2026. Recorded OCR result.</div>
 <button class="button" id="ocrQuote">Check the sample price</button>
 <p id="ocrStatus" role="status">Last quote was 0.006 USDC on Base.</p>
-<a data-event="halowerk" href="https://doc.halowerk.com/llms.txt">Read HALOWERK’s API guide ↗</a>
+<a data-event="halowerk" href="https://doc.halowerk.com/">HALOWERK’s OCR prices and API guide ↗</a>
 </section>
 <details open><summary>Request the price with curl</summary>
 <pre id="code"></pre><button class="copy" data-copy="code">Copy command</button>
@@ -140,7 +141,7 @@ def page(key):
     else:
         body = f'<div class="columns">{CONTENT[key]}</div>{explore.menu(key)}<h2 class="more">More tools</h2><div class="grid related">{cards}</div>'
     if key == "travel":
-        body = '<p><a href="/services/esim">Compare eSIM plans in 14 countries →</a></p>' + body
+        body = f'<p><a href="/services/esim">Compare eSIM plans in {len(explore.TRIPS)+1} countries →</a></p>' + body
     return f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -165,6 +166,9 @@ def build(out):
     shutil.copyfile(HERE.parents[1]/'artifacts/halowerk-ocr-pilot-2026-11-26/sample.pdf',out/'sample.pdf')
     extra = explore.build(out)
     urls = portal.build(out, [*SECTIONS, 'esim/japan','transcription', *extra, *pilots.build(out,CONTENT)])
+    # The podcast catalogue page (services/podcast-catalogue, its own files and feed service), English only so far.
+    urls.append('https://modelmarket.dev/services/podcast-catalogue')
+    structured.add(out)
     (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 
 if __name__ == '__main__':

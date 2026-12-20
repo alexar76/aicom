@@ -7,6 +7,7 @@ import re
 import subprocess
 import sys
 import time
+from urllib.parse import unquote
 
 # Country code, name, illustrative trip, days, daily MB, one-off MB, and a travel tip.
 TRIPS = {
@@ -36,7 +37,60 @@ TRIPS = {
         'Count the last day when you will need your return ticket. Even a small data budget can outlast a seven-day plan. Check UK coverage separately on a European itinerary.'),
     'usa': ('us','United States','A California road trip', 12, 340, 820,
         'Download the driving route over Wi-Fi. Check coverage along rural stretches, and include music streaming or a passenger’s hotspot use in the daily figure.'),
+    # Added 2026-12-20: countries people search for on the demo shop's pages (Search Console, 20 Oct to 18 Dec) and
+    # for which both sellers publish a 1 GB / 7 day plan.
+    'india': ('in','India','Delhi, Agra and Jaipur by train', 8, 180, 400,
+        'Save your train tickets and the hotel addresses before each leg. Count the hours on the train as well: maps and messages keep using data between cities.'),
+    'saudi-arabia': ('sa','Saudi Arabia','Riyadh and Jeddah on business', 6, 250, 500,
+        'Add one video call a day if the office Wi-Fi is not yours to use. Download the ride-hailing and maps apps on Wi-Fi before you fly.'),
+    'pakistan': ('pk','Pakistan','Lahore and Islamabad with family', 10, 150, 300,
+        'Family visits mean long video calls home: check what one hour costs on your phone’s data counter. Save the addresses offline before you go.'),
+    'rwanda': ('rw','Rwanda','Kigali and three days in the national parks', 7, 120, 250,
+        'The signal can be weaker near the parks, so download maps and permits in Kigali. Count photo uploads only for the days you are back in town.'),
+    'bhutan': ('bt','Bhutan','Paro, Thimphu and a valley trek', 7, 90, 200,
+        'Mountain valleys can go hours without a signal. Save the itinerary and your guide’s contact offline, and budget data for the evenings in town.'),
+    'timor-leste': ('tl','Timor-Leste','Dili and the island of Atauro', 6, 100, 200,
+        'Download the ferry times and maps in Dili in case the signal on the island is weak. A small plan is enough if you only message and check maps.'),
+    'dominica': ('dm','Dominica','A week of hiking and hot springs', 7, 110, 200,
+        'Trail maps work offline if you save them first. If you arrive by ferry from another island, check that your plan covers both.'),
+    'tajikistan': ('tj','Tajikistan','Dushanbe and the Pamir Highway', 10, 80, 300,
+        'Expect days without a signal on the mountain road. Download maps for the whole route in Dushanbe and count data only for the towns.'),
+    'south-africa': ('za','South Africa','Cape Town and the Garden Route by car', 10, 220, 600,
+        'Download the driving route on Wi-Fi and add navigation for each day on the road. A passenger sharing your hotspot adds to the daily figure.'),
+    'guinea-bissau': ('gw','Guinea-Bissau','Bissau and the Bijagós islands', 6, 80, 150,
+        'Save boat schedules and your lodge’s contact before leaving Bissau. Plan to be offline on the islands and keep the data for the capital.'),
+    'morocco': ('ma','Morocco','Marrakech, the Atlas and Essaouira', 8, 160, 350,
+        'The medina is easier with an offline map: download it before you arrive. Count a few video uploads if you post from the trip.'),
+    'french-guiana': ('gf','French Guiana','Cayenne and a launch at Kourou', 5, 150, 250,
+        'Save the transfer details and the launch-day schedule on Wi-Fi. Count live video if you plan to stream the launch to friends.'),
+    'hungary': ('hu','Hungary','A long weekend in Budapest', 4, 200, 300,
+        'Download the transit map and your thermal bath tickets on Wi-Fi. A 7-day plan covers a long weekend with days to spare, so choose by data, not by time.'),
+    'malawi': ('mw','Malawi','Lilongwe and Lake Malawi', 8, 90, 200,
+        'Save lodge directions and bus times before leaving the city. Keep a reserve for messages and payments on travel days.'),
+    'martinique': ('mq','Martinique','Fort-de-France and the beaches by car', 7, 180, 350,
+        'Download the island map for driving and save your ferry or flight details. If you hop to another island, check that the plan still works there.'),
+    'canada': ('ca','Canada','Vancouver to Banff by road', 9, 250, 700,
+        'Mountain highways have gaps in coverage: download the route on Wi-Fi. Add music streaming and a passenger’s hotspot use to the daily figure.'),
+    'azerbaijan': ('az','Azerbaijan','Baku and a day trip to Gobustan', 5, 170, 250,
+        'Save the tour pickup point and your hotel address. Ride-hailing and maps are the main daily use on a city trip like this.'),
+    'kazakhstan': ('kz','Kazakhstan','Almaty and the mountains nearby', 6, 160, 300,
+        'Download trail and cable-car information in the city. Count the drive days separately if you use live navigation.'),
+    'mozambique': ('mz','Mozambique','Maputo and the coast at Tofo', 8, 100, 250,
+        'Save bus or flight details for the trip up the coast. Keep photo uploads for evenings with a stable signal.'),
+    'hong-kong': ('hk','Hong Kong','Four days in the city with a Macau day trip', 4, 300, 300,
+        'Check whether the plan also works in Macau before the day trip. City days use more data than you expect: maps, tickets and payments all go through the phone.'),
+    'vietnam': ('vn','Vietnam','Hanoi to Ho Chi Minh City with stops', 12, 190, 500,
+        'Twelve days need a 30-day plan: a 7-day plan ends before the trip does. Save every booking offline before overnight trains or buses.'),
+    'argentina': ('ar','Argentina','Buenos Aires and Patagonia', 11, 170, 500,
+        'Download maps for Patagonia in Buenos Aires. Count the days in the south at a lower figure: you can be offline for hours at a time.'),
+    'peru': ('pe','Peru','Lima, Cusco and Machu Picchu', 9, 140, 400,
+        'Save your Machu Picchu entry ticket and train tickets offline. Count data for the evenings in Cusco rather than for the trail.'),
+    'china': ('cn','China','Beijing and Shanghai by high-speed train', 8, 250, 500,
+        'Install and set up your maps, translation and payment apps before you leave. Save train tickets and hotel addresses in Chinese characters.'),
 }
+# Japan has its own page with Tutu's live quote for 1 GB / 7 days (services/japan-esim). Its other plans are read here
+# like a country's and written as plans.json for that page to show (2026-12-19), not as a country page.
+JAPAN = ('jp', 'japan')
 ATLI = 'https://api.heyatli.com/explore/plans'
 TUTU = 'https://tutuesim.com/en/esim/'
 SIZES = (1, 3, 5, 10, 20)
@@ -49,8 +103,8 @@ def cents(value):
     return int(price * 100)
 
 
-def pair(slug, html, catalogue, stamp):
-    cc = TRIPS[slug][0]
+def pair(slug, html, catalogue, stamp, cc=None):
+    cc = cc or TRIPS[slug][0]
     products = [json.loads(raw) for raw in re.findall(
         r'<script type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S)]
     product, = [v for v in products if isinstance(v, dict) and v.get('@type') == 'Product']
@@ -69,8 +123,10 @@ def pair(slug, html, catalogue, stamp):
             continue
         row = dict(gb=gb, days=days)
         if left:
-            code = left[0]['url'].split('?plan=')[1]
-            if not re.fullmatch('[a-zA-Z0-9_-]{1,80}',code):
+            # Tutu writes some plan codes with an encoded "@" (P6RP7AV5S%40BT). The code is kept decoded and
+            # encoded again wherever a link is built.
+            code = unquote(left[0]['url'].split('?plan=')[1])
+            if not re.fullmatch('[a-zA-Z0-9_@-]{1,80}',code):
                 raise ValueError('unexpected Tutu plan')
             row['tutu'] = [cents(left[0]['price']), code]
         if right:
@@ -100,17 +156,54 @@ def refresh(out):
             stamp = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
             info = pair(slug,raw,data,stamp)
             from portal import country_versions
+            from structured import mark
             for filename, body in country_versions(slug, info, country_page(slug, info)).items():
                 p = out/filename
                 temp = p.with_suffix('.next')
-                temp.write_text(body,encoding='utf-8')
+                temp.write_text(mark(body),encoding='utf-8')
                 temp.replace(p)
+            # The same offers for agents: /services/esim/<slug>/plans.json, read by the esim MCP door (okx-a2mcp).
+            p = out/(slug+'.json')
+            temp = p.with_suffix('.next')
+            temp.write_text(json.dumps(country_plans(slug, info)), encoding='utf-8')
+            temp.replace(p)
             print(slug, stamp, len(info['plans']))
         except (ValueError, KeyError, TypeError, subprocess.SubprocessError) as err:
             print(slug,'keeping last verified page',type(err).__name__,file=sys.stderr)
             failures.append(slug)
+    try:
+        time.sleep(1)
+        cc, slug = JAPAN
+        raw = download(TUTU+slug+'/')
+        stamp = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
+        info = pair(slug, raw, data, stamp, cc=cc)
+        p = out/'japan.json'
+        temp = p.with_suffix('.next')
+        temp.write_text(json.dumps(country_plans(slug, info)), encoding='utf-8')
+        temp.replace(p)
+        print(slug, stamp, len(info['plans']))
+    except (ValueError, KeyError, TypeError, subprocess.SubprocessError) as err:
+        print('japan keeping last verified plans', type(err).__name__, file=sys.stderr)
+        failures.append('japan')
     if failures:
         raise SystemExit('incomplete refresh: '+', '.join(failures))
+
+
+def country_plans(slug, info):
+    """plans.json for a country: each offer as its price in cents and the seller link, built the way
+    explore.country_page builds a country's links (Tutu identifies us with src, Atli carries our referral code).
+    The Japan page reads it for its table; the esim MCP door reads every country's."""
+    from urllib.parse import urlencode
+    cc = JAPAN[0] if slug == JAPAN[1] else TRIPS[slug][0]
+    plans = []
+    for row in info['plans']:
+        plan = dict(gb=row['gb'], days=row['days'])
+        if 'tutu' in row:
+            plan['tutu'] = dict(cents=row['tutu'][0], url=TUTU+slug+'/?src=aimarket&'+urlencode({'plan': row['tutu'][1]}))
+        if 'atli' in row:
+            plan['atli'] = dict(cents=row['atli'][0], url=f"https://app.heyatli.com/explore/{cc}/{row['atli'][1]}?referral=MODELMARKET")
+        plans.append(plan)
+    return dict(checked=info['checked'], plans=plans, networks=info['networks'])
 
 
 if __name__ == '__main__':

@@ -206,3 +206,33 @@ def test_without_a_cosigned_head_it_proves_against_the_log_alone_and_says_logged
     out = namespace["handle"]({"endpoint": v["endpoint"], "tool_set_digest": v["digest"]})
     assert out["verdict"] == "logged" and out["witnessed"] is False and out["witnesses"] == []
     assert all(c["ok"] for c in out["checks"]) and "log alone" in out["checks"][-1]["detail"]
+
+
+V2_CHECKPOINT = (Path(__file__).parent / "histor_v2_checkpoint_2026-12-20.txt").read_text(encoding="utf-8")
+
+
+def test_the_successor_log_v2_head_verifies_under_its_own_pinned_key() -> None:
+    # Recorded from HISTOR's log v2 on 2026-12-20 (size 58): its own Ed25519 line and the seven witnesses.
+    namespace, _ = load()
+    size, _, log_ok, witnesses = namespace["check_note"](V2_CHECKPOINT)
+    assert size == 58 and log_ok is True
+    assert len({w["witness"] for w in witnesses}) == 7
+
+
+def test_a_head_of_an_unpinned_log_is_refused_and_a_relabelled_one_does_not_verify() -> None:
+    namespace, _ = load()
+    with pytest.raises(ValueError, match="another log"):
+        namespace["check_note"](V2_CHECKPOINT.replace("logs.modelmarket.dev/log/v2\n", "logs.example.com/log\n", 1))
+    # v2's body under the original log's name: the original key never signed it
+    body, sigs = V2_CHECKPOINT.split("\n\n", 1)
+    forged = body.replace("logs.modelmarket.dev/log/v2", "histor.modelmarket.dev/log", 1) + "\n\n" + sigs
+    _, _, log_ok, witnesses = namespace["check_note"](forged)
+    assert log_ok is False and witnesses == []
+
+
+def test_after_the_switch_the_answer_names_the_log_it_proved_against() -> None:
+    out, _ = run()
+    assert out["checkpoint"]["origin"] == "histor.modelmarket.dev/log"
+    assert [c["detail"] for c in out["checks"] if c["check"] == "log_signature"] == [
+        "Ed25519 under histor.modelmarket.dev/log"
+    ]

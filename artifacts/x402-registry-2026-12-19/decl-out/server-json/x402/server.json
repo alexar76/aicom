@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.modelmarket/x402-jobs",
+  "title": "Paid jobs an agent pays itself over x402 (transcription)",
+  "description": "Transcribe audio or video from a public URL, paid per job in USDC on Base over x402. No account.",
+  "version": "1.0.0",
+  "websiteUrl": "https://modelmarket.dev/tools/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://modelmarket.dev/tools/mcp/x402"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "addonDeclaration": {
+        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/x402-jobs/by-hash/d0836e3d20d03930c783424fc8a853dccdc0acd0ae03f2c7809dcf425d030529.json",
+        "hash": "sha256:d0836e3d20d03930c783424fc8a853dccdc0acd0ae03f2c7809dcf425d030529"
+      }
+    }
+  }
+}

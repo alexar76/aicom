@@ -72,7 +72,10 @@ if (page === 'audio') {
       cancel();
       estimate();
     };
-    media.src = URL.createObjectURL(file);
+    // An object URL for the chosen file is always blob:<this origin>/…; refuse anything else.
+    const local = URL.createObjectURL(file);
+    if (!local.startsWith('blob:')) return media.onerror();
+    media.src = local;
   };
   document.querySelector('.inputs').oninput = () => {
     cancel();

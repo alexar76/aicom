@@ -1,0 +1,71 @@
+/* The light /services portal theme (guides.css) with its audio accent, as on the transcription page. */
+:root{--accent:#543ea8;--wash:#ede9ff;--line:#c8d1ca;--text:#172e31;--dim:#465e60;--paper:#f8f7f1;--card:#fffefa;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--paper);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.wrap{width:min(880px,90%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+nav,footer,.brand,.label,.field,.show{display:flex;align-items:center}
+nav,footer{gap:26px;min-height:70px;font-size:15px;font-weight:600;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.75px;gap:8px;color:var(--text);margin-right:auto}
+.brand svg,.label,a{color:var(--accent)}
+a{text-decoration:none;font-weight:650}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+nav a:not(.brand),footer a{color:var(--dim)}
+footer{border-top:1px solid var(--line);margin-top:30px}
+.intro{padding:clamp(30px,5vw,60px) 0 10px}
+.label{font:700 12px var(--mono);letter-spacing:1.55px;text-transform:uppercase;gap:10px}
+i{border-radius:100%;height:7px;width:7px;background:var(--accent)}
+h1,h2,h3,p,dl{margin:0}
+h1{font:500 clamp(40px,5.2vw,66px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:16px 0;text-wrap:balance}
+h1 span{color:var(--accent)}
+.intro>p{font-size:18px;color:var(--dim);max-width:640px}
+form{margin-top:26px}
+label{font-weight:650;font-size:14px;color:var(--dim)}
+.field{gap:10px;margin-top:8px}
+input{flex:1;min-width:0;min-height:52px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:inherit;font-size:17px;background:#fff;color:var(--text)}
+button{font:inherit;cursor:pointer;border:0}
+#go,.primary{min-height:52px;padding:0 22px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700}
+#go:hover,.primary:hover{background:#40308a}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#status{margin-top:14px;color:var(--dim);min-height:1.5em}
+#results{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+#results button{width:100%;display:flex;gap:14px;align-items:center;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text)}
+#results button:hover{border-color:var(--accent)}
+#results img{width:52px;height:52px;border-radius:8px;flex:none;background:var(--wash)}
+#results b{display:block}
+#results small{color:var(--dim)}
+#result{margin:26px 0;border:1px solid var(--line);border-radius:19px;background:var(--card);padding:clamp(20px,3vw,32px)}
+.show{gap:16px}
+#art{border-radius:12px;flex:none}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.5px}
+#artist{color:var(--dim)}
+.big{margin:22px 0 6px;display:flex;flex-direction:column;gap:2px}
+.big strong{font:500 clamp(52px,9vw,88px)/1 Georgia,serif;letter-spacing:-.04em;color:var(--accent)}
+.big span{font-size:18px;color:var(--dim)}
+#facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:18px 0;font-size:15px}
+#facts dt{color:var(--dim)}
+#facts dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.actions{margin:20px 0 6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#shareStatus{color:var(--dim);font-size:14px;overflow-wrap:anywhere}
+.next{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.next h3{font-size:18px;margin-bottom:8px}
+.next p{margin:8px 0}
+.cta{font-size:17px}
+.fine{font-size:13px;color:var(--dim);margin-top:14px}
+.faq{padding:24px 0 10px}
+.faq h2{margin-bottom:10px}
+summary{cursor:pointer;font-weight:650;padding:14px 0}
+details+details{border-top:1px solid var(--line)}
+details p{color:var(--dim);margin:0 0 16px;max-width:72ch}
+@media(max-width:600px){
+nav,footer{gap:12px;min-height:58px;font-size:13px}
+.brand{font-size:17px;gap:5px}
+h1{font-size:clamp(36px,10vw,48px)}
+.intro>p{font-size:16px}
+.field{flex-direction:column;align-items:stretch}
+#go{width:100%}
+#facts{grid-template-columns:1fr;gap:0}
+#facts dd{margin-bottom:8px}
+.primary{width:100%}
+}

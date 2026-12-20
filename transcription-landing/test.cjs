@@ -113,6 +113,19 @@ const origin = 'https://modelmarket.dev', route = '/services/transcription';
       assert.equal(new URL((await sent).url()).search,'?from=interview&action=outbound&kind='+kind+'&ch=pinterest');
       assert.equal(await link.getAttribute('href'),href);
     }
+    // Share this page: the link handed out names the share channel, and the click is counted (2026-12-19).
+    await page.goto(origin+route+'?from=interview&ch=pinterest');
+    await page.evaluate(()=>{ delete Navigator.prototype.share; });
+    const shared = page.waitForRequest(r=>r.url().includes('action=share'));
+    await page.click('#share');
+    assert.equal(new URL((await shared).url()).search,'?from=interview&action=share&kind=page&ch=pinterest');
+    await page.waitForFunction(()=>document.getElementById('shareStatus').textContent==='Link copied');
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),origin+route+'?from=share');
+    await page.goto(origin+route+'?from=share');
+    await page.click('#sample');
+    const viaShare = page.waitForRequest(r=>r.url().includes('action=quoted'));
+    await page.click('#submit');
+    assert.equal(new URL((await viaShare).url()).searchParams.get('from'),'share');
     assert.equal(await page.getAttribute('meta[name=referrer]','content'),'no-referrer');
     assert.deepEqual(errors,[]);
     console.log('PASS desktop/mobile, quotes, expiry, rates, input, errors, source labels, entry channel and clipboard');

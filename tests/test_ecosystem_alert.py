@@ -2861,3 +2861,23 @@ def test_a_differing_door_says_histor_is_behind_when_it_is(monkeypatch):
     assert not checks[name].ok
     assert checks[name].detail.startswith("HISTOR is behind: 46,642 remote reads overdue, so this read may be stale "
                                           "(check histor_remote_keeps_pace first); statement 1.0.4 declares")
+
+
+def test_a_new_logs_first_remote_pass_is_not_a_backlog_until_a_day(monkeypatch):
+    """HISTOR log v2 on switch day: all 70,754 endpoints due, no gap measured yet (2026-12-20)."""
+    def first(overdue, at, history):
+        body = {"remotePolling": {"scheduled": 70754, "overdue": overdue, "lastGapMeanSeconds": None}}
+        monkeypatch.setattr(alert, "_get", lambda url, timeout, headers=None: (200, body, ""))
+        checks, note = alert.probe_histor_backlog(alert.DEFAULT_HISTOR_STATS, now=at, history=history)
+        return checks[0], note
+    history: dict = {}
+    start, note = first(70754, NOW, history)
+    assert start.ok and "first remote pass of a new log: 0 of 70,754" in start.detail and "may be stale" in note
+    later, _ = first(40000, NOW + 6 * 3600, history)
+    assert later.ok and "30,754 of 70,754" in later.detail and "pages after 24 h" in later.detail
+    stuck, _ = first(39000, NOW + 25 * 3600, history)
+    assert not stuck.ok and "still under way after 25.0 h" in stuck.detail
+    # Once gaps are measured, the ordinary rule holds again and the first-pass clock is gone.
+    caught_up, note = _backlog(monkeypatch, 442, at=NOW + 26 * 3600, history=history)
+    assert caught_up.ok and note == "" and "first_since" not in history
+    assert first(70754, NOW, None)[0].ok   # no alert state: still not a backlog

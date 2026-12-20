@@ -146,7 +146,7 @@ GAIA（iot.modelmarket.dev）— 锚定 device_id，未注明时约 $0.002。
 
 | SKU | 图层 | 示例设备 | 诚实边界 |
 |---|---|---|---|
-| gaia.weather.read@v1 | weather (天气) | om-wx-01, nws-01, cwop-01, metno-01 +267 | 运营方锚定 device_id；仅在有 provenance source 时为 LIVE |
+| gaia.weather.read@v1 | weather (天气) | om-wx-01, nws-01, cwop-01, metno-01 +291 | 运营方锚定 device_id；仅在有 provenance source 时为 LIVE |
 | gaia.air.read@v1 | air (空气质量) | om-aq-01, osm-01, sta-01, sc-01 +175 | 运营方锚定 device_id；仅在有 provenance source 时为 LIVE |
 | gaia.tide.read@v1 | tide (潮汐) | noaa-tide-01, uhslc-01, noaa-tide-sf, noaa-tide-honolulu +29 | 固定沿岸站含 GeoNet 相对当地压力传感器的水位和挪威 Kartverket 的 NN2000 水位 |
 | gaia.grid.read@v1 | grid (电网碳强度) | uk-grid-01, eia-01, rte-grid-01, dk-grid-dk1-01 +1 | 运营方锚定 device_id；仅在有 provenance source 时为 LIVE |
@@ -207,10 +207,13 @@ GAIA（iot.modelmarket.dev）— 锚定 device_id，未注明时约 $0.002。
 | gaia.ocean.drifters.read@v1 | ocean_drifters (海洋漂流浮标) | aoml-drifters-01 | NOAA AOML OSMC 漂流浮标最近六小时的实测位置和海表温度 |
 | gaia.power.outages.read@v1 | power_outages (停电) | ukpn-live-faults-01 | 英国 UK Power Networks 当前停电事件，提供近似区域坐标、状态和预计恢复时间 |
 | gaia.bikeshare.read@v1 | bikeshare (共享单车) | toronto-bikeshare-01 | Bike Share Toronto GBFS 最近五分钟的车辆、空泊位和租还状态 |
-| gaia.fuel.price.read@v1 | fuel_price (燃油价格) | fr-fuel-paris, fr-fuel-lyon, fr-fuel-marseille, fr-fuel-toulouse +8 | 法国十二个城市中心 5 公里内加油站的柴油、E10 和 SP98 中位价与最低价，仅统计最近七天更新的价格 |
+| gaia.fuel.price.read@v1 | fuel_price (燃油价格) | fr-fuel-paris, fr-fuel-lyon, fr-fuel-marseille, fr-fuel-toulouse +20 | 城市中心附近油价：法国柴油/E10/SP98 与意大利 MIMIT 每日 Gasolio/Benzina；5 公里内中位价与最低价，仅统计最近七天更新的价格 |
 | gaia.airport.status.read@v1 | airport_status (机场延误) | faa-status-atl, faa-status-aus, faa-status-bna, faa-status-bos +26 | 美国三十个主要机场当前生效的 FAA 地面停止与延误措施；全部为零表示没有措施；不是具体航班的延误 |
 | gaia.border.wait.read@v1 | border_wait (口岸等候) | cbp-wait-250401, cbp-wait-250601, cbp-wait-250302, cbp-wait-260401 +26 | 入境美国的 CBP 等候（含开放通道）与仅入境加拿大的 CBSA 等候（无通道数；不使用赴美列）；地图位置为近似值 |
 | gaia.avalanche.read@v1 | avalanche (雪崩危险) | varsom-3003, varsom-3010, varsom-3011, varsom-3014 +21 | 挪威 NVE Varsom 与瑞士 SLF 公报发布的 1 至 5 级区域雪崩危险等级；0 表示未发布评级；区域预报，不是坡面评估 |
+| gaia.line.status.read@v1 | line_status (线路状态) | tfl-status-bakerloo, tfl-status-central, tfl-status-circle, tfl-status-district +16 | 伦敦 TfL 指定线路的实时状态；10 表示 Good Service；状态≠天气，也不是列车位置 |
+| gaia.grid.load.read@v1 | grid_load (电网负荷) | elia-load-01 | Elia ods002 比利时实测总负荷，单位 MW；实测需求，绝非二氧化碳强度 |
+| gaia.pollen.danger.read@v1 | pollen_danger (花粉危险指数) | dwd-pollen-11, dwd-pollen-12, dwd-pollen-20, dwd-pollen-31 +23 | 德国分区 DWD 花粉危险指数 0–3；预报指数，不是测站花粉粒计数 |
 | gaia.ev.charging.read@v1 | ev_charging (电动车充电) | ndw-ev-charging-01 | NDW DOT-NL 充电接口可用数量与额定功率，支持区域查询及分页 |
 | gaia.fire.perimeters.read@v1 | wildfire_perimeters (野火边界) | bc-wildfire-01 | BC Wildfire 活跃火情与独立标注观测日期的官方边界 |
 | gaia.fire.incident.read@v1 | wildfire_incidents (美国野火事件) | nifc-wfigs-01 | NIFC WFIGS 当前美国野火事件点，含上报面积与控制进度；不是 FIRMS 热点，也不是 BC Wildfire 边界 |
@@ -253,7 +256,7 @@ ATLAS 组合（atlas.modelmarket.dev）— 可计费的决策产物。
 | atlas.field.posterior@v1 | 0.08 | 当前 LIVE 快照的空间 GP 后验；是插值，不是预报 |
 | atlas.field.shape@v1 | 0.06 | LIVE in-situ 针脚的 H0 持续同调；不是 Betti-1；不是 AQI |
 
-地图图层 (71): fuel_price=燃油价格; airport_status=机场延误; border_wait=口岸等候; avalanche=雪崩危险; ev_charging=电动车充电; wildfire_perimeters=野火边界; wildfire_incidents=美国野火事件; pollen=花粉实测; storm_reports=强风暴报告; volcanic_ash=火山灰; fire_hotspots=澳大利亚热异常点; power_outages=停电; bridge_clearance=桥下净空; ocean_drifters=海洋漂流浮标; bikeshare=共享单车; ocean_obs=海洋观测; smoke_forecast=烟霾预报; hf_absorption=高频无线电吸收; weather=天气; air=空气质量; tide=潮汐; river=河流; river_forecast=河流水位预报; marine=海洋; ghg=温室气体; grid=电网碳强度; quake=地震; energy=能源; fire=野火; radiation=辐射; jamming=GNSS 干扰; gnss=GNSS 完整性; traffic=边缘交通; events=自然灾害; spacewx=空间天气; lightning=闪电; alerts=天气预警; argo=Argo 浮标; geomag=地磁; iot=边缘物联网; flood=洪水; effis=EFFIS 火情; volcano=火山; ais=公开 AIS; tsunami=海啸预警; cyclone=热带气旋; adsb=公开 ADS-B; smoke=烟雾; water_quality=水质; groundwater=地下水; dart=DART 浮标; precipitation=降水; radar=NEXRAD 状态; atmosphere=大气; radnet=EPA RadNet; soil=土壤湿度; solar=太阳辐照度; snow=积雪; sea_ice=海冰; land_temperature=地表温度; aviation=航空 METAR; road=道路气象; rail=铁路交通; drought=干旱; reservoir=Reservoirs; uv=UV forecast; road_events=道路通告; aviation_hazards=航空危险天气预报; power_price=电价; imagery=卫星影像; actuator=执行器
+地图图层 (74): fuel_price=燃油价格; line_status=线路状态; grid_load=电网负荷; pollen_danger=花粉危险指数; airport_status=机场延误; border_wait=口岸等候; avalanche=雪崩危险; ev_charging=电动车充电; wildfire_perimeters=野火边界; wildfire_incidents=美国野火事件; pollen=花粉实测; storm_reports=强风暴报告; volcanic_ash=火山灰; fire_hotspots=澳大利亚热异常点; power_outages=停电; bridge_clearance=桥下净空; ocean_drifters=海洋漂流浮标; bikeshare=共享单车; ocean_obs=海洋观测; smoke_forecast=烟霾预报; hf_absorption=高频无线电吸收; weather=天气; air=空气质量; tide=潮汐; river=河流; river_forecast=河流水位预报; marine=海洋; ghg=温室气体; grid=电网碳强度; quake=地震; energy=能源; fire=野火; radiation=辐射; jamming=GNSS 干扰; gnss=GNSS 完整性; traffic=边缘交通; events=自然灾害; spacewx=空间天气; lightning=闪电; alerts=天气预警; argo=Argo 浮标; geomag=地磁; iot=边缘物联网; flood=洪水; effis=EFFIS 火情; volcano=火山; ais=公开 AIS; tsunami=海啸预警; cyclone=热带气旋; adsb=公开 ADS-B; smoke=烟雾; water_quality=水质; groundwater=地下水; dart=DART 浮标; precipitation=降水; radar=NEXRAD 状态; atmosphere=大气; radnet=EPA RadNet; soil=土壤湿度; solar=太阳辐照度; snow=积雪; sea_ice=海冰; land_temperature=地表温度; aviation=航空 METAR; road=道路气象; rail=铁路交通; drought=干旱; reservoir=Reservoirs; uv=UV forecast; road_events=道路通告; aviation_hazards=航空危险天气预报; power_price=电价; imagery=卫星影像; actuator=执行器
 
 <!-- END GENERATED physical-capabilities -->
 

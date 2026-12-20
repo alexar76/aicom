@@ -21,7 +21,12 @@ import struct
 from urllib.parse import quote
 
 HISTOR = "https://histor.modelmarket.dev"
-LOG_VKEY = "histor.modelmarket.dev/log+ad3ca066+AfXpkWqXVW93sChXnhKsNzvGLTFAAredl1jLlEjbr4wU"
+# HISTOR's logs, by checkpoint origin. The original log (to the switch) and its successor log v2, which carries
+# HISTOR's new labels from the switch on; the head HISTOR names as co-signed says which one it is.
+LOG_VKEYS = {
+    "histor.modelmarket.dev/log": "histor.modelmarket.dev/log+ad3ca066+AfXpkWqXVW93sChXnhKsNzvGLTFAAredl1jLlEjbr4wU",
+    "logs.modelmarket.dev/log/v2": "logs.modelmarket.dev/log/v2+029c1018+AX82UMMn49ALancRfpcUuCmmwbQqNkw4QgrjY6PgutHE",
+}
 # The witnesses that co-sign HISTOR's checkpoints (histor/docs/cross-check.md, 2026-11-19).
 WITNESS_VKEYS = {
     "Mullvad (stagemole)": "witness.stagemole.eu+67f7aea0+BEqSG3yu9YrmcM3BHvQYTxwFj3uSWakQepafafpUqklv",
@@ -170,9 +175,11 @@ def check_note(text):
     """The checkpoint's (size, root) and who signed it: the log, and each pinned witness."""
     body, lines = parse_note(text)
     origin, size, root_b64 = body.split("\n")[:3]
-    log_name, _, log_hash, log_key = parse_vkey(LOG_VKEY)
-    if origin != log_name:
+    if origin not in LOG_VKEYS:
         raise ValueError("the checkpoint is for another log: " + origin)
+    log_name, _, log_hash, log_key = parse_vkey(LOG_VKEYS[origin])
+    if origin != log_name:
+        raise ValueError("the pinned key does not name " + origin)
     log_ok, witnesses = False, []
     known = {}
     for label, vkey in WITNESS_VKEYS.items():
@@ -345,6 +352,7 @@ def handle(payload):
         if not note.ok:
             raise RuntimeError("HISTOR served no checkpoint (" + str(note.status) + ")")
     size, root, log_ok, witnesses = check_note(note.text)
+    origin = note.text.split("\n", 1)[0]
     label_id = label_for(detail, digest, size)
     if not label_id:
         out.update(
@@ -393,7 +401,7 @@ def handle(payload):
         {
             "check": "log_signature",
             "ok": log_ok,
-            "detail": "Ed25519 under " + LOG_VKEY.split("+")[0],
+            "detail": "Ed25519 under " + origin,
         },
         {
             "check": "witnesses",
@@ -422,7 +430,7 @@ def handle(payload):
             "leaf_index": index,
             "leaf_hash": leaf.hex(),
         },
-        checkpoint={"tree_size": size, "root": root.hex(), "log_signature": log_ok},
+        checkpoint={"origin": origin, "tree_size": size, "root": root.hex(), "log_signature": log_ok},
         witnesses=witnesses,
         scope="HISTOR observed this tool set at this server; its label is in the log under a head the "
         "listed witnesses co-signed. Nothing here says the tools are safe or describes behaviour.",

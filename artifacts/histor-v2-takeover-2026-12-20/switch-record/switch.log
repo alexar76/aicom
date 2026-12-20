@@ -1,0 +1,25 @@
+[2026-12-20T16:17:42Z] preflight OK: original 5503785, v2 58; nothing changed
+[2026-12-20T16:23:29Z] freeze OK: the original log holds at 5503828; rollback: cp /root/histor-v2-takeover-20261220/old-env.before-freeze /opt/histor/.env and recreate
+[2026-12-20T16:23:57Z] successor dry run OK; writing the leaf
+[2026-12-20T16:24:02Z] successor leaf 5503828; FINAL HEAD of the original log: 5503829
+[2026-12-20T16:24:10Z] cosigned head 5503722 (want 5503829), 7 signature lines; waiting
+[2026-12-20T16:26:10Z] cosigned head 5503722 (want 5503829), 7 signature lines; waiting
+[2026-12-20T16:28:10Z] cosigned head 5503722 (want 5503829), 7 signature lines; waiting
+[2026-12-20T16:30:10Z] cosigned head 5503722 (want 5503829), 7 signature lines; waiting
+[2026-12-20T16:32:10Z] final OK: 5503829 cosigned (7 witness lines)
+[2026-12-20T16:32:19Z] witness keys for the predecessor leaf: 6
+[2026-12-20T16:32:27Z] predecessor leaf 58 in v2
+[2026-12-20T16:32:50Z] takeover OK: v2 0.14.17, checkpoint 59 -> 59, crawl on start
+[2026-12-20T16:33:07Z]   ok  /health
+[2026-12-20T16:33:07Z]   ok  /api/v1/issuer
+[2026-12-20T16:33:07Z]   ok  /log/checkpoint
+[2026-12-20T16:33:07Z]   ok  /checkpoint
+[2026-12-20T16:33:07Z]   ok  /log/api/v1/log/checkpoint/cosigned
+[2026-12-20T16:33:07Z]   ok  /log/api/v1/issuer
+[2026-12-20T16:33:07Z]   ok  /api/v1/labels/urn:uuid:cec1955c-3131-4813-85ff-14d2203b2ab5
+[2026-12-20T16:33:07Z]   ok  /api/v1/receipts/sth
+[2026-12-20T16:33:08Z]   ok  /witness/v1/add-checkpoint (400 from the original instance)
+[2026-12-20T16:33:08Z]   ok  /log/api/v1/servers/7c3248da987439aa
+[2026-12-20T16:33:08Z]   ok  /api/v1/log/checkpoint/cosigned
+[2026-12-20T16:33:08Z] nginx OK
+[2026-12-20T16:33:19Z] timers OK: export, peers and the runtime record follow v2. On the Mac: MOMUS rebind with HISTOR_CONTAINER=histor-log-v2-log-1

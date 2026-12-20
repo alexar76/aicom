@@ -11,10 +11,19 @@ const tutu = {...base, seller: 'Tutu eSIM', price: '3.49', plan_id: 'JP-1-7', qu
 const atli = {...base, seller: 'Atli', price: '4.99', plan_id: id,
   checkout_url: 'https://app.heyatli.com/explore/jp/' + id + '?referral=MODELMARKET'};
 
+// plans.json as services/guides/prices.py writes it (2026-12-19), with one bad link that the page must drop with all.
+const offer = (provider, cents, code) => ({cents, url: provider === 'tutu' ?
+  'https://tutuesim.com/en/esim/japan/?src=aimarket&plan=' + code : 'https://app.heyatli.com/explore/jp/' + code + '?referral=MODELMARKET'});
+const plansFixture = {checked: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC', networks: ['Docomo'], plans: [
+  {gb: 1, days: 7, tutu: offer('tutu', 189, 'JC063'), atli: offer('atli', 499, 'a1')},
+  {gb: 3, days: 30, tutu: offer('tutu', 419, 'P2'), atli: offer('atli', 799, 'a3')},
+  {gb: 5, days: 30, tutu: offer('tutu', 609, 'JC065')},
+  {gb: 20, days: 30, tutu: offer('tutu', 1469, 'HUB'), atli: offer('atli', 2499, 'a20')}]};
+
 (async () => {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage();
+    const page = await browser.newPage({permissions: ['clipboard-read', 'clipboard-write']});
     const events = [], errors = [], requests = [];
     let quotes = {tutu, atli};
     page.on('pageerror', err => errors.push(err));
@@ -33,7 +42,12 @@ const atli = {...base, seller: 'Atli', price: '4.99', plan_id: id,
         return route.fulfill({json: {fetched_at: new Date().toISOString(),
           expires_at: new Date(Date.now()+86400000).toISOString(), ...quote}});
       }
-      return route.fulfill({path: path.join(__dirname, p === landing ? 'index.html' : p === '/services/portal.js' ? '../guides/portal.js' : path.basename(p))});
+      if (p === landing + '/plans.json') return route.fulfill({json: plansFixture});
+      if (p === '/services/event') {
+        events.push(Object.fromEntries(url.searchParams));
+        return route.fulfill({status: 204});
+      }
+      return route.fulfill({path: path.join(__dirname, p === landing ? 'index.html' : p === '/services/portal.js' ? '../guides/portal.js' : p === '/services/art/travel.svg' ? '../guides/art/travel.svg' : path.basename(p))});
     });
     const check = async (label, lower) => {
       await page.waitForSelector('#refresh:enabled', {timeout: 5000});
@@ -56,6 +70,24 @@ const atli = {...base, seller: 'Atli', price: '4.99', plan_id: id,
         if (width === 1440) await page.locator('.hero').screenshot({path: path.join(output, 'preview.png')});
       }
     }
+    // More data or a longer trip: every plan, and the cheapest that covers the trip (7 × 150 + 250 MB → 3 GB / 30 days).
+    await page.waitForSelector('#plans:not([hidden])', {timeout: 5000});
+    assert.equal(await page.locator('#plans tbody tr').count(), 4);
+    assert.match(await page.textContent('#pick'), /fits · \$4\.19 · Tutu 3 GB \/ 30 days/);
+    assert.equal(await page.getAttribute('#plans tr[data-gb="5"] td[data-provider="atli"]', 'data-provider'), 'atli');
+    assert.equal(await page.textContent('#plans tr[data-gb="5"] td[data-provider="atli"]'), '—');
+    await page.fill('#days', '40');
+    assert.match(await page.textContent('#pick'), /No single plan/);
+    await page.fill('#days', '10');
+    await page.fill('#daily', '1500');
+    assert.match(await page.textContent('#pick'), /\$14\.69 · Tutu 20 GB/);
+    const planLink = page.locator('#plans tr[data-gb="20"] td[data-provider="atli"] a');
+    assert.equal(await planLink.getAttribute('href'), 'https://app.heyatli.com/explore/jp/a20?referral=MODELMARKET');
+    await planLink.evaluate(a => a.addEventListener('click', e => e.preventDefault()));
+    const planClick = page.waitForRequest(r => r.url().includes('action=outbound&provider=atli'));
+    await planLink.click();
+    await planClick;
+    events.length = 0;
     assert.equal(await page.textContent('#tutu .rate span'), '≈ $0.50 per day');
     assert.equal(await page.textContent('#atli .rate span'), '≈ $0.71 per day');
     assert.match(await page.getAttribute('#atli a', 'rel'), /sponsored/);
@@ -100,6 +132,21 @@ const atli = {...base, seller: 'Atli', price: '4.99', plan_id: id,
     });
     await check('One price available');
     assert.equal(await page.getAttribute('#tutu a','href'), null);
+    // The trip plan travels in the link: whoever opens it sees the same plan (2026-12-19).
+    await page.goto(host + landing + '?from=blog-kit');
+    await page.waitForSelector('#plans:not([hidden])', {timeout: 5000});
+    await page.fill('#days', '10');
+    await page.fill('#daily', '1500');
+    await page.evaluate(() => { delete Navigator.prototype.share; delete Navigator.prototype.canShare; });
+    await page.click('#shareTrip');
+    await page.waitForFunction(() => document.getElementById('shareTripStatus').textContent === 'Link copied');
+    const shared = (await page.evaluate(() => navigator.clipboard.readText())).split(' ').pop();
+    assert.equal(new URL(shared).search, '?days=10&daily=1500&extra=250&from=share');
+    assert.deepEqual(events.at(-1), {page: 'japan', action: 'share-trip', from: 'blog-kit'});
+    await page.goto(shared);
+    await page.waitForSelector('#plans:not([hidden])', {timeout: 5000});
+    assert.equal(await page.inputValue('#daily'), '1500');
+    assert.match(await page.textContent('#pick'), /Tutu 20 GB/);
     assert.deepEqual(errors, []);
     console.log('Passed price, expiry, failure, link, attribution and layout checks');
   } finally { await browser.close(); }

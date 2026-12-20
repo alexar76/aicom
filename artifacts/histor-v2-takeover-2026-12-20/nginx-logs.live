@@ -1,0 +1,37 @@
+limit_req_zone $binary_remote_addr zone=histor_log_v2_read:4m rate=20r/s;
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name logs.modelmarket.dev;
+
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/histor-logs-acme;
+        try_files $uri =404;
+    }
+
+    location / { return 308 https://logs.modelmarket.dev$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name logs.modelmarket.dev;
+    ssl_certificate /etc/letsencrypt/live/logs.modelmarket.dev/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/logs.modelmarket.dev/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    limit_req_status 429;
+
+    location ~ ^/log/v2/(checkpoint$|tile/) {
+        limit_except GET { deny all; }
+        limit_req zone=histor_log_v2_read burst=40 nodelay;
+        proxy_pass http://127.0.0.1:9491;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+
+    location = / { return 302 /log/v2/checkpoint; }
+    location = /log/v2 { return 302 /log/v2/checkpoint; }
+    location / { return 404; }
+}

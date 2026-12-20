@@ -5,6 +5,7 @@ import { buildServices, callerIdFor, WARDEN_VERSION } from "./services.js";
 import { hearthServices } from "./hearth.js";
 import { hubServices } from "./hub.js";
 import { partnerServices } from "./partners.js";
+import { esimPrices } from "./esim.js";
 import { openapiDocument, priceOf, wellKnownManifest } from "./x402.js";
 import { mountTools } from "./web/routes.js";
 import { mountReview } from "./web/review.js";
@@ -138,6 +139,8 @@ export function createApp({
   reviewStore = null,
   // Our own addresses (AICOM_OWN_IPS on the host): left out of the MCP request counters.
   ownIps = new Set(),
+  // Where the eSIM price files are served (services/guides/prices.py writes them).
+  pricesUrl = "https://modelmarket.dev",
   // Start the tool-list counter's worker at boot and keep it (src/toolcost.js); the server does.
   warmToolCounter = false,
 } = {}) {
@@ -147,6 +150,9 @@ export function createApp({
   for (const s of hubServices({ hubUrl, apiKey: hubApiKey, fetchImpl })) services.set(s.id, s);
   // Partner jobs the caller pays the provider for (src/partners.js): quotes only, no money here.
   for (const s of partnerServices({ fetchImpl, timeoutMs, now })) services.set(s.id, s);
+  // Travel eSIM prices from the files beside modelmarket.dev's country pages (src/esim.js): a read, no money.
+  const esim = esimPrices({ fetchImpl, now, pricesUrl });
+  services.set(esim.id, esim);
   for (const s of hearthServices({ hearthUrl, apiKey: hearthApiKey, sellerUrl: publicUrl, fetchImpl,
                                    freePerMinute: freeHearthPerMinute, now })) services.set(s.id, s);
   const allow = rateLimiter(perMinute, now);

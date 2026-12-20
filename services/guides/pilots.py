@@ -37,9 +37,12 @@ def document_tool(key, content):
     command=command.replace('<details open>','<details>')
     if scan:
         provider = '<section id="scan">'+ocr+'</section>'+command
-        advice = """<h3>Check the result</h3><p>Zoom in on dates, decimal points and letters that resemble numbers. Handwriting, small type and tilted photos can give poor results. Split a multi-page PDF first.</p>
-<p>The local reader uses Tesseract.js. The separate HALOWERK price check below sends only the bundled example to the provider. A quote does not buy OCR.</p>"""
-        title='Need OCR through an API?'
+        # The heading of this column is the advice that follows it; the API part has its own heading below (2026-12-19:
+        # "Need OCR through an API?" stood over "Check the result", which is about the local reader).
+        advice = """<p>Zoom in on dates, decimal points and letters that resemble numbers. Handwriting, small type and tilted photos can give poor results. Split a multi-page PDF first.</p>
+<p>The local reader uses Tesseract.js and is free. It is the way to read your own document here.</p>
+<h3>For agents: OCR through an API</h3><p>HALOWERK reads documents for AI agents and is paid per page in USDC over x402, with no account and no card payment. The price check below sends only the bundled example to HALOWERK. A quote does not buy OCR.</p>"""
+        title='Check the result'
     else:
         provider = '<section id="meta">'+meta+'</section>'+command
         advice = """<h3>What the check tells you</h3><p>Size is shown in decimal MB. Password protection can prevent a page count. A missing author field does not prove that the file is anonymous. A local check cannot determine whether a recipient will accept the file.</p>
