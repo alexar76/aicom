@@ -4,12 +4,31 @@ const url = byId("url"), seconds = byId("seconds"), audio = byId("clip");
 const query = new URLSearchParams(location.search);
 const source = query.get("from");
 // Entry channels, the same list as in services/guides/portal.js.
-const channels = "school metis portal market examples free-tools mcp-tools argus-chat community widget partner telegram youtube pinterest bluesky x qiita speechischeap shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript devto-sellers devto-buyers japan-guide podcast-quote".split(" ");
+const channels = "school metis portal market examples free-tools mcp-tools argus-chat community widget partner telegram youtube pinterest bluesky x qiita speechischeap shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript devto-sellers devto-buyers japan-guide podcast-quote share".split(" ");
 const sources = ["audio", "services", "podcast", "interview", ...channels];
 const from = sources.includes(source) ? source : "other";
 // Our own links carry the entry channel in ch. It is logged with the quote and never sent to the provider.
 const entry = query.getAll("ch");
 const channel = entry.length === 1 && channels.includes(entry[0]) ? entry[0] : "";
+// A link passed on from this page carries its own channel, so the visit it brings is counted as "share" and not
+// under the channel of the person who opened the page first. On 18-19 December six visits came from
+// web.whatsapp.com with no label at all.
+byId("share")?.addEventListener("click", async () => {
+  const link = location.origin + location.pathname + "?from=share";
+  const status = byId("shareStatus");
+  eventHit("share", "page");
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: document.title, url: link });
+      return;
+    }
+    await navigator.clipboard.writeText(link);
+    status.textContent = "Link copied";
+  } catch (error) {
+    if (error && error.name === "AbortError") return;
+    status.textContent = link;
+  }
+});
 const endpoint = "https://modelmarket.dev/tools/mcp/x402";
 const sample = { input_url: audio.src, input_duration: 11, language: "en" };
 const rpc = args => ({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "transcribe_audio", arguments: args } });

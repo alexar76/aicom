@@ -17,7 +17,7 @@ def line(target, status=200, method="GET", time="10:00:00", ip="203.0.113.7", ag
 class FunnelTest(unittest.TestCase):
     def test_one_channel_list(self):
         # Each page script is deployed on its own, so each keeps a copy of the list.
-        for path in ("portal.js", "../japan-esim/app.js", "../../transcription-landing/app.js"):
+        for path in ("portal.js", "../japan-esim/app.js", "../../transcription-landing/app.js", "../podcast-catalogue/app.js"):
             copy = re.search(r"""['"](school metis [a-z0-9 -]+)['"]\.split""", (HERE / path).read_text())[1]
             self.assertEqual(set(copy.split()), funnel.CHANNELS, path)
             self.assertEqual(len(copy.split()), len(funnel.CHANNELS), path)
@@ -50,6 +50,22 @@ class FunnelTest(unittest.TestCase):
         self.assertEqual(funnel.classify("POST", request, "200")[:2], ("podcast-quote", "podcast-quote"))
         self.assertEqual(funnel.classify("POST", request + "&ch=youtube", "200"),
                          ("youtube", "podcast-quote", "audio", "speech-is-cheap", "price_request", "custom"))
+
+    def test_the_podcast_catalogue(self):
+        page = funnel.classify("GET", "/services/podcast-catalogue?from=youtube", "200")
+        self.assertEqual((page[0], page[2]), ("youtube", "audio"))
+        event = "/services/podcast-catalogue/event?from=youtube&action={}&kind={}"
+        for action, kind, stage in (("result", "catalogue", "price_shown"), ("outbound", "pricing", "handoff"),
+                                    ("share", "card", "use")):
+            row = funnel.classify("GET", event.format(action, kind), "204")
+            self.assertEqual((row[0], row[3], row[4]), ("youtube", "speech-is-cheap", stage))
+        self.assertIsNone(funnel.classify("GET", event.format("result", "other"), "204"))
+
+    def test_a_shared_link_counts_as_share(self):
+        # The share button on the transcription page hands out ?from=share (2026-12-19).
+        self.assertEqual(funnel.classify("GET", "/services/transcription?from=share", "200")[0], "share")
+        shared = funnel.classify("GET", "/services/transcription/event?from=share&action=share&kind=page", "204")
+        self.assertEqual((shared[0], shared[4], shared[5]), ("share", "use", "share-page"))
 
     def test_pinterest_interview_route(self):
         ask = "/tools/mcp/x402?via=transcription&from=interview&kind=custom&ch=pinterest"

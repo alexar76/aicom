@@ -23,6 +23,7 @@ Enter a public HTTP or HTTPS URL.|Введите публичный HTTP или 
 Enter both versions, up to 600 words each.|Обе версии до 600 слов каждая.|Ambas versiones, máximo 600 palabras cada una.|Deux versions de 600 mots maximum chacune.|请输入两个版本，各限 600 词。
 Choose a subtitle file up to 2 MB.|Выберите субтитры до 2 МБ.|Elige subtítulos de hasta 2 MB.|Sous-titres de 2 Mo maximum.|请选取最大 2 MB 的字幕文件。
 Copied.|Скопировано.|Copiado.|Copié.|已复制。
+Link copied|Ссылка скопирована|Enlace copiado|Lien copié|链接已复制
 Select the result and copy it manually.|Выделите результат и скопируйте вручную.|Selecciona y copia el resultado.|Sélectionnez et copiez le résultat.|请选中结果并手动复制。
 Select the text and copy manually.|Выделите и скопируйте текст.|Selecciona y copia el texto.|Sélectionnez et copiez le texte.|请手动复制文字。
 Total $|Итого $|Total $|Total $|合计 $

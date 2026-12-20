@@ -3,7 +3,7 @@
   const id=k=>document.getElementById(k);
   // The entry channel is one known label: in ch on our own links, in from on the outside link that
   // brought the visitor. It rides on every link between our pages and never goes to a seller.
-  const known=new Set('school metis portal market examples free-tools mcp-tools argus-chat community widget partner telegram youtube pinterest bluesky x qiita speechischeap shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript devto-sellers devto-buyers japan-guide podcast-quote'.split(' '));
+  const known=new Set('school metis portal market examples free-tools mcp-tools argus-chat community widget partner telegram youtube pinterest bluesky x qiita speechischeap shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript devto-sellers devto-buyers japan-guide podcast-quote share'.split(' '));
   const query=new URLSearchParams(location.search);
   const label=k=>{const v=query.getAll(k);return v.length===1&&known.has(v[0])?v[0]:''};
   const channel=label('ch')||label('from');
@@ -61,7 +61,10 @@
     addEventListener('pageshow',filter);
   }
   const country=id('widget-country'), minutes=id('widget-minutes'),go=id('widget-go');
-  if(country){country.onchange=()=>go.href=country.value;country.onchange()}
+  if(country){
+    country.onchange=()=>document.querySelectorAll('.widget-go').forEach((a,i)=>{a.hidden=i!==country.selectedIndex});
+    country.onchange();
+  }
   if(minutes){
     minutes.oninput=()=>{
       const ok=minutes.value && minutes.validity.valid;

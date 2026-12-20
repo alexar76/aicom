@@ -154,6 +154,10 @@ DECLARED_GRACE_S = 2 * 3600
 DEFAULT_HISTOR_STATS = "https://histor.modelmarket.dev/api/v1/stats"
 HISTOR_BACKLOG_RATIO = 0.2
 HISTOR_BACKLOG_GRACE_S = 2 * 3600
+# A new log (HISTOR log v2 on switch day, artifacts/histor-v2-takeover-2026-12-20) starts with every endpoint due and
+# no gap measured (lastGapMeanSeconds null): that is its first pass, not a backlog. It pages only if the first pass
+# is still under way after a day; the old cadence read everything in six hours.
+HISTOR_FIRST_PASS_GRACE_S = 24 * 3600
 # Every server's nightly backup lands on the PingBlip host, which publishes when each
 # repository last took a commit — readable from this host's address only (deploy/backup/).
 DEFAULT_BACKUP = "https://pingblip.com/.aicom/backup-status.json"
@@ -993,6 +997,24 @@ def probe_histor_backlog(url: str, timeout: float = 20.0, now: float | None = No
     except (TypeError, ValueError):
         return [Check("histor_remote_keeps_pace", False, f"{url}: remotePolling is not numeric")], ""
     ratio = overdue / scheduled if scheduled else 0.0
+    if rp.get("lastGapMeanSeconds") is None and ratio > HISTOR_BACKLOG_RATIO:
+        note = f"HISTOR's log is on its first remote pass ({scheduled - overdue:,} of {scheduled:,} read), so this read may be stale"
+        detail = (f"first remote pass of a new log: {scheduled - overdue:,} of {scheduled:,} endpoints read, "
+                  f"no gap measured yet")
+        if history is None:
+            return [Check("histor_remote_keeps_pace", True, detail)], note
+        history.pop("since", None)
+        try:
+            first = float(history.setdefault("first_since", now))
+        except (TypeError, ValueError):
+            first = history["first_since"] = now
+        held = now - first
+        ok = held < HISTOR_FIRST_PASS_GRACE_S
+        return [Check("histor_remote_keeps_pace", ok, detail + (
+            f"; for {held / 3600:.1f} h, pages after {HISTOR_FIRST_PASS_GRACE_S // 3600} h" if ok
+            else f"; still under way after {held / 3600:.1f} h"))], note
+    if history is not None:
+        history.pop("first_since", None)
     detail = (f"{overdue:,} of {scheduled:,} remote reads overdue ({ratio:.0%}), mean gap at the last read "
               f"{mean_gap / 3600:.1f} h")
     if ratio <= HISTOR_BACKLOG_RATIO:

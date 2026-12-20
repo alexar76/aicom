@@ -14,6 +14,9 @@ to either log yet; this file is the procedure for the switch.
 - Both: one of each per log, `--dry-run`, leaf proven and served like a label (`target_id` null, `methodShort`
   `successor` / `predecessor`). Tests: `tests/test_lineage.py` (SQLite and PostgreSQL).
 
+**2026-12-20:** run it as `python -m histor lineage …` inside the containers: the `histor` script imports the old wheel
+in `/opt/venv`, whose `__main__` has no `lineage`. The switch itself is now `artifacts/histor-v2-takeover-2026-12-20/switch.sh`.
+
 ## The switch, in order (only after v2 is listed and its first external cosignatures are verified; owner's yes)
 
 1. Roll 0.14.8 onto both logs (overlay kit as for 0.14.7: build FROM the running image, compare `live.sha`), then the

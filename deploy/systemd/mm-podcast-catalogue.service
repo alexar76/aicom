@@ -1,0 +1,25 @@
+[Unit]
+Description=ModelMarket podcast catalogue: what transcribing a whole podcast would cost (services/podcast-catalogue)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# server.py reads Apple's directory and public RSS feeds only at global addresses; it stores nothing.
+DynamicUser=yes
+ExecStart=/usr/bin/python3 -B /opt/mm-podcast-catalogue/server.py --port 9471
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=300M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

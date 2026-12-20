@@ -75,6 +75,8 @@ _LAYER_SAMPLE_PREFIXES: dict[str, tuple[str, ...]] = {
         "jp-wx-",
         "cz-wx-",
         "kr-wx-",
+        "si-wx-",
+        "hr-wx-",
         "aemet-wx-",
         "ch-wx-",
         "cwa-wx-",
@@ -107,6 +109,10 @@ _LAYER_SAMPLE_PREFIXES: dict[str, tuple[str, ...]] = {
     "grid": ("dk-grid-", "rte-grid-", "uk-grid-"),
     "quake": ("jma-quake-", "usgs-quake-", "emsc-"),
     "cyclone": ("jma-typhoon-", "nhc-cyclone-"),
+    "fuel_price": ("it-fuel-", "fr-fuel-"),
+    "line_status": ("tfl-status-",),
+    "grid_load": ("elia-load-",),
+    "pollen_danger": ("dwd-pollen-",),
 }
 
 

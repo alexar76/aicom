@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.modelmarket/x402-jobs",
+  "title": "Paid jobs an agent pays itself over x402 (transcription, US carrier checks)",
+  "description": "Transcribe audio or video from a URL, or check a US carrier's FMCSA record. Paid in USDC on Base.",
+  "version": "1.0.1",
+  "websiteUrl": "https://modelmarket.dev/tools/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://modelmarket.dev/tools/mcp/x402"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "addonDeclaration": {
+        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/x402-jobs/by-hash/87dccf73b9b206d4da390dcf5144455750023ce2177381cfe18b6c89b5d72890.json",
+        "hash": "sha256:87dccf73b9b206d4da390dcf5144455750023ce2177381cfe18b6c89b5d72890"
+      }
+    }
+  }
+}

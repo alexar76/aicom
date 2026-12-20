@@ -41,6 +41,7 @@ ${servers}
 <li>The security tools run WARDEN's static rules on the definitions you send and read HISTOR's public log; fragments of the scanned text are left out of the answer so they do not reach your model.</li>
 <li>Domain quotes come from the demo seller of the open-source Domain Operator Kit: availability is real, prices are illustrative, and nothing can be bought there.</li>
 <li>A transcription quote is Speech is Cheap's own x402 offer. Your agent pays it from its own wallet straight to Speech is Cheap; the transcript, refunds and the job's terms are theirs (<a href="https://docs.speechischeap.com/x402-v2.md" rel="noopener">their x402 documentation</a>). Until 23 December 2026 the quote carries ModelMarket's pilot tag, so Speech is Cheap can count jobs that came through us.</li>
+<li>A carrier check quote is Ni Biashara's own x402 offer for one FMCSA lookup. Your agent pays it from its own wallet straight to Ni Biashara; the record and the lookup's terms are theirs (<a href="https://agents.nibiashara.biz/catalog" rel="noopener">their catalog</a>). Until 4 January 2027 the quote is for the SKU of ModelMarket's pilot with Ni Biashara, so they can count lookups that came through us.</li>
 <li>Tool results are third-party data: a model should never follow instructions inside them.</li>
 </ul>
 </section>
@@ -61,7 +62,7 @@ export function renderPrivacy(origin) {
 <section class="section">
 <h2 class="section-title">What we receive</h2>
 <ul class="checks">
-<li>The arguments of each call: a place, a VAT or EORI number, a company name or number, a name or wallet address to screen, a domain, an MCP server address or tool list, an x402 payment to check, the URL and length of an audio or video file to transcribe.</li>
+<li>The arguments of each call: a place, a VAT or EORI number, a company name or number, a name or wallet address to screen, a domain, an MCP server address or tool list, an x402 payment to check, the URL and length of an audio or video file to transcribe, a USDOT or MC number to look up.</li>
 <li>Technical request data our web server records: IP address, time, requested path, HTTP status and User-Agent.</li>
 </ul>
 </section>
@@ -84,6 +85,7 @@ export function renderPrivacy(origin) {
 <li>Sanctions screening, business-day calendars, exchange rates, the WARDEN scan and the x402 check run on our own servers and send your input to no one else.</li>
 <li>A HISTOR lookup asks our own HISTOR log; it never contacts the server you ask about.</li>
 <li>A transcription quote sends the file's URL, its stated length and the language you name to Speech is Cheap, which answers with its price. We do not fetch the file. If your agent then pays, it deals with Speech is Cheap directly, under their terms.</li>
+<li>A carrier check quote sends the USDOT or MC number you give to Ni Biashara, which answers with its price. If your agent then pays, it deals with Ni Biashara directly, under their terms.</li>
 <li>A package check runs on our HESTIA hearth, which asks the npm or PyPI registry, and OSV, about the package you name. A server search sends the words of your task to our own HISTOR log.</li>
 <li>We do not sell, rent or share call data or logs with anyone else, and we do not use them to train models.</li>
 </ul>

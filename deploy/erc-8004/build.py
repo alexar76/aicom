@@ -49,6 +49,8 @@ AGENTS = {
             {"name": "web", "endpoint": "https://histor.modelmarket.dev/"},
             {"name": "A2MCP", "endpoint": "https://modelmarket.dev/a2mcp/histor-check"},
             {"name": "DID", "endpoint": "did:key:z6Mkw1CVxsPj9utYp7VXWEbuuGM9Ev47itwKu1UfKd5ByxR9", "version": "v1"},
+            # The successor log's key (logs.modelmarket.dev/log/v2): HISTOR's labels from the switch on.
+            {"name": "DID", "endpoint": "did:key:z6Mko1qrqDuDGZmbYanhUTadkRZ5JUWPfY7mUnZVcjPaVc3u", "version": "v2"},
             # The same check sold per call over x402 (USDC on Base, listed in the CDP Bazaar).
             {"name": "x402", "endpoint": "https://modelmarket.dev/x402/histor-check"},
             # The log's head as a C2SP checkpoint (histor-tlog/2) and the instance's tlog-witness

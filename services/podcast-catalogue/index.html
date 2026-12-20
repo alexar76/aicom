@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What would it cost to transcribe your whole podcast? · ModelMarket</title>
+<meta name="description" content="Find a podcast and see what transcribing every episode would cost. We add up the episode lengths in its public feed and price them at Speech is Cheap’s rates.">
+<link rel="canonical" href="https://modelmarket.dev/services/podcast-catalogue">
+<link rel="alternate" hreflang="en" href="https://modelmarket.dev/services/podcast-catalogue"><link rel="alternate" hreflang="x-default" href="https://modelmarket.dev/services/podcast-catalogue">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="What would it cost to transcribe your whole podcast?">
+<meta property="og:description" content="Every episode, added up from the show’s public feed and priced at Speech is Cheap’s rates.">
+<meta property="og:url" content="https://modelmarket.dev/services/podcast-catalogue">
+<meta property="og:image" content="https://modelmarket.dev/services/audio/preview.png">
+<link rel="stylesheet" href="/services/podcast-catalogue/style.css?v=20261219">
+<script defer src="/services/portal.js"></script><script defer src="/services/podcast-catalogue/app.js?v=20261219b"></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"What would it cost to transcribe your whole podcast?","description":"Find a podcast and see what transcribing every episode would cost. We add up the episode lengths in its public feed and price them at Speech is Cheap’s rates.","url":"https://modelmarket.dev/services/podcast-catalogue","inLanguage":"en","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"ModelMarket","url":"https://modelmarket.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://modelmarket.dev/services"},{"@type":"ListItem","position":2,"name":"Recordings","item":"https://modelmarket.dev/services/audio"},{"@type":"ListItem","position":3,"name":"What would it cost to transcribe your whole podcast?","item":"https://modelmarket.dev/services/podcast-catalogue"}]}]</script></head>
+<body>
+<header><nav class="wrap" aria-label="Main"><a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 23V9l7 10 6-14 6 14 7-10v14" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>ModelMarket</a><a href="/services/audio">Audio tools</a><a href="/services/transcription">Transcription</a></nav></header>
+<main class="wrap">
+<section class="intro">
+<div class="label"><i></i> Speech is Cheap &nbsp; / &nbsp; Podcasts</div>
+<h1>What would it cost to transcribe <span>your whole podcast?</span></h1>
+<p>Find a show. We add up the length of every episode in its public feed and price it at Speech is Cheap’s rates.</p>
+<form id="podcastFind" role="search"><label for="q">Podcast name</label>
+<div class="field"><input id="q" type="search" required minlength="2" maxlength="100" placeholder="e.g. Lex Fridman" autocomplete="off" spellcheck="false"><button type="submit" id="go">Find</button></div></form>
+<p id="status" role="status"></p>
+<ul id="results" aria-label="Podcasts found"></ul>
+</section>
+<section id="result" hidden aria-labelledby="name">
+<div class="show"><img id="art" alt="" width="96" height="96" hidden><div><h2 id="name"></h2><p id="artist"></p></div></div>
+<p class="big"><strong id="total"></strong> <span id="line"></span></p>
+<dl id="facts"></dl>
+<p class="actions"><button type="button" id="share" class="primary">Share this result</button> <span id="shareStatus" role="status"></span></p>
+<p><a id="download" hidden download="podcast-transcript-cost.png">Download the card</a></p>
+<div class="next"><h3>Transcribe it</h3>
+<p><a class="cta" data-out="pricing" rel="noopener" href="https://speechischeap.com/pricing/">Whole episodes by card · $0.002 per audio minute ↗</a></p>
+<p><a data-out="free" rel="noopener" href="https://speechischeap.com/free-transcription/">Try a clip free · up to 3 minutes ↗</a> · <a href="/services/transcription?from=podcast">Agents: a USDC quote for one episode →</a></p></div>
+<p class="fine" id="fine"></p>
+</section>
+<section class="faq"><h2>How it works</h2>
+<details><summary>Where do the numbers come from?</summary><p>The show is found in Apple’s public podcast directory. We read the show’s public RSS feed and add up the length each episode declares (itunes:duration). Episodes that declare no length are left out and counted separately. Nothing is transcribed and nothing is charged here.</p></details>
+<details><summary>Which prices are used?</summary><p>Speech is Cheap’s pay-as-you-go plan by card, $0.002 per audio minute, and its x402 jobs for agents, 0.01 USDC for each started five minutes of a file (1 USDC = $1). Checked on 17 December 2026; the price at the time of the job applies.</p></details>
+<details><summary>Is my search stored?</summary><p>No account and no cookies. Results for a show are kept for six hours so that a shared link opens quickly. Our web server keeps its usual access log.</p></details>
+</section>
+</main>
+<footer class="wrap"><a href="/services">All tools</a><a href="/services/audio/podcast-transcription-cost">Episode lengths calculator</a><a href="https://speechischeap.com/">Speech is Cheap ↗</a><a href="/tools/privacy">Privacy</a></footer>
+</body></html>

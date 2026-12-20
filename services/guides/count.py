@@ -17,7 +17,10 @@ ACTIONS = {
 # Keep this script standalone for running on the log host over stdin.
 ROUTES = {PAGE if k=="home" else PAGE+"/"+k:k for k in ACTIONS}
 ROUTES.update({"/services/esim":"esim", "/services/esim/japan":"japan", "/services/transcription":"transcription"})
-for slug in ('france', 'germany', 'indonesia', 'italy', 'netherlands', 'portugal', 'south-korea', 'spain', 'thailand', 'turkey', 'uae', 'uk', 'usa'):
+ROUTES["/services/podcast-catalogue"] = "podcast-catalogue"
+ENGLISH_ONLY = {"/services/podcast-catalogue"}   # no language editions yet (2026-12-19)
+for slug in ('france', 'germany', 'indonesia', 'italy', 'netherlands', 'portugal', 'south-korea', 'spain', 'thailand', 'turkey', 'uae', 'uk', 'usa',
+             'india', 'saudi-arabia', 'pakistan', 'rwanda', 'bhutan', 'timor-leste', 'dominica', 'tajikistan', 'south-africa', 'guinea-bissau', 'morocco', 'french-guiana', 'hungary', 'malawi', 'martinique', 'canada', 'azerbaijan', 'kazakhstan', 'mozambique', 'hong-kong', 'vietnam', 'argentina', 'peru', 'china'):
     ROUTES[PAGE+"/esim/"+slug] = slug
     ACTIONS[slug] = {"tutu","atli"}
 for slug, section in {'srt-to-text': 'audio', 'podcast-transcription-cost': 'audio', 'image-to-pdf': 'documents', 'remove-line-breaks': 'documents', 'clean-tracking-links': 'research', 'compare-text': 'research'}.items():
@@ -29,7 +32,7 @@ for name, group in {'scan-to-text':'documents','pdf-info':'documents','prepaid-b
 ROUTES[PAGE+'/widgets']='widgets'
 BASE_ROUTES = ROUTES.copy()
 for lang in ('ru','es','fr','zh'):
-    ROUTES.update({PAGE+'/'+lang+path.removeprefix(PAGE):key for path,key in BASE_ROUTES.items()})
+    ROUTES.update({PAGE+'/'+lang+path.removeprefix(PAGE):key for path,key in BASE_ROUTES.items() if path not in ENGLISH_ONLY})
 # Entry channels, the same list as in funnel.py and portal.js.
 PLACEMENTS = set(
     "school metis portal market examples free-tools mcp-tools argus-chat community widget partner "
@@ -37,7 +40,7 @@ PLACEMENTS = set(
     "shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases "
     "blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers "
     "devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript "
-    "devto-sellers devto-buyers japan-guide podcast-quote".split()
+    "devto-sellers devto-buyers japan-guide podcast-quote share".split()
 )
 
 

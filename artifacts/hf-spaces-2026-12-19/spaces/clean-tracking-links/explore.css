@@ -1,0 +1,28 @@
+.library{margin:38px 0}
+.library>div,.countries{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:12px;margin:18px 0 30px}
+.library a,.countries a{display:flex;align-items:center;gap:14px;text-decoration:none;padding:17px;border-radius:14px;background:#fffefa;border:1px solid var(--line);margin:0}
+.library a{flex-direction:column;align-items:start;gap:6px;color:var(--ink)}
+.library a:hover,.countries a:hover{background:var(--wash);border-color:var(--accent)}
+.countries span{font:700 14px monospace;background:var(--wash);border-radius:8px;padding:8px}
+.countries b{margin-left:auto}
+.stamp{flex:0 0 32%;border-radius:20px;position:relative;overflow:hidden;padding:32px;display:grid;align-items:center;grid-template-columns:auto 1fr;gap:8px 18px;font:700 56px/1 monospace;color:#114736;background:radial-gradient(circle at 98% 120%,#eeaa47 25%,transparent 25.5%),repeating-radial-gradient(circle at 98% 120%,transparent 0 10px,#1c775325 11px 12px),#daf2e4}
+.stamp small{grid-column:span 2;color:inherit;font:700 12px monospace;letter-spacing:1px}
+.prices table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;margin:16px 0 20px}
+.prices td,.prices th{text-align:left;padding:13px 6px;border-bottom:1px solid var(--line)}
+.prices th span{display:block;color:var(--dim);font-size:14px;font-weight:400}
+.prices a[data-action]{display:inline-block;padding:10px 0;white-space:nowrap}
+.match{background:var(--wash);box-shadow:inset 0 -3px var(--accent)}
+.stamp-time{font-size:14px}
+[data-tool] h1{overflow-wrap:anywhere}
+[data-tool] .tool{min-width:0}
+[data-tool] .inputs{grid-template-columns:1fr 1.4fr}
+#output{white-space:pre-wrap;overflow-wrap:anywhere;max-height:380px;overflow:auto}
+#output del{background:#ffded9;color:#85251d}
+#output ins{background:#c9f5d2;color:#144f24}
+#hyphens{display:inline;width:18px;min-height:18px;vertical-align:text-bottom}
+#sheet{display:block;width:min(100%,300px);margin:20px auto;border:1px solid var(--line)}
+#paper{display:block;padding:9px;margin:8px 0;font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:white}
+#clear,#download:not(.button){margin-right:8px}
+#copy{margin-right:8px}
+#status{overflow-wrap:anywhere}
+@media(max-width:670px){.stamp{margin-top:20px;padding:18px;font-size:32px}.stamp small{grid-column:auto}.stamp{grid-template-columns:auto auto 1fr}.prices td,.prices th{padding:10px 3px;font-size:14px}}

@@ -15,6 +15,7 @@ indexnow = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(indexnow)
 
 VHOSTS = {
+    "modelmarket.dev": ROOT / "deploy" / "nginx" / "snippets" / "service-guides.conf",
     "histor.modelmarket.dev": ROOT / "histor" / "deploy" / "nginx" / "histor.modelmarket.dev.conf",
     "ecosystem.modelmarket.dev": ROOT / "deploy" / "nginx" / "ecosystem.modelmarket.dev.conf",
     "modeldev.modelmarket.dev": ROOT / "deploy" / "nginx" / "modeldev.modelmarket.dev.conf",
@@ -41,10 +42,13 @@ def test_every_site_includes_the_key_snippet():
         assert "include /etc/nginx/snippets/indexnow-key.conf;" in conf.read_text(), host
 
 
-def test_a_key_in_a_directory_only_vouches_for_that_directory():
-    sitemap, _extra, key_dir = indexnow.SITES["modelmarket.dev"]
-    assert key_dir == "/blog" and sitemap.startswith("/blog/")
-    assert indexnow.key_location("modelmarket.dev", "k" * 32, key_dir) == f"https://modelmarket.dev/blog/{'k' * 32}.txt"
+def test_the_apex_sends_every_page_with_its_root_key():
+    # Until 2026-12-19 the apex used its /blog/ key, which vouches only for /blog/: the service pages were never sent.
+    sitemaps, extra, key_dir = indexnow.SITES["modelmarket.dev"]
+    assert key_dir == "" and "/services/sitemap.xml" in sitemaps and "/blog/sitemap.xml" in sitemaps
+    conf = (ROOT / "deploy" / "nginx" / "modelmarket.dev.conf").read_text()
+    assert "include /etc/nginx/snippets/service-guides.con[f];" in conf
+    assert indexnow.key_location("modelmarket.dev", "k" * 32, "/blog") == f"https://modelmarket.dev/blog/{'k' * 32}.txt"
 
 
 def test_sitemap_urls_keep_this_host_and_its_language_versions():

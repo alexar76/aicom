@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
 const out=path.resolve(process.argv[2]),live=process.argv.includes('--live'),host='https://modelmarket.dev',base=host+'/services';
 const urls=Array.from(fs.readFileSync(out+'/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g),m=>m[1]);
-assert.equal(urls.length,165);
+assert.equal(urls.length,286);
 (async()=>{
  const browser=await chromium.launch();
  try{
@@ -17,10 +17,14 @@ assert.equal(urls.length,165);
   if(u.pathname.endsWith('/event'))return r.fulfill({status:204});
   if(u.pathname.includes('/quote'))return r.fulfill({json:{}});
   if(u.pathname==='/tools/mcp/x402')return r.fulfill({json:{result:{}}});
+  // The Japan plan table (services/guides/prices.py writes it on the host); the page must work without it too.
+  if(u.pathname==='/services/esim/japan/plans.json')return r.fulfill({json:{checked:new Date().toISOString().slice(0,16).replace('T',' ')+' UTC',networks:[],plans:[
+    {gb:1,days:7,tutu:{cents:189,url:'https://tutuesim.com/en/esim/japan/?src=aimarket&plan=JC063'},atli:{cents:499,url:'https://app.heyatli.com/explore/jp/a1?referral=MODELMARKET'}},
+    {gb:5,days:30,tutu:{cents:609,url:'https://tutuesim.com/en/esim/japan/?src=aimarket&plan=JC065'}}]}});
   if(u.origin!==host || r.request().method()!=='GET')throw Error('Unexpected request '+u.origin+u.pathname);
   if(live)return r.continue();
   let file=path.join(out,k||'index');
-  for(const [route,src] of [['esim/japan','../japan-esim'],['transcription','../../transcription-landing']]){
+  for(const [route,src] of [['esim/japan','../japan-esim'],['transcription','../../transcription-landing'],['podcast-catalogue','../podcast-catalogue']]){
     if(k===route||k.startsWith(route+'/'))file=path.resolve(__dirname,src,k.slice(route.length+1)||'index.html');
   }
   if(!path.extname(file)) file+='.html';
@@ -46,7 +50,8 @@ assert.equal(urls.length,165);
   }));
   assert.equal(data.canonical,url,url);
   assert.equal(data.lang,url.match(/services\/(ru|es|fr|zh)(?:\/|$)/)?.[1]||'en',url);
-  assert.equal(data.alt.length,6,url);
+  // The podcast catalogue is English only so far: its own page and x-default.
+  assert.equal(data.alt.length,url.endsWith('/podcast-catalogue')?2:6,url);
   for(const a of [...data.alt,...data.links])if(!a.includes('sample.pdf'))assert.ok(urls.includes(a),url+' → '+a);
   if(data.width>360)errors.push([url,data.width]);
   const prefix=base+(data.lang==='en'?'':'/'+data.lang);
@@ -74,8 +79,9 @@ assert.equal(urls.length,165);
     await frame.locator('input').fill('61');
     assert.match(await frame.locator('a').getAttribute('href'),/#duration=3660/);
     const first=p.frameLocator('iframe').first();
-    await first.locator('select').selectOption({index:3});
-    assert.match(await first.locator('a').getAttribute('href'),/italy\?from=widget/);
+    await first.locator('select').selectOption({index:14});  // Italy in the alphabetical list of 38 destinations
+    assert.equal(await first.locator('a.widget-go:visible').count(),1);
+    assert.match(await first.locator('a.widget-go:visible').getAttribute('href'),/italy\?from=widget/);
   }
   if(url===base||url===base+'/ru'){
     await p.fill('#find',url===base?'Japan':'Япония');

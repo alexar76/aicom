@@ -11,6 +11,7 @@
 // mcp.tools.diff stays off MCP: its answer quotes injected text back into the caller's model.
 import { readFileSync } from "node:fs";
 import { HUB_TOOLS } from "../hub.js";
+import { ESIM_COUNTRIES } from "../esim.js";
 
 const SYMMARTYS = JSON.parse(readFileSync(new URL("./symmartys-tools.json", import.meta.url), "utf8"));
 
@@ -312,9 +313,10 @@ PROFILES.dev = {
 // provider's quote; the job is paid by the caller's wallet straight to the provider, never through
 // this gateway. Started 2026-12-12 with Speech is Cheap during the transcription pilot (2026-12-09 to
 // 2026-12-23 UTC). Each call sends one quote request to the provider, so the limits are lower.
+// check_carrier added 2026-12-20 for the Ni Biashara pilot (US carrier lookups, to 2027-01-04 UTC).
 PROFILES.x402 = {
-  title: "Paid jobs an agent pays itself over x402 (transcription)",
-  description: "Transcribe a recorded audio or video file at a public URL with Speech is Cheap, paid per job from your own wallet in USDC on Base: this server gets the provider's quote ($0.002 per audio minute, one cent at least) and returns the exact request to pay and replay with an x402 v2 client. No account or API key. The tool is free; the job's payment goes to the provider, and this server holds no funds.",
+  title: "Paid jobs an agent pays itself over x402 (transcription, US carrier checks)",
+  description: "Two jobs paid per call from your own wallet in USDC on Base, with no account or API key. Transcribe a recorded audio or video file at a public URL with Speech is Cheap ($0.002 per audio minute, one cent at least), or check a US motor carrier's live FMCSA record by USDOT or MC number with Ni Biashara (three cents). This server gets the provider's quote and returns the exact request to pay and replay with an x402 v2 client. The tools are free; the payment goes to the provider, and this server holds no funds.",
   perMinute: 10, perDay: 300,
   tools: [
     { name: "transcribe_audio", title: "Transcribe an audio or video file (Speech is Cheap, x402)", kind: "service", service: "transcribe-quote",
@@ -328,6 +330,28 @@ PROFILES.x402 = {
                           examples: [25] },
         language: { type: "string", maxLength: 16, description: "lowercase language code such as en or de; leave out to detect it per segment",
                     examples: ["en"] } } } },
+    { name: "check_carrier", title: "Check a US motor carrier's FMCSA record (Ni Biashara, x402)", kind: "service", service: "carrier-check-quote",
+      aliases: { dot: ["usdot", "dot_number", "usdot_number"], mc: ["mc_number", "docket", "docket_number"] },
+      description: "Check a US trucking company before tendering a load: its live federal FMCSA record by USDOT or MC/docket number (legal name, whether it is allowed to operate, operating authority, safety rating, fleet size, crash and inspection summary, plain risk flags), paid per lookup from your own wallet with no account or API key. Get Ni Biashara's x402 quote (USDC on Base, three cents, valid 300 s) and the exact GET to pay and replay with an x402 v2 client; the paid answer is the record as JSON. This tool pays nothing and holds no funds.",
+      inputSchema: { type: "object", properties: {
+        dot: { type: "string", maxLength: 16, description: "the carrier's USDOT number (this or mc)", examples: ["44110"] },
+        mc: { type: "string", maxLength: 16, description: "the carrier's MC/docket number (this or dot)", examples: ["123456"] } } } },
+  ],
+};
+
+// Travel eSIM prices, two sellers side by side (src/esim.js). Owner, 2026-12-19: each service listed on its own.
+// The tool reads a file on modelmarket.dev, so the limits follow the free doors.
+PROFILES.esim = {
+  title: "Travel eSIM prices: Tutu and Atli compared",
+  description: "Compare travel eSIM prices from Tutu and Atli for 38 destinations in Europe, Asia, Africa and the Americas (Japan, the USA, the UK, France, India, China, Canada, South Africa and 30 more): every plan size from both sellers in USD, which one is cheaper, and the link to buy it on the seller's site. Read from the sellers' public sites twice a day. Free, no key; ModelMarket may earn a commission on Atli purchases.",
+  perMinute: 30, perDay: 1000,
+  tools: [
+    { name: "esim_prices", title: "Travel eSIM prices for a country (Tutu vs Atli)", kind: "service", service: "esim-prices",
+      aliases: { country: ["destination", "country_code", "where", "place", "location"] },
+      description: "Travel eSIM prices for one destination from two sellers, Tutu and Atli: each plan (1 GB for 7 days, then 3, 5, 10 and 20 GB for 30 days where sold) with both USD prices, which is cheaper and the link to buy it on the seller's site, plus the local networks and when the prices were read (twice a day, from the sellers' public sites). The checkout shows the final price. Free; links carry ModelMarket's referral code at Atli (it may earn a commission) and src=aimarket at Tutu.",
+      inputSchema: { type: "object", required: ["country"], properties: {
+        country: { type: "string", maxLength: 60, description: `destination name or ISO code. Prices are kept for ${Object.values(ESIM_COUNTRIES).map((c) => c[1]).sort().join(", ")}`,
+                   examples: ["Japan", "us"] } } } },
   ],
 };
 

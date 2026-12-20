@@ -121,6 +121,99 @@ export function transcribeQuote({ fetchImpl, timeoutMs = 12_000, now = () => Dat
   return service;
 }
 
+// ── carrier-check-quote ──────────────────────────────────────────────────────────────────
+// Ni Biashara sells a live FMCSA record for a US motor carrier (legal name, operating status, authority,
+// safety rating, fleet, crashes and inspections, risk flags) per call over x402 v2 in USDC on Base: GET the
+// shelf URL with dot or mc, get 402 with the price, pay, replay the same GET. ModelMarket and Ni Biashara
+// run a two-week pilot (Craig, 2026-12-20) on a SKU that exists only for it, carrier-authority-check-03 at
+// $0.03; Ni Biashara counts the settled calls on that SKU. Until NB_PILOT_UNTIL the quote below asks that
+// SKU and carries X-ModelMarket-Pilot: 1; after it, their standard SKU (listed at $0.02) without the tag.
+
+export const NB_HOST = "https://agents.nibiashara.biz";
+export const NB_PILOT_SKU = "carrier-authority-check-03";
+export const NB_STANDARD_SKU = "carrier-authority-check";
+export const NB_CATALOG = `${NB_HOST}/catalog`;
+export const NB_PILOT_UNTIL = Date.parse("2027-01-04T00:00:00Z");
+const DOT_RE = /^\d{1,8}$/;
+const MC_RE = /^\d{1,7}$/;
+
+/** A USDOT or MC/docket number: digits only, with an optional prefix (USDOT 44110, MC-123456). */
+function carrierNumber(value, prefix) {
+  if (value === undefined || value === null || value === "") return null;
+  const s = String(value).trim().toUpperCase().replace(prefix, "").replace(/[\s#:-]/g, "");
+  return s;
+}
+
+export function carrierCheckQuote({ fetchImpl, timeoutMs = 12_000, now = () => Date.now() }) {
+  const service = {
+    id: "carrier-check-quote",
+    methods: ["POST"],
+    fields: [
+      { name: "dot", type: "string", required: false, description: "the carrier's USDOT number, e.g. 44110 (this or mc)" },
+      { name: "mc", type: "string", required: false, description: "the carrier's MC/docket number, e.g. 123456 (this or dot)" },
+    ],
+  };
+  service.handle = async (params) => {
+    const dot = carrierNumber(params.dot, /^US\s*DOT/);
+    const mc = carrierNumber(params.mc, /^MC/);
+    if (dot === null && mc === null) {
+      return [200, inputRequired(service, "send dot (the carrier's USDOT number) or mc (its MC/docket number)")];
+    }
+    if (dot !== null && !DOT_RE.test(dot)) return [400, failure(service, "bad_dot", "dot is a USDOT number: digits only, up to 8")];
+    if (mc !== null && !MC_RE.test(mc)) return [400, failure(service, "bad_mc", "mc is an MC/docket number: digits only, up to 7")];
+    const pilot = now() < NB_PILOT_UNTIL;
+    const sku = pilot ? NB_PILOT_SKU : NB_STANDARD_SKU;
+    const shelf = `${NB_HOST}/shelf/${sku}`;
+    const url = `${shelf}?${dot !== null ? `dot=${dot}` : `mc=${mc}`}`;
+    const tag = pilot ? { [SIC_PILOT_HEADER]: "1" } : {};
+    let res;
+    try {
+      res = await fetchImpl(url, { method: "GET", headers: { accept: "application/json", "user-agent": "okx-a2mcp/0.1 (+https://modelmarket.dev)", ...tag },
+                                   signal: AbortSignal.timeout(timeoutMs) });
+    } catch {
+      return [502, failure(service, "upstream_unreachable", "Ni Biashara did not answer; try again")];
+    }
+    let answer = null;
+    try { answer = await res.json(); } catch { /* no body */ }
+    if (res.status !== 402) {
+      const said = typeof answer?.error === "string" ? answer.error.slice(0, PROVIDER_TEXT) : "";
+      if (res.status >= 400 && res.status < 500) {
+        return [400, failure(service, "provider_refused_input", `Ni Biashara refused the lookup${said ? `: ${said}` : ""}`)];
+      }
+      return [502, failure(service, "upstream_error", `Ni Biashara answered ${res.status} instead of a quote`)];
+    }
+    const quote = quoteOf(res.headers.get("payment-required"), answer);
+    const offer = Array.isArray(quote?.accepts)
+      ? quote.accepts.find((a) => a?.network === BASE && String(a?.asset || "").toLowerCase() === USDC_BASE) : null;
+    const amount = /^\d{1,12}$/.test(String(offer?.amount ?? "")) ? String(offer.amount) : "";
+    const resource = typeof quote?.resource?.url === "string" ? quote.resource.url.split("?")[0] : "";
+    if (!offer || !amount || resource !== shelf || typeof offer.payTo !== "string") {
+      return [502, failure(service, "upstream_error", "Ni Biashara's quote was not a USDC-on-Base x402 v2 offer for this lookup")];
+    }
+    const validFor = Number.isInteger(offer.maxTimeoutSeconds) ? offer.maxTimeoutSeconds : 300;
+    return [200, ok(service, {
+      provider: "Ni Biashara",
+      job: "live FMCSA record of a US motor carrier: legal name, operating status, authority, safety rating, fleet size, crash and inspection summary, risk flags",
+      carrier: dot !== null ? { dot } : { mc },
+      price: {
+        usd: Number(amount) / 1e6, amount_atomic: amount, asset: "USDC", network: `${BASE} (Base)`, pay_to: offer.payTo,
+        quoted_at: new Date(now()).toISOString(), valid_for_seconds: validFor, sku,
+      },
+      pay_and_run: {
+        method: "GET", url, headers: { accept: "application/json", ...tag },
+        steps: [
+          `Pay this quote within ${validFor} s from your own wallet with an x402 v2 client (exact scheme, USDC on Base): send the same GET to url with the proof in a PAYMENT-SIGNATURE header. An expired quote: call this tool again.`,
+          "The paid answer is the carrier's record as JSON. Check legal_name and the authority against the FMCSA SAFER page before you rely on it.",
+        ],
+      },
+      payment: "goes from your wallet to Ni Biashara; ModelMarket takes no payment and holds no funds",
+      catalog: NB_CATALOG,
+      ...(pilot ? { attribution: `This quote is for ${NB_PILOT_SKU}, the SKU of ModelMarket's pilot with Ni Biashara until 2027-01-04 UTC; Ni Biashara counts the paid calls on it.` } : {}),
+    })];
+  };
+  return service;
+}
+
 export function partnerServices(opts) {
-  return [transcribeQuote(opts)];
+  return [transcribeQuote(opts), carrierCheckQuote(opts)];
 }

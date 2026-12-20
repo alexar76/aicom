@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Add the apex host's root files to a modelmarket.dev nginx site file: one host name, a root sitemap, the icon.
+"""Add the apex host's root files to a modelmarket.dev nginx site file: one host name, a root sitemap, the icon,
+and the ownership proof a directory asked for.
 
     python3 apex_root_files.py <site file>      edits the file in place; prints what it added, or that it is there
 
@@ -37,6 +38,16 @@ ROOT_FILES = """    # Crawlers and directories that look only at the root: an in
 
 """
 
+OWNER_PROOF = """    # Ownership proof for ConnectorRank (get-agent-router.com), a directory that checks the MCP doors of this host
+    # daily: one token for each of our registry names, one a line. Nothing else reads the file; removing it only
+    # makes the directory's "Verified owner" mark lapse.
+    location = /.well-known/connectorrank-verify.txt {
+        alias /var/www/modelmarket-root/connectorrank-verify.txt;
+        default_type text/plain;
+    }
+
+"""
+
 
 def patch(text: str) -> tuple[str, list[str]]:
     added = []
@@ -51,6 +62,11 @@ def patch(text: str) -> tuple[str, list[str]]:
             raise SystemExit("the robots.txt block was not found once; nothing changed")
         text = text.replace(ROBOTS, ROOT_FILES + ROBOTS)
         added.append("root sitemap and icon")
+    if "connectorrank-verify.txt" not in text:
+        if text.count(ROBOTS) != 1:
+            raise SystemExit("the robots.txt block was not found once; nothing changed")
+        text = text.replace(ROBOTS, OWNER_PROOF + ROBOTS)
+        added.append("ownership proof file")
     return text, added
 
 
