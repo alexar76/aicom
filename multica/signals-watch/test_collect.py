@@ -260,6 +260,7 @@ class CollectTest(unittest.TestCase):
                           {"channel": "pinterest", "area": "travel", "view": 1, "offer": 0},
                           {"channel": "-", "area": "audio", "view": 0, "offer": 1}],
                 "videoEntries": [{"video": "korea-data", "views": 2}],
+                "toolUses": [{"tool":"catalogue-episode", "channel":"kaggle", "actions":1}],
                 "sellers": [{"seller": "speech-is-cheap", "channel": "pinterest", "asked": 1, "auto": 0, "shown": 1, "failed": 0, "handoff": 0},
                             {"seller": "tutu", "channel": "-", "asked": 0, "auto": 2, "shown": 2, "failed": 0, "handoff": 1}]})
             facts = self.run_once(world, state)
@@ -271,6 +272,7 @@ class CollectTest(unittest.TestCase):
             self.assertIn("- продавец speech-is-cheap, канал pinterest: запросов цены 1, цена показана 1", text)
             self.assertIn("- продавец tutu, канал без метки: автозапросов при открытии 2, цена показана 2, переходов к продавцу 1", text)
             self.assertIn("- ролик YouTube korea-data: открытий посадочной страницы 2", text)
+            self.assertIn("- инструмент catalogue-episode, канал kaggle: действий 1", text)
             self.assertIn("Не посчитаны: 40 загрузок страниц без скриптов (роботы с подписью браузера), 297 страниц в обходах", text)
             # A quiet day is said in words; a stale or broken summary is a source that did not answer.
             world.routes[url] = (200, {"type": "aicom.portal-funnel/v1", "day": "2026-12-02", "views": [], "sellers": []})

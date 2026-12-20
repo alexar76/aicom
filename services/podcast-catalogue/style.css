@@ -23,6 +23,7 @@ form{margin-top:26px}
 label{font-weight:650;font-size:14px;color:var(--dim)}
 .field{gap:10px;margin-top:8px}
 input{flex:1;min-width:0;min-height:52px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:inherit;font-size:17px;background:#fff;color:var(--text)}
+select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:9px;padding:8px;font:inherit;color:var(--text);background:#fff;margin-top:6px}
 button{font:inherit;cursor:pointer;border:0}
 #go,.primary{min-height:52px;padding:0 22px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700}
 #go:hover,.primary:hover{background:#40308a}
@@ -51,6 +52,7 @@ h2{font-size:24px;line-height:1.2;letter-spacing:-.5px}
 .next{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .next h3{font-size:18px;margin-bottom:8px}
 .next p{margin:8px 0}
+#episodeOptions{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--wash);margin:14px 0}
 .cta{font-size:17px}
 .fine{font-size:13px;color:var(--dim);margin-top:14px}
 .faq{padding:24px 0 10px}

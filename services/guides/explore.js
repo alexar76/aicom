@@ -122,7 +122,14 @@ function planner() {
     });
     pick.textContent = 'Lowest listed price that fits · $'+(best/100).toFixed(2)+' · '+names.join(' or ');
   }
-  fields.forEach(f=>f.oninput=update);
+  let estimated = false;
+  fields.forEach(f=>f.oninput=event=>{
+    update();
+    if (event.isTrusted && !estimated && fields.every(field=>field.value && field.validity.valid)) {
+      estimated = true;
+      eventHit('estimate');
+    }
+  });
   cells.forEach(c=>c.querySelector('a').onclick=e=>eventHit(e.currentTarget.dataset.action));
   const accent = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#176753';
   byId('shareTrip')?.addEventListener('click', () => shareTrip(fields, accent, () => eventHit('share-trip')));
@@ -275,7 +282,14 @@ function textTool() {
     if (copy.disabled && text) status.textContent=hint;
   }
   const fields=[...document.querySelectorAll('textarea,input')];
-  fields.filter(f=>f!==file).forEach(f=>f.oninput=update);
+  let estimated = false;
+  fields.filter(f=>f!==file).forEach(f=>f.oninput=event=>{
+    update();
+    if (tool==='podcast-transcription-cost' && event.isTrusted && !estimated && !copy.disabled) {
+      estimated = true;
+      eventHit('estimate');
+    }
+  });
   byId('clear').onclick=()=>{
     fields.forEach(f=>{ if (f.type==='checkbox') f.checked=false; else f.value=''; });
     update();

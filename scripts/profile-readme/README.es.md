@@ -10,10 +10,10 @@ Alien Monitor muestra todo el ecosistema en tiempo real, desde el Hub y la Facto
 
 <p align="center">
   <a href="README.md">English</a> ·
+  <a href="README.zh.md">中文</a> ·
   <a href="README.ru.md">Русский</a> ·
   <a href="README.es.md"><b>Español</b></a> ·
   <a href="README.fr.md">Français</a> ·
-  <a href="README.zh.md">中文</a> ·
   <a href="https://github.com/alexar76/aicom/blob/main/docs/localization-glossary.md">Glosario</a>
 </p>
 

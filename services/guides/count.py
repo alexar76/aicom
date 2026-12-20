@@ -36,7 +36,7 @@ for lang in ('ru','es','fr','zh'):
 # Entry channels, the same list as in funnel.py and portal.js.
 PLACEMENTS = set(
     "school metis portal market examples free-tools mcp-tools argus-chat community widget partner "
-    "telegram youtube pinterest bluesky x qiita speechischeap "
+    "telegram youtube pinterest bluesky x qiita kaggle speechischeap "
     "shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases "
     "blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers "
     "devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript "

@@ -56,6 +56,23 @@ class Feeds(unittest.TestCase):
         with self.assertRaises(server.Refused):
             server.read_feed(b"<rss><channel><title>x</title></channel></rss>")
 
+    def test_recent_public_enclosures_with_valid_durations(self):
+        items = []
+        for day in range(1, 8):
+            items.append(f'<item><title>Episode {day}</title><pubDate>0{day} Dec 2026 10:00:00 +0000</pubDate>'
+                         f'<itunes:duration>10:01</itunes:duration><enclosure url="https://media.example/{day}.mp3"/></item>')
+        items.append('<item><title>Private</title><itunes:duration>40</itunes:duration>'
+                     '<enclosure url="http://127.0.0.1/private"/></item>')
+        items.append('<item><title>Too short</title><itunes:duration>5</itunes:duration>'
+                     '<enclosure url="https://media.example/tiny.mp3"/></item>')
+        rss = '<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel><title>A Show</title>' + ''.join(items) + '</channel></rss>'
+        f = server.read_feed(rss.encode())
+        self.assertEqual(len(f["lengths"]), 9)
+        self.assertEqual([e["title"] for e in f["recent"]], [f"Episode {day}" for day in range(7, 2, -1)])
+        self.assertEqual(f["recent"][0]["seconds"], 601)
+        self.assertFalse(server.media_url("https://user:pass@example.org/mp3"))
+        self.assertFalse(server.media_url("https://localhost/a"))
+
 
 class Addresses(unittest.TestCase):
     def test_only_public_addresses(self):

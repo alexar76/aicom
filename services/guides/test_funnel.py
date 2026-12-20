@@ -173,7 +173,9 @@ class FunnelTest(unittest.TestCase):
         self.assertEqual(funnel.summary(counts, "2026-12-17"), {
             "type": "aicom.portal-funnel/v1", "day": "2026-12-17",
             "views": [{"channel": "pinterest", "area": "audio", "view": 0, "offer": 2}],
-            "sellers": [], "videoEntries": [], "noScriptViews": 3, "sweepViews": 0, "excludedViews": 0})
+            "sellers": [], "videoEntries": [],
+            "toolUses": [{"channel": "pinterest", "tool": "play-sample", "actions": 1}],
+            "noScriptViews": 3, "sweepViews": 0, "excludedViews": 0})
         # A crawler that runs scripts keeps the first link's label on every page it opens.
         pages = [p for p in funnel.PAGES if p][:funnel.SWEEP]
         crawl = [line("/services/portal.js", ip="203.0.113.8")] + [line("/services/" + p + "?from=bluesky&ch=bluesky", ip="203.0.113.8") for p in pages]
@@ -194,6 +196,18 @@ class FunnelTest(unittest.TestCase):
         self.assertEqual(doc["videoEntries"], [{"video": "japan-activation", "views": 1},
                                                 {"video": "korea-data", "views": 1}])
         self.assertEqual(sum(row["offer"] for row in doc["views"]), 5)
+
+    def test_explicit_calculator_actions(self):
+        rows = [line("/services/esim/japan?from=kaggle"), line("/services/esim/japan/app.js"),
+                line("/services/esim/japan/event?from=kaggle&action=estimate&provider=-", 204),
+                line("/services/event?page=travel&from=kaggle&action=estimate", 204),
+                line("/services/podcast-catalogue/event?from=other&ch=kaggle&action=episode&kind=quote", 204)]
+        doc = funnel.summary(funnel.count(rows), "2026-12-17")
+        self.assertEqual(doc["toolUses"], [
+            {"channel":"kaggle","tool":"catalogue-episode","actions":1},
+            {"channel":"kaggle","tool":"esim/japan","actions":1},
+            {"channel":"kaggle","tool":"travel","actions":1}])
+        self.assertEqual(doc["sellers"], [])
 
     def test_the_daily_summary_file(self):
         import json, tempfile

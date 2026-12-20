@@ -1,0 +1,98 @@
+{
+  "deadline_ms": 1000,
+  "duration_s": 120,
+  "end": "2026-12-20T20:53:01+00:00",
+  "failures": [],
+  "final_state": {
+    "active": "504c85ae61cadc9fd99f24b27aeaf514478d258baaf6522615df8dd4e0179c04",
+    "compose_services": 1,
+    "copy": "fb55a122fc7a78e938d40a6819cb9ec1be5f532d6c993661d6fd0c48a43e5426",
+    "copy_name": "/atlas-atlas-1-security-prev-handoff-wheel-20261220",
+    "copy_state": "created",
+    "health": {
+      "cached_readings": 769,
+      "gaia": "https://iot.modelmarket.dev",
+      "ok": true,
+      "poll_count": 21,
+      "poll_errors": 0,
+      "service": "atlas",
+      "stale": false,
+      "stations": 1246,
+      "status": "ok",
+      "subscribers": 0,
+      "version": "0.5.3"
+    },
+    "nginx_errors": {},
+    "original_absent": true,
+    "volume_preserved": true
+  },
+  "retirement": {
+    "compose_labels": 0,
+    "compose_services": 1,
+    "copy_id": "fb55a122fc7a78e938d40a6819cb9ec1be5f532d6c993661d6fd0c48a43e5426",
+    "copy_name": "atlas-atlas-1-security-prev-handoff-wheel-20261220",
+    "copy_state": "created",
+    "hybrid_verified": true,
+    "matching_files": 156,
+    "old_id": "38620b353b8af2db66eeda0da9dd24b44aa466faa2b20521d5ec2189c7ec1065",
+    "original_image_retained": true,
+    "restarts": 0,
+    "settings_equal": true,
+    "utc": "2026-12-20T20:50:43Z",
+    "verified": true,
+    "volume_preserved": true
+  },
+  "series": {
+    "attested /health": {
+      "http_502": 0,
+      "max_ms": 449.3,
+      "ok": 150,
+      "p50_ms": 66.1,
+      "p95_ms": 196.3,
+      "samples": 150,
+      "upstream_matches": 150,
+      "upstream_p95_ms": 11.0
+    },
+    "desktop /health": {
+      "http_502": 0,
+      "max_ms": 886.6,
+      "ok": 149,
+      "p50_ms": 382.9,
+      "p95_ms": 437.8,
+      "samples": 149,
+      "upstream_matches": 149,
+      "upstream_p95_ms": 7.0
+    },
+    "direct /health": {
+      "http_502": 0,
+      "max_ms": 222.9,
+      "ok": 267,
+      "p50_ms": 2.9,
+      "p95_ms": 5.9,
+      "samples": 267,
+      "upstream_matches": 0,
+      "upstream_p95_ms": null
+    },
+    "nginx /api/v1/snapshot": {
+      "http_502": 0,
+      "max_ms": 332.4,
+      "ok": 30,
+      "p50_ms": 179.3,
+      "p95_ms": 330.0,
+      "samples": 30,
+      "upstream_matches": 0,
+      "upstream_p95_ms": null
+    },
+    "nginx /health": {
+      "http_502": 0,
+      "max_ms": 328.6,
+      "ok": 267,
+      "p50_ms": 42.4,
+      "p95_ms": 170.5,
+      "samples": 267,
+      "upstream_matches": 267,
+      "upstream_p95_ms": 126.0
+    }
+  },
+  "start": "2026-12-20T20:50:58+00:00"
+}

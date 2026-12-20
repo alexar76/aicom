@@ -24,7 +24,7 @@ assert.equal(pages.length,44);
     if (u.protocol==='blob:') return r.continue();
     if (!u.href.startsWith(root)||req.method()!=='GET') throw Error(u.href);
     if(u.pathname==='/services/event'){
-      assert.match(u.search,/^\?page=[a-z-]+&action=(download|copy|tutu|atli|share-trip)(&from=shop-home)?$/);
+      assert.match(u.search,/^\?page=[a-z-]+&action=(download|copy|tutu|atli|share-trip|estimate)(&from=shop-home)?$/);
       events.push(u.search);
       return r.fulfill({status:204});
     }
@@ -123,6 +123,7 @@ assert.equal(pages.length,44);
   assert.ok(!(await page.getAttribute('.countries a[href*="/germany"]','href')).includes('?'));
   assert.ok(events.some(e=>e.endsWith('=download')));
   assert.ok(events.some(e=>e.endsWith('=tutu')));
+  assert.ok(events.some(e=>e.endsWith('=estimate')));
   assert.deepEqual(errors,[]);
   console.log('PASS',pages.length,'pages, four widths, canonical URLs, prices, six tools, file privacy and events');
  }finally{await browser.close()}

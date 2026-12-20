@@ -1,0 +1,26 @@
+{
+  "spec": "addon-declaration/0.2",
+  "name": "dev.modelmarket/esim",
+  "version": "1.0.1",
+  "toolSetDigest": {
+    "spec": "mcp-tool-set-digest/1",
+    "contract": "sha256-iy2FRN+VGZ6sJvpYRuVI3AloXDiS5LxuEuJLpoj6W0M=",
+    "extras": "sha256-YhTuTRS21v7Ja1QoU09XnBlPiMpF8epCom+iyqRf6No="
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://modelmarket.dev/tools/mcp/esim"
+    }
+  ],
+  "contact": "mailto:qwezzy721@gmail.com",
+  "issuedAt": "2026-12-20T18:25:31Z",
+  "expiresAt": "2027-06-18T18:25:31Z",
+  "key": {
+    "method": "http",
+    "domain": "modelmarket.dev",
+    "alg": "ed25519",
+    "id": "sha256:caff01d70193e8c6bd7e2eefd007705f5a6a0e29a48b479d5eec0a21f1ffffa2"
+  },
+  "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+}

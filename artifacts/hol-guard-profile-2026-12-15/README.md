@@ -1,5 +1,8 @@
 # HOL Guard profile for the AIMarket oracle gateway
 
+**Superseded on 2026-12-20** by `../hol-guard-profile-2026-12-20/`: rebuilt against their main of that day. Use the
+files there for the pull request.
+
 Input prepared 2026-12-15; kit generated, reviewed, validated and applied to a copy of their source on 2026-12-16.
 **Nothing has been sent to HOL Guard.** The pull request is the owner's or the colleague's step
 (`docs/distribution/colleague-tasks.md` §222; text in `PromoMaterials/outreach/hol-guard-profile-2026-12-16/pr.md`).

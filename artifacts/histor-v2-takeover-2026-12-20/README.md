@@ -86,6 +86,58 @@ Rolled at 17:14 UTC:
   in place, and its witness still answers.
 - MOMUS is rebound to `6853045a…`. The v2 restart interrupted its first crawl a third time.
 
+## Change links · 20 December 2026, 19:25–19:28 UTC (owner: «Исправление в два шага - делай»)
+
+Found while checking which outside readers depend on the log: `GET /api/v1/changes/{id}` (the change diff behind
+each "diff" button, security events and money changes) answered `200` 3,452 times before the switch and `404` 418 times
+after it, and `/log/api/v1/changes/{id}` did not exist. Change ids are per database: the original numbered its
+changes 1..436,980; v2 had none yet and would have started at 1, so old links would soon have opened a different
+change of v2, and feed entry ids (`…/changes/{id}`) would have repeated.
+
+1. v2's sequence `public.changes_id_seq` set to 999,999 (`is_called`), inside a transaction that locked `changes` and
+   refused if v2 had any change. v2's first change gets id 1,000,000. The original is frozen, so its range stays
+   1..436,980.
+2. nginx (`nginx-histor.switch`, installed live; previous file
+   `/root/histor.modelmarket.dev.nginx.before-change-ids-20261220`): `GET /api/v1/changes/{1–6 digits}(/cost)` goes to
+   the original instance; seven digits and more go to v2. `/log/api/v1/changes/{id}(/cost)` added to the original
+   log's read-only routes.
+
+Checked live: `/api/v1/changes/65074`, `/65074/cost`, `/1`, `/436980` and `/log/api/v1/changes/65074` answer `200`
+with the original's data; `/436981` and `/1000000` answer `404` (v2 has no change yet); `POST` is refused (`403`);
+`/`, `/health`, `/api/v1/stats`, `/checkpoint`, `/log/checkpoint` answer `200`.
+
+For the next successor log: set the new log's id sequences above the old log's before it records anything.
+
+## Open-data snapshots · 20 December 2026, evening (owner: «да!» to a final snapshot of the original log)
+
+Every HISTOR job was checked after the switch (owner: «посмотри у нас все задачи связанные с хистором перенастроены»).
+On v2: histor-peers, histor-runtime-publish, histor-export-dataset (drop-in `log-v2.conf`), histor-log-v2-backup,
+histor-log-v2-witness-push, the off-host backup (both logs), MOMUS. On the original, on purpose: histor-witness-push,
+histor-witness-resume, histor-peer-log-witness@canari, histor-backup. Through the public address, so on v2 by
+themselves: money-changes (its cursor 436,972 keeps working because v2's change ids start at 1,000,000), IndexNow,
+cite-index, the Zenodo reminder. `skopos-warden-quality` on admin-vps defines `LIVE_CONTAINER = 'histor-histor-1'`
+but never uses it.
+
+The weekly snapshot (`histor-export-dataset`, uploaded to Hugging Face by `histor-upload-hf`) would have been taken
+from v2 on 21 Dec after its first crawl: v2 holds no change yet, so `changes.jsonl.gz` would have been nearly empty
+(the 14 Dec snapshot: 436,980 changes, 9.8 GB, of which toolsets 9.7 GB), and Hugging Face's main branch would have
+shown it.
+
+- `histor.dataset`: a log with a histor-tlog/2 lineage writes it into the signed manifest (`lineage.successor` /
+  `lineage.predecessor`: origin, leaf index, id; the predecessor's final snapshot from
+  `HISTOR_DATASET_PREDECESSOR_SNAPSHOT`) and the card says so: "The final snapshot of this log" for the frozen
+  original, "History before this log" with the link for v2. Without a lineage nothing changes. Test added.
+- `export_dataset.sh`: `HISTOR_DATASET_MODULE_FORCE=1` mounts the host's `dataset.py` even when the image has one,
+  so the fix reaches the export without recreating v2 (that would interrupt its first crawl);
+  `HISTOR_DATASET_PREDECESSOR_SNAPSHOT` is passed to the export container.
+- Host: both files installed (previous copies `*.before-lineage-20261220`); drop-in
+  `histor-export-dataset.service.d/lineage.conf` sets both variables for v2's export, the link being
+  https://histor.modelmarket.dev/datasets/2026-12-20/ (nginx sends a dated snapshot no longer kept on the host to its
+  Hugging Face tag).
+- The original log's final snapshot: `systemd-run --unit histor-export-final-20261220
+  --setenv=HISTOR_DATASET_MODULE_FORCE=1 /usr/local/sbin/histor-export-dataset --now` (the script's defaults are
+  the original instance), started 19:47 UTC; it uploads to Hugging Face as `snapshot-2026-12-20`.
+
 ## State found (14:30 UTC)
 
 | | Original log | Log v2 |

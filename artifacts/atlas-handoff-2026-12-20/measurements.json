@@ -1,0 +1,532 @@
+{
+  "approved_previous": {
+    "candidate_absent": true,
+    "compose_labels": 0,
+    "copy": "49ce69fd04f786e68797391f8a3b08e5d94e1990cc829d7b4135a7e4b26e256a",
+    "image": "sha256:0679420e030c383cdcc1d801b29a7c90a4582795a54f1fdcbd5fe1a5b4655c86",
+    "matching_files": 156,
+    "old": "ff642deb2ac4cff00dca056e0f8e2324d839fb0e7b7043771a9653f735016b7b",
+    "state": "created",
+    "verified": true,
+    "volume_preserved": true
+  },
+  "data_integrity": {
+    "accounts_retained": true,
+    "compose_services": 2,
+    "database_quick_check": true,
+    "databases": 4,
+    "radar_after": 1819002,
+    "radar_before": 1818686,
+    "radar_first_retained": true,
+    "restarts": 0,
+    "schema_unchanged": true,
+    "verified": true
+  },
+  "local_import_difference_before": {
+    "different_wheel_files": 10,
+    "installed": "0.5.2",
+    "source": "0.5.3"
+  },
+  "measurements": {
+    "after": {
+      "failures": [],
+      "series": {
+        "attested /health": {
+          "http_502": 0,
+          "max_ms": 208.2,
+          "ok": 81,
+          "p95_ms": 93.4,
+          "samples": 81,
+          "upstream_header_p95_ms": 14.0
+        },
+        "desktop /health": {
+          "http_502": 0,
+          "max_ms": 544.7,
+          "ok": 252,
+          "p95_ms": 416.2,
+          "samples": 252,
+          "upstream_header_p95_ms": 5.0
+        },
+        "direct /health": {
+          "http_502": 0,
+          "max_ms": 4.8,
+          "ok": 24,
+          "p95_ms": 3.9,
+          "samples": 24,
+          "upstream_header_p95_ms": null
+        },
+        "nginx /api/v1/snapshot": {
+          "http_502": 0,
+          "max_ms": 220.6,
+          "ok": 3,
+          "p95_ms": 220.6,
+          "samples": 3,
+          "upstream_header_p95_ms": null
+        },
+        "nginx /health": {
+          "http_502": 0,
+          "max_ms": 206.2,
+          "ok": 24,
+          "p95_ms": 130.5,
+          "samples": 24,
+          "upstream_header_p95_ms": 90.0
+        }
+      }
+    },
+    "baseline": {
+      "failures": [
+        {
+          "curl": 28,
+          "http": 0,
+          "proxy": null,
+          "series": "desktop /health",
+          "server_completion_offset_s": null,
+          "stage": "dns_or_tcp",
+          "tcp": 0.0,
+          "time": "2026-12-20T20:30:55.057+00:00",
+          "tls": 0.0,
+          "total": 1.005467,
+          "ttfb": 0.0
+        },
+        {
+          "curl": 28,
+          "http": 0,
+          "proxy": {
+            "backend": "atlas_app",
+            "connect_s": "0.000",
+            "header_s": "0.003",
+            "request_s": "0.003",
+            "status": 200,
+            "upstream_s": "0.003"
+          },
+          "series": "desktop /health",
+          "server_completion_offset_s": 0.978,
+          "stage": "completed_at_nginx",
+          "tcp": 0.157527,
+          "time": "2026-12-20T20:31:06.609+00:00",
+          "tls": 0.952911,
+          "total": 1.002912,
+          "ttfb": 0.0
+        }
+      ],
+      "series": {
+        "attested /health": {
+          "http_502": 0,
+          "max_ms": 566.5,
+          "ok": 82,
+          "p95_ms": 180.5,
+          "samples": 82,
+          "upstream_header_p95_ms": 5.0
+        },
+        "desktop /health": {
+          "http_502": 0,
+          "max_ms": 633.7,
+          "ok": 79,
+          "p95_ms": 472.6,
+          "samples": 81,
+          "upstream_header_p95_ms": 5.0
+        }
+      }
+    },
+    "cutover_1": {
+      "failures": [],
+      "series": {
+        "attested /health": {
+          "http_502": 0,
+          "max_ms": 72.7,
+          "ok": 6,
+          "p95_ms": 72.7,
+          "samples": 6,
+          "upstream_header_p95_ms": 4.0
+        },
+        "desktop /health": {
+          "http_502": 0,
+          "max_ms": 472.8,
+          "ok": 6,
+          "p95_ms": 472.8,
+          "samples": 6,
+          "upstream_header_p95_ms": 94.0
+        },
+        "direct /health": {
+          "http_502": 0,
+          "max_ms": 5.1,
+          "ok": 11,
+          "p95_ms": 5.1,
+          "samples": 11,
+          "upstream_header_p95_ms": null
+        },
+        "nginx /api/v1/snapshot": {
+          "http_502": 0,
+          "max_ms": 211.1,
+          "ok": 1,
+          "p95_ms": 211.1,
+          "samples": 1,
+          "upstream_header_p95_ms": null
+        },
+        "nginx /health": {
+          "http_502": 0,
+          "max_ms": 191.8,
+          "ok": 11,
+          "p95_ms": 191.8,
+          "samples": 11,
+          "upstream_header_p95_ms": 18.0
+        }
+      }
+    },
+    "cutover_2": {
+      "failures": [],
+      "series": {
+        "attested /health": {
+          "http_502": 0,
+          "max_ms": 78.4,
+          "ok": 6,
+          "p95_ms": 78.4,
+          "samples": 6,
+          "upstream_header_p95_ms": 5.0
+        },
+        "desktop /health": {
+          "http_502": 0,
+          "max_ms": 403.5,
+          "ok": 6,
+          "p95_ms": 403.5,
+          "samples": 6,
+          "upstream_header_p95_ms": 3.0
+        },
+        "direct /health": {
+          "http_502": 0,
+          "max_ms": 19.8,
+          "ok": 10,
+          "p95_ms": 19.8,
+          "samples": 10,
+          "upstream_header_p95_ms": null
+        },
+        "nginx /api/v1/snapshot": {
+          "http_502": 0,
+          "max_ms": 162.6,
+          "ok": 1,
+          "p95_ms": 162.6,
+          "samples": 1,
+          "upstream_header_p95_ms": null
+        },
+        "nginx /health": {
+          "http_502": 0,
+          "max_ms": 53.0,
+          "ok": 10,
+          "p95_ms": 53.0,
+          "samples": 10,
+          "upstream_header_p95_ms": 4.0
+        }
+      }
+    },
+    "rollout": {
+      "failures": [
+        {
+          "curl": 28,
+          "http": 0,
+          "proxy": {
+            "backend": "atlas_app",
+            "connect_s": "0.000",
+            "header_s": "-",
+            "request_s": "0.000",
+            "status": 499,
+            "upstream_s": "0.000"
+          },
+          "series": "desktop /health",
+          "server_completion_offset_s": 3.368,
+          "stage": "closed_without_measurable_upstream_wait",
+          "tcp": 0.285954,
+          "time": "2026-12-20T20:35:05.547+00:00",
+          "tls": 0.621615,
+          "total": 1.001405,
+          "ttfb": 0.0
+        }
+      ],
+      "series": {
+        "attested /health": {
+          "http_502": 0,
+          "max_ms": 783.5,
+          "ok": 143,
+          "p95_ms": 139.4,
+          "samples": 143,
+          "upstream_header_p95_ms": 8.0
+        },
+        "desktop /health": {
+          "http_502": 0,
+          "max_ms": 972.4,
+          "ok": 140,
+          "p95_ms": 559.9,
+          "samples": 141,
+          "upstream_header_p95_ms": 33.0
+        },
+        "direct /health": {
+          "http_502": 0,
+          "max_ms": 535.3,
+          "ok": 255,
+          "p95_ms": 8.9,
+          "samples": 255,
+          "upstream_header_p95_ms": null
+        },
+        "nginx /api/v1/snapshot": {
+          "http_502": 0,
+          "max_ms": 313.7,
+          "ok": 28,
+          "p95_ms": 258.1,
+          "samples": 28,
+          "upstream_header_p95_ms": null
+        },
+        "nginx /health": {
+          "http_502": 0,
+          "max_ms": 541.4,
+          "ok": 255,
+          "p95_ms": 145.7,
+          "samples": 255,
+          "upstream_header_p95_ms": 91.0
+        }
+      }
+    },
+    "staging": {
+      "failures": [
+        {
+          "curl": 28,
+          "http": 0,
+          "proxy": {
+            "backend": "atlas_app",
+            "connect_s": "0.000",
+            "header_s": "0.008",
+            "request_s": "0.010",
+            "status": 200,
+            "upstream_s": "0.010"
+          },
+          "series": "desktop /health",
+          "server_completion_offset_s": 0.272,
+          "stage": "completed_at_nginx",
+          "tcp": 0.124771,
+          "time": "2026-12-20T20:33:54.027+00:00",
+          "tls": 0.254302,
+          "total": 1.006346,
+          "ttfb": 0.0
+        },
+        {
+          "curl": 28,
+          "http": 0,
+          "proxy": null,
+          "series": "direct /health",
+          "server_completion_offset_s": null,
+          "stage": "unmatched_response",
+          "tcp": 0.000512,
+          "time": "2026-12-20T20:34:09.211+00:00",
+          "tls": 0.0,
+          "total": 1.001672,
+          "ttfb": 0.0
+        },
+        {
+          "curl": 28,
+          "http": 0,
+          "proxy": {
+            "backend": "atlas_app",
+            "connect_s": "0.000",
+            "header_s": "-",
+            "request_s": "0.952",
+            "status": 499,
+            "upstream_s": "0.952"
+          },
+          "series": "nginx /health",
+          "server_completion_offset_s": 1.02,
+          "stage": "upstream_headers",
+          "tcp": 0.000185,
+          "time": "2026-12-20T20:34:09.212+00:00",
+          "tls": 0.050021,
+          "total": 1.000695,
+          "ttfb": 0.0
+        },
+        {
+          "curl": 28,
+          "http": 0,
+          "proxy": null,
+          "series": "nginx /api/v1/snapshot",
+          "server_completion_offset_s": null,
+          "stage": "unmatched_response",
+          "tcp": 0.000223,
+          "time": "2026-12-20T20:34:09.212+00:00",
+          "tls": 0.042402,
+          "total": 1.001693,
+          "ttfb": 0.0
+        }
+      ],
+      "series": {
+        "attested /health": {
+          "http_502": 0,
+          "max_ms": 823.2,
+          "ok": 51,
+          "p95_ms": 216.3,
+          "samples": 51,
+          "upstream_header_p95_ms": 67.0
+        },
+        "desktop /health": {
+          "http_502": 0,
+          "max_ms": 906.7,
+          "ok": 52,
+          "p95_ms": 495.7,
+          "samples": 53,
+          "upstream_header_p95_ms": 63.0
+        },
+        "direct /health": {
+          "http_502": 0,
+          "max_ms": 177.1,
+          "ok": 89,
+          "p95_ms": 28.7,
+          "samples": 90,
+          "upstream_header_p95_ms": null
+        },
+        "nginx /api/v1/snapshot": {
+          "http_502": 0,
+          "max_ms": 280.4,
+          "ok": 10,
+          "p95_ms": 280.4,
+          "samples": 11,
+          "upstream_header_p95_ms": null
+        },
+        "nginx /health": {
+          "http_502": 0,
+          "max_ms": 285.2,
+          "ok": 89,
+          "p95_ms": 182.2,
+          "samples": 90,
+          "upstream_header_p95_ms": 137.0
+        }
+      }
+    },
+    "steady": {
+      "failures": [],
+      "series": {
+        "attested /health": {
+          "http_502": 0,
+          "max_ms": 131.5,
+          "ok": 82,
+          "p95_ms": 84.5,
+          "samples": 82,
+          "upstream_header_p95_ms": 5.0
+        },
+        "desktop /health": {
+          "http_502": 0,
+          "max_ms": 481.6,
+          "ok": 81,
+          "p95_ms": 432.4,
+          "samples": 81,
+          "upstream_header_p95_ms": 31.0
+        },
+        "direct /health": {
+          "http_502": 0,
+          "max_ms": 25.5,
+          "ok": 145,
+          "p95_ms": 7.5,
+          "samples": 145,
+          "upstream_header_p95_ms": null
+        },
+        "nginx /api/v1/snapshot": {
+          "http_502": 0,
+          "max_ms": 273.9,
+          "ok": 17,
+          "p95_ms": 273.9,
+          "samples": 17,
+          "upstream_header_p95_ms": null
+        },
+        "nginx /health": {
+          "http_502": 0,
+          "max_ms": 230.4,
+          "ok": 145,
+          "p95_ms": 138.1,
+          "samples": 145,
+          "upstream_header_p95_ms": 95.0
+        }
+      }
+    }
+  },
+  "public_signatures": {
+    "samples": [
+      {
+        "cached": 46,
+        "hybrid": true,
+        "key_digest": "4577ffb6de72cf9414edbc7a3b171489c5523e1976f890dde8526f7f8e7345fe",
+        "latency_ms": {
+          "discovery": 382.6,
+          "health": 390.2,
+          "manifest": 716.8,
+          "snapshot": 1296.5
+        },
+        "layer_count": 74,
+        "layers_digest": "6bb456cb5d43a66e01cbf784826b218c6de65540bcfc63549f75db03d5c30313",
+        "poll_count": 1,
+        "poll_errors": 0,
+        "station_count": 1246,
+        "stations_digest": "f330f81f3662b96097f1987d61134ba306799b2a883a2bef862b4d400fae8ca6",
+        "tools_digest": "c42134f6138a5e17e07820fa1062896e96cbc19d9e4fc02ecfadb81132bf1e91",
+        "utc": "2026-12-20T20:36:36Z"
+      },
+      {
+        "cached": 127,
+        "hybrid": true,
+        "key_digest": "4577ffb6de72cf9414edbc7a3b171489c5523e1976f890dde8526f7f8e7345fe",
+        "latency_ms": {
+          "discovery": 401.5,
+          "health": 389.8,
+          "manifest": 705.9,
+          "snapshot": 1365.5
+        },
+        "layer_count": 74,
+        "layers_digest": "6bb456cb5d43a66e01cbf784826b218c6de65540bcfc63549f75db03d5c30313",
+        "poll_count": 2,
+        "poll_errors": 0,
+        "station_count": 1246,
+        "stations_digest": "f330f81f3662b96097f1987d61134ba306799b2a883a2bef862b4d400fae8ca6",
+        "tools_digest": "c42134f6138a5e17e07820fa1062896e96cbc19d9e4fc02ecfadb81132bf1e91",
+        "utc": "2026-12-20T20:37:44Z"
+      }
+    ],
+    "verified": true
+  },
+  "recent_rollback": {
+    "copy": "fb55a122fc7a78e938d40a6819cb9ec1be5f532d6c993661d6fd0c48a43e5426",
+    "copy_verified": true,
+    "original": "38620b353b8af2db66eeda0da9dd24b44aa466faa2b20521d5ec2189c7ec1065",
+    "original_retained": true
+  },
+  "release": {
+    "active_writers": 1,
+    "app_version": "0.5.3",
+    "container": "504c85ae61cadc9fd99f24b27aeaf514478d258baaf6522615df8dd4e0179c04",
+    "distribution_version": "0.5.3",
+    "files": 156,
+    "image": "sha256:8cf948a1da2b86c3b14ee9e6ae126dc1dc8f4eafa1bc29782f658ba96eb5deb3",
+    "main": "8c89155b351cafbc6dc9bc6f2a78a3d39aa64854",
+    "packages": 31,
+    "rollout_end": "2026-12-20T20:36:16Z",
+    "rollout_start": "2026-12-20T20:34:22Z",
+    "site_restored": true,
+    "transfers": [
+      {
+        "drain_and_activate_s": 1.913,
+        "from_port": 9330,
+        "old_exit": 143,
+        "route_s": 0.083,
+        "to_port": 19330,
+        "utc": "2026-12-20T20:35:14Z",
+        "warm_s": 49.338
+      },
+      {
+        "drain_and_activate_s": 1.677,
+        "from_port": 19330,
+        "old_exit": 143,
+        "route_s": 0.086,
+        "to_port": 9330,
+        "utc": "2026-12-20T20:36:05Z",
+        "warm_s": 48.908
+      }
+    ]
+  },
+  "source_commit_at_build": "8c89155b351cafbc6dc9bc6f2a78a3d39aa64854",
+  "tests": {
+    "passed": 65,
+    "skipped": 1
+  }
+}

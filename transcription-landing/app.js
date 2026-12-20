@@ -4,7 +4,7 @@ const url = byId("url"), seconds = byId("seconds"), audio = byId("clip");
 const query = new URLSearchParams(location.search);
 const source = query.get("from");
 // Entry channels, the same list as in services/guides/portal.js.
-const channels = "school metis portal market examples free-tools mcp-tools argus-chat community widget partner telegram youtube pinterest bluesky x qiita speechischeap shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript devto-sellers devto-buyers japan-guide podcast-quote share".split(" ");
+const channels = "school metis portal market examples free-tools mcp-tools argus-chat community widget partner telegram youtube pinterest bluesky x qiita kaggle speechischeap shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript devto-sellers devto-buyers japan-guide podcast-quote share".split(" ");
 const sources = ["audio", "services", "podcast", "interview", ...channels];
 const from = sources.includes(source) ? source : "other";
 // Our own links carry the entry channel in ch. It is logged with the quote and never sent to the provider.
@@ -112,6 +112,22 @@ function update() {
 const lengthHint = location.hash.match(/^#duration=(\d{1,5})$/);
 if (["audio", "podcast", "podcast-quote", "interview", "widget"].includes(from) && lengthHint && Number(lengthHint[1]) >= 6 && Number(lengthHint[1]) <= 86400) {
   seconds.value = lengthHint[1];
+}
+// A public enclosure from the podcast catalogue is a proposed input. The visitor still submits the quote.
+if (from === "podcast") {
+  const hint = new URLSearchParams(location.hash.slice(1));
+  const mediaHint = hint.get("media");
+  const durationHint = hint.get("duration");
+  if (mediaHint && mediaHint.length <= 2000 && /^\d{1,5}$/.test(durationHint || "") &&
+      Number(durationHint) >= 6 && Number(durationHint) <= 86400) {
+    try {
+      const proposed = new URL(mediaHint);
+      if (["http:", "https:"].includes(proposed.protocol) && !proposed.username && !proposed.password) {
+        url.value = proposed.href;
+        seconds.value = durationHint;
+      }
+    } catch { /* Leave the form empty for an invalid link. */ }
+  }
 }
 byId("quote").oninput = update;
 document.querySelectorAll("[data-sec]").forEach(b => b.onclick = () => { seconds.value = b.dataset.sec; update(); });

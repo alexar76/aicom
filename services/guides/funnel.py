@@ -23,7 +23,7 @@ from urllib.parse import parse_qs
 # The same list is in portal.js, transcription-landing/app.js and japan-esim/app.js; test_funnel.py compares them.
 CHANNELS = set(
     "school metis portal market examples free-tools mcp-tools argus-chat community widget partner "
-    "telegram youtube pinterest bluesky x qiita speechischeap "
+    "telegram youtube pinterest bluesky x qiita kaggle speechischeap "
     "shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases "
     "blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers "
     "devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript "
@@ -60,7 +60,7 @@ ACTIONS = {
     "ocr-quoted": ("halowerk", "price_shown"), "ocr-unavailable": ("halowerk", "price_failed"),
     "ocr-command": ("halowerk", "use"), "info-command": ("agent402", "use"), "search-command": ("tavily", "use"),
     **{k: ("-", "use") for k in ("citation", "copy", "download", "ocr-local", "pdf-local", "external-search",
-                                 "share-trip")},
+                                 "share-trip", "estimate")},
 }
 
 LINE = re.compile(r'^(\S+) \S+ \S+ \[([^\]]+)\] "(GET|POST) (\S+) [^"]*" (\d+) \S+ "[^"]*" "([^"]*)"')
@@ -119,12 +119,15 @@ def classify(method, target, status):
         # What a whole podcast would cost (2026-12-19): the estimate is the price shown, Speech is Cheap's pages the
         # handoff, a search or a shared card a use of the tool.
         stage = {("result", "catalogue"): "price_shown", ("outbound", "free"): "handoff",
-                 ("outbound", "pricing"): "handoff", ("share", "card"): "use", ("search", "name"): "use"}.get(
+                 ("outbound", "pricing"): "handoff", ("share", "card"): "use", ("search", "name"): "use",
+                 ("episode", "quote"): "use"}.get(
             (one(args, "action"), kind))
         if stage:
             return channel, via, "audio", "speech-is-cheap", stage, "catalogue-" + one(args, "action")
         return None
     if path == "/services/esim/japan/event" and status == "204":
+        if one(args, "action") == "estimate" and one(args, "provider") == "-":
+            return channel, via, "travel", "-", "use", "esim/japan"
         stage = {"ready": "price_shown", "unavailable": "price_failed", "outbound": "handoff"}.get(one(args, "action"))
         if stage and one(args, "provider") in ("tutu", "atli"):
             return channel, via, "travel", one(args, "provider"), stage, "japan"
@@ -216,6 +219,15 @@ def video_entries(counts):
     return [{"video": video, "views": views} for video, views in sorted(entries.items())]
 
 
+def tool_uses(counts):
+    entries = Counter()
+    for (_, audience, channel, _, _, _, stage, detail), n in counts.items():
+        if audience == "browser" and stage == "use":
+            entries[channel, detail] += n
+    return [{"channel": channel, "tool": detail, "actions": actions}
+            for (channel, detail), actions in sorted(entries.items())]
+
+
 def render(counts):
     out = ["utc_day audience channel via area seller stage detail count"]
     out += [" ".join((*key, str(n))) for key, n in sorted(counts.items())]
@@ -230,6 +242,10 @@ def render(counts):
     if videos:
         out += ["", "YouTube landing views by video, whole period", "video views"]
         out += [f"{video['video']} {video['views']}" for video in videos]
+    uses = tool_uses(counts)
+    if uses:
+        out += ["", "Browser tool actions by channel, whole period", "channel tool actions"]
+        out += [f"{row['channel']} {row['tool']} {row['actions']}" for row in uses]
     return "\n".join(out)
 
 
@@ -243,6 +259,7 @@ def summary(counts, day):
                          "shown": sellers[(s, c, "price_shown")], "failed": sellers[(s, c, "price_failed")],
                          "handoff": sellers[(s, c, "handoff")]} for s, c in sorted({k[:2] for k in sellers})],
             "videoEntries": video_entries(counts),
+            "toolUses": tool_uses(counts),
             "noScriptViews": other["no-script"], "sweepViews": other["sweep"], "excludedViews": other["excluded"]}
 
 
