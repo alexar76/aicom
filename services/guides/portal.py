@@ -6,15 +6,17 @@ import shutil
 import re
 import explore
 import pilots
+import carrier
 from catalogue import LANG, LANG_NAMES, text
 from prices import TRIPS
 
 ROOT = 'https://modelmarket.dev'
 HERE = Path(__file__).resolve().parent
 GROUPS = ('travel','audio','documents','research')
-TOOLS = {'esim':'travel','transcription':'audio',**{k:v[0] for k,v in {**pilots.OFFERS,**explore.TASKS}.items()}}
+TOOLS = {'esim':'travel','transcription':'audio',**{k:v[0] for k,v in {**pilots.OFFERS,**explore.TASKS}.items()},carrier.KEY:'research'}
 COUNTRIES = dict(sorted({**{k:v[0] for k,v in TRIPS.items()},'japan':'jp'}.items()))
 PATHS = {k:k if k in ('esim','transcription') else group+'/'+k for k,group in TOOLS.items()}
+PATHS[carrier.KEY] = carrier.ROUTE
 
 
 def url(lang, route=''):
@@ -42,7 +44,7 @@ def enhance(html,route):
 def links(lang, section='', skip=''):
     t=lambda key:text(lang,key)
     def item(key,group):
-        badge='quote' if key in ('transcription','esim') else 'guide' if key=='web-search' else 'local'
+        badge='quote' if key in ('transcription','esim',carrier.KEY) else 'guide' if key=='web-search' else 'local'
         return f'<a class="item" href="{url(lang,PATHS[key])}"><small>{t(badge)}</small>{t(key)} <span>↗</span></a>'
     return '<div class="options">'+''.join(item(k,g) for k,g in TOOLS.items() if (not section or g==section) and k!=skip)+'</div>'
 
@@ -53,7 +55,7 @@ def destinations(lang):
         for k,cc in COUNTRIES.items())+'</div>'
 
 
-def shell(lang,route,group,title,lead,body,scripts=(),embed=False):
+def shell(lang,route,group,title,lead,body,scripts=(),embed=False,hero_side=None):
     t=lambda k:text(lang,k)
     loc=ROOT+url(lang,route)
     key=route.split('/')[-1] or 'home'
@@ -63,7 +65,8 @@ def shell(lang,route,group,title,lead,body,scripts=(),embed=False):
     src=''.join(f'<script defer src="/services/{s}.js"></script>' for s in ('portal',*scripts))
     header=f'<header><div class="wrap"><a class="brand" href="{url(lang)}">ModelMarket</a><nav>{nav}</nav></div></header><div class="wrap">{languages(route,lang)}</div>'
     footer=f'<footer class="wrap"><a href="{url(lang)}">{t("home")}</a><a href="{url(lang,"widgets")}">{t("widgets")}</a><a href="/">ModelMarket ↗</a></footer>'
-    hero=f'<div class="hero"><div><div class="tag"><a href="{url(lang)}">{t("home")}</a> / {t(group)}</div><h1>{esc(title)}</h1><p>{esc(lead)}</p></div><img src="/services/art/{group}.svg" alt="" width="480" height="220"></div>' if route else ''
+    side=hero_side if hero_side is not None else f'<img src="/services/art/{group}.svg" alt="" width="480" height="220">'
+    hero=f'<div class="hero"><div><div class="tag"><a href="{url(lang)}">{t("home")}</a> / {t(group)}</div><h1>{esc(title)}</h1><p>{esc(lead)}</p></div>{side}</div>' if route else ''
     extra='<meta name="robots" content="noindex">' if embed else alternates(route)
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} · ModelMarket</title><link rel="canonical" href="{loc}">{extra}
@@ -260,7 +263,7 @@ def build(out,routes):
         shutil.copy(HERE/'node_modules'/path,engine)
     for pkg in ('pdfjs-dist','tesseract.js','tesseract.js-core'):
         shutil.copy(HERE/'node_modules'/pkg/('LICENSE.md' if pkg=='tesseract.js' else 'LICENSE'),engine/(pkg+'-LICENSE.txt'))
-    for f in ('atlas.svg','portal.css','portal.js','pilots.js'):
+    for f in ('atlas.svg','portal.css','portal.js','pilots.js','carrier.css','carrier.js','carrier-status.json'):
         shutil.copy(HERE/f,out)
     for route in routes:
         if route.startswith('esim/') or route=='transcription':
@@ -276,8 +279,11 @@ def build(out,routes):
     for lang in LANG:
         write(out,lang,'',home(lang))
         write(out,lang,'widgets',widgets(out,lang))
+        write(out,lang,carrier.ROUTE,carrier.page(lang,shell))
         if lang!='en':
             write(out,lang,'esim/japan',japan(lang))
             for key in (*GROUPS,*TOOLS):
+                if key == carrier.KEY:
+                    continue
                 write(out,lang,PATHS.get(key,key),localized(lang,key))
-    return [ROOT+url(l,r) for l in LANG for r in ('',*routes,'widgets')]
+    return [ROOT+url(l,r) for l in LANG for r in ('',*routes,'widgets',carrier.ROUTE)]

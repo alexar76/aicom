@@ -83,6 +83,14 @@ class Capability:
     output_schema: dict
 
 
+#: Sample requests a buyer might make that each capability answers, written by the publisher.
+REPRESENTATIVE_QUERIES: dict[str, list[str]] = {
+    "github.digest.order@v1": ["digest of a GitHub user's recent activity", "summarise what an account did this week on GitHub",
+                               "order a GitHub activity report"],
+    "github.digest.result@v1": ["get my GitHub digest result", "status of a GitHub digest job", "fetch a finished activity digest"],
+}
+
+
 ORDER = Capability(
     "github-digest-order", "github.digest.order@v1", "Order a GitHub activity digest",
     "Order a digest of a GitHub user's or organization's public activity over the last 1-7 days. This call reads "
@@ -439,7 +447,10 @@ def create_app(*, post_webhook=None, github_get=None, answers=None, clock=time.t
                 "price_per_call_usd": c.price_usd, "publisher": publisher, "publisher_id": publisher,
                 "provider_pubkey": signer().public_key, "input_schema": c.input_schema,
                 "output_schema": c.output_schema, "category": c.category,
-                "p50_latency_ms": 1500 if c is ORDER else 60, "success_rate_30d": 0.95}
+                "p50_latency_ms": 1500 if c is ORDER else 60, "success_rate_30d": 0.95,
+                # Sample requests a buyer might make: hubs rank search by them, ARD registries index by them.
+                **({"representative_queries": REPRESENTATIVE_QUERIES[c.capability_id]}
+                   if c.capability_id in REPRESENTATIVE_QUERIES else {})}
 
     async def register() -> int:
         hub, token = os.getenv("AIMARKET_HUB_URL", "").rstrip("/"), os.getenv("AIMARKET_PUBLISHER_TOKEN", "")

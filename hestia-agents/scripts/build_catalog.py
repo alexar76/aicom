@@ -790,7 +790,7 @@ def japan_comparison(lang: str) -> str:
     prompt, *names = RETAIL_EXAMPLES[lang]
     links = " · ".join(
         f'<a href="https://modelmarket.dev/services/esim{path}?from=hestia">{html.escape(name)}</a>'
-        for path, name in zip(("/france", "/germany", "/spain", ""), names)
+        for path, name in zip(("/france", "/germany", "/spain", ""), names, strict=True)
     )
     return (f'<p class="japan-comparison"><a href="https://modelmarket.dev/services/esim/japan?from=hestia">{html.escape(label)} ↗</a>'
             f'<br>{html.escape(prompt)} · {links}<br><small>{html.escape(note)}</small></p>')

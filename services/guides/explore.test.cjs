@@ -8,7 +8,7 @@ const live=process.argv.includes('--live');
 const root='https://modelmarket.dev/services/';
 const urls=[...fs.readFileSync(path.join(out,'sitemap.xml'),'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const pages=urls.filter(u=>u!==root+'esim/japan' && (u===root+'esim'||/^(esim\/|audio\/(srt|podcast)|documents\/(remove|image)|research\/(compare|clean))/.test(u.slice(root.length))));
-assert.equal(new Set(urls).size,286);
+assert.equal(new Set(urls).size,291);
 assert.equal(pages.length,44);
 (async()=>{
  const browser=await chromium.launch();

@@ -156,7 +156,8 @@ def test_no_diagnosis_for_a_good_signature_or_an_altered_field(handle) -> None:
         good = handle({"authorization": vector["authorization"], "signature": vector["signature"],
                        "network": "base", "primary_type": vector["kind"]})
         assert by_name(good)["signer"]["ok"] is True and "diagnosis" not in good
-        altered = dict(vector["authorization"], value=str(int(vector["authorization"]["value"]) + 1))
+        value = str(int(vector["authorization"]["value"]) + 1)
+        altered = dict(vector["authorization"], value=value)
         bad = handle({"authorization": altered, "signature": vector["signature"], "network": "base",
                       "primary_type": vector["kind"]})
         assert by_name(bad)["signer"]["ok"] is False and "diagnosis" not in bad

@@ -27,7 +27,7 @@ CHANNELS = set(
     "shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases "
     "blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers "
     "devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript "
-    "devto-sellers devto-buyers japan-guide podcast-quote share".split()
+    "devto-sellers devto-buyers japan-guide podcast-quote share freight-booker freight-majana freight-izy freight-dci freight-loadlinkers freight-blog freight-devto freight-bluesky freight-linkedin freight-partner".split()
 )
 YOUTUBE_LANDINGS = {
     "japan-activation": "esim/japan", "korea-data": "esim/south-korea", "france-eight-days": "esim/france",
@@ -49,8 +49,9 @@ PAGES.update({"esim/" + c: "travel" for c in COUNTRIES})
 PAGES.update({"audio/" + k: "audio" for k in ("srt-to-text", "podcast-transcription-cost", "interview-transcription")})
 PAGES.update({"documents/" + k: "documents" for k in ("image-to-pdf", "remove-line-breaks", "scan-to-text", "pdf-info")})
 PAGES.update({"research/" + k: "research" for k in ("clean-tracking-links", "compare-text", "web-search")})
+PAGES["freight/carrier-authority-check"] = "freight"
 # A page that shows a seller's price. Every other page is a free tool or a guide.
-OFFERS = {"transcription", "esim/japan", *("esim/" + c for c in COUNTRIES)}
+OFFERS = {"transcription", "esim/japan", "freight/carrier-authority-check", *("esim/" + c for c in COUNTRIES)}
 KEYS = {(page.split("/")[-1] or "home"): page for page in PAGES if not page.startswith("embed/")}
 
 # Actions of /services/event: seller and stage. A seller's name means the click or the price was that seller's.
@@ -59,6 +60,9 @@ ACTIONS = {
     "agent402": ("agent402", "handoff"), "tavily": ("tavily", "handoff"), "laso": ("laso", "handoff"),
     "ocr-quoted": ("halowerk", "price_shown"), "ocr-unavailable": ("halowerk", "price_failed"),
     "ocr-command": ("halowerk", "use"), "info-command": ("agent402", "use"), "search-command": ("tavily", "use"),
+    "carrier-request": ("nibiashara", "price_request"), "carrier-quoted": ("nibiashara", "price_shown"),
+    "carrier-unavailable": ("nibiashara", "price_failed"), "carrier-official": ("-", "use"),
+    "carrier-command": ("nibiashara", "use"), "carrier-payment-instructions": ("nibiashara", "handoff"),
     **{k: ("-", "use") for k in ("citation", "copy", "download", "ocr-local", "pdf-local", "external-search",
                                  "share-trip", "estimate")},
 }
@@ -141,7 +145,7 @@ def classify(method, target, status):
     hit = PORTAL.fullmatch(path)
     if hit and status in ("200", "304") and (hit[1] or "") in PAGES:
         page = hit[1] or ""
-        seller = "speech-is-cheap" if page == "transcription" else "-"
+        seller = {"transcription":"speech-is-cheap","freight/carrier-authority-check":"nibiashara"}.get(page,"-")
         return channel, via, PAGES[page], seller, "offer" if page in OFFERS else "view", page or "home"
     return None
 

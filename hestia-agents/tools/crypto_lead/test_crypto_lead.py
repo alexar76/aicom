@@ -37,7 +37,8 @@ class RuleTests(unittest.TestCase):
             "INSERT INTO paper_positions(venue,symbol,signal_ms,quantity,due) VALUES(?,?,?,?,?)",
             ("retired", "ETHUSDT", 1000000, "20", 2000),
         )
-        db.execute("INSERT INTO alerts(symbol,entry_ms,observed_ms) VALUES('SOLUSDT',5000000,5000000)")
+        db.execute("INSERT INTO alerts(symbol,entry_ms,observed_ms) "
+                   "VALUES('SOLUSDT',5000000,5000000)")
         with (
             patch.object(paper.time, "time", return_value=5000),
             patch.object(paper, "dex", return_value=(10050000, "0x2")) as sell,

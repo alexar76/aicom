@@ -51,6 +51,22 @@ class FunnelTest(unittest.TestCase):
         self.assertEqual(funnel.classify("POST", request + "&ch=youtube", "200"),
                          ("youtube", "podcast-quote", "audio", "speech-is-cheap", "price_request", "custom"))
 
+    def test_carrier_pilot_funnel(self):
+        landing = "/services/es/freight/carrier-authority-check?from=freight-majana"
+        self.assertEqual(funnel.classify("GET", landing, "200"),
+                         ("freight-majana", "entry", "freight", "nibiashara", "offer", "freight/carrier-authority-check"))
+        prefix = "/services/event?page=carrier-authority-check&from=freight-booker&action="
+        for action, seller, stage in (
+            ("carrier-request", "nibiashara", "price_request"),
+            ("carrier-quoted", "nibiashara", "price_shown"),
+            ("carrier-unavailable", "nibiashara", "price_failed"),
+            ("carrier-official", "-", "use"),
+            ("carrier-command", "nibiashara", "use"),
+            ("carrier-payment-instructions", "nibiashara", "handoff"),
+        ):
+            self.assertEqual(funnel.classify("GET", prefix + action, "204"),
+                             ("freight-booker", "-", "freight", seller, stage, "freight/carrier-authority-check"))
+
     def test_the_podcast_catalogue(self):
         page = funnel.classify("GET", "/services/podcast-catalogue?from=youtube", "200")
         self.assertEqual((page[0], page[2]), ("youtube", "audio"))

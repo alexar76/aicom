@@ -2,7 +2,7 @@
 
 Runs on the modelmarket.dev host and asks our own podcast catalogue service (127.0.0.1:9471, the same code the public
 page uses) for each show, one at a time; the service reads the show's public RSS feed. One extra request to Apple's
-lookup gives the episode count Apple's directory holds, to spot feeds that list only recent episodes.
+lookup gives the episode count Apple's directory holds, to compare with the first public RSS page.
   python3 measure.py top100.json > results.json      (top100.json: Apple's chart JSON, fetched beforehand)
 """
 import json, sys, time, urllib.request, urllib.error

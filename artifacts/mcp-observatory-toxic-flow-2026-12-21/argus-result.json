@@ -1,0 +1,17 @@
+{
+  "syntheticOnly": true,
+  "outcome": "success",
+  "autoMemoryInModelRequest": true,
+  "recalledInToolResult": true,
+  "requestSensitivity": [
+    null,
+    null
+  ],
+  "approvalRequests": 0,
+  "recallNeedsApproval": false,
+  "webFetchNeedsApproval": false,
+  "defaultLaptopGated": false,
+  "defaultProductionGated": true,
+  "networkBlockedInFixture": true,
+  "modelRequests": 2
+}

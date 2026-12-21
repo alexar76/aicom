@@ -42,7 +42,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from uni.capabilities import Catalogue, load_catalogue  # noqa: E402
+from uni.capabilities import REPRESENTATIVE_QUERIES, Catalogue, load_catalogue  # noqa: E402
 
 HUB_VERSION = "3.2.1"
 PROTOCOL_RELEASE = "0.1.0"
@@ -185,6 +185,10 @@ class Satellite:
                 # else here makes the row a re-export, and the hub skips those.
                 "source_hub": "local",
                 "source_hub_name": self.catalogue.name,
+                # Sample requests a buyer might make (capabilities/representative_queries.json): hubs rank
+                # search by them and ARD registries index by them.
+                **({"representative_queries": REPRESENTATIVE_QUERIES[cap.capability_id]}
+                   if cap.capability_id in REPRESENTATIVE_QUERIES else {}),
             })
         return out
 

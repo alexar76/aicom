@@ -51,7 +51,8 @@ def update(db):
             opened = int(time.time())
             with db:
                 db.execute(
-                    "INSERT OR IGNORE INTO paper_positions VALUES('uniswap','ETHUSDT',?,?,?,?,?,NULL,NULL,NULL)",
+                    "INSERT OR IGNORE INTO paper_positions "
+                    "VALUES('uniswap','ETHUSDT',?,?,?,?,?,NULL,NULL,NULL)",
                     (signal, opened, block, str(quantity), opened + 3600),
                 )
         except Exception:

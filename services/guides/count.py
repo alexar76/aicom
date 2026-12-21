@@ -30,6 +30,8 @@ for name, group in {'scan-to-text':'documents','pdf-info':'documents','prepaid-b
     ROUTES[PAGE+'/'+group+'/'+name]=name
     ACTIONS[name]=ACTIONS[group] | {'ocr-local','pdf-local','copy','external-search','laso'}
 ROUTES[PAGE+'/widgets']='widgets'
+ROUTES[PAGE+'/freight/carrier-authority-check']='carrier-authority-check'
+ACTIONS['carrier-authority-check']={'carrier-request','carrier-quoted','carrier-unavailable','carrier-official','carrier-command','carrier-payment-instructions'}
 BASE_ROUTES = ROUTES.copy()
 for lang in ('ru','es','fr','zh'):
     ROUTES.update({PAGE+'/'+lang+path.removeprefix(PAGE):key for path,key in BASE_ROUTES.items() if path not in ENGLISH_ONLY})
@@ -40,7 +42,7 @@ PLACEMENTS = set(
     "shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases "
     "blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers "
     "devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript "
-    "devto-sellers devto-buyers japan-guide podcast-quote share".split()
+    "devto-sellers devto-buyers japan-guide podcast-quote share freight-booker freight-majana freight-izy freight-dci freight-loadlinkers freight-blog freight-devto freight-bluesky freight-linkedin freight-partner".split()
 )
 
 

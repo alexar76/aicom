@@ -14,6 +14,8 @@ malformed input with `ValueError` rather than a traceback.
 from __future__ import annotations
 
 import importlib
+import json
+from pathlib import Path
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
@@ -45,6 +47,15 @@ class Catalogue:
     @property
     def by_id(self) -> dict[str, Capability]:
         return {c.capability_id: c for c in self.capabilities}
+
+
+#: capability_id -> sample requests a buyer might make (representative_queries.json, written by the
+#: publisher; aimarket-protocol spec §3.1). "_" keys are notes.
+REPRESENTATIVE_QUERIES: dict[str, list[str]] = {
+    k: v for k, v in json.loads(
+        (Path(__file__).with_name("representative_queries.json")).read_text(encoding="utf-8")).items()
+    if not k.startswith("_")
+}
 
 
 #: The bubble's satellites. Names are its own — this is a parallel world, not a copy of ours

@@ -138,6 +138,63 @@ shown it.
   --setenv=HISTOR_DATASET_MODULE_FORCE=1 /usr/local/sbin/histor-export-dataset --now` (the script's defaults are
   the original instance), started 19:47 UTC; it uploads to Hugging Face as `snapshot-2026-12-20`.
 
+## ML-DSA on v2 · 21 December 2026, 03:58 UTC (owner: «ML-DSA после обхода», then «Включай ML-DSA»)
+
+v2's first crawl finished at 02:39:46 UTC (run 37: 8,000 packages attempted over four runs since 16:33). The first v2
+open-data snapshot followed at 02:41 (200 MB, `snapshot-2026-12-21`, 548 changes with ids from 1,000,000, its card
+linking the original's final snapshot); the original's final snapshot had finished at 21:12 UTC on 20 December (11 GB,
+436,980 changes, Hugging Face `snapshot-2026-12-20`). Last night's off-host backup (02:08–02:52 UTC) carried both logs
+(`pg_dumps: 2`, `log_v2`).
+
+- `/opt/histor-log-v2/compose.yml`: `HISTOR_CHECKPOINT_MLDSA44: "1"` beside `HISTOR_PQC` (previous copy in
+  `switch-20261220/compose.yml.before-mldsa-<stamp>`), same in `compose.switch.yml`; the log container recreated
+  (same image `6853045a…`), healthy in seconds. No crawl was running.
+- HISTOR made `checkpoint-mldsa44.key` on the data bind; meta `checkpoint_mldsa44_from_size` 119,579, key id
+  `73691f25`; `/api/v1/issuer` lists `checkpoint.mldsa44.vkey` and `fromTreeSize` 119,579. The published checkpoint at
+  119,582 carries two lines of `logs.modelmarket.dev/log/v2` (Ed25519 and ML-DSA-44, type 0x06).
+- 04:00 UTC push: all seven witnesses (eight lines) cosigned 119,594, a head with both log lines.
+- `histor.witnessed@v1`'s `check_note` (hestia-agents, run locally on that cosigned note) verifies it with seven
+  witnesses; the extra log line is ignored as signed-note says.
+- Backup: `histor-log-v2-backup` started by hand at 03:58 UTC; `keys-20261221T035821Z.tar` holds
+  `data/checkpoint-mldsa44.key`. A start without that file is refused from now on, so it must stay in every backup;
+  the off-host run tonight takes the whole bind.
+- MOMUS: `rebind.sh` with `HISTOR_CONTAINER=histor-log-v2-log-1` → "already bound" (image unchanged).
+
+## Error sweep · 21 December 2026, 04:40–05:30 UTC (owner: «проверь внимательно есть ли еще ошибки»)
+
+Every URL pattern that answered 200 at least three times before 16:37 UTC on 20 Dec was compared with how it answers
+after (nginx access logs of 20–21 Dec), and every table's rows were compared between the two databases. Found and
+fixed, all live and checked on the public site:
+
+1. **`/log` redirect loop.** nginx answered `/log` with 301 → `/log/` (a prefix location with proxy_pass) and the
+   original instance sends `/log/` back to `/log` with 307: every direct visit, bookmark and crawler since the switch.
+   `location = /log` now goes to v2's own page (200; `/log/` → `/log`).
+2. **Confirmation-hint event numbers** (`extras_changes.seq`, the `event=` of
+   `/s/<id>?approval_relaxing=true&event=N` and of `/api/v1/servers/<id>?…`): per database, like change ids.
+   175 × 404 after the switch against 8 before (Baidu, Semrush, people). v2 already had 237 events numbered 1–237.
+   With the owner's «перенумеровывай»: v2's 237 rows moved to 1,000,000–1,000,236 inside one locked transaction, and
+   `extras_changes_seq_seq` continues from there (the seq is in no signed entry; only links and feeds use it). nginx:
+   `map "$arg_approval_relaxing|$arg_event"` sends 1–6-digit events on `/s/<hex>` and `/api/v1/servers/<hex>` to the
+   original. Checked: events 443407 and 383347 open with the original's record.
+3. **Old cursors.** `/changes?…&before=N` and `/api/v1/changes?…&before=N` with N ≤ 6 digits (a page reached before
+   the switch) now continue in the original log instead of an empty v2 page; v2's own seven-digit cursors stay on v2.
+4. **Server cards.** v2 has read 30,000 of the original's 72,765 cards (3,000 a round); `/api/v1/servers/<hex>/card`
+   that v2 answers 404 is taken from the original, like labels.
+
+`security_events.seq` is per database too (the original to 897,667). Nobody reads `/api/v1/security-events` (no request
+in four days of logs, no consumer in the repository), but a reader with an old cursor would have seen nothing until v2
+passed 897,667. With the owner's «да» (05:4x UTC): v2's 9,405 events moved to 1,000,000–1,009,404 in one locked
+transaction, the sequence continues from there; `webhook_cursors` is empty. Checked: `after=897667` returns v2's events
+from cursor 1,000,000. Watch subscriptions, payments, webhook cursors,
+client reports: none in either database. Classifier verdicts (4,200 in the original, 0 in v2): the classifier has no
+API key on either instance, so nothing new is made; the old verdicts stay in the original's final snapshot. Signed
+revisions (8 in the original): v2 reads the same publisher indexes (`HISTOR_REVISION_SOURCES`). Settings present
+only in the original's container all equal the code defaults, except the receipts issuers and the witness logs,
+which stay with the original instance by design. `/ai-market/v2/health` and `/mcp` answered 404 before the switch
+too. `/.well-known/aicom-histor-runtime.json` is 403 outside admin-vps by design.
+
+Previous nginx files: `/root/histor.modelmarket.dev.nginx.before-{log-exact,events,cursor-card}-20261221`.
+
 ## State found (14:30 UTC)
 
 | | Original log | Log v2 |
