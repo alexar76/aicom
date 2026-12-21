@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# indep_r6.sh [build|rollback] — independentai-hub.service onto a copy of its running venv (hub-3260-20261221) with
+# indep_r6.sh [build|rollback] — independentai-hub.service onto a copy of its running venv (hub-toxic-flow-6b51c1728, another session's roll of 6b51c1728) with
 # four files of hub 3.26.1 (aimarket node sample requests, pipeline.run and dynamis.chat.pack listings). Drop-in
 # sorts after the 3.26.0 one; rollback removes it.
 set -euo pipefail
 D="$(cd "$(dirname "$0")" && pwd)"
 U=independentai-hub.service
-OLD=/opt/independentai/venvs/hub-3260-20261221
+OLD=/opt/independentai/venvs/hub-toxic-flow-6b51c1728
 NEWV=/opt/independentai/venvs/hub-3261-20261221
-DROP=/etc/systemd/system/$U.d/zzzzzzzzzzzzzzzzzzz-hub-3261-20261221.conf
+DROP=/etc/systemd/system/$U.d/zzzzzzzzzzzzzzzzzzzzz-hub-3261-20261221.conf
 H=http://127.0.0.1:9083/ai-market/v2/health
 SP="lib/python3.12/site-packages/aimarket_hub"
 # file  sha256 the running file must have  sha256 of the new file
