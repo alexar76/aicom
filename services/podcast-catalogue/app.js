@@ -18,7 +18,7 @@ function hit(action, kind) {
   fetch('/services/podcast-catalogue/event?' + params, {cache: 'no-store', credentials: 'omit', keepalive: true}).catch(() => {});
 }
 
-const usd = n => '$' + n.toLocaleString('en-US', n < 100 ? {minimumFractionDigits: 2, maximumFractionDigits: 2} : {maximumFractionDigits: 0});
+const usd = n => '$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const whole = n => Math.round(n).toLocaleString('en-US');
 
 async function getJson(url) {
@@ -60,7 +60,7 @@ $('#podcastFind').addEventListener('submit', async event => {
       const name = document.createElement('b');
       name.textContent = show.name;
       const meta = document.createElement('small');
-      meta.textContent = show.artist + (show.episodes ? ' · ' + whole(show.episodes) + ' episodes' : '');
+      meta.textContent = show.artist + (show.episodes ? ' · ' + whole(show.episodes) + ' listed by Apple' : '');
       text.append(name, meta);
       button.append(img, text);
       button.addEventListener('click', () => loadShow(show.id));
@@ -75,10 +75,10 @@ $('#podcastFind').addEventListener('submit', async event => {
 });
 
 async function loadShow(id) {
-  $('#status').textContent = 'Reading the show’s feed and adding up every episode…';
+  $('#status').textContent = 'Reading linked RSS pages and checking for repeats…';
   $('#result').hidden = true;
   try {
-    const show = await getJson('/services/podcast-catalogue/feed?id=' + encodeURIComponent(id));
+    const show = await getJson('/services/podcast-catalogue/feed?v=2&id=' + encodeURIComponent(id));
     current = show;
     render(show);
     const params = new URLSearchParams(location.search);
@@ -102,6 +102,8 @@ function render(show) {
   $('#line').textContent = 'to transcribe ' + (show.missing ? whole(show.with_length) + ' of ' + whole(show.episodes) : 'all ' + whole(show.episodes)) +
     ' episodes · ' + whole(show.hours) + ' hours of audio';
   const facts = [
+    ['Public RSS', whole(show.pages) + (show.pages === 1 ? ' page' : ' pages') + ' · ' +
+      whole(show.duplicates) + (show.duplicates === 1 ? ' duplicate skipped' : ' duplicates skipped')],
     ['By card', usd(show.card_usd) + ' at $0.002 per audio minute'],
     ['As x402 jobs', usd(show.x402_usd) + ' in USDC, 0.01 per started five minutes of each file'],
     ['Average episode', whole(show.average_minutes) + ' min · longest ' + whole(show.longest_minutes) + ' min'],
@@ -135,7 +137,7 @@ function render(show) {
   select.onchange = updateEpisode;
   if (recent.length) updateEpisode();
   $('#fine').textContent = 'Lengths as the feed declares them, read ' + show.checked +
-    '. Speech is Cheap’s prices checked 17 December 2026; the price at the time of the job applies. Nothing is transcribed or charged here.';
+    '. The public feed may omit older or subscriber-only episodes. Prices checked 17 December 2026. The price at the time of the job applies. Nothing is transcribed or charged here.';
   $('#download').hidden = true;
   $('#shareStatus').textContent = '';
   $('#result').hidden = false;
@@ -168,7 +170,7 @@ function card(show) {
   ctx.fillRect(0, 0, 1080, 18);
   ctx.fillStyle = '#465e60';
   ctx.font = '600 40px -apple-system, "Segoe UI", Arial, sans-serif';
-  ctx.fillText('Transcribing every episode of', 90, 190);
+  ctx.fillText('Transcribing the public RSS feed of', 90, 190);
   ctx.fillStyle = '#172e31';
   ctx.font = '700 64px -apple-system, "Segoe UI", Arial, sans-serif';
   let y = 285;
@@ -178,7 +180,7 @@ function card(show) {
   }
   ctx.fillStyle = '#543ea8';
   ctx.font = '500 220px Georgia, serif';
-  ctx.fillText(usd(show.card_usd), 80, y + 200);
+  ctx.fillText(usd(show.card_usd), 80, y + 200, 920);
   ctx.fillStyle = '#465e60';
   ctx.font = '500 42px -apple-system, "Segoe UI", Arial, sans-serif';
   ctx.fillText(whole(show.with_length) + ' episodes · ' + whole(show.hours) + ' hours of audio', 90, y + 290);
@@ -192,7 +194,7 @@ function card(show) {
 $('#share').addEventListener('click', async () => {
   if (!current) return;
   const url = location.origin + location.pathname + '?id=' + current.id + '&from=share';
-  const text = 'Transcribing every episode of ' + current.name + ' would cost ' + usd(current.card_usd) + '. What would yours cost?';
+  const text = 'Transcribing ' + whole(current.with_length) + ' episodes from the public RSS feed of ' + current.name + ' would cost ' + usd(current.card_usd) + '. What would yours cost?';
   const status = $('#shareStatus');
   hit('share', 'card');
   const blob = await card(current).catch(() => null);

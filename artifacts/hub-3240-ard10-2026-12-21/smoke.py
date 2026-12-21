@@ -22,9 +22,13 @@ from aimarket_hub.models import Capability
 from aimarket_hub.signing import Signer
 from fastapi.testclient import TestClient
 
-assert aimarket_hub.__version__ == "3.26.0", aimarket_hub.__version__
+assert aimarket_hub.__version__ == "3.26.1", aimarket_hub.__version__
 assert hasattr(db_backend, "_queue_leaked_connection"), "3.23.3 pool reclaim missing"
 assert ard.urn("h.example", "p", "c") == "urn:air:h.example:p/c"
+from aimarket_hub.pipeline_provider import capability as _pipeline_capability
+assert _pipeline_capability().representative_queries, "3.26.1 pipeline.run sample requests missing"
+from aimarket_hub import node as _node
+assert "representative_queries" in {f.name for f in __import__("dataclasses").fields(_node.Capability)}, "3.26.1 node"
 
 with tempfile.TemporaryDirectory() as tmp:
     config = HubConfig()
