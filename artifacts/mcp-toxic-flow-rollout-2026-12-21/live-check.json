@@ -1,0 +1,93 @@
+{
+  "main": "6b51c17288ff3e120a9a3bd36533dd3d3385d78b",
+  "verified_utc": "2026-12-21T08:48:45.690689+00:00",
+  "hubs": [
+    {
+      "url": "https://modelmarket.dev",
+      "health": 200,
+      "nestedCredentialGuard": 403,
+      "localCredentialGuard": 403,
+      "fileHashesMatch": true,
+      "containerRestarts": 0
+    },
+    {
+      "url": "https://hub.modelmarket.dev",
+      "health": 200,
+      "nestedCredentialGuard": 403,
+      "fileHashesMatch": true,
+      "containerRestarts": 0
+    },
+    {
+      "url": "https://uni.modelmarket.dev",
+      "health": 200,
+      "nestedCredentialGuard": 403,
+      "fileHashesMatch": true,
+      "containerRestarts": 0
+    },
+    {
+      "url": "https://hunt.modelmarket.dev",
+      "health": 200,
+      "nestedCredentialGuard": 403,
+      "fileHashesMatch": true,
+      "containerRestarts": 0
+    },
+    {
+      "url": "https://hub.attestedmemory.net",
+      "health": 200,
+      "nestedCredentialGuard": 403,
+      "fileHashesMatch": true,
+      "containerRestarts": 0
+    },
+    {
+      "url": "https://independentai.network/hub",
+      "health": 200,
+      "nestedCredentialGuard": 403,
+      "fileHashesMatch": true,
+      "serviceActive": true
+    }
+  ],
+  "argus": [
+    {
+      "host": "attested",
+      "container": "argus",
+      "argus": "0.6.3",
+      "warden": "0.43.5",
+      "health": "healthy",
+      "compiledManifestMatches": true,
+      "restarts": 0,
+      "mcp": {
+        "connected": 0,
+        "blocked": 1,
+        "failed": 0
+      }
+    },
+    {
+      "host": "factory-vps",
+      "container": "argus",
+      "argus": "0.6.3",
+      "warden": "0.43.5",
+      "health": "healthy",
+      "compiledManifestMatches": true,
+      "restarts": 0,
+      "mcp": {
+        "connected": 0,
+        "blocked": 1,
+        "failed": 0
+      }
+    },
+    {
+      "host": "factory-vps",
+      "container": "argus-uni",
+      "argus": "0.6.3",
+      "warden": "0.43.5",
+      "health": "healthy",
+      "compiledManifestMatches": true,
+      "restarts": 0,
+      "mcp": {
+        "connected": 0,
+        "blocked": 1,
+        "failed": 0
+      }
+    }
+  ]
+}

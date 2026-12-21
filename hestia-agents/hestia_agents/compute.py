@@ -35,7 +35,8 @@ CROSS_METHOD = "urn:aimarket:method:hestia-cross-hearth-v1"
 
 # Ed25519 points of small order (orders 1, 2, 4, 8; sign bit cleared), as libsodium checks them.
 # `cryptography` (OpenSSL) accepts, under such a key, a signature valid for EVERY message, and no
-# secret exists for these keys; a key that arrives from someone else is refused if it is one. 2026-10-12.
+# secret exists for these keys; a key that arrives from someone else is refused if it is one.
+# 2026-10-12.
 _ED25519_SMALL_ORDER = frozenset(bytes.fromhex(h) for h in (
     "0000000000000000000000000000000000000000000000000000000000000000",
     "0100000000000000000000000000000000000000000000000000000000000000",
@@ -94,7 +95,8 @@ def signature_valid(document: dict[str, Any], public_key_b64: str) -> bool:
     if not isinstance(signature, dict) or signature.get("algorithm") != "ed25519":
         return False
     try:
-        key = Ed25519PublicKey.from_public_bytes(_strict_ed25519_key(base64.b64decode(public_key_b64, validate=True)))
+        raw = base64.b64decode(public_key_b64, validate=True)
+        key = Ed25519PublicKey.from_public_bytes(_strict_ed25519_key(raw))
         key.verify(
             base64.b64decode(str(signature.get("value") or ""), validate=True),
             object_canonical(document).encode(),

@@ -1,21 +1,24 @@
 """Translate with the operator-funded Dynamis route, then try advertised free chat offers.
 
-The agent owns no model. It asks the hub's search for chat-completion offers and keeps those it may use:
+The agent owns no model. It asks the hub's search for chat-completion offers and keeps those it
+may use:
   * the offer takes `messages` (a chat model);
   * it is free (an agent on the hearth holds no money);
   * the hub sees its route live.
-Among those it prefers the hub's relevance score, then lower p50 latency, then more observed calls. It
-calls the first through the hub and moves to the next when an answer is empty or fails; it tries at most
-four. The answer identifies the model that translated the text.
+Among those it prefers the hub's relevance score, then lower p50 latency, then more observed
+calls. It calls the first through the hub and moves to the next when an answer is empty or fails;
+it tries at most four. The answer identifies the model that translated the text.
 """
 
 HUB = "https://modelmarket.dev"
 DYNAMIS = "https://dynamis.modelmarket.dev/v1/internal/hestia/translate"
-LANGUAGES = {"en": "English", "ru": "Russian", "es": "Spanish", "fr": "French", "zh": "Simplified Chinese"}
+LANGUAGES = {"en": "English", "ru": "Russian", "es": "Spanish", "fr": "French",
+             "zh": "Simplified Chinese"}
+SEARCH = "/ai-market/v2/search?intent=chat%20completion%20with%20a%20language%20model&limit=20"
 
 
 def _offers():
-    reply = fetch(HUB + "/ai-market/v2/search?intent=chat%20completion%20with%20a%20language%20model&limit=20")  # noqa: F821
+    reply = fetch(HUB + SEARCH)  # noqa: F821
     if not reply.ok:
         raise RuntimeError("the market search answered " + str(reply.status))
     usable = []
@@ -55,14 +58,16 @@ def handle(payload):
         if direct.get("translation"):
             return {**direct, "tried_before": []}
     messages = [
-        {"role": "system", "content": "You are a translator. Reply with the translation only: no notes, no quotes."},
+        {"role": "system",
+         "content": "You are a translator. Reply with the translation only: no notes, no quotes."},
         {"role": "user", "content": "Translate into " + LANGUAGES[target] + ":\n\n" + text},
     ]
     tried = ["Dynamis: HTTP " + str(primary.status)]
     for offer in _offers()[:4]:
         body = {"product_id": offer["product_id"], "capability_id": offer["capability_id"],
                 "source_hub": offer.get("source_hub") or "local",
-                "input": {"messages": messages, "max_tokens": 400, "temperature": 0.2}, "max_price_usd": 0}
+                "input": {"messages": messages, "max_tokens": 400, "temperature": 0.2},
+                "max_price_usd": 0}
         reply = fetch(HUB + "/ai-market/v2/invoke", method="POST", json=body)  # noqa: F821
         name = offer["capability_id"] + " @ " + str(offer.get("source_hub") or "local")
         if reply.status == 0:
@@ -87,4 +92,5 @@ def handle(payload):
             },
             "tried_before": tried,
         }
-    raise RuntimeError("no free chat model on the market answered: " + ("; ".join(tried) or "none found"))
+    raise RuntimeError("no free chat model on the market answered: "
+                       + ("; ".join(tried) or "none found"))

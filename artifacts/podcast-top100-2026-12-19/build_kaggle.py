@@ -1,19 +1,25 @@
-"""Kaggle dataset from the 2026-12-19 measurement: one CSV row per show, the dataset description, and Kaggle metadata.
+"""Kaggle dataset from the 2026-12-19 measurement: 100 shows and the 26-show access review.
 
   python3 build_kaggle.py            writes kaggle/ and hf/ next to this file and checks the totals against the article
 
 Upload (kaggle 2.2.4, KAGGLE_API_TOKEN may be the token file's path):
   kaggle datasets create -p kaggle            first time
-  kaggle datasets version -p kaggle -m "..."  later versions
+  kaggle datasets version --keep-tabular -p kaggle -m "..."  later versions
 """
 import csv, json, pathlib
+from collections import Counter
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE / 'kaggle'
 DATA = json.loads((HERE / 'results-2026-12-19.json').read_text())
 SLUG = 'alexar76/top-100-us-podcasts-rss-archives-2026'
 ARTICLE = 'https://modelmarket.dev/blog/what-would-it-cost-to-transcribe-the-top-100-podcasts/'
-CALC = 'https://modelmarket.dev/services/podcast-catalogue?ch=kaggle'
+POST = HERE.parents[1] / 'modelmarket-blog' / 'posts' / ARTICLE.rstrip('/').split('/')[-1]
+REVIEW = json.loads((POST / 'access-review.json').read_text())
+assert DATA == json.loads((POST / 'data.json').read_text())
+assert REVIEW['measured_at'] == DATA['measured_at']
+CSV = 'top100-us-podcasts-2026-12-19.csv'
+FOLLOW_UP = 'access-review-2026-12-21.csv'
 
 COLUMNS = [
     ('rank', "Position in Apple's US Top Shows chart at 19:43 UTC, 19 December 2026"),
@@ -21,19 +27,37 @@ COLUMNS = [
     ('show', 'Show name as the chart gives it'),
     ('publisher', 'Publisher (artist name) as the chart gives it'),
     ('genre', "First genre in the chart entry"),
-    ('status', 'full: the feed lists at least 90% of the episodes Apple counts; trimmed: fewer; not_read: the feed was not read'),
-    ('not_read_reason', 'Why a feed was not read: feed_over_25mb or no_feed_in_lookup'),
-    ('apple_episode_count', "Episode count from the iTunes lookup (trackCount); it seems to stop near 2,000 for long-running shows"),
-    ('feed_episodes', 'Episodes listed in the public RSS feed'),
+    ('status', 'First-page RSS count relative to Apple trackCount (at_least_90_pct, below_90_pct or not_read)'),
+    ('not_read_reason', 'Read failure (feed_over_25mb or no_feed_in_lookup)'),
+    ('apple_episode_count', "iTunes lookup trackCount for this show"),
+    ('feed_episodes', 'Items on the first public RSS page'),
     ('episodes_with_duration', 'Feed episodes that declare a duration'),
-    ('episodes_without_duration', 'Feed episodes with no declared duration; these are not priced'),
+    ('episodes_without_duration', 'Items without usable durations, excluded from prices'),
     ('first_episode', 'Date of the oldest episode in the feed (YYYY-MM-DD)'),
     ('last_episode', 'Date of the newest episode in the feed (YYYY-MM-DD)'),
-    ('hours', 'Sum of declared durations, in hours'),
+    ('hours', 'Declared hours on the first page rounded to one decimal'),
     ('average_minutes', 'Average declared episode length, minutes'),
     ('longest_minutes', 'Longest declared episode, minutes'),
-    ('cost_usd_card', "Speech is Cheap card price: $0.002 per minute of total audio, rounded up to the cent"),
-    ('cost_usd_x402', 'Speech is Cheap x402 price: one cent per started five minutes of each episode'),
+    ('cost_usd_card', "Speech is Cheap card price of $0.002 per minute of total audio, rounded up to the cent"),
+    ('cost_usd_x402', 'Speech is Cheap x402 price of one cent per started five minutes of each episode'),
+    ('seconds', 'Declared seconds before rounding, used for the combined duration'),
+]
+REVIEW_COLUMNS = [
+    ('rank', 'Original US chart position'),
+    ('apple_id', 'Join key for the 19 December snapshot'),
+    ('show', 'Show name'),
+    ('group', 'Main finding from the review, with possible overlap between mechanisms'),
+    ('evidence', 'Observed evidence and limits of the finding'),
+    ('apple_us', 'US show page'),
+    ('other_sources', 'Additional source URLs separated by spaces'),
+    ('rss_url', 'Public RSS URL checked on 21 December'),
+    ('first_page_dated_items', 'Items with dates on the first page on 21 December'),
+    ('first', 'Earliest date on that page'),
+    ('last', 'Latest date on that page'),
+    ('linked_pages_including_first', 'Pages followed for feeds with explicit next links, otherwise blank'),
+    ('distinct_guids', 'Distinct item IDs across those pages, otherwise blank'),
+    ('apple_sample_size', 'Distinct episode IDs sampled on the first US All Episodes page'),
+    ('apple_sample_without_free_version', 'Sampled IDs with hasFreeVersion false, including early releases'),
 ]
 REASON = {'the feed is larger than 25 MB': 'feed_over_25mb', 'unknown podcast': 'no_feed_in_lookup'}
 
@@ -43,7 +67,8 @@ def status(r):
     if not f:
         return 'not_read'
     a = r['apple_episodes']
-    return 'trimmed' if a is not None and f['episodes'] < 0.9 * a else 'full'
+    assert isinstance(a, int) and a > 0
+    return 'below_90_pct' if 10 * f['episodes'] < 9 * a else 'at_least_90_pct'
 
 
 def row(r):
@@ -57,84 +82,100 @@ def row(r):
             'episodes_without_duration': f.get('missing', ''), 'first_episode': f.get('first', ''),
             'last_episode': f.get('last', ''), 'hours': f.get('hours', ''), 'average_minutes': f.get('average_minutes', ''),
             'longest_minutes': f.get('longest_minutes', ''), 'cost_usd_card': f.get('card_usd', ''),
-            'cost_usd_x402': f.get('x402_usd', '')}
+            'cost_usd_x402': f.get('x402_usd', ''), 'seconds': f.get('seconds', '')}
+
+
+def review_row(item):
+    check = item['follow_up']
+    pages = check['pagination']
+    result = {k: item[k] for k in ('rank', 'apple_id', 'show', 'group', 'evidence', 'apple_us')}
+    result.update({k: check[k] for k in ('rss_url', 'first_page_dated_items', 'first', 'last',
+                                         'apple_sample_size', 'apple_sample_without_free_version')})
+    result.update(other_sources=' '.join(item['other_sources']),
+                  linked_pages_including_first=len(pages) if pages else '',
+                  distinct_guids=sum(p['additional_guids'] for p in pages) if pages else '')
+    return result
 
 
 rows = [row(r) for r in DATA['rows']]
-full = [r for r in rows if r['status'] == 'full']
-totals = {
-    'full': len(full), 'trimmed': sum(r['status'] == 'trimmed' for r in rows),
-    'not_read': sum(r['status'] == 'not_read' for r in rows),
-    'episodes': sum(r['feed_episodes'] for r in full), 'hours': round(sum(r['hours'] for r in full)),
-    'card': round(sum(r['cost_usd_card'] for r in full), 2), 'x402': round(sum(r['cost_usd_x402'] for r in full), 2),
-    'missing': sum(r['episodes_without_duration'] or 0 for r in rows if r['status'] != 'not_read'),
-}
-# The article's numbers; a change in the rule above must not go out silently.
-assert totals == {'full': 69, 'trimmed': 26, 'not_read': 5, 'episodes': 74123, 'hours': 82563,
-                  'card': 9907.88, 'x402': 10286.01, 'missing': 42}, totals
+checks = [review_row(r) for r in REVIEW['rows']]
+read = [r for r in rows if r['status'] != 'not_read']
+assert Counter(r['status'] for r in rows) == {'at_least_90_pct': 69, 'below_90_pct': 26, 'not_read': 5}
+assert len({r['apple_id'] for r in rows}) == 100
+assert len(checks) == 26 and {r['apple_id'] for r in checks} == {
+    r['apple_id'] for r in rows if r['status'] == 'below_90_pct'}
+assert sum(r['group'].startswith('Archive or full') for r in checks) == 6
+assert [r['distinct_guids'] for r in checks if r['distinct_guids']] == [1274, 1171]
+assert sum(r['feed_episodes'] for r in read) == 85021
+assert sum(r['episodes_with_duration'] for r in read) == 84979
+assert round(sum(r['seconds'] for r in read) / 3600) == 90123
+assert sum(round(r['cost_usd_card'] * 100) for r in read) == 1081521
+assert sum(round(r['cost_usd_x402'] * 100) for r in read) == 1124728
 
-OUT.mkdir(exist_ok=True)
-CSV = 'top100-us-podcasts-2026-12-19.csv'
-with open(OUT / CSV, 'w', newline='') as fh:
-    w = csv.DictWriter(fh, [c for c, _ in COLUMNS])
-    w.writeheader()
-    w.writerows(rows)
-(OUT / 'measure.py').write_text((HERE / 'measure.py').read_text())
 
-desc = f"""Apple's US top 100 podcasts on 19 December 2026, with what each show's public RSS feed holds: how many episodes, how many hours of declared audio, how far back it goes, and what transcribing all of it would cost at one provider's list price.
+def dictionary(columns):
+    return '| Column | Meaning |\n|---|---|\n' + '\n'.join(f'| `{c}` | {m} |' for c, m in columns)
 
-Written up in the article [What Would It Cost to Transcribe the Top 100 Podcasts?]({ARTICLE}). Any single show can be checked again with the [podcast catalogue calculator]({CALC}).
 
-## What is in it
+desc = f"""How much audio could you transcribe from the first public RSS page of each show in Apple’s US top 100? On 19 December 2026 we could read 95 shows. Their 85,021 items included 84,979 usable durations totalling **90,123 hours**. At the pilot rates the estimates were **$10,815.21 by card** and **$11,247.28 over x402**.
 
-One row per chart position, 100 rows. Nothing was transcribed: every number comes from the episode durations each publisher declares in its own feed (`itunes:duration`).
+## Correction · 21 December 2026
 
-- **{totals['full']} full feeds** list at least 90% of the episodes Apple counts. Together: {totals['episodes']:,} episodes, {totals['hours']:,} hours, ${totals['card']:,.2f} by card, ${totals['x402']:,.2f} over x402.
-- **{totals['trimmed']} trimmed feeds** list fewer than 90% of Apple's count (The Daily: 74 of 2,816). Their hours and costs cover only what the feed lists; the article leaves them out of totals.
-- **{totals['not_read']} shows not read**: three feeds are larger than the 25 MB the calculator accepts, two had no feed in the iTunes lookup.
-- {totals['missing']} episodes declare no duration (41 of The Glenn Beck Program, 1 of The Joe Budden Podcast) and are not priced.
+The original labels inferred archive completeness from episode counts. Version 2 preserves the measurements and changes the values of `status` from `full` to `at_least_90_pct` and from `trimmed` to `below_90_pct`. The new `seconds` column preserves precision when adding durations. Existing readers filtering on the old labels should update their filters.
 
-## How it was made
+- 69 first pages reached at least 90% of Apple’s lookup count. Their card subtotal was $9,907.88.
+- 26 fell below 90%. Their first pages add $907.33. Both groups contribute to the total.
+- 5 rows retain `not_read`. Three feeds exceeded 25 MB and two lookups yielded no usable feed URL. Their prices are blank.
+- 42 items lacked usable durations. The estimates exclude them.
 
-1. Apple's chart JSON (`rss.marketingtools.apple.com/api/v2/us/podcasts/top/100/podcasts.json`), updated 19:43 UTC.
-2. One iTunes lookup request for the 100 ids: each show's feed address and Apple's episode count.
-3. Each feed read once by the podcast catalogue service on modelmarket.dev, one show at a time, at 19:46 UTC. `measure.py` is the script that ran.
+[Read the article and all 26 reviews]({ARTICLE}#all-26-shows-checked-individually) or [check a current feed](https://modelmarket.dev/services/podcast-catalogue?ch=kaggle).
 
-## Columns
+## What the two snapshots measure
 
-| Column | Meaning |
-|---|---|
-""" + '\n'.join(f'| `{c}` | {m} |' for c, m in COLUMNS) + f"""
+**19 December** — `{CSV}` contains one row per chart position. Apple’s US chart updated at 19:43 UTC. The run ended at 19:46 UTC. Our service can cache a response for six hours. We compared RSS item counts with iTunes lookup `trackCount`. A count ratio cannot establish availability, archive completeness or a paywall. There is no assumed ceiling on Apple’s count.
 
-## Limits
+We summed declared `itunes:duration` values and rounded the card quote per show. Use `sum(seconds) / 3600` for combined hours. The x402 quote uses per-item rounding. No audio was transcribed or checked against the declared durations. Estimates use Speech is Cheap’s 19 December pilot rates. ModelMarket built the calculator for that pilot.
 
-- A declared duration is a claim; nothing here checks it against the audio.
-- Apple's chart moves every day; this is one snapshot.
-- Prices are Speech is Cheap's list prices on 19 December 2026 and no one else's. ModelMarket lists this provider in its catalogue.
-- Apple's lookup count appears capped near 2,000, so a few full feeds list more episodes than Apple counts (Joe Rogan: 2,802 against 2,000).
+**21 December** — `{FOLLOW_UP}` covers exactly the 26 flagged shows. Join on `apple_id`. Six shows explicitly offered past episodes or a full catalogue with a subscription. Some also offer free access elsewhere. Extra pages, release schedules and bonus episodes can also affect the counts. The review records uncertainty wherever the evidence does not explain the gap.
 
-Data: CC BY 4.0. Show names, publishers and genres are as Apple's chart lists them.
+Following explicit next links yielded 1,171 distinct GUIDs for The Moth and 1,274 for Pod Save America. A GUID identifies a feed item. Multiple editions can share the same audio. These later pages are excluded from the 19 December prices. The Apple sample covers up to 25 IDs per show. Early releases can become free later. The original totals do not support retrospective item-by-item matching.
+
+## Files and sources
+
+- `data.json` is the [original snapshot]({ARTICLE}data.json). The chart URL, timestamps, per-show totals and errors are preserved.
+- `access-review.json` contains [the follow-up evidence]({ARTICLE}access-review.json), including next-page URLs, per-page counts and source links.
+- `measure.py` documents the original run. It requires the ModelMarket catalogue service on localhost and an Apple chart file. The article includes a standalone Python example for a current feed.
+
+## Chart columns
+
+{dictionary(COLUMNS)}
+
+## Follow-up columns
+
+{dictionary(REVIEW_COLUMNS)}
+
+The dataset is licensed under CC BY 4.0. Names, publishers and genres come from Apple’s US chart. AI tools assisted with the scripts, analysis and writing.
 """
+
+
+def resource(filename, description, columns):
+    return {'path': filename, 'description': description,
+            'schema': {'fields': [{'name': c, 'description': m} for c, m in columns]}}
+
+
 meta = {
     'title': 'Top 100 US Podcasts: RSS Archives and Costs',
-    'subtitle': "Episodes, hours and transcription cost in each show's public feed, 19 Dec 2026",
+    'subtitle': '95 first-page RSS quotes and 26 access reviews, 19–21 December 2026',
     'id': SLUG,
     'licenses': [{'name': 'CC-BY-4.0'}],
-    'keywords': ['audio', 'internet', 'text data', 'business'],
+    'keywords': ['audio', 'internet', 'business'],
     'description': desc,
-    'resources': [{'path': CSV, 'description': '100 shows, one row each; see the columns table',
-                   'schema': {'fields': [{'name': c, 'description': m} for c, m in COLUMNS]}},
-                  {'path': 'measure.py', 'description': 'The script that made the measurement'}],
+    'resources': [resource(CSV, '100 chart entries measured on 19 December', COLUMNS),
+                  resource(FOLLOW_UP, '26 access checks on 21 December', REVIEW_COLUMNS),
+                  {'path': 'data.json', 'description': 'Original chart results and feed totals'},
+                  {'path': 'access-review.json', 'description': 'Evidence and page counts for the follow-up'},
+                  {'path': 'measure.py', 'description': 'Measurement script requiring a local service'}],
 }
-(OUT / 'dataset-metadata.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False) + '\n')
-(OUT / 'README.md').write_text(desc)
-print(json.dumps(totals))
-
-# Hugging Face copy: the same files, the card with a YAML header (license, size, which file is the data).
-HF = HERE / 'hf'
-HF.mkdir(exist_ok=True)
-(HF / CSV).write_text((OUT / CSV).read_text())
-(HF / 'measure.py').write_text((HERE / 'measure.py').read_text())
 header = f"""---
 license: cc-by-4.0
 pretty_name: "Top 100 US Podcasts: RSS Archives and Costs"
@@ -150,9 +191,23 @@ tags:
 configs:
 - config_name: default
   data_files: {CSV}
+- config_name: access_review
+  data_files: {FOLLOW_UP}
 ---
 
 # Top 100 US Podcasts: RSS Archives and Costs
 
 """
-(HF / 'README.md').write_text(header + desc.replace('?ch=kaggle', '?ch=hf'))
+for folder in (OUT, HERE / 'hf'):
+    folder.mkdir(exist_ok=True)
+    for name, columns, records in ((CSV, COLUMNS, rows), (FOLLOW_UP, REVIEW_COLUMNS, checks)):
+        with (folder / name).open('w', newline='', encoding='utf-8') as fh:
+            writer = csv.DictWriter(fh, [c for c, _ in columns], lineterminator='\n')
+            writer.writeheader()
+            writer.writerows(records)
+    for name in ('measure.py', 'data.json', 'access-review.json'):
+        (folder / name).write_bytes((POST / name).read_bytes())
+    card = desc if folder == OUT else header + desc.replace('?ch=kaggle', '?ch=hf')
+    (folder / 'README.md').write_text(card, encoding='utf-8')
+(OUT / 'dataset-metadata.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False) + '\n')
+print('Built both datasets with 100 chart rows and 26 access reviews.')

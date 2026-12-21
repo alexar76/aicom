@@ -1,0 +1,920 @@
+{
+  "measured_at": "2026-12-19T19:46:01Z",
+  "reviewed_on": "2026-12-21",
+  "country": "US",
+  "method": "Original counts come from data.json. The follow-up recorded dated RSS entries and followed explicit next links, counting distinct GUIDs within each show. Apple sample counts use unique episode IDs on the first public US All Episodes page for that show and the hasFreeVersion flag. Availability can change, including early releases. No historical per-episode match or proof of a paywall from counts alone.",
+  "rows": [
+    {
+      "rank": 1,
+      "apple_id": "1200361736",
+      "show": "The Daily",
+      "group": "Archive or full catalogue offered with a subscription",
+      "evidence": "The New York Times directs listeners to subscribe for past episodes. The public feed still included a Sunday Read from 2021.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/the-daily/id1200361736",
+      "other_sources": [],
+      "original": {
+        "rss_items": 74,
+        "apple_trackCount": 2816,
+        "first": "2021-10-24",
+        "last": "2026-12-19"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.simplecast.com/Sl5CSM3S",
+        "first_page_dated_items": 75,
+        "first": "2021-10-24",
+        "last": "2026-12-20",
+        "items_by_year": {
+          "2021": 1,
+          "2022": 1,
+          "2024": 3,
+          "2025": 20,
+          "2026": 50
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 17,
+        "example_id_without_free_version": "1000807621699"
+      }
+    },
+    {
+      "rank": 5,
+      "apple_id": "1192761536",
+      "show": "Pod Save America",
+      "group": "More episodes on another RSS page",
+      "evidence": "Page two added 74 distinct GUIDs for 1,274 in total. The show also sells bonus episodes. That leaves part of the difference unexplained.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/pod-save-america/id1192761536",
+      "other_sources": [
+        "https://audioboom.com/channels/5166624.rss?page=2"
+      ],
+      "original": {
+        "rss_items": 1200,
+        "apple_trackCount": 1582,
+        "first": "2017-08-28",
+        "last": "2026-12-18"
+      },
+      "follow_up": {
+        "rss_url": "https://audioboom.com/channels/5166624.rss",
+        "first_page_dated_items": 1200,
+        "first": "2017-08-31",
+        "last": "2026-12-20",
+        "items_by_year": {
+          "2017": 39,
+          "2018": 108,
+          "2019": 134,
+          "2020": 116,
+          "2021": 110,
+          "2022": 122,
+          "2023": 108,
+          "2024": 170,
+          "2025": 139,
+          "2026": 154
+        },
+        "pagination": [
+          {
+            "url": "https://audioboom.com/channels/5166624.rss",
+            "items": 1200,
+            "additional_guids": 1200
+          },
+          {
+            "url": "https://audioboom.com/channels/5166624.rss?page=2",
+            "items": 74,
+            "additional_guids": 74
+          }
+        ],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 10,
+        "example_id_without_free_version": "1000808328950"
+      }
+    },
+    {
+      "rank": 9,
+      "apple_id": "1222114325",
+      "show": "Up First from NPR",
+      "group": "The oldest date moved as new items arrived",
+      "evidence": "The count held at 500. The first date moved from 1 to 2 September 2025. NPR+ offers sponsor-free listening.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/up-first-from-npr/id1222114325",
+      "other_sources": [],
+      "original": {
+        "rss_items": 500,
+        "apple_trackCount": 1491,
+        "first": "2025-09-01",
+        "last": "2026-12-19"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.npr.org/510318/podcast.xml",
+        "first_page_dated_items": 500,
+        "first": "2025-09-02",
+        "last": "2026-12-20",
+        "items_by_year": {
+          "2025": 126,
+          "2026": 374
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 0,
+        "example_id_without_free_version": null
+      }
+    },
+    {
+      "rank": 15,
+      "apple_id": "1537788786",
+      "show": "The Rest Is History",
+      "group": "Bonus episodes or early access advertised",
+      "evidence": "Club members get series early and receive extra episodes. The public feed starts with the 2020 trailer.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/the-rest-is-history/id1537788786",
+      "other_sources": [],
+      "original": {
+        "rss_items": 751,
+        "apple_trackCount": 1041,
+        "first": "2020-10-28",
+        "last": "2026-12-17"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.megaphone.fm/GLT4787413333",
+        "first_page_dated_items": 752,
+        "first": "2020-10-28",
+        "last": "2026-12-21",
+        "items_by_year": {
+          "2020": 12,
+          "2021": 128,
+          "2022": 163,
+          "2023": 113,
+          "2024": 123,
+          "2025": 107,
+          "2026": 106
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 10,
+        "example_id_without_free_version": "1000806215891"
+      }
+    },
+    {
+      "rank": 26,
+      "apple_id": "214089682",
+      "show": "Fresh Air",
+      "group": "Public archives outside the feed",
+      "evidence": "Fresh Air Archive offers older interviews online. NPR+ includes curated archive playlists and weekly extras. A playlist is a different product from access to every old episode.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/fresh-air/id214089682",
+      "other_sources": [
+        "https://freshairarchive.org/"
+      ],
+      "original": {
+        "rss_items": 300,
+        "apple_trackCount": 1753,
+        "first": "2026-01-03",
+        "last": "2026-12-19"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.npr.org/381444908/podcast.xml",
+        "first_page_dated_items": 300,
+        "first": "2026-01-03",
+        "last": "2026-12-19",
+        "items_by_year": {
+          "2026": 300
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 3,
+        "example_id_without_free_version": "1000807688706"
+      }
+    },
+    {
+      "rank": 28,
+      "apple_id": "934820588",
+      "show": "The Dan Le Batard Show",
+      "group": "The oldest date moved as new items arrived",
+      "evidence": "The count held at 350. The first date moved from 24 to 25 September 2026. Le Batard+ offers weekly extras.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/the-dan-le-batard-show/id934820588",
+      "other_sources": [],
+      "original": {
+        "rss_items": 350,
+        "apple_trackCount": 414,
+        "first": "2026-09-24",
+        "last": "2026-12-18"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.megaphone.fm/ESP2298543312",
+        "first_page_dated_items": 350,
+        "first": "2026-09-25",
+        "last": "2026-12-20",
+        "items_by_year": {
+          "2026": 350
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 0,
+        "example_id_without_free_version": null
+      }
+    },
+    {
+      "rank": 33,
+      "apple_id": "987967575",
+      "show": "20/20",
+      "group": "Archive or full catalogue offered with a subscription",
+      "evidence": "ABC offers hundreds of older episodes through 20/20 True Crime+, alongside early releases and extras. The public feed stayed at 60 items while its oldest date advanced.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/20-20/id987967575",
+      "other_sources": [],
+      "original": {
+        "rss_items": 60,
+        "apple_trackCount": 598,
+        "first": "2026-09-12",
+        "last": "2026-12-19"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.megaphone.fm/ESP3456903052",
+        "first_page_dated_items": 60,
+        "first": "2026-09-14",
+        "last": "2026-12-21",
+        "items_by_year": {
+          "2026": 60
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 3,
+        "example_id_without_free_version": "1000805335902"
+      }
+    },
+    {
+      "rank": 34,
+      "apple_id": "1519456164",
+      "show": "Serialously with Annie Elise",
+      "group": "Bonus episodes or early access advertised",
+      "evidence": "The paid channel advertises more than 100 bonus episodes. The public feed goes back to March 2023.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/serialously-with-annie-elise/id1519456164",
+      "other_sources": [],
+      "original": {
+        "rss_items": 474,
+        "apple_trackCount": 595,
+        "first": "2023-03-06",
+        "last": "2026-12-18"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.simplecast.com/M8YChsRP",
+        "first_page_dated_items": 475,
+        "first": "2023-03-06",
+        "last": "2026-12-21",
+        "items_by_year": {
+          "2023": 105,
+          "2024": 121,
+          "2025": 125,
+          "2026": 124
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 3,
+        "example_id_without_free_version": "1000808263155"
+      }
+    },
+    {
+      "rank": 36,
+      "apple_id": "152249110",
+      "show": "Radiolab",
+      "group": "Archive or full catalogue offered with a subscription",
+      "evidence": "Lab members can get the whole archive in their podcast app. Radiolab also streams episodes free on the web. The RSS dates go back to 2006.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/radiolab/id152249110",
+      "other_sources": [
+        "https://radiolab.org/how-to-listen"
+      ],
+      "original": {
+        "rss_items": 685,
+        "apple_trackCount": 881,
+        "first": "2006-05-05",
+        "last": "2026-12-18"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.simplecast.com/EmVW7VGp",
+        "first_page_dated_items": 685,
+        "first": "2006-05-05",
+        "last": "2026-12-18",
+        "items_by_year": {
+          "2006": 1,
+          "2007": 19,
+          "2008": 22,
+          "2009": 26,
+          "2010": 23,
+          "2011": 24,
+          "2012": 26,
+          "2013": 24,
+          "2014": 19,
+          "2015": 20,
+          "2016": 23,
+          "2017": 27,
+          "2018": 37,
+          "2019": 33,
+          "2020": 53,
+          "2021": 44,
+          "2022": 52,
+          "2023": 52,
+          "2024": 49,
+          "2025": 58,
+          "2026": 53
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 0,
+        "example_id_without_free_version": null
+      }
+    },
+    {
+      "rank": 39,
+      "apple_id": "1057255460",
+      "show": "The NPR Politics Podcast",
+      "group": "Bonus episodes or early access advertised",
+      "evidence": "NPR+ includes bonus episodes and sponsor-free listening. Public items go back to June 2020.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/the-npr-politics-podcast/id1057255460",
+      "other_sources": [],
+      "original": {
+        "rss_items": 1750,
+        "apple_trackCount": 2011,
+        "first": "2020-06-19",
+        "last": "2026-12-18"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.npr.org/510310/podcast.xml",
+        "first_page_dated_items": 1750,
+        "first": "2020-06-19",
+        "last": "2026-12-18",
+        "items_by_year": {
+          "2020": 154,
+          "2021": 275,
+          "2022": 262,
+          "2023": 265,
+          "2024": 270,
+          "2025": 266,
+          "2026": 258
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 1,
+        "example_id_without_free_version": "1000807030023"
+      }
+    },
+    {
+      "rank": 46,
+      "apple_id": "809264944",
+      "show": "Criminal",
+      "group": "Bonus episodes or early access advertised",
+      "evidence": "Criminal+ offers two bonus episodes a month. The first public item was Animal Instincts from 2014.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/criminal/id809264944",
+      "other_sources": [],
+      "original": {
+        "rss_items": 424,
+        "apple_trackCount": 516,
+        "first": "2014-01-29",
+        "last": "2026-12-18"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.megaphone.fm/VMP7924981569",
+        "first_page_dated_items": 424,
+        "first": "2014-01-29",
+        "last": "2026-12-18",
+        "items_by_year": {
+          "2014": 13,
+          "2015": 20,
+          "2016": 24,
+          "2017": 24,
+          "2018": 30,
+          "2019": 26,
+          "2020": 28,
+          "2021": 24,
+          "2022": 24,
+          "2023": 49,
+          "2024": 50,
+          "2025": 49,
+          "2026": 63
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 7,
+        "example_id_without_free_version": "1000807905193"
+      }
+    },
+    {
+      "rank": 52,
+      "apple_id": "290783428",
+      "show": "Planet Money",
+      "group": "Bonus episodes or early access advertised",
+      "evidence": "NPR+ includes extra material for subscribers. The earliest public item was dated August 2023.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/planet-money/id290783428",
+      "other_sources": [],
+      "original": {
+        "rss_items": 355,
+        "apple_trackCount": 714,
+        "first": "2023-08-18",
+        "last": "2026-12-19"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.npr.org/510289/podcast.xml",
+        "first_page_dated_items": 355,
+        "first": "2023-08-18",
+        "last": "2026-12-19",
+        "items_by_year": {
+          "2023": 40,
+          "2024": 106,
+          "2025": 106,
+          "2026": 103
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 3,
+        "example_id_without_free_version": "1000802380371"
+      }
+    },
+    {
+      "rank": 57,
+      "apple_id": "1548604447",
+      "show": "The Ezra Klein Show",
+      "group": "Archive or full catalogue offered with a subscription",
+      "evidence": "The Times makes the same offer here. One of the five public items was the 2021 trailer.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/the-ezra-klein-show/id1548604447",
+      "other_sources": [],
+      "original": {
+        "rss_items": 5,
+        "apple_trackCount": 555,
+        "first": "2021-01-13",
+        "last": "2026-12-16"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.simplecast.com/kEKXbjuJ",
+        "first_page_dated_items": 5,
+        "first": "2021-01-13",
+        "last": "2026-12-16",
+        "items_by_year": {
+          "2021": 1,
+          "2024": 1,
+          "2026": 3
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 22,
+        "example_id_without_free_version": "1000805025419"
+      }
+    },
+    {
+      "rank": 59,
+      "apple_id": "1378040733",
+      "show": "Nothing much happens: bedtime stories to help you sleep",
+      "group": "Bonus episodes or early access advertised",
+      "evidence": "Apple lists subscriber-only Much More Happens stories alongside the regular series.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/nothing-much-happens-bedtime-stories-to-help-you-sleep/id1378040733",
+      "other_sources": [],
+      "original": {
+        "rss_items": 550,
+        "apple_trackCount": 645,
+        "first": "2018-04-28",
+        "last": "2026-12-18"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.megaphone.fm/SSM2868305742",
+        "first_page_dated_items": 551,
+        "first": "2018-04-28",
+        "last": "2026-12-21",
+        "items_by_year": {
+          "2018": 26,
+          "2019": 24,
+          "2020": 26,
+          "2021": 34,
+          "2022": 52,
+          "2023": 67,
+          "2024": 104,
+          "2025": 106,
+          "2026": 112
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 5,
+        "example_id_without_free_version": "1000808125824"
+      }
+    },
+    {
+      "rank": 61,
+      "apple_id": "1651876897",
+      "show": "If Books Could Kill",
+      "group": "Bonus episodes or early access advertised",
+      "evidence": "IBCK Premium releases monthly episodes. The public feed also includes the show’s first book discussion, Freakonomics.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/if-books-could-kill/id1651876897",
+      "other_sources": [],
+      "original": {
+        "rss_items": 84,
+        "apple_trackCount": 134,
+        "first": "2022-11-01",
+        "last": "2026-12-17"
+      },
+      "follow_up": {
+        "rss_url": "https://rss.buzzsprout.com/2040953.rss",
+        "first_page_dated_items": 84,
+        "first": "2022-11-01",
+        "last": "2026-12-17",
+        "items_by_year": {
+          "2022": 6,
+          "2023": 32,
+          "2024": 16,
+          "2025": 17,
+          "2026": 13
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 11,
+        "example_id_without_free_version": "1000804757530"
+      }
+    },
+    {
+      "rank": 62,
+      "apple_id": "275699983",
+      "show": "The Moth",
+      "group": "More episodes on another RSS page",
+      "evidence": "Following the next page and its successors yielded 1,171 distinct GUIDs across seven pages. The Moth also hosts an archive online.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/the-moth/id275699983",
+      "other_sources": [
+        "https://rss.amperwave.net/v2/feed/audacynetwork/the-moth?offset=195",
+        "https://www.themoth.org/about/faq"
+      ],
+      "original": {
+        "rss_items": 195,
+        "apple_trackCount": 504,
+        "first": "2025-01-07",
+        "last": "2026-12-18"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.feedburner.com/themothpodcast",
+        "first_page_dated_items": 195,
+        "first": "2025-01-07",
+        "last": "2026-12-18",
+        "items_by_year": {
+          "2025": 94,
+          "2026": 101
+        },
+        "pagination": [
+          {
+            "url": "https://feeds.feedburner.com/themothpodcast",
+            "items": 195,
+            "additional_guids": 195
+          },
+          {
+            "url": "https://rss.amperwave.net/v2/feed/audacynetwork/the-moth?offset=195",
+            "items": 195,
+            "additional_guids": 195
+          },
+          {
+            "url": "https://rss.amperwave.net/v2/feed/audacynetwork/the-moth?offset=390",
+            "items": 195,
+            "additional_guids": 195
+          },
+          {
+            "url": "https://rss.amperwave.net/v2/feed/audacynetwork/the-moth?offset=585",
+            "items": 195,
+            "additional_guids": 195
+          },
+          {
+            "url": "https://rss.amperwave.net/v2/feed/audacynetwork/the-moth?offset=780",
+            "items": 195,
+            "additional_guids": 195
+          },
+          {
+            "url": "https://rss.amperwave.net/v2/feed/audacynetwork/the-moth?offset=975",
+            "items": 195,
+            "additional_guids": 195
+          },
+          {
+            "url": "https://rss.amperwave.net/v2/feed/audacynetwork/the-moth?offset=1170",
+            "items": 1,
+            "additional_guids": 1
+          }
+        ],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 2,
+        "example_id_without_free_version": "1000797305043"
+      }
+    },
+    {
+      "rank": 63,
+      "apple_id": "201671138",
+      "show": "This American Life",
+      "group": "Public archives outside the feed",
+      "evidence": "The show’s FAQ gives new episodes a ten-week free window in podcast apps. More than 800 episodes are free to stream or download on its website.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/this-american-life/id201671138",
+      "other_sources": [
+        "https://www.thisamericanlife.org/about/faq"
+      ],
+      "original": {
+        "rss_items": 16,
+        "apple_trackCount": 521,
+        "first": "2024-10-16",
+        "last": "2026-12-13"
+      },
+      "follow_up": {
+        "rss_url": "https://www.thisamericanlife.org/podcast/rss.xml",
+        "first_page_dated_items": 16,
+        "first": "2024-10-16",
+        "last": "2026-12-20",
+        "items_by_year": {
+          "2024": 1,
+          "2025": 2,
+          "2026": 13
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 15,
+        "example_id_without_free_version": "1000804571352"
+      }
+    },
+    {
+      "rank": 64,
+      "apple_id": "135067274",
+      "show": "Global News Podcast",
+      "group": "Ad-free plans with no clear explanation for the gap",
+      "evidence": "The BBC offers ad-free listening. The RSS count stayed at 299 as three newer items appeared. The feed still held a 2019 Brexit special.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/global-news-podcast/id135067274",
+      "other_sources": [],
+      "original": {
+        "rss_items": 299,
+        "apple_trackCount": 3130,
+        "first": "2019-10-25",
+        "last": "2026-12-19"
+      },
+      "follow_up": {
+        "rss_url": "https://podcasts.files.bbci.co.uk/p02nq0gn.rss",
+        "first_page_dated_items": 299,
+        "first": "2019-10-25",
+        "last": "2026-12-21",
+        "items_by_year": {
+          "2019": 1,
+          "2021": 2,
+          "2022": 4,
+          "2023": 4,
+          "2024": 23,
+          "2025": 22,
+          "2026": 243
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 0,
+        "example_id_without_free_version": null
+      }
+    },
+    {
+      "rank": 65,
+      "apple_id": "1367201919",
+      "show": "Deadline: White House",
+      "group": "Ad-free plans with no clear explanation for the gap",
+      "evidence": "MS NOW Premium advertises ad-free new episodes. The public feed includes a 2018 trailer and 494 items dated 2026.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/deadline-white-house/id1367201919",
+      "other_sources": [],
+      "original": {
+        "rss_items": 698,
+        "apple_trackCount": 889,
+        "first": "2018-04-03",
+        "last": "2026-12-18"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.simplecast.com/iDG4OTeq",
+        "first_page_dated_items": 698,
+        "first": "2018-04-03",
+        "last": "2026-12-18",
+        "items_by_year": {
+          "2018": 1,
+          "2021": 1,
+          "2023": 8,
+          "2024": 6,
+          "2025": 188,
+          "2026": 494
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 0,
+        "example_id_without_free_version": null
+      }
+    },
+    {
+      "rank": 66,
+      "apple_id": "1483289230",
+      "show": "Radio Rental",
+      "group": "Bonus episodes or early access advertised",
+      "evidence": "Apple marks several episodes for early access. Tenderfoot+ advertises archives across its network. The public feed includes episode 1, and we could not establish which older episodes require payment.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/radio-rental/id1483289230",
+      "other_sources": [
+        "https://tenderfoot.tv/plus/"
+      ],
+      "original": {
+        "rss_items": 143,
+        "apple_trackCount": 171,
+        "first": "2019-10-31",
+        "last": "2026-12-18"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.simplecast.com/5sokyuYd",
+        "first_page_dated_items": 143,
+        "first": "2019-10-31",
+        "last": "2026-12-18",
+        "items_by_year": {
+          "2019": 7,
+          "2020": 8,
+          "2021": 9,
+          "2022": 9,
+          "2023": 26,
+          "2024": 23,
+          "2025": 28,
+          "2026": 33
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 7,
+        "example_id_without_free_version": "1000805570914"
+      }
+    },
+    {
+      "rank": 74,
+      "apple_id": "998568017",
+      "show": "Casefile True Crime",
+      "group": "Bonus episodes or early access advertised",
+      "evidence": "Casefile Premium includes early releases and bonus Q&As. The public feed reaches back to Case 01 in 2016.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/casefile-true-crime/id998568017",
+      "other_sources": [],
+      "original": {
+        "rss_items": 435,
+        "apple_trackCount": 488,
+        "first": "2016-01-09",
+        "last": "2026-12-19"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.acast.com/public/shows/679acff465f74095106abfaa",
+        "first_page_dated_items": 435,
+        "first": "2016-01-09",
+        "last": "2026-12-19",
+        "items_by_year": {
+          "2016": 43,
+          "2017": 38,
+          "2018": 39,
+          "2019": 36,
+          "2020": 33,
+          "2021": 37,
+          "2022": 38,
+          "2023": 40,
+          "2024": 40,
+          "2025": 40,
+          "2026": 51
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 4,
+        "example_id_without_free_version": "1000807248770"
+      }
+    },
+    {
+      "rank": 75,
+      "apple_id": "121493804",
+      "show": "Wait Wait... Don't Tell Me!",
+      "group": "Bonus episodes or early access advertised",
+      "evidence": "NPR+ includes bonus episodes such as outtakes. The 300 public entries span more than four years.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/wait-wait-dont-tell-me/id121493804",
+      "other_sources": [],
+      "original": {
+        "rss_items": 300,
+        "apple_trackCount": 472,
+        "first": "2022-06-15",
+        "last": "2026-12-19"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.npr.org/344098539/podcast.xml",
+        "first_page_dated_items": 300,
+        "first": "2022-06-15",
+        "last": "2026-12-19",
+        "items_by_year": {
+          "2022": 51,
+          "2023": 60,
+          "2024": 64,
+          "2025": 65,
+          "2026": 60
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 8,
+        "example_id_without_free_version": "1000807494859"
+      }
+    },
+    {
+      "rank": 79,
+      "apple_id": "790487079",
+      "show": "Sword and Scale",
+      "group": "Archive or full catalogue offered with a subscription",
+      "evidence": "The paid channel explicitly offers immediate access to the show’s archives.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/sword-and-scale/id790487079",
+      "other_sources": [],
+      "original": {
+        "rss_items": 29,
+        "apple_trackCount": 389,
+        "first": "2023-02-27",
+        "last": "2026-12-14"
+      },
+      "follow_up": {
+        "rss_url": "https://www.spreaker.com/show/5895676/episodes/feed",
+        "first_page_dated_items": 30,
+        "first": "2023-02-27",
+        "last": "2026-12-21",
+        "items_by_year": {
+          "2023": 1,
+          "2026": 29
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 9,
+        "example_id_without_free_version": "1000806658488"
+      }
+    },
+    {
+      "rank": 83,
+      "apple_id": "1316084734",
+      "show": "The Last Word with Lawrence O’Donnell",
+      "group": "Ad-free plans with no clear explanation for the gap",
+      "evidence": "MS NOW makes the same ad-free offer here. The earliest public item was dated 30 July 2025. Neither check established a retention policy.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/the-last-word-with-lawrence-odonnell/id1316084734",
+      "other_sources": [],
+      "original": {
+        "rss_items": 346,
+        "apple_trackCount": 517,
+        "first": "2025-07-30",
+        "last": "2026-12-19"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.simplecast.com/lQR7LFLn",
+        "first_page_dated_items": 346,
+        "first": "2025-07-30",
+        "last": "2026-12-19",
+        "items_by_year": {
+          "2025": 99,
+          "2026": 247
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 0,
+        "example_id_without_free_version": null
+      }
+    },
+    {
+      "rank": 87,
+      "apple_id": "6843000375",
+      "show": "The Jeweler",
+      "group": "An episode moved from early access to public RSS",
+      "evidence": "NBC announced a staggered release with a head start for Dateline Premium. The trailer and two episodes were followed by a fourth public item on 21 December, episode 3, Suspicion.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/the-jeweler/id6843000375",
+      "other_sources": [
+        "https://nbcuniversalnewsgroup.com/nbcnews/2026/12/07/keith-morrisons-all-new-dateline-podcast-premieres-december-14/"
+      ],
+      "original": {
+        "rss_items": 3,
+        "apple_trackCount": 6,
+        "first": "2026-12-04",
+        "last": "2026-12-14"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.simplecast.com/8BMwMt1W",
+        "first_page_dated_items": 4,
+        "first": "2026-12-04",
+        "last": "2026-12-21",
+        "items_by_year": {
+          "2026": 4
+        },
+        "pagination": [],
+        "apple_sample_size": 6,
+        "apple_sample_without_free_version": 3,
+        "example_id_without_free_version": "1000805733282"
+      }
+    },
+    {
+      "rank": 89,
+      "apple_id": "1487513861",
+      "show": "Get Sleepy: stories for sleep",
+      "group": "Archive or full catalogue offered with a subscription",
+      "evidence": "The show offers its full collection of stories and meditations through Premium. Its public feed still spans 2019–2026.",
+      "apple_us": "https://podcasts.apple.com/us/podcast/get-sleepy-stories-for-sleep/id1487513861",
+      "other_sources": [],
+      "original": {
+        "rss_items": 872,
+        "apple_trackCount": 1257,
+        "first": "2019-11-11",
+        "last": "2026-12-18"
+      },
+      "follow_up": {
+        "rss_url": "https://feeds.megaphone.fm/SGP8517078272",
+        "first_page_dated_items": 872,
+        "first": "2019-11-11",
+        "last": "2026-12-18",
+        "items_by_year": {
+          "2019": 15,
+          "2020": 106,
+          "2021": 106,
+          "2022": 107,
+          "2023": 114,
+          "2024": 114,
+          "2025": 120,
+          "2026": 190
+        },
+        "pagination": [],
+        "apple_sample_size": 25,
+        "apple_sample_without_free_version": 0,
+        "example_id_without_free_version": null
+      }
+    }
+  ]
+}

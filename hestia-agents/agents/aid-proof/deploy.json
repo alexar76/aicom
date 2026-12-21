@@ -49,7 +49,12 @@
       "type": "object"
     },
     "publisher_id": "aicom",
-    "provider_pubkey": ""
+    "provider_pubkey": "",
+    "representative_queries": [
+      "verify an AID endpoint proof",
+      "did this endpoint hold the key from DNS",
+      "check an aid-pka signature"
+    ]
   },
   "source": {
     "kind": "template",

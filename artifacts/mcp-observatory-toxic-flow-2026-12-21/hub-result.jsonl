@@ -1,0 +1,4 @@
+{"case": "top_level", "accepted": false, "reason": "sensitive field name blocked in input: api_key"}
+{"case": "nested_object", "accepted": true, "unchanged": true}
+{"case": "nested_array", "accepted": true, "unchanged": true}
+{"case": "arbitrary_text", "accepted": true, "unchanged": true}

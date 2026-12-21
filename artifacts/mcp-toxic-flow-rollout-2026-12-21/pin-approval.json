@@ -1,0 +1,15 @@
+{
+  "owner_confirmation": "подтверди",
+  "reviewed_tool_count": 13,
+  "reviewed_comparison_sha256": "b8decafaa02235d128722641e1dfa16a09ea9cc73a48763f79d2f4f0eef263d9",
+  "new_warden_pin_hash": "7c3b22124a769b80cb32c7ce16ecc94c340fb475bd212e5808a9469519b7d61f",
+  "format": 2,
+  "approval_mode": "operator",
+  "other_gates_score": 0.9,
+  "backup_file": "pins.json.before-aimarket-web-review-20261221-0935Z",
+  "instances": [
+    {"host":"attested","container":"argus","old_pin":"3d94b13a8df2a02961b4aa921176c1b16f197cabe14e739d9af084b9aa462bae","identity":"484c7a3c114001bd345f118955748336580e6be1fb81983e8e1b23c7147edeef","approved_at":"2026-12-21T09:48:00.860Z","verified_match":true,"mcp":{"connected":1,"blocked":0,"failed":0}},
+    {"host":"factory-vps","container":"argus","old_pin":"fad833820ab4e74e8cf76f28b1b5218b4b750d52ad34b4846a3c603f89428f0c","identity":"bae4809568cbd740a0bb0a8e9cc1e524025ee77d740931d5aa93c8c40a0c2b0c","approved_at":"2026-12-21T09:47:59.647Z","verified_match":true,"mcp":{"connected":1,"blocked":0,"failed":0}},
+    {"host":"factory-vps","container":"argus-uni","old_pin":"fad833820ab4e74e8cf76f28b1b5218b4b750d52ad34b4846a3c603f89428f0c","identity":"bae4809568cbd740a0bb0a8e9cc1e524025ee77d740931d5aa93c8c40a0c2b0c","approved_at":"2026-12-21T09:48:00.685Z","verified_match":true,"mcp":{"connected":1,"blocked":0,"failed":0}}
+  ]
+}

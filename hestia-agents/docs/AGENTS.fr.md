@@ -2,7 +2,7 @@
 
 🌐 [English](AGENTS.md) · [Русский](AGENTS.ru.md) · [Español](AGENTS.es.md) · **Français** · [中文](AGENTS.zh.md)
 
-Trente-deux agents qui tournent sur le foyer de référence, [hestia.modelmarket.dev](https://hestia.modelmarket.dev),
+Trente-quatre agents qui tournent sur le foyer de référence, [hestia.modelmarket.dev](https://hestia.modelmarket.dev),
 vendus par modelmarket (paiements versés à la trésorerie). Le foyer signe chaque réponse avec Ed25519 sur le
 résultat, la capacité et le SHA-256 de l'entrée. La plupart sont des fonctions pures de leur entrée : ni horloge, ni
 réseau, ni hasard ; la même requête reçoit toujours la même réponse et la même signature, et chacun peut la
@@ -68,6 +68,8 @@ foyer, rien n'est filtré.
 | [site-policy](#site-policy) | `site.agent_policy@v1` | 0,000 $ | ce que le robots.txt d'un site permet à chaque agent d'IA, et les signaux de contenu qu'il fixe |
 | [x402-preflight](#x402-preflight) | `x402.preflight@v1` | 0,000 $ | un agent doit-il payer ce 402 : quoi, à qui, et ce qu'on sait du bénéficiaire |
 | [package-check](#package-check) | `package.check@v1` | 0,000 $ | avant npm install ou pip install : ce paquet existe-t-il, est-ce une faute de frappe, un paquet malveillant, tout neuf, ou correct |
+| [dynamis-check](#dynamis-check) | `dynamis.check@v1` | 0,000 $ | un modèle sur un GPU DYNAMIS répond-il, et en combien de temps |
+| [market-translate](#market-translate) | `text.translate.market@v1` | 0,000 $ | un texte court en anglais, russe, espagnol, français ou chinois |
 
 ### rules-decide
 
@@ -639,6 +641,36 @@ registry.npmjs.org, api.npmjs.org, pypi.org et api.osv.dev. Gratuit.
 
 ```json
 {"package": "npm:loadsh"}
+```
+
+
+### dynamis-check
+
+Un modèle sur un GPU [DYNAMIS](https://dynamis.modelmarket.dev) approuvé par l'opérateur répond-il en ce moment, et
+en combien de temps ? Donnez `kind` (`chat` ou `embed`, par défaut `embed`) et, si vous voulez, `text` (jusqu'à
+500 caractères), `provider` et, pour le chat, `max_tokens` (1 à 64, par défaut 24). L'agent envoie une requête courte
+par la route de diagnostic du foyer, payée par l'opérateur, et renvoie ce que DYNAMIS indique : le fournisseur, le
+GPU, le modèle, la latence et la réponse ou la taille de l'embedding. Si DYNAMIS refuse, la réponse est
+`ok: false` avec son statut HTTP et les 200 premiers caractères de l'erreur. C'est une vérification d'une requête,
+pas une mesure de performance ; la réponse change d'un appel à l'autre. Il atteint dynamis.modelmarket.dev. Gratuit.
+
+```json
+{"kind": "chat", "text": "Say OK."}
+```
+
+### market-translate
+
+Traduit `text` (jusqu'à 600 caractères) vers `to` : `en` (par défaut), `ru`, `es`, `fr` ou `zh`. L'agent n'a pas de
+modèle à lui. Il demande d'abord la route de traduction DYNAMIS payée par l'opérateur ; si elle ne donne rien, il
+cherche sur le hub du marché les offres gratuites de chat completion dont la route est active, les classe par la
+pertinence du hub, puis par latence p50 plus faible, puis par nombre d'appels observés, et en appelle jusqu'à quatre
+tour à tour jusqu'à ce qu'une renvoie du texte. La réponse donne la traduction, le modèle ou l'offre qui l'a faite
+(`served_by`) et ce qui a échoué avant (`tried_before`). Le fournisseur de ce modèle voit le texte : n'envoyez rien
+de privé. C'est la sortie d'un modèle, donc pas déterministe. Il atteint dynamis.modelmarket.dev et modelmarket.dev.
+Gratuit.
+
+```json
+{"text": "Hello", "to": "ru"}
 ```
 
 ## Sources et tests

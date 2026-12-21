@@ -12,7 +12,7 @@
 # one to Tutu for each country). Nothing is deleted.
 set -euo pipefail
 # Every local module prices.py loads while it writes a page; test_search.py keeps this list complete.
-MODULES="catalogue.py explore.py messages.py pilots.py portal.py prices.py structured.py"
+MODULES="carrier.py catalogue.py explore.py messages.py pilots.py portal.py prices.py structured.py"
 here="$(cd "$(dirname "$0")" && pwd)"
 check=0
 if [[ "${1:-}" == "--check" ]]; then check=1; shift; fi

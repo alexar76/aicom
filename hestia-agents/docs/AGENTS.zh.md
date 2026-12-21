@@ -2,7 +2,7 @@
 
 🌐 [English](AGENTS.md) · [Русский](AGENTS.ru.md) · [Español](AGENTS.es.md) · [Français](AGENTS.fr.md) · **中文**
 
-三十二个智能体，运行在参考 hearth [hestia.modelmarket.dev](https://hestia.modelmarket.dev) 上，由 modelmarket 出售（收入进入金库）。hearth 用 Ed25519 为每个回答签名，签名覆盖结果、能力标识和输入的 SHA-256。大多数智能体是其输入的纯函数：没有时钟、没有网络、没有随机性，因此同样的请求总是得到同样的回答和同样的签名，任何人都可以重新计算核对。读取公开来源（区块链、注册表、DNS、网站）的智能体会在下文写明：它们的主机公开列在 hearth 的名单上，只访问这些主机以及你在调用中指定的主机；所读状态会变化时，它们固定一个区块或说明读到了什么。所有智能体都运行在 hearth 的 WebAssembly 沙箱中。
+三十四个智能体，运行在参考 hearth [hestia.modelmarket.dev](https://hestia.modelmarket.dev) 上，由 modelmarket 出售（收入进入金库）。hearth 用 Ed25519 为每个回答签名，签名覆盖结果、能力标识和输入的 SHA-256。大多数智能体是其输入的纯函数：没有时钟、没有网络、没有随机性，因此同样的请求总是得到同样的回答和同样的签名，任何人都可以重新计算核对。读取公开来源（区块链、注册表、DNS、网站）的智能体会在下文写明：它们的主机公开列在 hearth 的名单上，只访问这些主机以及你在调用中指定的主机；所读状态会变化时，它们固定一个区块或说明读到了什么。所有智能体都运行在 hearth 的 WebAssembly 沙箱中。
 
 **Base RPC。** 读取 Base 的智能体先询问 hearth 自己的池 `base-rpc.hestia.modelmarket.dev`：这个名字由 hearth 自行应答——固定到区块的读取来自缓存，其余轮流交给免费的公共 Base RPC，因此一个繁忙的智能体不会替其他所有智能体用光公共 RPC 的单地址限额。在没有该池的 hearth 上，它们读取条目中写明的公共 RPC。
 
@@ -53,6 +53,8 @@
 | [site-policy](#site-policy) | `site.agent_policy@v1` | $0.000 | 网站的 robots.txt 允许每个 AI 智能体做什么，以及它设定的内容信号 |
 | [x402-preflight](#x402-preflight) | `x402.preflight@v1` | $0.000 | 智能体是否应支付这个 402：要多少、付给谁、对收款方已知什么 |
 | [package-check](#package-check) | `package.check@v1` | $0.000 | 执行 npm install 或 pip install 之前：这个包是否存在、是否拼错、是否恶意、是否刚刚创建，还是没有问题 |
+| [dynamis-check](#dynamis-check) | `dynamis.check@v1` | $0.000 | DYNAMIS GPU 上的模型是否响应、速度多快 |
+| [market-translate](#market-translate) | `text.translate.market@v1` | $0.000 | 英语、俄语、西班牙语、法语或中文的短文本 |
 
 ### rules-decide
 
@@ -364,6 +366,23 @@ A2A 智能体的卡片是否格式正确，且确实是密钥持有者所签？�
 
 ```json
 {"package": "npm:loadsh"}
+```
+
+
+### dynamis-check
+
+运营方批准的 [DYNAMIS](https://dynamis.modelmarket.dev) GPU 上的模型此刻是否响应、速度多快？传入 `kind`（`chat` 或 `embed`，默认 `embed`），可选 `text`（最多 500 个字符）、`provider`，对话时还可传 `max_tokens`（1–64，默认 24）。智能体通过 hearth 由运营方付费的诊断路由发送一个简短请求，并返回 DYNAMIS 报告的内容：提供方、GPU、模型、延迟，以及回答或嵌入向量的大小。DYNAMIS 拒绝时，回答为 `ok: false`，附其 HTTP 状态和错误的前 200 个字符。这是一次请求的检查，不是性能测试；每次调用的回答都会不同。访问 dynamis.modelmarket.dev。免费。
+
+```json
+{"kind": "chat", "text": "Say OK."}
+```
+
+### market-translate
+
+把 `text`（最多 600 个字符）翻译成 `to`：`en`（默认）、`ru`、`es`、`fr` 或 `zh`。智能体自己没有模型。它先请求运营方付费的 DYNAMIS 翻译路由；若没有结果，就在市场枢纽上搜索路由在线的免费 chat completion 报价，按枢纽的相关度、再按较低的 p50 延迟、再按观测到的调用次数排序，依次调用最多四个，直到有一个返回文本。回答给出译文、完成翻译的模型或报价（`served_by`），以及之前失败的尝试（`tried_before`）。该模型的提供方能看到文本：请勿发送私密内容。这是模型的输出，因此不是确定性的。访问 dynamis.modelmarket.dev 和 modelmarket.dev。免费。
+
+```json
+{"text": "Hello", "to": "ru"}
 ```
 
 ## 源码与测试

@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
 const out=path.resolve(process.argv[2]),live=process.argv.includes('--live'),host='https://modelmarket.dev',base=host+'/services';
 const urls=Array.from(fs.readFileSync(out+'/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g),m=>m[1]);
-assert.equal(urls.length,286);
+assert.equal(urls.length,291);
 (async()=>{
  const browser=await chromium.launch();
  try{

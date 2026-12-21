@@ -1,0 +1,41 @@
+.carrier-rate {
+  flex: 0 0 min(38%, 350px);
+  align-self: stretch;
+  padding: clamp(24px, 3.2vw, 42px);
+  border-radius: 20px;
+  background: #193d46;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.carrier-rate small, .carrier-rate time { color: #d3e6e5; }
+.carrier-rate strong { font-size: clamp(44px, 6vw, 76px); line-height: 1.15; letter-spacing: -.05em; }
+.carrier-rate strong span { font-size: .37em; letter-spacing: 0; }
+.hero .carrier-rate p { margin: 4px 0 24px; color: #d3e6e5; }
+.carrier-state {
+  padding: 14px 18px;
+  border: 1px solid #c8b487;
+  background: #fbf2df;
+  border-radius: 12px;
+  color: #554622;
+  margin: 0 0 25px;
+}
+.carrier-state.verified { background: #e6f4ec; border-color: #9cbeaa; color: #194f3b; }
+.carrier-columns { gap: 4%; }
+.carrier-columns section, .carrier-workflow { min-width: 0; }
+.carrier-inputs { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.carrier-inputs select { min-height: 45px; margin-top: 6px; background: white; }
+.carrier-record { padding: 22px; background: #fffefa; border: 1px solid var(--line); border-radius: 16px; }
+.carrier-record h3 { margin: 5px 0 13px; font-size: 24px; }
+.carrier-record small { margin: 7px 0; }
+.carrier-ok { display: inline-block; padding: 5px 10px; background: #e1eee7; color: #20583d; border-radius: 7px; font-size: 14px; font-weight: 650; }
+.carrier-example { padding-top: 4px; }
+.carrier-example h2:not(:first-child) { margin-top: 24px; }
+.carrier-workflow { padding: 22px 0 0; border-top: 1px solid var(--line); margin-top: 34px; }
+.carrier-workflow p { max-width: 78ch; color: var(--dim); }
+#carrierRecipient { display: block; overflow-wrap: anywhere; font: 12px/1.5 ui-monospace, monospace; }
+#carrierOfficial[aria-disabled=true] { pointer-events: none; }
+.carrier-columns .secondary { width: auto; margin-top: 8px; }
+@media (max-width: 850px) { .carrier-rate { flex-basis: 35%; } }
+@media (max-width: 670px) { .carrier-rate { margin-top: 18px; } .carrier-inputs { grid-template-columns: 1fr; } .carrier-example { margin-top: 22px; } }

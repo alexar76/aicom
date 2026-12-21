@@ -1192,8 +1192,9 @@ AGENTS.update({
     "dynamis-check": {
         "capability_id": "dynamis.check@v1",
         "name": "Dynamis provider check",
-        "description": ("Runs a short chat or embeddings check on an operator-approved Dynamis GPU. "
-                        "Returns the provider, GPU, model, latency and answer or embedding size."),
+        "description": ("Runs a short chat or embeddings check on an operator-approved Dynamis "
+                        "GPU. Returns the provider, GPU, model, latency and answer or embedding "
+                        "size."),
         "price_per_call_usd": 0,
         "note": "Tests the model through the hearth's Dynamis diagnostic allowance",
         "egress_hosts": ["dynamis.modelmarket.dev"],
@@ -1212,9 +1213,10 @@ AGENTS.update({
     "market-translate": {
         "capability_id": "text.translate.market@v1",
         "name": "Translate with a market model",
-        "description": ("Translates up to 600 characters into English, Russian, Spanish, French or Chinese. "
-                        "Uses an operator-funded Dynamis model first and can try live free chat offers. "
-                        "Returns the translated text and the model that served it. The provider sees the text."),
+        "description": ("Translates up to 600 characters into English, Russian, Spanish, French "
+                        "or Chinese. Uses an operator-funded Dynamis model first and can try live "
+                        "free chat offers. Returns the translated text and the model that served "
+                        "it. The provider sees the text."),
         "price_per_call_usd": 0,
         "note": "Free translation with bounded Dynamis inference and free market fallback",
         "egress_hosts": ["dynamis.modelmarket.dev", "modelmarket.dev"],
@@ -1245,6 +1247,18 @@ def handler_source(slug: str) -> str:
     return handler_path(slug).read_text(encoding="utf-8")
 
 
+#: capability_id -> sample requests a buyer might make that the agent answers
+#: (representative_queries.json), written by the agents' publisher. HESTIA republishes them; hubs
+#: rank search by them, ARD registries index by them.
+REPRESENTATIVE_QUERIES: dict[str, list[str]] = {
+    k: v
+    for k, v in json.loads(
+        Path(__file__).with_name("representative_queries.json").read_text(encoding="utf-8")
+    ).items()
+    if not k.startswith("_")
+}
+
+
 def deploy_body(
     slug: str,
     *,
@@ -1265,6 +1279,8 @@ def deploy_body(
             "output_schema": {"type": "object"},
             "publisher_id": PUBLISHER_ID,
             "provider_pubkey": "",
+            **({"representative_queries": REPRESENTATIVE_QUERIES[meta["capability_id"]]}
+               if meta["capability_id"] in REPRESENTATIVE_QUERIES else {}),
         },
         "source": {"kind": "template", "handler": handler_source(slug),
                    **({"language": language(slug)} if language(slug) != "python" else {})},

@@ -357,7 +357,8 @@ def _diagnose(sender, kind, name, version, chain_id, contract, fields, recid, r,
     other_name = "USDC" if name == "USD Coin" else "USD Coin"
     other_kind = ("ReceiveWithAuthorization" if kind == "TransferWithAuthorization"
                   else "TransferWithAuthorization")
-    tries = [(kind, other_name, version, chain_id, contract, "the domain name '" + other_name + "'"),
+    tries = [(kind, other_name, version, chain_id, contract,
+              "the domain name '" + other_name + "'"),
              (kind, name, "1", chain_id, contract, "version '1'"),
              (kind, other_name, "1", chain_id, contract,
               "the domain name '" + other_name + "' and version '1'"),

@@ -55,6 +55,8 @@ services:
       # Hybrid federation signing (Ed25519 + ML-DSA-65) with the original provider key, as the original instance did;
       # hubs with AIMARKET_PQC_REQUIRE refuse a classic-only manifest. Not the checkpoint ML-DSA (decision 3).
       HISTOR_PQC: "1"
+      # ML-DSA-44 line of the log on every checkpoint (owner 2026-12-21 «Включай ML-DSA»), like the original log.
+      HISTOR_CHECKPOINT_MLDSA44: "1"
       MALLOC_ARENA_MAX: "2"
     ports:
       - "127.0.0.1:9491:9490"

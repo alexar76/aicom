@@ -180,6 +180,33 @@ def _schema_for(cap_name: str, product_name: str) -> tuple[dict[str, Any], dict[
     return inp, out
 
 
+def _short_product_name(name: str) -> str:
+    """The product's name as a buyer would type it: no markdown, no tagline, no markup, at most 60 chars."""
+    text = re.sub(r"[*_`<>]|https?://\S+", "", name).split(" — ")[0].split(" - ")[0]
+    text = re.sub(r"\s*\(\d+\)\s*$", "", " ".join(text.split()))  # "Sentinel (670)": the factory's own number
+    text = text.split(",")[0]  # a name written as a sentence: its first clause
+    if len(text) > 60:
+        text = text[:60].rsplit(" ", 1)[0]  # never cut a word in half
+    text = text.strip(" .,:;")
+    return text or "this product"
+
+
+def _sample_requests(cap_name: str, name: str) -> list[str]:
+    """Sample requests a buyer might make for a synthesized capability (aimarket-protocol §3.1
+    `representative_queries`): hubs rank search by them, ARD registries index by them."""
+    short = _short_product_name(name)
+    by_cap = {
+        "run": [f"run the {short} workflow", f"use {short} for my task"],
+        "summarize": [f"summarize output from {short}", f"short summary of a {short} result"],
+        "translate.multi": ["translate text into several languages", "localize text in one call"],
+        "legal.review_localized": ["review translated documents for compliance", "legal check of localized contracts"],
+        "legal.review": ["review a contract for legal issues", "compliance check of documents"],
+        "score.risk": ["score the risk of a case", "risk score from fraud signals"],
+        "desktop.install": [f"download the {short} desktop app", f"install {short} on macOS or Windows"],
+    }
+    return [q for q in by_cap.get(cap_name, []) if 3 <= len(q) <= 160]
+
+
 def _synthesize_capabilities(pid: str, p: dict[str, Any]) -> list[dict[str, Any]]:
     """Generate synthetic capabilities from product keywords (backward compat)."""
     name = str(p.get("name") or f"Product {pid[:8]}")
@@ -204,6 +231,7 @@ def _synthesize_capabilities(pid: str, p: dict[str, Any]) -> list[dict[str, Any]
             "agent": "",
             "prompt_template": "",
             "suggested_next": next_hints or [],
+            "representative_queries": _sample_requests(cap_name, name),
         })
 
     add("run@v1", "run", f"Execute primary workflow for {name}", 0.35, 4200, [f"{pid}/summarize@v1"])
@@ -230,6 +258,7 @@ def _synthesize_capabilities(pid: str, p: dict[str, Any]) -> list[dict[str, Any]
             "name": "desktop.install",
             "version": "v1",
             "description": f"Download and install {name} desktop app (macOS / Windows / Linux source bundle)",
+            "representative_queries": _sample_requests("desktop.install", name),
             "input_schema": {
                 "type": "object",
                 "properties": {
@@ -341,6 +370,7 @@ def build_manifest(*, base_url: str) -> dict[str, Any]:
             "success_rate_30d": c["success_rate_30d"],
             "product_id": c["product_id"],
             "capability_id": c["capability_id"],
+            **({"representative_queries": c["representative_queries"]} if c.get("representative_queries") else {}),
         })
     manifest = {
         "protocol_version": "v1",

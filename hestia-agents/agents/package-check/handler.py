@@ -26,7 +26,6 @@ package.provenance.verify.
 """
 # ruff: noqa: E501 — answer texts are kept whole
 
-import json
 import re
 
 NPM = "https://registry.npmjs.org"
