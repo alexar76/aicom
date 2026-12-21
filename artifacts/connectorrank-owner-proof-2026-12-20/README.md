@@ -43,3 +43,11 @@ official MCP registry and checks it daily with `initialize` and `tools/list`. It
 On factory-vps: `cp -p /root/nginx-backups/modelmarket.dev.20261220-085108-before-connectorrank
 /etc/nginx/sites-available/modelmarket.dev && docker exec nginx-pq nginx -t && systemctl reload nginx`, then remove
 `/var/www/modelmarket-root/connectorrank-verify.txt`.
+
+## Result, 2026-12-21
+
+Checked on 2026-12-21 at 10:44 UTC without signing in: all eight pages say "Owner verified … Proved by a file on the
+server's host on Dec 21, 2026" (`dev.modelmarket/coding-agents`, `mcp-security`, `weather`, `symmartys`, `domains`,
+`esim`, `x402-jobs` and `io.github.alexar76/aimarket-hub`). One file with eight tokens, one a line, is enough; the DNS
+fallback was not needed. `dev.modelmarket/emporion` was not claimed (its remote address is on another host) and stays
+"unverified". The file must stay in place: their daily run reads it again.

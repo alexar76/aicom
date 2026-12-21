@@ -203,3 +203,39 @@ rule for indexed sources. Our services without sample requests on modelmarket.de
 attested 23, SYMMARTYS relay 18, AI Factory 13, hunt 6, SKOPOS 4, HISTOR 3, MOMUS 3, LOGOS 1, the apex's own 5, and
 UNI's six satellites (91 on uni). HESTIA's 41 reach modelmarket.dev at its next crawl (hub.modelmarket.dev already
 has them). Third parties (agent-exec.448c.org 33, mach402 8, HESTIA tenants 6) write their own.
+
+## Sample requests for our own services, and hub 3.26.1 (2026-12-21, 09:50–11:00 UTC)
+
+Owner: «Примеры запросов у наших сервисов. - готовь». Every own entry on the six hubs now carries
+`representative_queries`; on modelmarket.dev 304 of 351 entries do, the rest are other publishers' (agent-exec.448c.org,
+mach402, six third-party HESTIA tenants). verify_live: six hubs OK (31–40 checks), no tracebacks.
+
+| Service | Host · container | How | Rollback | Left out (lags main), why |
+|---|---|---|---|---|
+| UNI satellites (91) | factory-vps · `uni-satellite@*` units | 3 files into `/root/claudecode/aicom/uni` (equal to main before), 6 units restarted | `/root/uni-queries-20261221/` copies back, restart | — |
+| AEGIS (23) | indep · `independentai-aegis` | backend copied to `/opt/independentai/releases/aegis-queries-20261221`, `products.py` + JSON, drop-in `zz-queries-20261221.conf` | remove the drop-in, daemon-reload, restart | `payments.py`, `main.py`, `topups.py` match no commit (edited on the host), `crypto.py` predates the 10-25 security work: a payment service, its own review |
+| KOVA (8) | indep · `independentai-kova` | release copy `kova-queries-20261221`, drop-in with 9 z | remove the drop-in | — (running equals main) |
+| claim.audit ×2, independentai.echo | independentai.network/hub | re-registered (operator), only the queries changed | — | — |
+| CHARON (3) | indep · `charon-risk` | `caps.py` only | `/root/charon-queries-20261221/caps.py.before` | `billing.py` (matches no commit), `signing.py` (09-07, before the 10-25 security work) |
+| attested ×6 + multica | attested | overlays `attested-queries-20261221:*`, `multica-queries-20261221:provider` | `*-security-prev-17978462…`, `multica-provider-security-prev-1797846416888091860` | — (running equals main) |
+| SYMMARTYS 0.6.3 (18) | factory-vps · `symmartys` | overlay with symmartys files and main's whole `oracle_core` 0.6.5 (brings 11-28/11-30 changes, as GAIA has) | `symmartys-security-prev-1797846678934384736` | — |
+| AI Factory (13) | factory-vps · `aicom-app-1` | `catalog.py` (three rolls, last `factory-queries-20261221:factory3`) | `aicom-app-1-security-prev-1797847009055826526` | — |
+| Signal Hunt (5) | competing-lab · hunt hub | `register_capabilities.py` run once in the hub container | — | — |
+| SKOPOS (4) | skopos-vps · `metis-skopos` | overlay `skopos-queries-20261221:skopos` | `metis-skopos-security-prev-1797847405991825786` | — |
+| HISTOR (3) | histor-new · `histor-log-v2-log-1` | overlay `histor-histor:01419q-20261221` (app.py + main's 0.14.19 dataset files), `.env` HISTOR_IMAGE updated, MOMUS rebound to sha256:1c896c4e… | `histor-log-v2-log-1-security-prev-1797847693236335668`, `.env` copy in `/root/histor-queries-20261221/env.before`, then rebind.sh | — |
+| MOMUS (7) | admin-vps · `momus-backend` | `capabilities.py` + the field ported into its `oracle_core` 0.6.4 | `momus-backend-security-prev-1797848272712949338` | MOMUS runs August–October code: 5 files older than main, `app.py` matching no commit, 2 files main no longer has. Bringing it to main is its own review |
+| LOGOS (1) | admin-vps · `logos` | `aimarket.py` + ported `protocol.py` (same file as the family's) | `logos-security-prev-1797848376367246511`; nginx access log copy in `/root/logos-queries-20261221/` | its `oracle_core` predates 0.6.x security work (same as the family) |
+| THEMIS (1) | factory-vps · `themis` (hub netns) | `capability.json`, `federation.py`, main's `agent.py` (11-30 CodeQL), ported `protocol.py` | `themis-security-prev-1797848700034620697` | its `oracle_core` as LOGOS |
+| BASANOS (1) | admin-vps · `basanos-basanos-1` | `capability.json`, `federation.py`, ported `protocol.py` | `basanos-basanos-1-security-prev-1797848925480950655` | as LOGOS |
+| eSIM, domains nodes | factory-vps · `*-federation` | ported node.py (aimarket-hub 3.15.26), one line in the bind-mounted node.toml | `*-security-prev-179785022…`; toml copies in `/root/node-queries-20261221/` | the nodes run aimarket-hub 3.15.26 |
+| DYNAMIS node | competing-lab · `dynamis-node-1` | ported node.py (3.22.8) + node-paid.toml; compose image line updated (copy in `/root/dynamis-node-queries-20261221/`) | `dynamis-node-1-security-prev-1797850274573735328` | runs aimarket-hub 3.22.8 |
+| apex-local math.factor, weather.witness, aicom.diagnose, gaia.actuate; uni.answer | modelmarket.dev, uni DB | `upsert_capability` with only `representative_queries` changed (checked) | — | — |
+
+**Hub 3.26.1** (main `66c80e7a1`, kit `r6/`, `expect-r6.txt`, `build_r6.sh`, `indep_r6.sh`): aimarket node reads
+`representative_queries` from node.toml; pipeline.run and dynamis.chat.pack listings carry them. Built over each hub's
+running image, which for five hubs was another session's `toxic-flow-6b51c1728` roll (in main; it does not touch these
+files). Rollbacks: canary `modelmarket-hub-security-prev-1797850602469464900`, hunt
+`signal-hunt-hub-1-security-prev-1797850610262536297`, uni `modelmarket-hub-uni-security-prev-1797850676545785162`,
+attested `attested-memory-hub-hub-1-security-prev-1797850704752166812`, Independent `bash indep_r6.sh rollback` (back to
+their `hub-toxic-flow-6b51c1728` venv), apex `modelmarket-hub-security-prev-1797850824467558737` (rolled after the
+11:00:23 payout run; THEMIS recreated inside the new namespace on its own image).
