@@ -6,6 +6,7 @@
  "p50_latency_ms": 50,
  "publisher": "aicom",
  "provider_pubkey": "",
+ "representative_queries": ["prime factors of a number", "factorize an integer up to a trillion", "is this number prime"],
  "input_schema": {
   "type": "object",
   "required": [

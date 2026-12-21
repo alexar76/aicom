@@ -2,6 +2,7 @@
 import socket
 import time
 import unittest
+from unittest.mock import patch
 
 import server
 
@@ -72,6 +73,88 @@ class Feeds(unittest.TestCase):
         self.assertEqual(f["recent"][0]["seconds"], 601)
         self.assertFalse(server.media_url("https://user:pass@example.org/mp3"))
         self.assertFalse(server.media_url("https://localhost/a"))
+
+
+class Pagination(unittest.TestCase):
+    url = "https://feeds.example/start"
+
+    def page(self, items, next_link=None):
+        link = f'<atom:link rel="next" href="{next_link}"/>' if next_link is not None else ''
+        return (f'<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" '
+                f'xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Test</title>{link}'
+                f'{items}</channel></rss>').encode()
+
+    def item(self, guid, seconds="", media=""):
+        return (f'<item><guid>{guid}</guid><title>Episode</title><enclosure url="{media}"/>'
+                f'<itunes:duration>{seconds}</itunes:duration></item>')
+
+    def test_overlap_relative_next_after_redirect_and_missing_duration(self):
+        media = "https://cdn.example/one.mp3"
+        first = self.page(self.item("a", "", media) + self.item("b", 300), "?p=2")
+        second = self.page(self.item("a", 301, media) + self.item("b", 600) + self.item("c", 1))
+        final = "https://archive.example/podcast/rss"
+        deadline = time.monotonic() + 10
+        with patch.object(server, "fetch", side_effect=[(first, final), (second, final + "?p=2")]) as fetch:
+            result = server.read_catalogue(self.url, deadline)
+        self.assertEqual(fetch.call_args.args, (final + "?p=2", server.MAX_FEED, deadline))
+        self.assertEqual((result["pages"], result["duplicates"], result["missing"]), (2, 2, 0))
+        self.assertEqual(result["lengths"], [301, 300, 1])
+        self.assertEqual(len(result["recent"]), 1)
+        self.assertEqual(server.prices(result["lengths"])["x402_usd"], 0.04)
+        self.assertEqual(server.prices(result["lengths"])["card_usd"], 0.03)
+
+    def test_mixed_guid_fallback_and_distinct_editions(self):
+        url = "https://media.example/episode.mp3"
+        dated = "<item><title>Repeat</title><pubDate>7 Dec 2026 10:00:00 GMT</pubDate></item>"
+        anonymous = self.item("", 20)
+        items = (self.item("", 40, url) + self.item("A", 40, url) + self.item("B", 50, url)
+                 + self.item("", 40, url) + dated * 2 + anonymous * 2)
+        result = server.read_feed(self.page(items))
+        self.assertEqual(result["lengths"], [40, 50, 20, 20])
+        self.assertEqual((result["missing"], result["duplicates"]), (1, 3))
+
+    def test_item_link_cannot_extend_the_channel(self):
+        body = self.page('<item><atom:link rel="next" href="/other"/></item>')
+        with patch.object(server, "fetch", return_value=(body, self.url)) as fetch:
+            self.assertEqual(server.read_catalogue(self.url, time.monotonic()+5)["pages"], 1)
+            fetch.assert_called_once()
+
+    def test_cycle_page_count_byte_and_item_limits(self):
+        body = self.page(self.item("a", 45), "/next")
+        for limits, data in [({}, self.page(self.item("a", 45), "#same")),
+                             ({"MAX_PAGES": 1}, body), ({"MAX_CATALOGUE": len(body)}, body),
+                             ({"MAX_ITEMS": 1}, self.page(self.item("a") * 2))]:
+            with patch.multiple(server, **(limits or {"MAX_PAGES": 32})), \
+                    patch.object(server, "fetch", return_value=(data, self.url)) as fetch:
+                with self.assertRaises(server.Refused):
+                    server.read_catalogue(self.url, time.monotonic()+5)
+                fetch.assert_called_once()
+
+    def test_failure_after_page_one_never_caches_a_partial_show(self):
+        entry = {"results": [{"collectionId": 123, "feedUrl": self.url}]}
+        first = (self.page(self.item("a", 300), "/next"), self.url)
+        last = (self.page(self.item("b", 100)), self.url + "/next")
+        with patch.object(server, "_cache", {}), patch.object(server, "itunes", return_value=entry), \
+                patch.object(server, "fetch", side_effect=[first, (b"bad", self.url+"/next"), first, last]) as fetch:
+            with self.assertRaises(server.Refused):
+                server.show("123")
+            self.assertFalse(server._cache)
+            self.assertEqual(server.show("123")["episodes"], 2)
+            self.assertEqual(server.show("123")["seconds"], 400)
+            self.assertEqual(fetch.call_count, 4)
+
+    def test_next_page_uses_public_address_checks(self):
+        for href in ("http://127.0.0.1/x", "file:///x", "https://example.com:8888/x", ""):
+            body = self.page(self.item("a"), href)
+            original = server.fetch
+            def load(url, limit, deadline, **kwargs):
+                if url == self.url:
+                    return body, url
+                return original(url, limit, deadline, resolver("127.0.0.1"), **kwargs)
+            with patch.object(server, "fetch", side_effect=load), patch.object(socket, "create_connection") as connect:
+                with self.assertRaises(server.Refused):
+                    server.read_catalogue(self.url, time.monotonic()+5)
+                connect.assert_not_called()
 
 
 class Addresses(unittest.TestCase):

@@ -1,4 +1,16 @@
-How much audio could you transcribe from the first public RSS page of each show in Apple’s US top 100? On 19 December 2026 we could read 95 shows. Their 85,021 items included 84,979 usable durations totalling **90,123 hours**. At the pilot rates the estimates were **$10,815.21 by card** and **$11,247.28 over x402**.
+This dataset records two measurements of the same 100 US chart podcasts and an access review of 26 shows. On 19 December 2026 we could read 95 shows. Their 85,021 items included 84,979 usable durations totalling **90,123 hours**. At the pilot rates the estimates were **$10,815.21 by card** and **$11,247.28 over x402**.
+
+## Version 3 · repeat measurement on 21 December 2026
+
+We re-ran the deployed calculator for the original 100 show IDs at 10:37–10:38 UTC. It read 104 linked RSS pages for 95 shows and skipped 86 repeated entries. The same five shows returned errors. The new totals are **86,826 items, 91,256.2 hours, $10,951.19 by card and $11,393.34 over x402**. Compared with 19 December, the differences are +1,805 items, +1,133.4 hours and +$135.98 by card.
+
+The same-response checks of four affected feeds confirm an additional 1,857 items from linked pages and 86 repeats removed. Together the net increase in those four is 1,771 items and $131.60 by card. Ordinary catalogue changes between dates also affect the historical comparison.
+
+- `comparison-2026-12-21.csv` has 100 rows, joined by `apple_id`. `old_` and `new_` columns come from the original and repeat runs. `delta_` is new minus old, blank if a quote is unavailable. The original Apple count and original rank are retained. The `pages` and `duplicates` fields describe the new calculation. The timestamp columns bound the new API request. Prices are summed per show, durations are exact in seconds, and the cache may be up to six hours old.
+- `rerun-2026-12-21.json` records the new responses and errors, with times. `paired-2026-12-21.json` records the direct comparison using identical RSS responses for the old and new rules on the four affected feeds.
+- `rerun.py` reproduces the repeat requests given the original JSON and an output directory, using the deployed calculator on the ModelMarket host.
+
+[Full repeat analysis and figures](https://modelmarket.dev/blog/what-would-it-cost-to-transcribe-the-top-100-podcasts/#repeat-measurement-with-the-updated-calculator).
 
 ## Correction · 21 December 2026
 

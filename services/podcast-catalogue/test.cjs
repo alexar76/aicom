@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const origin = 'https://modelmarket.dev', route = '/services/podcast-catalogue';
 const show = {id: 1434243584, name: 'Lex Fridman Podcast', artist: 'Lex Fridman', artwork: '', episodes: 506, with_length: 500,
-  missing: 6, first: '2018-08-26', last: '2026-12-01', checked: '2026-12-19', seconds: 4783798, hours: 1328.8,
+  pages: 3, duplicates: 2, missing: 6, first: '2018-08-26', last: '2026-12-01', checked: '2026-12-19', seconds: 4783798, hours: 1328.8,
   x402_usd: 161.97, card_usd: 159.46, longest_minutes: 636, average_minutes: 158,
   recent: [{title:'Recent episode',seconds:601,url:'https://example.org/audio.mp3?ref=public'},
            {title:'Earlier episode',seconds:420,url:'https://example.org/older.mp3'}]};
@@ -43,9 +43,10 @@ const show = {id: 1434243584, name: 'Lex Fridman Podcast', artist: 'Lex Fridman'
     await page.click('#go');
     await page.click('#results button');
     await page.waitForSelector('#result:not([hidden])');
-    assert.equal(await page.textContent('#total'), '$159');
+    assert.equal(await page.textContent('#total'), '$159.46');
     assert.match(await page.textContent('#line'), /500 of 506 episodes · 1,329 hours/);
-    assert.match(await page.textContent('#facts'), /\$162 in USDC/);
+    assert.match(await page.textContent('#facts'), /\$161\.97 in USDC/);
+    assert.match(await page.textContent('#facts'), /3 pages · 2 duplicates skipped/);
     assert.match(await page.textContent('#facts'), /6 episodes, not counted/);
     assert.equal(new URL(page.url()).searchParams.get('id'), String(show.id));
     assert.equal(new URL(page.url()).searchParams.get('from'), 'youtube');
@@ -61,7 +62,7 @@ const show = {id: 1434243584, name: 'Lex Fridman Podcast', artist: 'Lex Fridman'
     await page.evaluate(() => { delete Navigator.prototype.share; delete Navigator.prototype.canShare; });
     await page.click('#share');
     await page.waitForFunction(() => document.getElementById('shareStatus').textContent === 'Link copied');
-    assert.match(await page.evaluate(() => navigator.clipboard.readText()), /cost \$159\. What would yours cost\? https:\/\/modelmarket\.dev\/services\/podcast-catalogue\?id=1434243584&from=share$/);
+    assert.match(await page.evaluate(() => navigator.clipboard.readText()), /cost \$159\.46\. What would yours cost\? https:\/\/modelmarket\.dev\/services\/podcast-catalogue\?id=1434243584&from=share$/);
     assert.ok(await page.isVisible('#download'));
     const out = page.locator('[data-out="pricing"]');
     await out.evaluate(a => a.addEventListener('click', e => e.preventDefault()));

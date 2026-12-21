@@ -10,7 +10,8 @@ Two routes, behind nginx on modelmarket.dev (deploy/nginx/snippets/podcast-catal
 A feed is chosen only by its Apple directory id, never by a URL the visitor sends, and the feed's own URL is read only
 at a public address: the name is resolved once, every address must be global, and the connection goes to the checked
 address (no second lookup an attacker could answer differently). Redirects are checked the same way, at most three.
-A feed is read up to 25 MB within 20 seconds; results are kept for six hours; at most four feeds are read at once.
+Linked RSS pages share a deadline and byte budget. Only complete results are kept for six hours.
+At most four feeds are read at once.
 Nothing about the visitor is stored here; nginx keeps its usual access log.
 
 Prices (Speech is Cheap, checked 2026-12-17): x402 jobs cost 0.01 USDC per started five minutes of each file, and the
@@ -21,6 +22,7 @@ pay-as-you-go card plan $0.002 per audio minute. Standard library only, Python 3
 from __future__ import annotations
 
 import argparse
+import hashlib
 import http.client
 import io
 import ipaddress
@@ -34,13 +36,18 @@ import time
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, quote, urlsplit
+from urllib.parse import parse_qs, quote, urldefrag, urljoin, urlsplit
 
 USER_AGENT = "ModelMarket-podcast-catalogue/1.0 (+https://modelmarket.dev/services/podcast-catalogue)"
 ITUNES = "itunes.apple.com"
 ARTWORK = re.compile(r"^https://is\d+-ssl\.mzstatic\.com/[\w./%-]+\.(?:jpg|png|webp)$")
 MAX_FEED = 25 * 1024 * 1024
-FEED_SECONDS = 20
+MAX_CATALOGUE = 64 * 1024 * 1024
+MAX_PAGES = 32
+MAX_ITEMS = 50000
+FEED_SECONDS = 24  # nginx waits 30 seconds
+ATOM_LINK = "{http://www.w3.org/2005/Atom}link"
+XML_BASE = "{http://www.w3.org/XML/1998/namespace}base"
 CACHE_SECONDS = 6 * 3600
 CACHE_MAX = 500
 MAX_DURATION = 24 * 3600
@@ -92,12 +99,20 @@ class _PinnedHTTP(http.client.HTTPConnection):
         self.sock = socket.create_connection((self._address, self.port), self.timeout)
 
 
-def fetch(url: str, limit: int, deadline: float, resolver=socket.getaddrinfo, accept="*/*") -> bytes:
+def fetch(url: str, limit: int, deadline: float, resolver=socket.getaddrinfo, accept="*/*") -> tuple[bytes, str]:
+    """Return bounded response bytes and the final address for relative RSS links."""
     for _ in range(4):
-        parts = urlsplit(url)
-        if parts.scheme not in ("http", "https") or not parts.hostname or parts.username or parts.password:
+        if time.monotonic() >= deadline:
+            raise Refused("the feed took too long")
+        try:
+            parts = urlsplit(url)
+            port = parts.port
+        except ValueError as exc:
+            raise Refused("invalid feed address") from exc
+        if (len(url) > 8192 or parts.scheme not in ("http", "https") or not parts.hostname
+                or parts.username is not None or parts.password is not None or port not in (None, 80, 443)):
             raise Refused("the feed address is not a public web address")
-        port = parts.port or (443 if parts.scheme == "https" else 80)
+        port = port or (443 if parts.scheme == "https" else 80)
         address = public_address(parts.hostname, port, resolver)
         left = deadline - time.monotonic()
         if left <= 0:
@@ -111,7 +126,9 @@ def fetch(url: str, limit: int, deadline: float, resolver=socket.getaddrinfo, ac
             resp = conn.getresponse()
             if resp.status in (301, 302, 303, 307, 308):
                 location = resp.getheader("Location") or ""
-                url = location if "://" in location else f"{parts.scheme}://{parts.netloc}{location}"
+                if not location.strip():
+                    raise Refused("the feed returned an empty redirect")
+                url = urljoin(url, location)
                 continue
             if resp.status != 200:
                 raise Refused(f"the feed answered HTTP {resp.status}")
@@ -119,12 +136,16 @@ def fetch(url: str, limit: int, deadline: float, resolver=socket.getaddrinfo, ac
             while True:
                 if time.monotonic() > deadline:
                     raise Refused("the feed took too long")
-                chunk = resp.read(65536)
+                if conn.sock is not None:
+                    conn.sock.settimeout(max(0.01, min(15, deadline - time.monotonic())))
+                chunk = resp.read1(65536)
                 if not chunk:
-                    return body.getvalue()
+                    if resp.length:
+                        raise Refused("the feed response ended early")
+                    return body.getvalue(), urldefrag(url).url
                 body.write(chunk)
                 if body.tell() > limit:
-                    raise Refused("the feed is larger than 25 MB")
+                    raise Refused("the feed is larger than 25 MB" if limit == MAX_FEED else "response size limit exceeded")
         except (OSError, http.client.HTTPException, ssl.SSLError) as exc:
             raise Refused("the feed could not be read") from exc
         finally:
@@ -133,7 +154,7 @@ def fetch(url: str, limit: int, deadline: float, resolver=socket.getaddrinfo, ac
 
 
 def itunes(path: str, deadline: float) -> dict:
-    raw = fetch(f"https://{ITUNES}{path}", 2 * 1024 * 1024, deadline, accept="application/json")
+    raw, _ = fetch(f"https://{ITUNES}{path}", 2 * 1024 * 1024, deadline, accept="application/json")
     return json.loads(raw)
 
 
@@ -159,40 +180,136 @@ def duration_seconds(text: str | None) -> int | None:
     return math.ceil(seconds)
 
 
+class Catalogue:
+    def __init__(self):
+        self.title = ""
+        self.pages = self.items = self.duplicates = 0
+        self.by_guid = {}
+        self.by_fallback = {}
+        self.has_guid = set()
+        self.lengths = []
+        self.dates = []
+        self.recent = []
+
+    def add(self, item: ET.Element):
+        self.items += 1
+        if self.items > MAX_ITEMS:
+            raise Refused("too many RSS items to calculate a complete estimate")
+        seconds = duration_seconds(item.findtext(ITUNES_NS + "duration"))
+        date = (item.findtext("pubDate") or "").strip()
+        label = (item.findtext("title") or "").strip()
+        enclosure = item.find("enclosure")
+        media = enclosure.get("url", "").strip() if enclosure is not None else ""
+        # A page may omit a GUID that another page supplies. An exact fallback
+        # can join those copies, but must never merge two different GUIDs.
+        guid = (item.findtext("guid") or "").strip()
+        guid_key = hashlib.sha256(guid.encode()).digest() if guid else None
+        fallback = media or (date + "\0" + label if date and label else "")
+        fallback_key = hashlib.sha256(fallback.encode()).digest() if fallback else None
+        index = self.by_guid.get(guid_key)
+        if index is None and fallback_key:
+            match = self.by_fallback.get(fallback_key)
+            if not guid or match not in self.has_guid:
+                index = match
+        if index is None:
+            index = len(self.lengths)
+            self.lengths.append(seconds)
+            self.dates.append("")
+        else:
+            self.duplicates += 1
+            # Keep the first usable duration. A later copy can supply missing metadata.
+            self.lengths[index] = self.lengths[index] or seconds
+        if guid_key:
+            self.by_guid[guid_key] = index
+            self.has_guid.add(index)
+        if fallback_key:
+            self.by_fallback.setdefault(fallback_key, index)
+        if date and not self.dates[index]:
+            try:
+                self.dates[index] = parsedate_to_datetime(date).date().isoformat()
+            except (TypeError, ValueError, IndexError, OverflowError):
+                pass
+        seconds = self.lengths[index]
+        if seconds and seconds >= 6 and label and media_url(media):
+            if not any(i == index for i, _, _ in self.recent):
+                self.recent.append((index, label[:200], media))
+        self.recent.sort(key=lambda entry: self.dates[entry[0]], reverse=True)
+        del self.recent[RECENT_EPISODES:]
+
+    def page(self, raw: bytes, url: str) -> str:
+        """Parse channel links only. An item can contain unrelated Atom links."""
+        self.pages += 1
+        links = set()
+        stack = []
+        channel = False
+        try:
+            for event, elem in ET.iterparse(io.BytesIO(raw), events=("start", "end")):
+                if event == "start":
+                    stack.append(elem)
+                    if len(stack) == 2 and stack[0].tag == "rss" and elem.tag == "channel":
+                        channel = True
+                    continue
+                if len(stack) == 3 and stack[1].tag == "channel" and channel:
+                    if elem.tag == "item":
+                        self.add(elem)
+                    elif elem.tag == "title" and not self.title:
+                        self.title = (elem.text or "").strip()[:200]
+                    elif elem.tag in (ATOM_LINK, "link") and elem.get("rel", "").strip().lower() == "next":
+                        href = elem.get("href", "").strip()
+                        if not href:
+                            raise Refused("empty RSS next link")
+                        base = url
+                        for parent in stack:
+                            base = urljoin(base, parent.get(XML_BASE, ""))
+                        links.add(urldefrag(urljoin(base, href)).url)
+                    elem.clear()
+                stack.pop()
+        except (ET.ParseError, LookupError, ValueError) as exc:
+            raise Refused("the feed is not valid RSS") from exc
+        if not channel:
+            raise Refused("the feed is not valid RSS")
+        if len(links) > 1:
+            raise Refused("the feed has conflicting RSS next links")
+        return next(iter(links), "")
+
+    def result(self) -> dict:
+        if not self.lengths:
+            raise Refused("the feed lists no episodes")
+        recent = [{"title": label, "date": self.dates[i], "seconds": self.lengths[i], "url": media}
+                  for i, label, media in self.recent]
+        return {"lengths": [n for n in self.lengths if n], "missing": self.lengths.count(None),
+                "dates": sorted(d for d in self.dates if d), "title": self.title, "recent": recent,
+                "pages": self.pages, "duplicates": self.duplicates}
+
+
 def read_feed(raw: bytes) -> dict:
-    lengths, missing, dates, title, recent = [], 0, [], "", []
-    try:
-        for _event, elem in ET.iterparse(io.BytesIO(raw), events=("end",)):
-            if elem.tag == "item":
-                seconds = duration_seconds(elem.findtext(ITUNES_NS + "duration"))
-                if seconds is None:
-                    missing += 1
-                else:
-                    lengths.append(seconds)
-                date = elem.findtext("pubDate")
-                published = ""
-                if date:
-                    try:
-                        published = parsedate_to_datetime(date.strip()).date().isoformat()
-                        dates.append(published)
-                    except (TypeError, ValueError, IndexError):
-                        pass
-                enclosure = elem.find("enclosure")
-                if seconds is not None and seconds >= 6 and enclosure is not None:
-                    media = enclosure.get("url", "").strip()
-                    label = (elem.findtext("title") or "").strip()[:200]
-                    if label and media_url(media):
-                        recent.append({"title": label, "date": published, "seconds": seconds, "url": media})
-                        recent.sort(key=lambda episode: episode["date"], reverse=True)
-                        del recent[RECENT_EPISODES:]
-                elem.clear()
-            elif elem.tag == "title" and not title:
-                title = (elem.text or "").strip()[:200]
-    except ET.ParseError as exc:
-        raise Refused("the feed is not valid RSS") from exc
-    if not lengths and not missing:
-        raise Refused("the feed lists no episodes")
-    return {"lengths": lengths, "missing": missing, "dates": sorted(dates), "title": title, "recent": recent}
+    catalogue = Catalogue()
+    catalogue.page(raw, "")
+    return catalogue.result()
+
+
+def read_catalogue(url: str, deadline: float) -> dict:
+    catalogue = Catalogue()
+    visited = set()
+    remaining = MAX_CATALOGUE
+    while url:
+        if url in visited:
+            raise Refused("the RSS page links form a loop")
+        if catalogue.pages >= MAX_PAGES or remaining <= 0:
+            raise Refused("the feed exceeds the RSS page or size limit")
+        raw, final = fetch(url, min(MAX_FEED, remaining), deadline,
+                           accept="application/rss+xml, application/xml, text/xml")
+        if len(raw) > remaining:
+            raise Refused("the RSS pages exceed the combined size limit")
+        if final in visited:
+            raise Refused("the RSS page links form a loop")
+        visited.update((url, final))
+        remaining -= len(raw)
+        url = catalogue.page(raw, final)
+        del raw
+        if time.monotonic() >= deadline:
+            raise Refused("the feed took too long")
+    return catalogue.result()
 
 
 def media_url(url: str) -> bool:
@@ -256,8 +373,7 @@ def show(show_id: str) -> dict:
         entry = next((r for r in found if r.get("collectionId") == int(show_id) and r.get("feedUrl")), None)
         if not entry:
             raise Refused("unknown podcast")
-        feed = read_feed(fetch(entry["feedUrl"], MAX_FEED, deadline,
-                               accept="application/rss+xml, application/xml, text/xml"))
+        feed = read_catalogue(entry["feedUrl"], deadline)
     finally:
         _feeds.release()
     art = entry.get("artworkUrl600") or entry.get("artworkUrl100") or ""
@@ -266,7 +382,7 @@ def show(show_id: str) -> dict:
               "episodes": len(feed["lengths"]) + feed["missing"], "with_length": len(feed["lengths"]),
               "missing": feed["missing"], "first": feed["dates"][0] if feed["dates"] else None,
               "last": feed["dates"][-1] if feed["dates"] else None, "checked": time.strftime("%Y-%m-%d", time.gmtime()),
-              "recent": feed["recent"],
+              "recent": feed["recent"], "pages": feed["pages"], "duplicates": feed["duplicates"],
               **prices(feed["lengths"])}
     with _cache_lock:
         if len(_cache) >= CACHE_MAX:

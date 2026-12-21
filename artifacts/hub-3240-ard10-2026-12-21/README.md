@@ -148,6 +148,30 @@ how its VRF key loads, which would change the VRF public key verifiers pin; brin
 review. Its compose file names an older image than the one running (`aicom-security:…-hc-live-20261031`); the container
 was rolled with rollout_container.py, as before. Health is `/.well-known/ai-market.json` (`/health` answers 404).
 
+### GAIA came up without its settings file, 08:18–10:33 UTC
+
+The GAIA line above was rolled with `up -d --no-deps gaia-backend` but without `--env-file .env.gaia`. The compose
+files read every setting as `${NAME:-default}`, so 14 of the 61 settings in `/root/aicom/gaia/.env.gaia` fell back to
+empty or 0: `ORACLE_PRICE_GATE`, `ORACLE_TRUSTED_HUBS`, `ORACLE_PAID_TIER_SECRET`, `ORACLE_OPS_TOKEN`,
+`GAIA_VERIFY_TOKEN`, `GAIA_FEEDER_ENABLED`/`_TOKEN`, `GAIA_ACTUATION_ENABLED`/`_TOKEN`, and the BarentsWatch, ICOS and
+OpenAQ credentials. Effects:
+
+- GAIA logged "price gate is off, so 71 priced capabilities answer any caller that reaches this port, unpaid", and
+  iot.modelmarket.dev proxies `/ai-market/` publicly: priced reads called directly, past the hub, were free.
+- It announced 73 capabilities, not 82. The "73/73 live" above was 73 of 73 announced. Missing: `gaia.adsb.read`,
+  `gaia.ais.read`, `gaia.iot.read` (feeders off; `/feeder/v1/ingest` refused), `gaia.actuator.list`, `gaia.actuate`,
+  `gaia.owner.command`, `gaia.owner.consumption`, `gaia.consumption.read` (actuation off), `gaia.ghg.read` (ICOS).
+  modelmarket.dev's capability count fell from 351 to 343 at its crawl after 07:33 UTC; the owner noticed it there.
+
+Fixed at 10:33 UTC (owner: «Да, пересоздай»): the same image `gaia-061-queries-20261221:pack`, recreated with the
+documented command `docker compose -f docker-compose.yml -f docker-compose.om-node.yml -f docker-compose.om-selfhost.yml
+--env-file .env.gaia up -d --no-deps gaia-backend`. Checks: all 61 settings in the container equal `.env.gaia`
+(compared by name, values not printed); no price-gate warning at start; 82 capabilities announced; an unpaid call to
+`gaia.power.price.read@v1` at iot.modelmarket.dev answers 402 with the hub as the way to pay, a free call answers 200;
+modelmarket.dev shows 351 (343 federated) at 10:36 UTC.
+
+**Any GAIA recreate on attested needs `--env-file .env.gaia`.** A rollback by the line above must use the same command.
+
 ## Not done
 
 - PyPI 3.24.0 (and 3.23.3): the owner's step. `server.json` stays on its registry track.
