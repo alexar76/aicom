@@ -319,6 +319,15 @@ run_factory_seller_records() {
   python3 "$ROOT/scripts/aicom_publish_config.py" check-seller-records "$tree"
 }
 
+# Fail closed on private correspondence (private-review.txt, mailbox dumps, seller
+# private-review packs). Exclude lists drop those paths; this check refuses the publish
+# if any still sit in the trimmed tree. Seller-name checks and gitleaks stay as they are.
+run_factory_private_correspondence() {
+  local tree="$1"
+  echo "Checking the factory tree for private correspondence …"
+  python3 "$ROOT/scripts/aicom_publish_config.py" check-private-correspondence "$tree"
+}
+
 EXCLUDES=()
 while IFS= read -r line; do EXCLUDES+=("$line"); done < <(python3 "$ROOT/scripts/aicom_publish_config.py" list-excludes)
 RSYNC_EXCLUDE_ARGS=()
@@ -494,6 +503,7 @@ if [[ -n "$EXPORT_DIR" ]]; then
   _inject_factory_live_banner "$TARGET"
   run_factory_mirror_secrets "$TARGET"
   run_factory_seller_records "$TARGET"
+  run_factory_private_correspondence "$TARGET"
   check_repo_roots
   run_factory_gitleaks "$TARGET"
   echo "OK exported factory tree → $TARGET"
@@ -629,6 +639,7 @@ copy_factory_cursor_skills "$CLONE"
 _inject_factory_live_banner "$CLONE"
 run_factory_mirror_secrets "$CLONE"
 run_factory_seller_records "$CLONE"
+run_factory_private_correspondence "$CLONE"
 check_repo_roots
 run_factory_gitleaks "$CLONE"
 git add -A

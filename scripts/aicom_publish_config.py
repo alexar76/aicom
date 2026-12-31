@@ -305,6 +305,21 @@ FACTORY_LOCAL_EXCLUDES = [
     "artifacts/hub-probe-ms-2026-11-25",
     "artifacts/hub-observed-priorseal-2026-11-11",
     "artifacts/hub-outside-records-2026-11-14",
+    # Private correspondence filenames, even if a pack is copied out of artifacts/.
+    # artifacts/* already keeps snapshot packs off the factory; these catch a
+    # private-review.txt, mailbox dump or .eml/.mbox that lands under docs/ or
+    # another public root. check-private-correspondence then refuses the tree.
+    "**/private-review*",
+    "**/private_review*",
+    "**/private review*",
+    "**/*correspondence*",
+    "**/*mailbox-dump*",
+    "**/*mailbox_dump*",
+    "**/*mailbox dump*",
+    "**/*mail-dump*",
+    "**/*mail_dump*",
+    "**/*.mbox",
+    "**/*.eml",
     "docs/evidence/fleet-*",
     # Native social-page captures can contain embedded infrastructure literals;
     # the public summaries and source links remain available separately.
@@ -942,11 +957,27 @@ def seller_record_names() -> dict[str, list[str]]:
     return names
 
 
+# Generated encyclopedia HTML inlines screenshots as data: URIs. Those payloads are
+# image bytes, not a published record; a seller-name spelling inside them is noise.
+# Visible text around the URI is still scanned. The factory clone also carries the
+# gitignored render output, which git add -A does not commit.
+_DATA_URI_BASE64 = re.compile(rb"data:[^;\"'\s]+;base64,[A-Za-z0-9+/=\r\n]+", re.I)
+_SELLER_SCAN_WHOLE_FILE = 64 << 20
+
+
+def _bytes_for_seller_scan(data: bytes) -> bytes:
+    return _DATA_URI_BASE64.sub(b"data:stripped;base64,", data)
+
+
 def _file_names_any(path: Path, needles: list[bytes]) -> bool:
     """Whether the file's bytes hold one of the lower-case needles, read in pieces."""
     keep = max(len(n) for n in needles) - 1
     tail = b""
     try:
+        size = path.stat().st_size
+        if size <= _SELLER_SCAN_WHOLE_FILE:
+            data = _bytes_for_seller_scan(path.read_bytes()).lower()
+            return any(n in data for n in needles)
         with path.open("rb") as fh:
             while chunk := fh.read(1 << 20):
                 window = (tail + chunk).lower()
@@ -983,6 +1014,118 @@ def unreviewed_seller_records(tree: Path) -> list[tuple[str, str]]:
         (rel, seller_id) for rel, seller_id in seller_named_files(tree)
         if not any(fnmatch.fnmatchcase(rel, pattern) for pattern in SELLER_NAMED_PUBLIC)
     ]
+
+
+# ── Private correspondence must not reach the public factory ────────────────────────────────
+#
+# On 31 December 2026 YuTao's private-review.txt, his log excerpts and route-level results
+# under artifacts/ were published to alexar76/aicom because factory sync shipped those
+# packs. artifacts/* and the seller-name gate now keep that class of file off the trimmed
+# tree; this check is the fail-closed backstop. It judges paths, not file bytes, so the
+# gate's own tests (which name private-review.txt) can ship. A hit refuses export and push.
+# Gitea keeps the monorepo copies.
+
+#: The four folders that were public until 31 December 2026.
+YUTAO_PRIVATE_FACTORY_FOLDERS = (
+    "artifacts/hub-delivery-record-yutao-*",
+    "artifacts/hub-yutao-route-reconciliation-*",
+    "artifacts/hub-probe-ms-2026-11-25",
+    "artifacts/hub-observed-priorseal-2026-11-11",
+)
+
+#: artifacts/ packs that are private review or correspondence, not public product docs.
+ARTIFACT_CORRESPONDENCE_PACKS = (
+    *YUTAO_PRIVATE_FACTORY_FOLDERS,
+    "artifacts/hub-outside-records-*",
+    "artifacts/hub-probe-ms-*",
+    "artifacts/hub-observed-priorseal-*",
+    "artifacts/seller-review-*",
+    "artifacts/*correspondence*",
+    "artifacts/*private-review*",
+    "artifacts/*private_review*",
+    "artifacts/*mailbox-dump*",
+    "artifacts/*mailbox_dump*",
+)
+
+
+def _fold_private_name(text: str) -> str:
+    return text.lower().replace("_", "-").replace(" ", "-")
+
+
+def _artifact_pack_name(rel: str) -> str | None:
+    parts = rel.split("/")
+    if len(parts) >= 2 and parts[0] == "artifacts":
+        return parts[1]
+    return None
+
+
+def _pack_matches(pack: str, pattern: str) -> bool:
+    pack_pat = pattern.split("/", 1)[1]
+    return fnmatch.fnmatchcase(pack, pack_pat)
+
+
+def private_correspondence_reason(rel: str) -> str | None:
+    """Why *rel* is private correspondence, or None if the path may be public."""
+    folded = _fold_private_name(rel)
+    name = _fold_private_name(Path(rel).name)
+    pack = _artifact_pack_name(rel)
+    if pack is not None:
+        for pattern in YUTAO_PRIVATE_FACTORY_FOLDERS:
+            if _pack_matches(pack, pattern):
+                return "YuTao private-review folder"
+        for pattern in ARTIFACT_CORRESPONDENCE_PACKS:
+            if _pack_matches(pack, pattern):
+                return "artifacts review or correspondence pack"
+        folded_pack = _fold_private_name(pack)
+        if "yutao" in folded_pack:
+            return "artifacts review or correspondence pack"
+        if "review" in folded_pack and (
+            "private" in folded_pack or "seller" in folded_pack
+        ):
+            return "artifacts review or correspondence pack"
+    if "private-review" in folded:
+        return "private-review filename or folder"
+    if "correspondence" in folded:
+        return "correspondence filename or folder"
+    if "mailbox-dump" in folded or "mail-dump" in folded:
+        return "mailbox dump"
+    if name.endswith(".mbox") or name.endswith(".eml"):
+        return "mailbox dump"
+    return None
+
+
+def private_correspondence_hits(tree: Path) -> list[tuple[str, str]]:
+    """``(relative path, reason)`` for private correspondence still in *tree*.
+
+    ``.git`` is not read. A symlink is judged by its own name only.
+    """
+    tree = tree.resolve()
+    found: list[tuple[str, str]] = []
+    seen: set[str] = set()
+
+    def consider(rel: str) -> None:
+        if rel in seen:
+            return
+        reason = private_correspondence_reason(rel)
+        if reason:
+            seen.add(rel)
+            found.append((rel, reason))
+
+    for root, dirs, files in os.walk(tree):
+        dirs[:] = sorted(d for d in dirs if d != ".git" and not (Path(root) / d).is_symlink())
+        rel_root = Path(root).relative_to(tree).as_posix()
+        if rel_root != ".":
+            consider(rel_root)
+        for name in sorted(dirs):
+            rel = name if rel_root == "." else f"{rel_root}/{name}"
+            consider(rel)
+        for name in sorted(files):
+            path = Path(root) / name
+            rel = path.relative_to(tree).as_posix()
+            consider(rel)
+            if path.is_symlink():
+                continue
+    return found
 
 
 SATELLITE_PUBLIC_FILES = {".env.example", "quality-public-key.pem", "_signing_key_storage.py"}
@@ -1147,6 +1290,20 @@ def main() -> int:
                   "the seller has not seen, list it in SELLER_NAMED_PUBLIC with the reason.", file=sys.stderr)
             return 5
         print("no unreviewed record about a registered seller in the tree")
+        return 0
+    if cmd == "check-private-correspondence":
+        if len(sys.argv) != 3:
+            raise SystemExit("usage: aicom_publish_config.py check-private-correspondence <candidate-tree>")
+        hits = private_correspondence_hits(Path(sys.argv[2]))
+        if hits:
+            print("private correspondence or seller private-review material in the factory tree "
+                  "— refusing to publish:", file=sys.stderr)
+            for rel, reason in hits:
+                print(f"  {rel}  [{reason}]", file=sys.stderr)
+            print("Keep each on Gitea. Do not copy private-review.txt, correspondence, mailbox "
+                  "dumps or the YuTao review packs onto the GitHub factory tree.", file=sys.stderr)
+            return 6
+        print("no private correspondence or seller private-review material in the tree")
         return 0
     print(f"unknown command: {cmd}", file=sys.stderr)
     return 1

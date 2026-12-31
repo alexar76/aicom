@@ -11,10 +11,12 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from aicom_publish_config import (
     DEFAULT_RSYNC_EXCLUDES,
     PUBLIC_FACTORY_ROOTS,
+    YUTAO_PRIVATE_FACTORY_FOLDERS,
     check_roots,
     classify_root,
     factory_exclude_paths,
     factory_local_exclude_paths,
+    private_correspondence_hits,
     purge_factory_local_paths,
     rsync_exclude_args,
     satellite_export_paths,
@@ -148,6 +150,14 @@ def test_factory_rsync_excludes_cursor_and_github():
     assert "artifacts/histor-v2-takeover-2026-12-20" in locals_
     assert "artifacts/*" in locals_
     assert "artifacts/kaggle-histor" in FACTORY_ARTIFACT_KEEP
+    assert "artifacts/hub-delivery-record-yutao-*" in locals_
+    assert "artifacts/hub-yutao-route-reconciliation-*" in locals_
+    assert "artifacts/hub-probe-ms-2026-11-25" in locals_
+    assert "artifacts/hub-observed-priorseal-2026-11-11" in locals_
+    assert "**/private-review*" in locals_
+    assert "**/*correspondence*" in locals_
+    assert "**/*.mbox" in locals_
+    assert "**/*.eml" in locals_
     assert "scripts/ops/version-lab/edits.jsonl" in locals_
     assert "security/vendor/elliptic/p521-leading-zero.fixture.json" in locals_
     assert "capture-20261229T165918Z" in locals_
@@ -416,6 +426,9 @@ def test_a_new_record_about_a_registered_seller_stops_the_publish(tmp_path):
         "artifacts/reply-to-yutao-2027-01-05/draft.md": "no name inside\n",
         # a name split across two read blocks is still found
         "artifacts/big/dump.bin": "x" * ((1 << 20) - 4) + "priorseal" + "y" * 100,
+        # visible HTML still counts; the same letters inside a screenshot data URI do not
+        "docs/encyclopedia/en/index.html":
+            "<p>catalog note</p><img src=\"data:image/png;base64,aaaayutaobbbb\">\n",
         "artifacts/kaggle-histor/public.txt": "nothing about any seller\n",
         # listed with its reason
         "scripts/seller_review_registry.json": "PriorSeal oracleinsight imokokok\n",
@@ -448,6 +461,18 @@ def test_the_check_command_refuses_such_a_tree_and_passes_a_clean_one(tmp_path):
                              capture_output=True, text=True, timeout=60)
     assert refused.returncode == 5
     assert "docs/note.md" in refused.stderr and "refusing to publish" in refused.stderr
+    (tmp_path / "docs" / "note.md").unlink()
+    (tmp_path / "docs" / "page.html").write_text(
+        "<p>YuTao reviewed the listing</p>\n", encoding="utf-8")
+    visible = subprocess.run([sys.executable, config, "check-seller-records", str(tmp_path)],
+                             capture_output=True, text=True, timeout=60)
+    assert visible.returncode == 5
+    assert "docs/page.html" in visible.stderr
+    (tmp_path / "docs" / "page.html").write_text(
+        "<img src=\"data:image/png;base64,xxxYuTaoyyy\">\n", encoding="utf-8")
+    embedded = subprocess.run([sys.executable, config, "check-seller-records", str(tmp_path)],
+                              capture_output=True, text=True, timeout=60)
+    assert embedded.returncode == 0, embedded.stderr
 
 
 def test_the_publish_script_runs_the_check_before_it_exports_or_commits():
@@ -483,3 +508,167 @@ def test_no_tracked_file_that_would_ship_names_a_registered_seller_unreviewed(tm
     subprocess.run(["rsync", "-a", "--delete", *rsync_exclude_args(), f"{source}/", f"{target}/"],
                    check=True, capture_output=True, text=True, timeout=120)
     assert unreviewed_seller_records(target) == []
+
+
+# ── Private correspondence must not reach the public factory ─────────────────────────────────
+
+
+YUTAO_FOLDER_FIXTURES = (
+    "artifacts/hub-delivery-record-yutao-2026-12-31/README.md",
+    "artifacts/hub-yutao-route-reconciliation-2026-11-24/private-review.txt",
+    "artifacts/hub-probe-ms-2026-11-25/README.md",
+    "artifacts/hub-observed-priorseal-2026-11-11/ROLLOUT.md",
+)
+
+
+def _write_tree(root, files: dict[str, str]) -> None:
+    for rel, text in files.items():
+        path = root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+
+def test_private_review_txt_stops_the_publish(tmp_path):
+    _write_tree(tmp_path, {
+        "docs/product.md": "public documentation\n",
+        "docs/private-review.txt": "route-level notes for a seller\n",
+        "notes/Private Review.md": "same class, spaced name\n",
+    })
+    hits = dict(private_correspondence_hits(tmp_path))
+    assert "docs/private-review.txt" in hits
+    assert "notes/Private Review.md" in hits
+    assert "docs/product.md" not in hits
+
+
+def test_the_four_yutao_folders_stop_the_publish(tmp_path):
+    files = {rel: "private pack\n" for rel in YUTAO_FOLDER_FIXTURES}
+    files["artifacts/kaggle-histor/public.txt"] = "public notebook fixture\n"
+    files["README.md"] = "factory readme\n"
+    _write_tree(tmp_path, files)
+    hits = {rel for rel, _reason in private_correspondence_hits(tmp_path)}
+    for rel in YUTAO_FOLDER_FIXTURES:
+        assert rel in hits, rel
+        folder = rel.split("/", 2)[1]
+        assert f"artifacts/{folder}" in hits
+    assert "artifacts/kaggle-histor/public.txt" not in hits
+    assert "README.md" not in hits
+    assert YUTAO_PRIVATE_FACTORY_FOLDERS
+
+
+def test_correspondence_and_mailbox_dumps_stop_the_publish(tmp_path):
+    _write_tree(tmp_path, {
+        "docs/owner-correspondence.md": "mail thread\n",
+        "data/mailbox-dump.txt": "inbox export\n",
+        "inbox/thread.mbox": "From: a@example.test\n",
+        "inbox/note.eml": "From: a@example.test\n",
+        "artifacts/seller-review-2027-01-05/README.md": "review pack\n",
+        "artifacts/kaggle-histor/notebook.ipynb": "{}\n",
+        "okx-a2mcp/src/web/review.js": "// public review page\n",
+    })
+    hits = {rel for rel, _reason in private_correspondence_hits(tmp_path)}
+    assert "docs/owner-correspondence.md" in hits
+    assert "data/mailbox-dump.txt" in hits
+    assert "inbox/thread.mbox" in hits
+    assert "inbox/note.eml" in hits
+    assert "artifacts/seller-review-2027-01-05/README.md" in hits
+    assert "artifacts/kaggle-histor/notebook.ipynb" not in hits
+    assert "okx-a2mcp/src/web/review.js" not in hits
+
+
+def test_the_correspondence_check_command_refuses_and_passes(tmp_path):
+    import subprocess
+
+    config = str(ROOT / "scripts" / "aicom_publish_config.py")
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "ok.md").write_text("public text\n", encoding="utf-8")
+    clean = subprocess.run(
+        [sys.executable, config, "check-private-correspondence", str(tmp_path)],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert clean.returncode == 0, clean.stderr
+    (tmp_path / "docs" / "private-review.txt").write_text("not for GitHub\n", encoding="utf-8")
+    refused = subprocess.run(
+        [sys.executable, config, "check-private-correspondence", str(tmp_path)],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert refused.returncode == 6
+    assert "docs/private-review.txt" in refused.stderr
+    assert "refusing to publish" in refused.stderr
+    yutao = tmp_path / "artifacts" / "hub-yutao-route-reconciliation-2026-11-24"
+    yutao.mkdir(parents=True)
+    (yutao / "routes.csv").write_text("route,status\n", encoding="utf-8")
+    refused_folder = subprocess.run(
+        [sys.executable, config, "check-private-correspondence", str(tmp_path)],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert refused_folder.returncode == 6
+    assert "hub-yutao-route-reconciliation-2026-11-24" in refused_folder.stderr
+
+
+def test_the_publish_script_runs_the_correspondence_check_before_export_or_commit():
+    text = (ROOT / "scripts" / "publish_aicom_factory.sh").read_text(encoding="utf-8")
+    export = text.index('run_factory_private_correspondence "$TARGET"')
+    push = text.index('run_factory_private_correspondence "$CLONE"')
+    assert export < text.index('echo "OK exported factory tree')
+    assert push < text.index("git add -A", push)
+    assert "check-private-correspondence" in text
+    # Existing gates stay in place.
+    assert 'run_factory_seller_records "$TARGET"' in text
+    assert 'run_factory_seller_records "$CLONE"' in text
+    assert "run_factory_gitleaks" in text
+    assert "check-seller-records" in text
+
+
+def test_rsync_drops_private_review_and_the_yutao_folders(tmp_path):
+    import subprocess
+
+    source, target = tmp_path / "source", tmp_path / "export"
+    reports = (
+        *YUTAO_FOLDER_FIXTURES,
+        "docs/private-review.txt",
+        "artifacts/seller-review-2026-11-14/README.md",
+        "mail/thread.mbox",
+    )
+    public = {
+        "artifacts/kaggle-histor/public-example.txt": "public example\n",
+        "docs/product-example.md": "# Product documentation\n",
+        "tests/test_aicom_factory_publish.py": "# names private-review.txt in assertions\n",
+    }
+    _write_tree(source, {rel: "private\n" for rel in reports})
+    _write_tree(source, public)
+    subprocess.run(
+        ["rsync", "-a", "--delete", *rsync_exclude_args(), f"{source}/", f"{target}/"],
+        check=True, capture_output=True, text=True, timeout=15,
+    )
+    for rel in reports:
+        assert not (target / rel).exists(), rel
+    for rel, content in public.items():
+        assert (target / rel).read_text(encoding="utf-8") == content, rel
+    assert private_correspondence_hits(target) == []
+
+
+def test_the_intended_factory_tree_has_no_private_correspondence(tmp_path):
+    """The working tree as factory publish would trim it: correspondence stays on Gitea."""
+    import subprocess
+
+    if not (ROOT / ".git").exists():
+        return
+    target = tmp_path / "export"
+    target.mkdir()
+    subprocess.run(
+        ["rsync", "-a", "--delete", *rsync_exclude_args(), f"{ROOT}/", f"{target}/"],
+        check=True, capture_output=True, text=True, timeout=180,
+    )
+    purge_factory_local_paths(target)
+    hits = private_correspondence_hits(target)
+    assert hits == [], hits
+    for folder in (
+        "artifacts/hub-delivery-record-yutao-2026-12-31",
+        "artifacts/hub-yutao-route-reconciliation-2026-11-24",
+        "artifacts/hub-probe-ms-2026-11-25",
+        "artifacts/hub-observed-priorseal-2026-11-11",
+    ):
+        assert not (target / folder).exists(), folder
+        assert (ROOT / folder).exists(), f"Gitea copy must stay: {folder}"
+    assert (ROOT / "artifacts/hub-yutao-route-reconciliation-2026-11-24/private-review.txt").is_file()
+
