@@ -10,13 +10,13 @@ T="$(date -u +%Y%m%dT%H%M%SZ)"; mkdir -p /root/hub-backups; chmod 700 /root/hub-
 if [[ -n "$PGC" ]]; then
   PGUSER_="$(docker exec "$PGC" printenv POSTGRES_USER || echo postgres)"
   PGDB_="$(docker exec "$PGC" printenv POSTGRES_DB || echo "$PGUSER_")"
-  B="/root/hub-backups/$C-pre-3263-$T.dump"
+  B="/root/hub-backups/$C-pre-3264-$T.dump"
   docker exec "$PGC" pg_dump -U "$PGUSER_" -d "$PGDB_" -Fc > "$B"
 else
   SRC="$(docker exec "$C" printenv AIMARKET_DB_PATH)"
-  B="/root/hub-backups/$C-pre-3263-$T.db"
-  docker exec "$C" python3 -c "import sqlite3,sys; s=sqlite3.connect('file:'+sys.argv[1]+'?mode=ro', uri=True); d=sqlite3.connect('/tmp/b3263.db'); s.backup(d); d.close()" "$SRC"
-  docker cp "$C:/tmp/b3263.db" "$B"; docker exec -u 0 "$C" rm -f /tmp/b3263.db
+  B="/root/hub-backups/$C-pre-3264-$T.db"
+  docker exec "$C" python3 -c "import sqlite3,sys; s=sqlite3.connect('file:'+sys.argv[1]+'?mode=ro', uri=True); d=sqlite3.connect('/tmp/b3264.db'); s.backup(d); d.close()" "$SRC"
+  docker cp "$C:/tmp/b3264.db" "$B"; docker exec -u 0 "$C" rm -f /tmp/b3264.db
 fi
 chmod 600 "$B"; echo "backup $B $(du -h "$B" | cut -f1)"
 ARGS=(); IFS=',' read -ra URLS <<< "$HEALTH"; for u in "${URLS[@]}"; do ARGS+=(--health "$u"); done

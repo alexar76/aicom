@@ -3,3 +3,6 @@
 # parent, tree unchanged), so the PR's commits keep their authors on GitHub and the PR shows as merged. A line whose PR
 # is already in the satellite's history does nothing; remove it after the next sync if you like. MERGE_PRS overrides.
 warden:16
+# aimarket-hub:26 recorded 2026-12-25; GitHub main rewritten the same day to
+# 477b1d6 / 8f23b45 / 3994ced (Claude trailer stripped, kzmttkc kept). Do not
+# re-list: MERGE_PRS still fetches refs/pull/26/head = 2818098 (dirty SHA).

@@ -6,6 +6,8 @@ area the host enabled, and never past the denylist."""
 
 from __future__ import annotations
 
+import json
+
 import pytest
 
 from web.backend.services import remediation_fix as rf
@@ -91,6 +93,7 @@ def test_a_patch_that_only_silences_the_check_is_refused():
 from pathlib import Path  # noqa: E402
 
 from web.backend.services import remediation_code_guides as guides  # noqa: E402
+from web.backend.services.remediation_patch_checks import dropped_call_parts, new_stdlib_mistakes  # noqa: E402
 
 REPO = str(Path(__file__).resolve().parents[1])
 WEB = "web/backend/api/ai_market_protocol_v2.py"
@@ -146,7 +149,7 @@ def test_the_guide_shows_this_repo_s_own_fix_and_what_not_to_do():
 
 def test_every_guide_reference_exists_in_the_checkout():
     for rule, guide in guides.GUIDES.items():
-        for rel, names in guide["references"]:
+        for rel, names in [*guide["references"], *(h[:2] for h in guide.get("helpers", {}).values())]:
             text = (Path(REPO) / rel).read_text(encoding="utf-8")
             for name in names:
                 assert f"def {name}(" in text, (rule, rel, name)
@@ -160,7 +163,125 @@ def test_a_rewrite_that_still_matches_the_rule_is_caught_before_a_push():
     assert guides.still_matches(SEARCH, {WEB: BEFORE}, {WEB: marked}, REPO)   # a new mark does not count
 
 
+#: The helpers of the two November branches a person had to reject on 2026-12-26, cut to what was wrong.
+FAIL_OPEN = """
+def _pin_federation_target(url):
+    parts = urlsplit(url)
+    host = parts.hostname or ""
+    try:
+        infos = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+    except OSError:
+        return url, {}, {}
+    addrs = [i[4][0] for i in infos]
+    if any(_is_non_public(a) for a in addrs):
+        return url, {}, {}
+    return urlunsplit((parts.scheme, addrs[0], parts.path, parts.query, "")), {"Host": host}, {"sni_hostname": host}
+""" + PINNED.replace("pin_target(", "_pin_federation_target(")
+CRASHES = "from urllib.parse import urlsplit, urlunsplit\n" + FAIL_OPEN.replace(
+    "return url, {}, {}", "raise ValueError('refused')").replace(
+    'parts.path, parts.query, ""', "parts.path, parts.params, parts.query, parts.fragment")
+
+
+def test_a_rewrite_that_opens_a_new_finding_is_refused():
+    left = guides.still_matches(SEARCH, {WEB: BEFORE}, {WEB: FAIL_OPEN}, REPO)
+    assert "adds a new finding" in left and "VX-918-UNPINNED-RETURN in _pin_federation_target" in left
+    assert guides.still_matches(SEARCH, {WEB: FAIL_OPEN}, {WEB: FAIL_OPEN + "\n"}, REPO) == ""   # there before
+
+
+def test_a_rewrite_that_would_fail_on_its_first_call_is_refused():
+    assert guides.still_matches(SEARCH, {WEB: BEFORE}, {WEB: CRASHES}, REPO) == ""      # no rule sees it
+    said = new_stdlib_mistakes({WEB: BEFORE}, {WEB: CRASHES})
+    assert "SplitResult has no 'params'" in said and "urlunsplit() takes 5 parts, not 6" in said
+
+
+@pytest.mark.parametrize("code,said", [
+    ("import socket\nsocket.getaddrinf('x', 1)\n", "'socket' has no 'getaddrinf'"),
+    ("from ipaddress import ip_adress\n", "'ipaddress' has no 'ip_adress'"),
+    ("from urllib.parse import urlparse\ndef f(u):\n    p = urlparse(u)\n    return p.host\n", "ParseResult has no 'host'"),
+    ("import urllib.parse as up\ndef f(u):\n    return up.urlsplit(u).params\n", "SplitResult has no 'params'"),
+    ("import urllib.parse\ndef f(u):\n    p = urllib.parse.urlparse(u)\n    return p.params, p.hostname\n", ""),
+    ("import os, xml.etree\nos.path.join('a')\nxml.etree.ElementTree\n", ""),
+    ("import socket\ndef f(socket):\n    return socket.anything\n", ""),            # the parameter, not the module
+    ("from urllib.parse import urlsplit\ndef f(u, p):\n    p = p or urlsplit(u)\n    return p.params\n", ""),
+    ("import httpx\nhttpx.nothing_known_about_it\n", ""),
+])
+def test_standard_library_names_are_checked_without_running_the_patch(code, said):
+    got = new_stdlib_mistakes({WEB: ""}, {WEB: code})
+    assert (said in got) if said else got == ""
+    assert new_stdlib_mistakes({WEB: code}, {WEB: code + "\n"}) == ""                  # not the patch's doing
+
+
+def test_our_own_services_pass_the_standard_library_check():
+    for root in ("web/backend/services", "core", "scripts"):
+        for path in (Path(REPO) / root).rglob("*.py"):
+            text = path.read_text(encoding="utf-8")
+            assert new_stdlib_mistakes({}, {str(path): text}) == "", path
+
+
+CALL = '''
+HUB = "/hub/v1"
+async def invoke(url, visitor=Header(alias="X-AIMarket-Sandbox-Visitor")):
+    """/ai-market/v2/invoke is the hub's route."""
+    headers = {"X-AIMarket-Sandbox-Visitor": visitor}
+    return await client.post(f"{url}/ai-market/v2/invoke", headers=headers)
+'''
+
+
+@pytest.mark.parametrize("old,new,said", [
+    ('f"{url}/ai-market/v2/invoke"', "url", "'/ai-market/v2/invoke' is gone from invoke"),     # deepseek-v4-pro
+    ('{"X-AIMarket-Sandbox-Visitor"', '{"X-Sandbox-Visitor"', "'X-AIMarket-Sandbox-Visitor' is gone"),   # qwen4-max
+    ('client.post(f"{url}/ai-market/v2/invoke"', 'client.post(await pin(url + "/ai-market/v2/invoke")', ""),
+    ('HUB = "/hub/v1"', 'HUB = "/hub/v1"\nVISITOR = "X-AIMarket-Sandbox-Visitor"', ""),
+])
+def test_a_pinning_patch_keeps_what_the_request_says(old, new, said):
+    # 2026-12-26: two safe patches that broke the call, from the two models tried in place of minimax-m3
+    got = dropped_call_parts({WEB: CALL}, {WEB: CALL.replace(old, new)})
+    assert (said in got) if said else got == ""
+
+
+def test_a_name_that_moved_to_a_constant_or_a_helper_is_not_lost():
+    moved = CALL.replace('{"X-AIMarket-Sandbox-Visitor": visitor}', "{VISITOR: visitor}").replace(
+        'HUB = "/hub/v1"', 'HUB = "/hub/v1"\nVISITOR = "X-AIMarket-Sandbox-Visitor"')
+    helper = CALL.replace('f"{url}/ai-market/v2/invoke"', "route(url)") + \
+        '\ndef route(url):\n    return url + "/ai-market/v2/invoke"\n'
+    assert dropped_call_parts({WEB: CALL}, {WEB: moved}) == "" == dropped_call_parts({WEB: CALL}, {WEB: helper})
+
+
+def test_a_file_that_imports_the_package_with_the_fix_is_told_to_call_it():
+    uses_hub = "from aimarket_hub.crawler import _url_is_safe\n" + BEFORE
+    block = guides.guide_block(SEARCH, REPO, rf.read_is_denied, rf.redact_secrets, files={WEB: uses_hub})
+    assert "def prepare_safe_request_async(" in block and "Do not write your own copy" in block
+    assert "def _validated_ips(" not in block                                          # one way, not three
+    plain = guides.guide_block(SEARCH, REPO, rf.read_is_denied, rf.redact_secrets, files={WEB: BEFORE})
+    assert "def _validated_ips(" in plain and "prepare_safe_request_async" not in plain
+    for text in (block, plain):
+        assert "except OSError: return url" in text.replace("\n", " ")
+
+
 def test_the_prompt_for_a_code_finding_carries_the_guide():
     prompt = rf.build_prompt(SEARCH, {WEB: BEFORE}, guide=guides.guide_block(SEARCH, REPO))
     assert "HOW THIS CLASS OF BUG IS FIXED IN THIS REPOSITORY" in prompt and prompt.index("RULES") < prompt.index(
         "HOW THIS CLASS") < prompt.index("OUTPUT")
+
+
+# ── "already right", where the source itself is what was scanned ─────────────
+def _says_already_right(source, quote):
+    reply = json.dumps({"summary": "the address is pinned", "files": {},
+                        "already_correct": {"file": WEB, "quote": quote}})
+    with pytest.raises(rf.FixRefused) as err:
+        rf.refuse_if_already_correct(reply, SEARCH, {WEB: source})
+    return err.value
+
+
+def test_the_rule_itself_answers_whether_a_code_finding_is_gone(monkeypatch):
+    monkeypatch.setattr(rf, "code_root", lambda: REPO)
+    wrong = _says_already_right(BEFORE, "    if not _federation_url_is_safe(fed_url):")
+    assert wrong.code == "" and "the finding is still there" in wrong.reason
+    right = _says_already_right(PINNED, '    target, pin_headers, extensions = pin_target(fed_url + "/ai-market/v2/search")')
+    assert right.code == rf.ALREADY_CORRECT and "does not match the file any more" in right.reason
+
+
+def test_a_rule_that_could_not_run_is_not_reported_as_an_answer(monkeypatch, tmp_path):
+    monkeypatch.setattr(rf, "code_root", lambda: str(tmp_path))
+    said = _says_already_right(BEFORE, "    if not _federation_url_is_safe(fed_url):")
+    assert "MOMUS has not checked it" in said.reason

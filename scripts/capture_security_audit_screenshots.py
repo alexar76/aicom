@@ -71,7 +71,7 @@ BODIES: dict[str, tuple[str, str]] = {
         "Dashboard",
         """
 <h1>Dashboard</h1><p class="sub">Scan local git repos — code never leaves this device.</p>
-<div class="econ">AI Market · modelmarket.dev · channel $4.20 · TEE verify on</div>
+<div class="econ">AI Market · modelmarket.dev · channel $4.20</div>
 <div class="cards">
   <div class="card"><div class="label">Repos scanned</div><div class="value">12</div></div>
   <div class="card"><div class="label">Critical findings</div><div class="value red">3</div></div>

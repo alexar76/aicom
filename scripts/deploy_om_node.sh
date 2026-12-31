@@ -109,10 +109,10 @@ ensure_token
 
 # ── 2. The API + sync containers. Reuses the same overlay GAIA uses locally, so
 #       there is one definition of how Open-Meteo is run, not two.
-# Must track docker-compose.om-node.yml: at least one HOURLY model (ecmwf_ifs025
-# alone is 3-hourly, so `current` returns null off the 3h boundary) plus the two CAMS
+# Must track docker-compose.om-node.yml: ecmwf_ifs025, which must be asked for by name
+# (the default blend is null without dwd_icon, dropped 2026-12-22), plus the two CAMS
 # models /v1/air-quality needs, or every om-aq-* relay reads all-null.
-export GAIA_OM_SYNC_MODELS="${OM_NODE_MODELS:-dwd_icon,ecmwf_ifs025,cams_global,cams_europe,ncep_gfswave025,meteofrance_sea_surface_temperature}"
+export GAIA_OM_SYNC_MODELS="${OM_NODE_MODELS:-ecmwf_ifs025,cams_global,cams_europe,ncep_gfswave025,meteofrance_sea_surface_temperature}"
 # RAW variables. `sync` skips names a model does not carry IN SILENCE, so the derived
 # surface_pressure / wind_speed_10m downloaded nothing; Open-Meteo derives them from
 # pressure_msl and the u/v wind components. us_aqi/european_aqi are derived from the six
@@ -249,7 +249,7 @@ systemctl reload nginx
 # ── 5. Smoke: a healthy container is NOT a usable relay. Prove a synced value, and
 #       prove the auth gate actually refuses an unauthenticated caller.
 echo "── smoke ──"
-probe="/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m"
+probe="/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m&models=ecmwf_ifs025"
 echo -n "Waiting for a synced reading (first sync of ${GAIA_OM_SYNC_MODELS} can take a while) "
 ok=0
 for _ in $(seq 1 60); do

@@ -104,7 +104,7 @@ function footer(lang) {
   const t = STRINGS[lang];
   return `<footer>
 <div>${esc(t.site.footer)}</div>
-<div><a href="/developers">API</a> · <a href="https://histor.modelmarket.dev/" rel="noopener">HISTOR</a> · <a href="https://www.npmjs.com/package/@aimarket/warden" rel="noopener">WARDEN</a> · <a href="/x402/openapi.json">x402 OpenAPI</a></div>
+<div><a href="/developers">API</a> · <a href="https://histor.modelmarket.dev/" rel="noopener">HISTOR</a> · <a href="https://www.npmjs.com/package/@aimarket/warden" rel="noopener">WARDEN</a> · <a href="/x402/openapi.json">x402 OpenAPI</a> · <a href="/terms" hreflang="en">${esc(t.site.terms)}</a> · <a href="/privacy" hreflang="en">${esc(t.site.privacy)}</a></div>
 </footer>`;
 }
 

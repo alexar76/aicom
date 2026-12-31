@@ -1,0 +1,152 @@
+{
+  "utc": "2026-12-29T20:30Z",
+  "issues": [
+    {
+      "url": "https://newsletters.apievangelist.com/2026/12/28/week-of-2026-12-20/",
+      "direct_links": 0
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/specifications/2026/12/21/week-of-2026-12-20/",
+      "direct_links": 0
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/specifications/2026/12/14/week-of-2026-12-13/",
+      "direct_links": 0
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/specifications/2026/12/07/week-of-2026-12-06/",
+      "direct_links": 0
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/2026/12/21/week-of-2026-12-13/",
+      "direct_links": 1
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/2026/12/14/week-of-2026-12-06/",
+      "direct_links": 0
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/2026/12/07/week-of-2026-11-29/",
+      "direct_links": 2
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/2026/11/30/week-of-2026-11-22/",
+      "direct_links": 1
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/2026/11/23/week-of-2026-11-15/",
+      "direct_links": 0
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/2026/11/16/week-of-2026-11-08/",
+      "direct_links": 0
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/2026/11/09/week-of-2026-11-01/",
+      "direct_links": 0
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/2026/11/02/week-of-2026-10-25/",
+      "direct_links": 0
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/2026/10/26/week-of-2026-10-18/",
+      "direct_links": 0
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/2026/10/19/week-of-2026-10-11/",
+      "direct_links": 0
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/2026/10/12/week-of-2026-10-04/",
+      "direct_links": 0
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/2026/10/05/week-of-2026-09-27/",
+      "direct_links": 0
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/2026/09/28/week-of-2026-09-20/",
+      "direct_links": 0
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/2026/09/21/week-of-2026-09-13/",
+      "direct_links": 0
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/2026/09/14/week-of-2026-09-06/",
+      "direct_links": 0
+    },
+    {
+      "url": "https://newsletters.apievangelist.com/2026/09/07/week-of-2026-08-30/",
+      "direct_links": 0
+    }
+  ],
+  "crawlcheck": {
+    "same_bytes": true,
+    "bytes": 100396,
+    "sha256": "0644fd5421d376e974fdf0b3ff875c1aef9bfe633dcb1e99de3bd3ed4e066853",
+    "vectors": 94,
+    "jobs": [
+      {
+        "name": "python",
+        "head_sha": "665baeeac3717954951ba4ce4c921bedeeb85632",
+        "completed_at": "2026-12-22T01:18:48Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/emmanuelorta/crawlcheck-core/actions/runs/50943322251/job/157264571640"
+      },
+      {
+        "name": "node",
+        "head_sha": "665baeeac3717954951ba4ce4c921bedeeb85632",
+        "completed_at": "2026-12-22T01:19:14Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/emmanuelorta/crawlcheck-core/actions/runs/50943322251/job/157264572107"
+      }
+    ]
+  },
+  "yatsuiii_run2": [
+    {
+      "name": "io.github.alexar76/argus3",
+      "repo": "alexar76/argus",
+      "verdict": "PASS_SCREEN",
+      "reason": null,
+      "counts": null,
+      "live_before_shutdown": 1,
+      "wall_clock_s": 23.1
+    },
+    {
+      "name": "io.github.alexar76/warden",
+      "repo": "alexar76/warden",
+      "verdict": "PASS_SCREEN",
+      "reason": null,
+      "counts": null,
+      "live_before_shutdown": 1,
+      "wall_clock_s": 6.6
+    }
+  ],
+  "probity": {
+    "url": "https://github.com/probityai/agent-evidence-vectors/pull/1114",
+    "state": "open",
+    "merged_at": null,
+    "events": [
+      {
+        "event": "ready_for_review",
+        "id": 41152618013,
+        "created_at": "2026-12-29T18:43:32Z"
+      },
+      {
+        "event": "added_to_merge_queue",
+        "id": 41159418355,
+        "created_at": "2026-12-29T19:49:12Z"
+      }
+    ],
+    "check": [
+      {
+        "name": "aimarket_receipt",
+        "html_url": "https://github.com/probityai/agent-evidence-vectors/actions/runs/52588109651/job/162722194526",
+        "conclusion": "skipped",
+        "completed_at": "2026-12-29T18:40:36Z"
+      }
+    ]
+  }
+}

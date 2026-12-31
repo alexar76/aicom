@@ -1,7 +1,7 @@
 'use strict';
 
 // Entry channels, the same list as in services/guides/portal.js.
-const channels = 'school metis portal market examples free-tools mcp-tools argus-chat community widget partner telegram youtube pinterest bluesky x qiita kaggle speechischeap shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript devto-sellers devto-buyers japan-guide podcast-quote share freight-booker freight-majana freight-izy freight-dci freight-loadlinkers freight-blog freight-devto freight-bluesky freight-linkedin freight-partner'.split(' ');
+const channels = 'school metis portal market examples free-tools mcp-tools argus-chat community widget widget-not-so-innocents-japan partner telegram youtube pinterest bluesky x qiita kaggle speechischeap saascity shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript devto-sellers devto-buyers japan-guide podcast-quote share freight-booker freight-majana freight-izy freight-dci freight-loadlinkers freight-blog freight-devto freight-bluesky freight-linkedin freight-partner'.split(' ');
 const sources = new Set(['services', 'travel', 'destinations', ...channels]);
 const query = new URLSearchParams(location.search);
 const tag = query.get('from');

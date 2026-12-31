@@ -1,0 +1,22 @@
+{
+ "written": "2026-12-27, before the purchase",
+ "offline": {
+  "as-served": "delivery_matches",
+  "body-substituted-same-length": "output_digest_differs",
+  "body-truncated": "answer_unreadable",
+  "body-truncated-still-json": "output_digest_differs",
+  "digest-bound-to-different-settlement": "payment_differs",
+  "digest-relabelled-to-different-settlement": "binding_signature_invalid",
+  "digest-unsigned-beside-receipt": "binding_unsigned",
+  "content-type-mismatch": "media_type_differs",
+  "content-type-parameters-differ": "delivery_matches",
+  "content-type-unobserved": "media_type_unresolved",
+  "hash-matches-quality-disputed": "delivery_matches"
+ },
+ "live": {
+  "as-served": "receipt true, binding true",
+  "body-substituted-same-length": "receipt true, binding false",
+  "digest-bound-to-different-settlement": "receipt true, binding false",
+  "content-type-mismatch": "receipt true, binding false"
+ }
+}

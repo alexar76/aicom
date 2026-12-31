@@ -518,6 +518,9 @@ peut passer outre un fichier cuit dans une image. Une valeur de fenêtre non rec
 retombe sur `lifetime` et non sur « illimité » : une coquille dans un fichier de
 politique ne doit pas donner le maillage.
 
+Un compteur auquel personne n'a touché depuis 15 jours est supprimé, et l'adresse réseau de la limite horaire l'est après une heure.
+En mode `lifetime`, les compteurs restent : en supprimer un reviendrait à redonner le quota.
+
 **Quel code reçoit un quota épuisé, et pourquoi les deux services diffèrent.** Le hub répond
 `429 trial_quota_exhausted` ; ATLAS répond `402 payment_required`. Ce n'est pas une incohérence
 à lisser : c'est la différence entre une limite qui se résout d'elle-même et un prix que l'on

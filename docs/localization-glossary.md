@@ -772,8 +772,32 @@ the outcome values (`ok`, `failed`, `payment_required`, …), the caller kinds (
 | dead man's switch | dead man's switch | interruptor de hombre muerto | interrupteur d'homme mort | 死人开关 | `symmartys.timer.set@v1` with `deadman_seconds`: fires when the agent stops checking in. RU keeps the English term, as RU engineering usage does. |
 | business day | рабочий день | día hábil | jour ouvré | 工作日 | `symmartys.calendar.check@v1`. |
 
+## Contract checker terms (Freelance Contract Reviewer)
+
+Added 2026-12-27 with `desktop-integrations/freelance-contract-reviewer`: its screens and
+`docs/user-guide*.md` in five languages. The rows for hub, payment channel, provider, marketplace, wallet, receipt, listing
+and digest above apply unchanged. Placeholders (`[NAME_1]`, `[AMOUNT_1]`, …) are **identifiers and never translated**:
+a clause library has to send them back exactly.
+
+**Vocabulary rule.** The result is never called *anonymous* (анонимный, anónimo, anonyme, 匿名): a clause can point to a person
+without a name. Say that names, amounts and dates are *hidden*.
+
+| EN | RU | ES | FR | ZH | Notes |
+|----|----|----|----|----|-------|
+| contract | договор | contrato | contrat | 合同 | Not «контракт» in RU: the word of the Civil Code is «договор». |
+| clause | пункт | cláusula | clause | 条款 | |
+| clause library | библиотека пунктов | biblioteca de cláusulas | bibliothèque de clauses | 条款库 | A capability that checks clauses for a price. |
+| check (of a contract) | проверка | revisión | vérification | 审查 | ES «revisión de contratos», ZH 合同审查 are the usual names of the task. |
+| to hide (a value) | скрыть | ocultar | occulter | 隐藏 | FR *occultation* is the word of the Ministry of Justice for court decisions. Web-verified. |
+| clean text (without names) | чистый текст | texto limpio | texte propre | 脱敏文本 | ZH 脱敏 is the settled word for removing sensitive data from a text. Web-verified. |
+| placeholder | метка | marcador | balise | 占位符 | `[NAME_1]`. |
+| finding (of a library) | замечание | observación | remarque | 审查意见 | A hint, never «ошибка» / *error*. |
+| on-chain deposit | ончейн-депозит | depósito on-chain | dépôt on-chain | 链上存款 | |
+| on this computer | на этом компьютере | en este ordenador | sur cet ordinateur | 在本机 | |
+
 ## Sources (web-verified renderings)
 
+- hiding personal data in legal texts: FR occultation — [Ministère de la Justice — open data des décisions de justice](https://www.justice.gouv.fr/documentation/open-data-decisions-justice), [Next — l’outil de la Cour de cassation](https://next.ink/article/71603/comment-cour-cassation-a-cree-son-outil-pseudonymisation-utilisant-machine-learning); ES — [AEPD, orientaciones de anonimización](https://www.aepd.es/guias/guia-orientaciones-procedimientos-anonimizacion.pdf); RU — [Контур — передать сканы в ИИ](https://www.kontur-extern.ru/info/90329-peredat_skany_v_ii), [Бизнес-секреты — документы в нейросети](https://secrets.tbank.ru/tehnologii/dokumenty-v-neyroseti/); ZH 脱敏 — [ERTAS — 合同数据集](https://www.ertas.ai/zh/templates/legal-contract-dataset).
 - HISTOR / Certificate Transparency log vocabulary: [Let’s Encrypt — Журналы Certificate Transparency (CT)](https://letsencrypt.org/ru/docs/ct-logs/), [Enterno — CT logs](https://enterno.io/articles/certificate-transparency-logs) (RU «подписанная вершина дерева», «доказательство включения / согласованности»); [MDN — Transparence des certificats](https://developer.mozilla.org/fr/docs/Web/Security/Defenses/Certificate_Transparency), [Bortzmeyer — RFC 9162](https://www.bortzmeyer.org/9162.html) (FR); [Google — Registro de transparencia](https://developers.google.com/android/binary_transparency/google1p/log_details?hl=es-419), [Apple — registros de Transparencia de certificados](https://support.apple.com/es-lamr/103703) (ES); [RFC 6962 中文翻译](https://rfc2cn.com/rfc6962.html), [华为云 — 证书透明化日志工作原理](https://www.huaweicloud.com/articles/5654fc7d410d215a6ada181b2195af0c.html) (ZH «签名树头 / 包含证明 / 一致性证明»).
 - Attestation / provenance boundaries: [IETF RFC 9334 — RATS Architecture](https://www.rfc-editor.org/rfc/rfc9334.html) distinguishes attester evidence, verifier appraisal and relying-party policy; [W3C PROV Overview](https://www.w3.org/TR/prov-overview/) defines provenance as information used to assess quality, reliability or trustworthiness rather than a truth guarantee.
 - Agentic / AI-agent supply chain: [OWASP Top 10 for Agentic Applications — ASI04](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) establishes the English risk name. OWASP's localized supply-chain material supports the language roots used here: [RU](https://genai.owasp.org/download/46133/?tmstv=1741814631), [ES](https://genai.owasp.org/download/46116/?tmstv=1741814891), [FR](https://genai.owasp.org/wp-content/uploads/2024/05/LLM_AI_Security_and_Governance_Checklist-v1_FR-2.pdf), [ZH](https://genai.owasp.org/download/46125/?tmstv=1741814490). The complete compound is canonical AICOM wording until OWASP publishes Agentic Top 10 translations.

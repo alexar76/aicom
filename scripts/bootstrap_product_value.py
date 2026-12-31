@@ -58,10 +58,12 @@ VALUES: dict[str, tuple[str, str, str]] = {
     ),
     "desktop-integrations/freelance-contract-reviewer": (
         "Freelance Contract Reviewer",
-        "Freelancers read client contracts on their own computer before signing. For a few dollars you invoke "
-        "jurisdiction-specific clause libraries instead of paying a lawyer hundreds for a simple MSA review.",
-        "Фрилансеры читают договор клиента на своём компьютере до подписи. За несколько долларов вызываете "
-        "библиотеки пунктов под вашу юрисдикцию вместо сотен долларов юристу за простой договор.",
+        "You get your contract without the names, amounts and dates, made on your own computer, and can ask anyone "
+        "about a clause without showing who your client is and what you are paid. Paid checks by clause libraries "
+        "on the hub are built in; nobody sells one yet.",
+        "Вы получаете свой договор без имён, сумм и дат, сделанный на вашем компьютере, и можете спросить о пункте кого "
+        "угодно, не показывая, кто ваш клиент и сколько вам платят. Платная проверка библиотекой пунктов на хабе встроена, "
+        "но таких библиотек пока никто не продаёт.",
     ),
     "desktop-integrations/reputation-dashboard": (
         "Reputation Dashboard",
@@ -94,10 +96,11 @@ VALUES: dict[str, tuple[str, str, str]] = {
     ),
     "plugins/aimarket-tee": (
         "aimarket-tee",
-        "Runs sensitive AI inside secure hardware so even the server owner cannot read your input. "
-        "You get a hardware attestation — proof the right code ran in a protected enclave.",
-        "Чувствительный AI работает в защищённом железе — даже владелец сервера не видит ваш ввод. "
-        "Получаете аппаратное подтверждение: нужный код выполнен в изолированной среде.",
+        "Tells you whether the server you are about to trust really runs the program it names, sealed off from its own "
+        "operator. It checks the certificate Amazon's hardware gives such a program, and the signed receipts for its work.",
+        "Показывает, правда ли сервер, которому вы хотите довериться, выполняет названную программу в отсеке, закрытом "
+        "даже от его владельца. Проверяет свидетельство, которое такой программе выдаёт железо Amazon, и подписанные "
+        "квитанции о работе.",
     ),
     "plugins/aimarket-auction": (
         "aimarket-auction",

@@ -1,0 +1,16 @@
+[Unit]
+Description=Daily count of who pays x402 sellers on Base (public Bazaar list + public chain logs, read-only)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=86000
+StartLimitBurst=8
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/lib/x402-daily/daily.py --root /var/lib/x402-daily
+Nice=10
+MemoryMax=1500M
+CPUQuota=100%
+TimeoutStartSec=14h
+Restart=on-failure
+RestartSec=20min

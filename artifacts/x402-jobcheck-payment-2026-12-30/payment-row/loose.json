@@ -1,0 +1,93 @@
+{
+ "check": {
+  "status": 200,
+  "answer": {
+   "job": "398030488dd0b325d27851c4a6d2f620",
+   "state": "decided",
+   "verdict": "pass",
+   "terms_sha256": "6db3050fd620a7ca1dbaef132d4171d61dc47fe0c77df7123b71d45aed9ef5b1",
+   "rules_version": 1,
+   "signed": {
+    "record": {
+     "v": 1,
+     "issuer": "https://jobcheck.ansinger.workers.dev",
+     "job": "398030488dd0b325d27851c4a6d2f620",
+     "terms_sha256": "6db3050fd620a7ca1dbaef132d4171d61dc47fe0c77df7123b71d45aed9ef5b1",
+     "deadline": null,
+     "opened_at": 1798631912,
+     "worker_reported": null,
+     "hirer_reported": {
+      "outcome": "result",
+      "sha256": "39d760257ef5bd6e2743d0ed9006754c5f786b60b45467b7ba649c1494f4b10b",
+      "submitted": "content",
+      "representation": "rfc8785_json",
+      "representation_source": "observed",
+      "payment": "0x19b0e421ba5180dc88494f6b35e7b4bc1190008a2736fcc30e69195446cc7a21"
+     },
+     "verdict": "pass",
+     "reasons": [
+      "fields_present"
+     ],
+     "decided_by": "check",
+     "decided_at": 1798631962,
+     "rules_version": 1,
+     "opened_rules_version": 1
+    },
+    "signature": "0893ae96e5f0a452ac61ce9cab0dce641f2845dc795203e8fd9032341384684e4a947bc96c6f238e7344101ec3bae74a5622c8ef2d431a0db9b8cb549b754102",
+    "key": "3dee8b353ca95863da3465d1207d7f08e7b7222631692d26a81f3e1f57b9ecf1"
+   },
+   "next": "The agreed result arrived. This says nothing about its quality.",
+   "details": [],
+   "repeat": false,
+   "workspace_tip": "Jobs without a key are only counted for your network today. Send any random 64-hex X-Gate-Key to keep your jobs in one private workspace."
+  }
+ },
+ "check_again_with_another_payment": {
+  "status": 409,
+  "answer": {
+   "error": "already_checked",
+   "field": "payment",
+   "hint": "The payment is part of the signed record. It cannot be added or changed after the check."
+  }
+ },
+ "record": {
+  "status": 200,
+  "answer": {
+   "job": "398030488dd0b325d27851c4a6d2f620",
+   "state": "decided",
+   "verdict": "pass",
+   "terms_sha256": "6db3050fd620a7ca1dbaef132d4171d61dc47fe0c77df7123b71d45aed9ef5b1",
+   "rules_version": 1,
+   "signed": {
+    "record": {
+     "v": 1,
+     "issuer": "https://jobcheck.ansinger.workers.dev",
+     "job": "398030488dd0b325d27851c4a6d2f620",
+     "terms_sha256": "6db3050fd620a7ca1dbaef132d4171d61dc47fe0c77df7123b71d45aed9ef5b1",
+     "deadline": null,
+     "opened_at": 1798631912,
+     "worker_reported": null,
+     "hirer_reported": {
+      "outcome": "result",
+      "sha256": "39d760257ef5bd6e2743d0ed9006754c5f786b60b45467b7ba649c1494f4b10b",
+      "submitted": "content",
+      "representation": "rfc8785_json",
+      "representation_source": "observed",
+      "payment": "0x19b0e421ba5180dc88494f6b35e7b4bc1190008a2736fcc30e69195446cc7a21"
+     },
+     "verdict": "pass",
+     "reasons": [
+      "fields_present"
+     ],
+     "decided_by": "check",
+     "decided_at": 1798631962,
+     "rules_version": 1,
+     "opened_rules_version": 1
+    },
+    "signature": "0893ae96e5f0a452ac61ce9cab0dce641f2845dc795203e8fd9032341384684e4a947bc96c6f238e7344101ec3bae74a5622c8ef2d431a0db9b8cb549b754102",
+    "key": "3dee8b353ca95863da3465d1207d7f08e7b7222631692d26a81f3e1f57b9ecf1"
+   },
+   "next": "The agreed result arrived. This says nothing about its quality."
+  }
+ }
+}

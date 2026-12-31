@@ -51,7 +51,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP_PARTS = ("node_modules", ".upstreams", ".venv", "venv", ".git", ".claude",
+SKIP_PARTS = ("node_modules", ".upstreams", ".venv", "venv", ".git", ".claude", ".kilo",
               "site-packages", ".cache", "uv-cache", "build", "dist", "output")
 _NAME = re.compile(r'^\s*name\s*=\s*"([^"]+)"', re.M)
 _VERSION = re.compile(r'^\s*version\s*=\s*"([^"]+)"', re.M)

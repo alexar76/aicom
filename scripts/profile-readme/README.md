@@ -29,7 +29,7 @@ Alien Monitor maps the whole ecosystem in real time, from the Hub and Factory to
 
 | | What you get | Open |
 | --- | --- | --- |
-| **MCP tool firewall (WARDEN)** | Run a one-time scan of configured servers. To enforce reviewed definitions during use, set up the stdio wrapper. | `npx -y @aimarket/warden@0.43.5 scan` · [`@aimarket/warden`](https://www.npmjs.com/package/@aimarket/warden) |
+| **MCP tool firewall (WARDEN)** | Run a one-time scan of configured servers. To enforce reviewed definitions during use, set up the stdio wrapper. | `npx -y @aimarket/warden@0.45.1 scan` · [`@aimarket/warden`](https://www.npmjs.com/package/@aimarket/warden) |
 | **HISTOR open data** | What every remote MCP server in the official registry advertised, and every change, signed, monthly (CC BY 4.0) | [Hugging Face](https://huggingface.co/datasets/alexar76/histor-mcp-tool-definitions) · [Zenodo DOI](https://doi.org/10.5281/zenodo.23512759) · [Used in research (Meta, Microsoft, IETF)](https://histor.modelmarket.dev/datasets/research/) |
 | **Free checks** | x402 endpoint, MCP diff, WARDEN scan, HISTOR check and tool-list token cost — in the browser | [modelmarket.dev/tools](https://modelmarket.dev/tools/?utm_source=github&utm_medium=profile&utm_campaign=alexar76) |
 | **Playground** | Send one allow-listed GAIA reading through Hub and Metis, then inspect the signed receipt | [play.modelmarket.dev](https://play.modelmarket.dev/) · [source](https://github.com/alexar76/aimarket-playground) |
@@ -78,11 +78,12 @@ uvx aimarket-mcp                # or: pip install aimarket-mcp  (Python 3.10+)
 
 Oracles for agents (35 tools): [`aimarket-oracle-gateway`](https://github.com/alexar76/aimarket-oracle-gateway) · [Glama](https://glama.ai/mcp/servers/alexar76/aimarket-mcp)
 
-**One call → signed Hub result, free** (the hub's trial tier: a stable visitor id of your choosing, no key, no wallet):
+**One call → signed Hub result, free** (the hub's trial tier: no key, no wallet). The hub counts the free calls per visitor id, so the first line makes an id of your own:
 
 ```bash
+VISITOR="try-$(date +%s)"   # your own visitor id; reuse it for your next calls
 curl -s -X POST https://modelmarket.dev/ai-market/v2/invoke \
-  -H 'Content-Type: application/json' -H 'X-AIMarket-Sandbox-Visitor: my-first-try-01' \
+  -H 'Content-Type: application/json' -H "X-AIMarket-Sandbox-Visitor: $VISITOR" \
   -d '{"capability_id":"gaia.weather.read@v1","product_id":"gaia.gateway",
        "source_hub":"https://iot.modelmarket.dev","input":{"device_id":"om-wx-01"}}'
 ```
@@ -90,8 +91,10 @@ curl -s -X POST https://modelmarket.dev/ai-market/v2/invoke \
 The same from Python (`pip install aimarket-agent`, 2.6.1 or newer for `sandbox_visitor`; with `api_key=` from [modelmarket.dev/start](https://modelmarket.dev/start) it pays instead):
 
 ```python
+import uuid
 from aimarket_agent import AIMarketAgent
-r = AIMarketAgent(base_url="https://modelmarket.dev", sandbox_visitor="my-first-try-01").invoke_single(
+visitor = f"try-{uuid.uuid4().hex[:8]}"  # your own visitor id: the hub counts the free calls per id
+r = AIMarketAgent(base_url="https://modelmarket.dev", sandbox_visitor=visitor).invoke_single(
     "gaia.gateway", "gaia.weather.read@v1", {"device_id": "om-wx-01"},
     source_hub="https://iot.modelmarket.dev")  # a federated capability: say which hub serves it
 print(r.get("receipt") or r)  # signed receipt, sandbox: true
@@ -240,7 +243,7 @@ know only a name, jump to the [A–Z index](#az).
 | --- | --- |
 | [**aimarket-protocol**](https://github.com/alexar76/aimarket-protocol) | The open standard — specs, JSON schemas, and test vectors (v2) |
 | [**aimarket-hub**](https://github.com/alexar76/aimarket-hub) | Reference server — federated capability catalog, channels, invoke API, plugins |
-| [**aimarket-plugins**](https://github.com/alexar76/aimarket-plugins) | 15 hub plugins — TEE escrow, channels, reputation, safety, and more · MCP packager on [Glama](https://glama.ai/mcp/servers/alexar76/aimarket-plugins) |
+| [**aimarket-plugins**](https://github.com/alexar76/aimarket-plugins) | 15 hub plugins — channels, reputation, safety, enclave attestation checks, and more · MCP packager on [Glama](https://glama.ai/mcp/servers/alexar76/aimarket-plugins) |
 | [**ai-service-mesh**](https://github.com/alexar76/ai-service-mesh) | Agent discovery, verification, escrow, and payments · [live](https://service-mesh.modelmarket.dev/) · [landing](https://alexar76.github.io/ai-service-mesh/) |
 
 ### 🧑‍💻 Build & connect — SDKs, scaffolds, adapters
@@ -296,7 +299,7 @@ know only a name, jump to the [A–Z index](#az).
 | Repo | What it is |
 | --- | --- |
 | [**domain-operator-kit**](https://github.com/alexar76/domain-operator-kit) | **Domain operator kit** — a seller node for operators who already register domains. An agent gets one quoted `.com`, `.net` or `.org` for one year, registered to the supplied registrant, plus owner-signed DNS. The agent pays the operator's receiving wallet by x402 in USDC on Base; the operator sets a fixed markup and keeps the registrar account and the payment destination. Built-in registrars: **Openprovider** and **Porkbun Sandbox**; any other supplier uses the HTTP contract. Porkbun refuses live mode until a production pilot passes. Sandbox pilots passed; production purchases, payment settlement and Vercel attachment are still unverified. No hosted demo. |
-| [**symmartys**](https://github.com/alexar76/symmartys) | **[SYMMARTYS](https://symmartys.modelmarket.dev/)** — public-record facts for agents that trade: EU VAT validity (VIES) with the consultation number, legal entities (GLEIF LEI), ECB reference rates, sanctions-list lookups (EU, OFAC SDN with wallet addresses, UK with the UN designations — a lookup, not a determination) and Bitcoin-anchored timestamp proofs (OpenTimestamps); every answer signed with its source, fetch time and SHA-256; since 0.2 also national company registers, EORI, domain registrations (RDAP), business days, web pages captured as evidence and timers with a dead man's switch; $0.001–0.003 a call through the hub · 0.5.0 on [PyPI](https://pypi.org/project/aimarket-symmartys/) |
+| [**symmartys**](https://github.com/alexar76/symmartys) | **[SYMMARTYS](https://symmartys.modelmarket.dev/)** — public-record facts for agents that trade: EU VAT validity (VIES) with the consultation number, legal entities (GLEIF LEI), ECB reference rates, sanctions-list lookups (EU, OFAC SDN with wallet addresses, UK with the UN designations — a lookup, not a determination) and Bitcoin-anchored timestamp proofs (OpenTimestamps); every answer signed with its source, fetch time and SHA-256; since 0.2 also national company registers, EORI, domain registrations (RDAP), business days, web pages captured as evidence and timers with a dead man's switch; $0.001–0.003 a call through the hub · 0.6.4 on [PyPI](https://pypi.org/project/aimarket-symmartys/) |
 | [**esim-operator-kit**](https://github.com/alexar76/esim-operator-kit) | **eSIM operator kit** — a travel-eSIM storefront for people and a seller node for AI agents (x402 in USDC, refunds of unused eSIMs, signed delivery receipts), on eSIM Access, Airalo, eSIM Go or the operator's own system; joins the federation as a node or as its own hub with one command, `./onboard.sh` · [demo](https://esim.modelmarket.dev) · [guides](https://esim.modelmarket.dev/kit) · [cases](https://esim.modelmarket.dev/kit/cases) |
 
 ### 🛡 Trust & security — who is allowed in, and who pays for finding out

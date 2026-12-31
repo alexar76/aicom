@@ -51,6 +51,13 @@ MOMUS_PUBKEY_ENV = "AIFACTORY_REMEDIATION_MOMUS_PUBKEY"
 SCOPE_ENV = "AIFACTORY_REMEDIATION_SCOPE"
 #: A synthetic product id so the per-product cost guard is not a no-op (see refusal 3).
 COST_PRODUCT_ID = "__remediation__"
+#: Fixtures that are broken on purpose (the same set as PRACTICE_COMPONENTS in SKOPOS's autopilot).
+#: Their tickets never end, so they pay from an account of their own.
+PRACTICE_COMPONENTS = frozenset({"canary", "momus-canary", "praxis"})
+#: What the practice fixtures may spend on models in a calendar month, in USD. The general cap
+#: (AIFACTORY_MAX_PIPELINE_COST_USD) holds for them as well; the lower of the two decides.
+PRACTICE_CAP_ENV = "AIFACTORY_REMEDIATION_PRACTICE_CAP_USD"
+PRACTICE_CAP_DEFAULT = "1.00"
 
 logger = logging.getLogger(__name__)
 
@@ -156,13 +163,53 @@ MAX_FILE_BYTES = 120_000
 LLM_BUDGET_S = float(os.environ.get("AIFACTORY_REMEDIATION_LLM_BUDGET_S", "600") or 600)
 
 
+#: The answer to a finding whose fix is in the source and not yet in the running service. Until 2026-12-26 there
+#: was no way to say it: asked about praxis, whose source has been right for months, the model made up a change.
+ALREADY_CORRECT = "already_correct"
+
+
 class FixRefused(Exception):
     """A refusal that is the CALLER's or the operator's to fix, never something to retry."""
 
-    def __init__(self, reason: str, *, config_error: bool = False):
+    def __init__(self, reason: str, *, config_error: bool = False, code: str = ""):
         super().__init__(reason)
         self.reason = reason
         self.config_error = config_error
+        #: For the conductor to act on without reading prose: "no_scope" (this component was never enabled)
+        #: or ALREADY_CORRECT (nothing to patch: the source no longer has the defect).
+        self.code = code
+
+
+def cost_account(component: str, now: float | None = None) -> str:
+    """The account a repair is paid from: practice or real, for this calendar month (UTC).
+
+    The guard adds up spending for the life of a product, which is right for a product and wrong for a
+    service that runs for years: on 2026-12-12 the loop reached its $5 for good, with two never-ending
+    fixtures drawing on it, and from then on no component could be repaired at all."""
+    month = time.strftime("%Y-%m", time.gmtime(now))
+    kind = "practice-" if component in PRACTICE_COMPONENTS else ""
+    return f"{COST_PRODUCT_ID}{kind}{month}"
+
+
+def assert_within_budget(component: str) -> str:
+    """The account to charge, or PipelineCostBudgetExceeded when its month is spent."""
+    from decimal import Decimal, InvalidOperation
+
+    from core import pipeline_cost_guard as guard
+
+    account = cost_account(component)
+    guard.assert_product_within_budget(account)
+    if component in PRACTICE_COMPONENTS:
+        try:
+            cap = Decimal(str(os.environ.get(PRACTICE_CAP_ENV, "")).strip() or PRACTICE_CAP_DEFAULT)
+        except InvalidOperation:
+            cap = Decimal(PRACTICE_CAP_DEFAULT)
+        if not cap.is_finite() or cap < 0:
+            cap = Decimal(PRACTICE_CAP_DEFAULT)
+        spent = guard.total_product_spend_usd(account)
+        if spent >= cap:
+            raise guard.PipelineCostBudgetExceeded(account, spent, cap)
+    return account
 
 
 @dataclass
@@ -352,7 +399,7 @@ def check_ticket(ticket: dict[str, Any]) -> tuple[str, str]:
     if component not in scope_map() and not code_scope(ticket):
         raise FixRefused(
             f"'{component}' has no patch scope on this host — autonomous authoring is enabled "
-            f"per component, and this one was never enabled", config_error=True)
+            f"per component, and this one was never enabled", config_error=True, code="no_scope")
     return component, finding_id
 
 
@@ -440,7 +487,7 @@ def _read_scope(component: str, ticket: dict[str, Any] | None = None) -> dict[st
         # A source file with a pasted token is not hypothetical here: a live prod.yaml once
         # carried one. Redacting the copy the model sees costs the patch nothing — the value
         # is never what the fix is about — and keeps it out of every downstream transcript.
-        out[rel], hits = redact_secrets(out[rel])
+        out[rel], hits = redact_secrets(out[rel], rel)
         if hits:
             logger.warning("scope file %s carried %d secret-looking value(s) — redacted", rel, hits)
     if not out:
@@ -490,7 +537,7 @@ def diff_from_rewrites(before: dict[str, str], after: dict[str, str]) -> str:
 
 
 # ── the prompt ────────────────────────────────────────────────────────────────
-MAX_PREVIOUS_FAILURE_CHARS = 1200
+MAX_PREVIOUS_FAILURE_CHARS = 2600
 MAX_EVIDENCE_CHARS = 900
 
 
@@ -627,7 +674,7 @@ _SECRET_CONTENT = re.compile(
     r"|(\bxox[baprs]-[A-Za-z0-9\-]{10,})"                 # Slack
     r"|(\bAKIA[0-9A-Z]{16}\b)"                           # AWS access key id
     r"|(\b0x[0-9a-fA-F]{64}\b)"                          # a bare 32-byte hex key (EVM private key)
-    r"|((?i:api[_-]?key|secret|passwd|password|token)\s*[:=]\s*[\"\']?[A-Za-z0-9_\-]{16,})",
+    r"|(?P<label>(?i:api[_-]?key|secret|passwd|password|token)\s*[:=]\s*[\"\']?)(?P<value>[A-Za-z0-9_\-]{16,})",
 )
 
 _REDACTED = "«redacted by the read policy»"
@@ -666,12 +713,56 @@ def path_is_secret(rel_path: str) -> str:
     return ""
 
 
-def redact_secrets(text: str) -> tuple[str, int]:
-    """Blank anything that reads as live key material. Returns (text, number of redactions)."""
+def _python_tokens(text: str) -> dict[int, tuple[int, str]]:
+    """Offset -> (token type, token text) for the names and numbers of a Python source.
+
+    A source cut short by a size limit tokenizes up to the cut; what is past it is simply not here,
+    and is then redacted like any other text."""
+    import io
+    import tokenize
+
+    starts = [0]
+    for line in text.split("\n"):
+        starts.append(starts[-1] + len(line) + 1)
+    out: dict[int, tuple[int, str]] = {}
+    try:
+        for tok in tokenize.generate_tokens(io.StringIO(text).readline):
+            if tok.type in (tokenize.NAME, tokenize.NUMBER):
+                out[starts[tok.start[0] - 1] + tok.start[1]] = (tok.type, tok.string)
+    except (tokenize.TokenError, SyntaxError, ValueError):
+        pass
+    return out
+
+
+def redact_secrets(text: str, path: str = "") -> tuple[str, int]:
+    """Blank anything that reads as live key material. Returns (text, number of redactions).
+
+    ``path`` says what the text is. In Python source ``api_key = _resolve_provider_api_key(cfg)`` has
+    the shape of a pasted key and is a function call: a bare name in code is never a value. Until
+    2026-12-26 it was blanked, the copy no longer parsed, and no patch of that file could pass.
+    Strings and comments are still read as text, and the name and the quote before a value stay, so
+    a file that parsed before redaction parses after it.
+    """
     if not text:
         return text, 0
-    redacted, n = _SECRET_CONTENT.subn(_REDACTED, text)
-    return redacted, n
+    import tokenize
+
+    tokens = _python_tokens(text) if str(path).endswith(".py") and _SECRET_CONTENT.search(text) else {}
+    count = 0
+
+    def blank(match: re.Match[str]) -> str:
+        nonlocal count
+        label, value = match.group("label") or "", match.group("value") or match.group(0)
+        kind, word = tokens.get(match.end() - len(value), (0, ""))
+        if label and kind == tokenize.NAME and word == value:
+            # A name, unless the name itself is a key in one of the known formats.
+            kept, hits = _SECRET_CONTENT.subn(_REDACTED, value)
+            count += hits
+            return label + kept
+        count += 1
+        return label + (f'"{_REDACTED}"' if kind == tokenize.NUMBER else _REDACTED)
+
+    return _SECRET_CONTENT.sub(blank, text), count
 
 
 def read_is_denied(rel_path: str) -> str:
@@ -738,7 +829,7 @@ def reference_sources(criterion: str, already_shown: set[str]) -> dict[str, str]
                         text = fh.read(MAX_REFERENCE_CHARS)
                 except OSError:
                     continue
-                text, hits = redact_secrets(text)
+                text, hits = redact_secrets(text, candidate)
                 if hits:
                     logger.warning("reference %s carried %d secret-looking value(s) — redacted",
                                    shown, hits)
@@ -780,7 +871,7 @@ def named_reference_sources(paths, already_shown: set[str]) -> dict[str, str]:
                 text = fh.read(MAX_REFERENCE_CHARS)
         except OSError:
             continue
-        text, hits = redact_secrets(text)
+        text, hits = redact_secrets(text, rel)
         if hits:
             logger.warning("named reference %s carried %d secret-looking value(s) — redacted",
                            rel, hits)
@@ -842,6 +933,7 @@ RULES
 - Keep the module's existing style and comment density.
 - You may only modify the files listed below. There is no way to create or delete files.
 {guide}
+{_already_correct_block(str(ticket.get("component") or ""))}
 OUTPUT
 Return a single JSON object and nothing else:
 {{"summary": "<one line, imperative, <=72 chars>",
@@ -853,8 +945,25 @@ Include a file only if you actually changed it. Do not return a diff.
 """
 
 
-def parse_reply(text: str, allowed: set[str]) -> tuple[str, dict[str, str]]:
-    """Read the model's JSON, and refuse anything outside the declared scope."""
+def _already_correct_block(component: str) -> str:
+    """The way to say that there is nothing left to fix, and what it takes to be believed."""
+    seen = ("The finding was read from an earlier state of this source, and the file below may have been fixed since."
+            if component.startswith("code:") else
+            "The finding was observed on the RUNNING service, which can be built from older source than the files "
+            "below.")
+    return f"""
+IF THE FILES BELOW ARE ALREADY RIGHT
+  {seen}
+  First check whether these files still have the defect. If they do, fix it. If they already do what the
+  check asks, do not invent a change: it would be built and shipped for nothing. Answer instead with
+  {{"summary": "<why nothing has to change>", "files": {{}},
+   "already_correct": {{"file": "<path>", "quote": "<the lines of code, copied exactly, that already do it>"}}}}
+  The quote is compared with the file; comments and docstrings do not count. A person then checks it and
+  rolls the service out. "I am not sure" and "I cannot fix this here" are not this answer.
+"""
+
+
+def _reply_object(text: str) -> dict[str, Any]:
     body = (text or "").strip()
     if body.startswith("```"):
         body = body.split("```", 2)[1] if body.count("```") >= 2 else body
@@ -867,6 +976,38 @@ def parse_reply(text: str, allowed: set[str]) -> tuple[str, dict[str, str]]:
         parsed = json.loads(body[start:end + 1])
     except json.JSONDecodeError as exc:
         raise FixRefused(f"the model's JSON did not parse: {exc}") from exc
+    return parsed
+
+
+def refuse_if_already_correct(reply: str, ticket: dict[str, Any], before: dict[str, str]) -> None:
+    """Raise the ALREADY_CORRECT refusal when the model says so and shows it; a plain one when it only says so.
+
+    Never a success: the running service still has the bug, and nobody but the model has read the code yet."""
+    parsed = _reply_object(reply)
+    claim = parsed.get(ALREADY_CORRECT)
+    if not claim or parsed.get("files"):
+        return      # a patch that comes with the claim is judged as a patch
+    from .remediation_patch_checks import unproven_claim
+    claim = claim if isinstance(claim, dict) else {}
+    problem = unproven_claim(claim, before)
+    if problem:
+        raise FixRefused(f"the model says the code is already right, but {problem}")
+    checked = "This is the model's reading: MOMUS has not checked it"
+    if str(ticket.get("component") or "").startswith("code:"):
+        # Here the source is what was scanned, so the finding's own rule can answer.
+        from .remediation_code_guides import can_check, still_matches
+        left = still_matches(ticket, before, before, code_root())
+        if left:
+            raise FixRefused(f"the model says the code is already right, but {left}")
+        if can_check(ticket, code_root()):
+            checked = "MOMUS's rule for this finding does not match the file any more"
+    why = " ".join(str(parsed.get("summary") or "").split())[:300] or "no reason given"
+    raise FixRefused(f"{claim['file']} already does what the check asks: {why}. {checked}", code=ALREADY_CORRECT)
+
+
+def parse_reply(text: str, allowed: set[str]) -> tuple[str, dict[str, str]]:
+    """Read the model's JSON, and refuse anything outside the declared scope."""
+    parsed = _reply_object(text)
     files = parsed.get("files")
     if not isinstance(files, dict) or not files:
         # The prompt OFFERS an honest refusal — empty `files`, the reason in `summary` — because
@@ -1068,6 +1209,41 @@ def added_silencing_marks(before: dict[str, str], rewrites: dict[str, str]) -> s
     return ""
 
 
+#: Names Python puts in a module, a class body or a method by itself. `dir(builtins)` lacks these.
+_IMPLICIT_NAMES = frozenset({
+    "__file__", "__path__", "__cached__", "__annotations__", "__builtins__",
+    "__module__", "__qualname__", "__class__",
+})
+
+
+def _names_in(tree: Any) -> tuple[set[str], set[str]]:
+    """(names the source binds anywhere, the modules it star-imports)."""
+    import ast
+
+    bound: set[str] = set()
+    stars: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            bound |= {(a.asname or a.name.split(".")[0]) for a in node.names}
+        elif isinstance(node, ast.ImportFrom):
+            if any(a.name == "*" for a in node.names):
+                stars.add("." * node.level + (node.module or ""))
+            bound |= {(a.asname or a.name) for a in node.names if a.name != "*"}
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            bound.add(node.name)
+        elif isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
+            bound.add(node.id)
+        elif isinstance(node, ast.arg):
+            bound.add(node.arg)
+        elif isinstance(node, (ast.ExceptHandler, ast.MatchAs, ast.MatchStar)) and node.name:
+            bound.add(node.name)
+        elif isinstance(node, ast.MatchMapping) and node.rest:
+            bound.add(node.rest)
+        elif isinstance(node, (ast.Global, ast.Nonlocal)):
+            bound |= set(node.names)
+    return bound, stars
+
+
 def first_unbound_name(before: dict[str, str], rewrites: dict[str, str]) -> str:
     """A module-level name the patched file uses but never defines or imports.
 
@@ -1077,11 +1253,16 @@ def first_unbound_name(before: dict[str, str], rewrites: dict[str, str]) -> str:
     module scope is checked, and only names that are plainly loaded: this is a smoke test for a
     dropped import, not a linter, and it must never refuse a patch it merely does not
     understand.
+
+    So a file with `from .helpers import *` is judged by what the patch took away: an import the
+    original had, or the star import a name came from. Which names a star brings is not visible
+    here; on 2026-12-26 `logger` from such an import was refused three times on a file whose
+    unchanged original would have been refused too.
     """
     import ast
     import builtins
 
-    known_builtins = set(dir(builtins))
+    known = set(dir(builtins)) | _IMPLICIT_NAMES
     for rel, text in sorted(rewrites.items()):
         if not str(rel).endswith(".py"):
             continue
@@ -1089,31 +1270,19 @@ def first_unbound_name(before: dict[str, str], rewrites: dict[str, str]) -> str:
             tree = ast.parse(text, filename=str(rel))
         except (SyntaxError, ValueError):
             continue  # first_syntax_error owns that case
-        bound: set[str] = set()
+        try:
+            bound_before, stars_before = _names_in(ast.parse(before.get(rel) or ""))
+        except (SyntaxError, ValueError):
+            bound_before, stars_before = set(), set()
+        bound, stars = _names_in(tree)
         for node in ast.walk(tree):
-            if isinstance(node, ast.Import):
-                bound |= {(a.asname or a.name.split(".")[0]) for a in node.names}
-            elif isinstance(node, ast.ImportFrom):
-                bound |= {(a.asname or a.name) for a in node.names}
-            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-                bound.add(node.name)
-                bound |= {a.arg for a in getattr(node.args, "args", [])} if hasattr(node, "args") else set()
-            elif isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
-                bound.add(node.id)
-            elif isinstance(node, ast.arg):
-                bound.add(node.arg)
-            elif isinstance(node, (ast.comprehension,)):
-                for tgt in ast.walk(node.target):
-                    if isinstance(tgt, ast.Name):
-                        bound.add(tgt.id)
-            elif isinstance(node, ast.ExceptHandler) and node.name:
-                bound.add(node.name)
-            elif isinstance(node, ast.Global) or isinstance(node, ast.Nonlocal):
-                bound |= set(node.names)
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):
-                if node.id not in bound and node.id not in known_builtins:
-                    return f"{rel}:{node.lineno}: '{node.id}' is used but never defined or imported"
+            if not (isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load)):
+                continue
+            if node.id in bound or node.id in known:
+                continue
+            if stars and node.id not in bound_before and stars_before <= stars:
+                continue
+            return f"{rel}:{node.lineno}: '{node.id}' is used but never defined or imported"
     return ""
 
 
@@ -1251,8 +1420,9 @@ AUTONOMOUS_CALLER_NOTE = (
     "If anything is ambiguous, pick the most reasonable reading, say which reading you picked "
     "in `summary`, and produce the patch anyway. A patch made on a stated assumption can be "
     "tested — the probe below will judge it in about a minute — and a question cannot.\n"
-    "Only if no reading of the task admits a fix, return the empty-files refusal described "
-    "below, with the reason.\n"
+    "Only if no reading of the task admits a fix, return the empty-files refusal: an empty `files` "
+    "object, with the reason in `summary`. If the files are already right, there is an answer for "
+    "that below.\n"
 )
 
 
@@ -1372,7 +1542,6 @@ async def author_fix(ticket: dict[str, Any], *, llm_router: Any,
                      previous_failure: str = "", attempt: int = 1) -> AuthoredPatch:
     """Ticket → unified diff. Raises FixRefused for anything a retry would not fix."""
     from core.factory_hold import is_factory_hard_stopped
-    from core.pipeline_cost_guard import assert_product_within_budget
 
     if not is_enabled():
         raise FixRefused(
@@ -1390,13 +1559,13 @@ async def author_fix(ticket: dict[str, Any], *, llm_router: Any,
     before = _read_scope(component, ticket) if component.startswith("code:") else _read_scope(component)
     # Explicitly, BEFORE the call, mirroring the pipeline's own guard chain. Relying on the router's
     # internal check alone would book the spend first and refuse afterwards.
-    assert_product_within_budget(COST_PRODUCT_ID)
+    account = assert_within_budget(component)
 
     from llm.factory_defaults import FACTORY_TIMEOUT_CODE_GENERATION_SEC
     from llm.provider import GenerationConfig
     cfg = GenerationConfig(
         temperature=0.0,                 # a patch is not a place for sampling variety
-        product_id=COST_PRODUCT_ID,      # without this the per-product cap is a no-op
+        product_id=account,              # without this the per-product cap is a no-op
         # The prompt below ends in "Return a single JSON object and nothing else" — and this
         # was the one JSON-expecting caller in the repo that never asked the provider for it.
         # Every escalation the live loop produced with "the model did not return a JSON
@@ -1421,7 +1590,7 @@ async def author_fix(ticket: dict[str, Any], *, llm_router: Any,
     guide = ""
     if component.startswith("code:"):
         from .remediation_code_guides import guide_block
-        guide = guide_block(ticket, code_root(), read_is_denied, redact_secrets)
+        guide = guide_block(ticket, code_root(), read_is_denied, redact_secrets, files=before)
     prompt = build_prompt(ticket, before, previous_failure, attempt, declared=declared, guide=guide)
     council = council_target(attempt)
     used_model = ""
@@ -1441,6 +1610,8 @@ async def author_fix(ticket: dict[str, Any], *, llm_router: Any,
                      model=used_model, prompt=prompt, reply="",
                      outcome=f"raised: {type(exc).__name__}: {str(exc)[:300]}")
         raise
+    if not council:
+        used_model = getattr(cfg, "model_override", "") or used_model      # the router writes its choice here
     log_exchange(finding_id=finding_id, component=component, attempt=attempt,
                  model=used_model, prompt=prompt, reply=reply, outcome="answered")
     if getattr(cfg, "was_truncated", False):
@@ -1451,6 +1622,7 @@ async def author_fix(ticket: dict[str, Any], *, llm_router: Any,
         raise FixRefused(
             "the model's answer was cut off by the output limit before it finished — return "
             "ONLY the files you actually changed, and keep each one as short as the fix allows")
+    refuse_if_already_correct(reply, ticket, before)
     summary, rewrites = parse_reply(reply, set(before))
     silenced = added_silencing_marks(before, rewrites)
     if silenced:
@@ -1464,7 +1636,7 @@ async def author_fix(ticket: dict[str, Any], *, llm_router: Any,
         from .remediation_code_guides import still_matches
         left = still_matches(ticket, before, rewrites, code_root())
         if left:
-            raise FixRefused(f"the rewrite still matches the finding's rule — {left}")
+            raise FixRefused(f"the rewrite does not pass MOMUS's rules — {left}")
     unbound = first_unbound_name(before, rewrites)
     if unbound:
         raise FixRefused(f"the patch uses a name it does not define — {unbound}")
@@ -1475,6 +1647,17 @@ async def author_fix(ticket: dict[str, Any], *, llm_router: Any,
         # before anything noticed — and the job then escalated on "the candidate did not start",
         # which reads like an infrastructure fault rather than what it was: a truncated file.
         raise FixRefused(f"the patch does not parse — {broken}")
+    from .remediation_patch_checks import dropped_call_parts, new_stdlib_mistakes
+    mistakes = new_stdlib_mistakes(before, rewrites)
+    if mistakes:
+        raise FixRefused("the patch parses but would fail when it runs: it uses standard-library names that do not "
+                         f"exist — {mistakes}")
+    if component.startswith("code:"):
+        from .remediation_code_guides import rule_and_function
+        lost = dropped_call_parts(before, rewrites) if rule_and_function(ticket)[0].startswith("VX-918-") else ""
+        if lost:
+            raise FixRefused("the patch changes what the request says, not only where it connects. Keep every URL path "
+                             f"and header name exactly as it was — {lost}")
     added_deps = new_third_party_imports(before, rewrites, declared)
     if added_deps:
         # Refused here rather than discovered by a container that will not start: the build

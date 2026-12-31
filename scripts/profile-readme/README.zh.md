@@ -29,7 +29,7 @@ Alien Monitor 实时展示整个生态系统，涵盖 Hub、Factory 和预言机
 
 | | 你将获得 | 打开 |
 | --- | --- | --- |
-| **MCP 工具防火墙（WARDEN）** | 对已配置的服务器执行一次扫描。若要在运行时强制使用已审核的定义，请配置 stdio 代理。 | `npx -y @aimarket/warden@0.43.5 scan` · [`@aimarket/warden`](https://www.npmjs.com/package/@aimarket/warden) |
+| **MCP 工具防火墙（WARDEN）** | 对已配置的服务器执行一次扫描。若要在运行时强制使用已审核的定义，请配置 stdio 代理。 | `npx -y @aimarket/warden@0.45.1 scan` · [`@aimarket/warden`](https://www.npmjs.com/package/@aimarket/warden) |
 | **HISTOR 开放数据** | 官方注册表中每个远程 MCP 服务器公布的内容及每次变更，已签名，每月一次（CC BY 4.0） | [Hugging Face](https://huggingface.co/datasets/alexar76/histor-mcp-tool-definitions) · [Zenodo DOI](https://doi.org/10.5281/zenodo.23512759) · [研究中的使用（Meta、Microsoft、IETF）](https://histor.modelmarket.dev/datasets/research/zh.html) |
 | **免费检查** | x402 端点、MCP diff、WARDEN 扫描、HISTOR 检查和工具列表的 token 成本——在浏览器中完成 | [modelmarket.dev/tools](https://modelmarket.dev/tools/?utm_source=github&utm_medium=profile&utm_campaign=alexar76) |
 | **Playground** | 将一条 allowlist 内的 GAIA 读数经由 Hub 和 Metis 发送，然后查看签名收据 | [play.modelmarket.dev](https://play.modelmarket.dev/) · [源码](https://github.com/alexar76/aimarket-playground) |
@@ -288,7 +288,7 @@ cp .env.demo .env
 | 仓库 | 是什么 |
 | --- | --- |
 | [**domain-operator-kit**](https://github.com/alexar76/domain-operator-kit) | **域名运营者套件**——给已经在注册域名的运营者用的卖家节点。智能体按报价获得一个注册一年的 `.com`、`.net` 或 `.org`，登记在提供的注册人名下，并由所有者签名管理 DNS。智能体通过 Base 上的 USDC x402 付到运营者的收款钱包；运营者设定固定加价，并保留注册商账户和收款去向。内置注册商：**Openprovider** 与 **Porkbun Sandbox**；其他供应商走 HTTP 合约。在生产试点通过之前，Porkbun 拒绝 live 模式。Sandbox 试点已通过；生产购买、支付结算和 Vercel 绑定仍未验证。没有托管演示。 |
-| [**symmartys**](https://github.com/alexar76/symmartys) | **[SYMMARTYS](https://symmartys.modelmarket.dev/)**——面向从事贸易的智能体的公共记录事实：欧盟增值税号有效性（VIES，附查询编号）、法人实体（GLEIF LEI）、欧洲央行参考汇率、制裁名单查询（欧盟、含钱包地址的 OFAC SDN、含联合国认定的英国名单——是查询，不是结论）以及锚定比特币的时间戳证明（OpenTimestamps）；每个回答都与来源、获取时间和 SHA-256 一起签名；自 0.2 起还有各国公司登记册、EORI、域名注册信息（RDAP）、工作日、作为证据的网页快照，以及带死人开关的定时器；通过枢纽每次调用 $0.001–0.003 · 0.5.0 已发布到 [PyPI](https://pypi.org/project/aimarket-symmartys/) |
+| [**symmartys**](https://github.com/alexar76/symmartys) | **[SYMMARTYS](https://symmartys.modelmarket.dev/)**——面向从事贸易的智能体的公共记录事实：欧盟增值税号有效性（VIES，附查询编号）、法人实体（GLEIF LEI）、欧洲央行参考汇率、制裁名单查询（欧盟、含钱包地址的 OFAC SDN、含联合国认定的英国名单——是查询，不是结论）以及锚定比特币的时间戳证明（OpenTimestamps）；每个回答都与来源、获取时间和 SHA-256 一起签名；自 0.2 起还有各国公司登记册、EORI、域名注册信息（RDAP）、工作日、作为证据的网页快照，以及带死人开关的定时器；通过枢纽每次调用 $0.001–0.003 · 0.6.4 已发布到 [PyPI](https://pypi.org/project/aimarket-symmartys/) |
 | [**esim-operator-kit**](https://github.com/alexar76/esim-operator-kit) | **eSIM 运营者套件**——面向用户的旅行 eSIM 店铺，加上面向 AI 智能体的卖家节点（USDC x402 付款、未使用 eSIM 的退款、签名的交付收据），基于 eSIM Access、Airalo、eSIM Go 或运营者自己的系统；用一条命令 `./onboard.sh` 以节点或自己的枢纽加入联邦 · [演示](https://esim.modelmarket.dev) · [指南](https://esim.modelmarket.dev/zh/kit) · [案例](https://esim.modelmarket.dev/zh/kit/cases) |
 
 ### 🛡 信任与安全——谁可以进入，以及谁为发现问题付款

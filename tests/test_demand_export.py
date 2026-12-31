@@ -223,6 +223,10 @@ def test_github_redirects_count_browser_clicks_per_repository_and_source(tmp_pat
         line(method="GET", path=f"{histor}?from=blog-observer-comparison", status=302, ua=browser),
         line(method="GET", path=f"{histor}?from=bluesky", status=302, ua=browser),
         line(method="GET", path=f"{histor}?from=bluesky", status=302, ua=browser, ip="203.0.113.9"),
+        line(method="GET", path=f"{histor}?from=site-hero", status=302, ua=browser),
+        line(method="GET", path=f"{warden}?from=site-hero", status=302, ua=browser),
+        line(method="GET", path=f"{histor}?from=blog-package-releases", status=302, ua=browser),
+        line(method="GET", path=f"{warden}?from=devto-description-review", status=302, ua=browser),
         line(method="GET", path=f"{warden}?from=x", status=302, ua="Mozilla/5.0 Twitterbot/1.0"),
         line(method="GET", path=f"{histor}?from=bluesky", status=302, ua="Mozilla/5.0 Cardyb"),
         line(method="GET", path=f"{warden}?from=x", status=302, ua=browser, ip="127.0.0.1"),
@@ -235,12 +239,19 @@ def test_github_redirects_count_browser_clicks_per_repository_and_source(tmp_pat
     ex.read_log(state, str(log), OWN, START)
     assert ex.read_log(state, str(log), OWN, START) == 0
     stats = ex.public(state, [], START + 60)["github_outbound"]
-    assert stats["repos"] == {
+    assert {repo: {source: row for source, row in rows.items() if row["redirects"]}
+            for repo, rows in stats["repos"].items()} == {
         "warden": {"blog-description-edits": {"redirects": 1, "visitors": 1},
-                   "x": {"redirects": 2, "visitors": 1}, "bluesky": {"redirects": 0, "visitors": 0}},
+                   "devto-description-review": {"redirects": 1, "visitors": 1},
+                   "site-hero": {"redirects": 1, "visitors": 1},
+                   "x": {"redirects": 2, "visitors": 1}},
         "histor": {"blog-observer-comparison": {"redirects": 1, "visitors": 1},
-                   "x": {"redirects": 0, "visitors": 0}, "bluesky": {"redirects": 2, "visitors": 2}},
+                   "blog-package-releases": {"redirects": 1, "visitors": 1},
+                   "site-hero": {"redirects": 1, "visitors": 1},
+                   "bluesky": {"redirects": 2, "visitors": 2}},
     }
+    assert stats["repos"]["histor"]["site-nav"] == {"redirects": 0, "visitors": 0}
+    assert stats["repos"]["warden"]["site-footer"] == {"redirects": 0, "visitors": 0}
     assert "203.0.113.9" not in json.dumps(state)
     assert not any(visitor in json.dumps(stats)
                    for by_source in state["github_outbound"]["repos"].values()

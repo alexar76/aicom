@@ -64,6 +64,7 @@ audio|Recordings|Записи|Grabaciones|Enregistrements|录音
 documents|Documents|Документы|Documentos|Documents|文档
 research|Research|Источники|Investigación|Recherche|资料查证
 carrier-authority-check|FMCSA carrier check by USDOT or MC|Проверка FMCSA перевозчика по USDOT и MC|Consulta FMCSA de transportistas USDOT y MC|Vérification FMCSA transporteur USDOT et MC|USDOT 与 MC 承运人查询（FMCSA）
+pay-with-usdt|Pay for an eSIM with USDT|Оплатить eSIM в USDT|Pagar una eSIM con USDT|Payer une eSIM en USDT|用 USDT 支付 eSIM
 esim|Compare travel eSIMs|Сравнить eSIM для поездки|Comparar eSIM de viaje|Comparer les eSIM de voyage|比较旅行 eSIM
 choose|Where are you going?|Куда вы едете?|¿Adónde viajas?|Où partez-vous ?|你要去哪里？
 local|On this device|На устройстве|En tu dispositivo|Sur cet appareil|本机处理

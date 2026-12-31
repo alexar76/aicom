@@ -1,0 +1,32 @@
+{
+ "job": "77be68ebbb5e97ba60d07bde15b87e84",
+ "second_job": "4feaf11addf824f9c623304de4165d05",
+ "payment_nonce": "0xc33b06810e52f4a2a5746e3cc62afa2d156205b944b17590158a37333a1b9630",
+ "capture": "../x402-jobcheck-row-2026-12-29/capture",
+ "paid_block": 76865935,
+ "paid_at": 1798563562,
+ "opened_at": 1798631878,
+ "decided_at": 1798631879,
+ "reasons": [
+  "schema_matches"
+ ],
+ "details": [],
+ "receipt_output_sha256": "83c0338b44fc2d84c5eeffdbe3722c2bfa9a16cf424376cb05b94775b4923153",
+ "our_result_sha256": "83c0338b44fc2d84c5eeffdbe3722c2bfa9a16cf424376cb05b94775b4923153",
+ "jobcheck_result_sha256": "83c0338b44fc2d84c5eeffdbe3722c2bfa9a16cf424376cb05b94775b4923153",
+ "whole_body_sha256": "0d43de567865fed86b3df4a59fbcede3713cd9f9d7381f96bd771517fe3725d7",
+ "got": {
+  "terms-fixed-before-payment": "no",
+  "terms-fingerprint-equals-ours": "yes",
+  "verdict": "pass",
+  "result-fingerprint-equals-receipt": "yes",
+  "record-signature-verifies-offline": "yes",
+  "record-names-the-payment": "yes",
+  "named-payment-equals-receipt-nonce": "yes",
+  "second-job-names-the-same-payment": "yes",
+  "second-job-verdict": "pass",
+  "payment-can-be-changed-after-the-check": "no",
+  "record-shows-that-the-payment-is-named-elsewhere": "no",
+  "seller-reported-to-jobcheck": "no"
+ }
+}

@@ -22,8 +22,8 @@ from urllib.parse import parse_qs
 # Entry channels: the label an outside link carries in from. The pages keep it in ch on their own links.
 # The same list is in portal.js, transcription-landing/app.js and japan-esim/app.js; test_funnel.py compares them.
 CHANNELS = set(
-    "school metis portal market examples free-tools mcp-tools argus-chat community widget partner "
-    "telegram youtube pinterest bluesky x qiita kaggle speechischeap "
+    "school metis portal market examples free-tools mcp-tools argus-chat community widget widget-not-so-innocents-japan partner "
+    "telegram youtube pinterest bluesky x qiita kaggle speechischeap saascity "
     "shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases "
     "blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers "
     "devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript "
@@ -44,6 +44,7 @@ COUNTRIES = ("france germany indonesia italy netherlands portugal south-korea sp
 PAGES = {"": "portal", "widgets": "portal", "embed/esim": "travel", "embed/transcription": "audio",
          "podcast-catalogue": "audio",
          "travel": "travel", "esim": "travel", "esim/japan": "travel", "travel/prepaid-budget": "travel",
+         "esim/pay-with-usdt": "travel",
          "audio": "audio", "transcription": "audio", "documents": "documents", "research": "research"}
 PAGES.update({"esim/" + c: "travel" for c in COUNTRIES})
 PAGES.update({"audio/" + k: "audio" for k in ("srt-to-text", "podcast-transcription-cost", "interview-transcription")})
@@ -51,7 +52,7 @@ PAGES.update({"documents/" + k: "documents" for k in ("image-to-pdf", "remove-li
 PAGES.update({"research/" + k: "research" for k in ("clean-tracking-links", "compare-text", "web-search")})
 PAGES["freight/carrier-authority-check"] = "freight"
 # A page that shows a seller's price. Every other page is a free tool or a guide.
-OFFERS = {"transcription", "esim/japan", "freight/carrier-authority-check", *("esim/" + c for c in COUNTRIES)}
+OFFERS = {"transcription", "esim/japan", "esim/pay-with-usdt", "freight/carrier-authority-check", *("esim/" + c for c in COUNTRIES)}
 KEYS = {(page.split("/")[-1] or "home"): page for page in PAGES if not page.startswith("embed/")}
 
 # Actions of /services/event: seller and stage. A seller's name means the click or the price was that seller's.
@@ -63,6 +64,9 @@ ACTIONS = {
     "carrier-request": ("nibiashara", "price_request"), "carrier-quoted": ("nibiashara", "price_shown"),
     "carrier-unavailable": ("nibiashara", "price_failed"), "carrier-official": ("-", "use"),
     "carrier-command": ("nibiashara", "use"), "carrier-payment-instructions": ("nibiashara", "handoff"),
+    # The shops that take USDT (2026-12-24). They know nothing of us: a click is all we can count.
+    **{"usdt-" + k: (k, "handoff") for k in ("cryptorefills", "esimwithcrypto", "cypher", "buyukesim", "roamzy", "anonesim")},
+    "usdt-rules": ("-", "use"),
     **{k: ("-", "use") for k in ("citation", "copy", "download", "ocr-local", "pdf-local", "external-search",
                                  "share-trip", "estimate")},
 }

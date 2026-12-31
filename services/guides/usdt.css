@@ -1,0 +1,53 @@
+.usdt-fees{flex:0 0 min(40%,410px);align-self:stretch;padding:clamp(22px,2.6vw,34px);border-radius:20px;background:#123f3a;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.usdt-fees small{color:#c3ddd6;margin:0}
+.usdt-fees ul{list-style:none;margin:16px 0 18px;padding:0;display:grid;gap:11px}
+.usdt-fees li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px;align-items:baseline}
+.usdt-fees b{font-variant-numeric:tabular-nums}
+.usdt-fees svg{grid-column:span 2;width:100%;height:7px;border-radius:4px;background:#ffffff1c;fill:#7fd1b4}
+.usdt-fees li:first-child svg{fill:#f2a65a}
+.usdt-form{display:grid;grid-template-columns:1.5fr .7fr .7fr 1.5fr;gap:14px;align-items:start}
+.usdt-form label{margin:0}
+.usdt-form select,.usdt-form input{min-height:48px;margin-top:6px;color:inherit}
+#usdtFeeBox{grid-column:span 4;max-width:420px}
+.usdt-best{display:grid;gap:3px;margin-top:22px;padding:22px 24px}
+.usdt-best small{margin:0}
+.usdt-best strong{font-size:clamp(27px,3.6vw,44px);margin:0;font-variant-numeric:tabular-nums}
+#usdtTron{color:#8a4310;font-weight:600}
+.usdt-list{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.usdt-list li{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff;min-width:0}
+.usdt-list li.first{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.usdt-list li.off{display:flex;justify-content:space-between;gap:12px;color:var(--dim);background:none;font-size:15px;padding:13px 20px}
+.usdt-row,.usdt-foot{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.usdt-list h3{margin:0;overflow-wrap:normal}
+.usdt-row>div:first-child{flex:1 1 auto;min-width:0}
+.usdt-row .usdt-sum{flex:0 1 auto;max-width:56%}
+.usdt-list p{margin:3px 0 0;font-size:15px}
+.usdt-sum{text-align:right;font-variant-numeric:tabular-nums}
+.usdt-sum strong{font-size:24px;letter-spacing:-.5px}
+.usdt-sum small{margin:0;font-size:13px}
+.usdt-list svg{display:block;width:100%;height:9px;border-radius:5px;margin:14px 0 4px;background:#eef1ec}
+.bar-plan{fill:var(--accent)}.bar-fee{fill:#f2a65a}
+.usdt-list .usdt-note{font-size:14px;color:#8a4310}
+.usdt-foot{align-items:center;margin-top:10px;font-size:14px;color:var(--dim)}
+.usdt-foot a{margin:0;white-space:nowrap;font-size:15px}
+.usdt-list details{margin-top:12px;padding-top:11px;font-size:15px}
+.usdt-list dl{margin:10px 0 4px}.usdt-list dt{font-weight:650;margin-top:8px}.usdt-list dd{margin:0;color:var(--dim)}
+.usdt-cards a{display:inline;margin:0}
+.usdt-tool .usdt-ad{font-size:14px}
+.usdt-before{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.usdt-before h3{margin:0;font-size:18px}.usdt-before p{color:var(--dim);font-size:15px;margin-top:6px}
+.usdt-block{margin-top:46px}
+.usdt-table{border-collapse:collapse;width:100%;margin-top:16px;font-size:15px}
+.usdt-table th,.usdt-table td{text-align:left;vertical-align:top;padding:13px 14px 13px 0;border-bottom:1px solid var(--line)}
+.usdt-table thead th{color:var(--dim);font-size:14px}
+.usdt-table small{margin:2px 0 0;font-weight:400;font-size:13px}
+.usdt-table a{margin:0;display:inline}
+.usdt-table td b{font-size:18px;font-variant-numeric:tabular-nums}
+.usdt-shops th[scope]{width:17%}.usdt-shops td:nth-child(2){width:23%}
+.usdt-how p{max-width:78ch;color:var(--dim)}
+@media(max-width:960px){.usdt-form{grid-template-columns:1fr 1fr}#usdtFeeBox{grid-column:span 2}.usdt-before{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.usdt-list{grid-template-columns:100%}
+.usdt-shops thead{display:none}.usdt-shops tr{display:block;border-bottom:1px solid var(--line);padding:14px 0}.usdt-shops th[scope],.usdt-shops td,.usdt-shops td:nth-child(2){display:block;width:auto;border:0;padding:3px 0}
+.usdt-shops th[scope]{font-size:18px}.usdt-shops td::before{content:attr(data-label) ": ";font-weight:650}}
+@media(max-width:670px){.usdt-fees{margin-top:22px}}
+@media(max-width:480px){.usdt-list h3{font-size:18px}.usdt-table:not(.usdt-shops){table-layout:fixed;font-size:14px}.usdt-table:not(.usdt-shops) th{overflow-wrap:anywhere;hyphens:auto}.usdt-form{gap:12px}.usdt-form label:first-child,.usdt-form label:nth-child(4){grid-column:span 2}.usdt-before{grid-template-columns:100%;gap:18px}.usdt-list li{padding:16px}.usdt-table td{padding-right:8px}}

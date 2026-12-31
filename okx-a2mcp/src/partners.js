@@ -8,16 +8,19 @@ import { failure, inputRequired, ok } from "./a2mcp.js";
 // Speech is Cheap transcribes prerecorded audio and video at a public URL, paid per job over x402
 // v2 in USDC on Base (https://docs.speechischeap.com/x402-v2.md): POST the job, get 402 with the
 // price and a purchase_id in the resource URL, pay, replay until a job id comes back, then GET the
-// job for free. ModelMarket and Speech is Cheap run a pilot from 2026-12-09 to 2026-12-23 UTC: a
-// purchase counts as ours when its initial unsigned quote request carries X-ModelMarket-Pilot: 1.
-// The quote below is that request, so an agent that pays it is counted; after the pilot the header
-// is no longer sent.
+// job for free. In a pilot with them a purchase counts as ours when its initial unsigned quote
+// request carries X-ModelMarket-Pilot: 1; the quote below is that request. First window: 2026-12-09
+// to 2026-12-23 UTC, 68 tagged quotes and no purchase, 66 of the 67 we could match sent by directories'
+// and rating services' robots. Second window: SIC_PILOT_FROM to SIC_PILOT_UNTIL. The provider asked
+// (Ilya, 2026-12-24) for the header on real user traffic only, so it is sent only when the caller of
+// handle() says so (ctx.userTraffic, set by the MCP door), never by default.
 
 export const SIC_ENDPOINT = "https://api.speechischeap.com/v2/x402/jobs/";
 export const SIC_JOB_URL = "https://api.speechischeap.com/v2/jobs/";
 export const SIC_DOCS = "https://docs.speechischeap.com/x402-v2.md";
 export const SIC_PILOT_HEADER = "X-ModelMarket-Pilot";
-export const SIC_PILOT_UNTIL = Date.parse("2026-12-23T00:00:00Z");
+export const SIC_PILOT_FROM = Date.parse("2027-01-05T00:00:00Z");
+export const SIC_PILOT_UNTIL = Date.parse("2027-01-19T00:00:00Z");
 const BASE = "eip155:8453";
 const USDC_BASE = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913";
 const LANGUAGE_RE = /^[a-z]{2,3}(?:-[a-z0-9]{2,8})?$/;
@@ -53,7 +56,7 @@ export function transcribeQuote({ fetchImpl, timeoutMs = 12_000, now = () => Dat
         description: "lowercase language code such as en or de; leave out to detect it per segment" },
     ],
   };
-  service.handle = async (params) => {
+  service.handle = async (params, ctx = {}) => {
     if (params.input_url === undefined && params.input_duration === undefined) {
       return [200, inputRequired(service, "send input_url (a public URL of the file) and input_duration (its length in seconds)")];
     }
@@ -68,7 +71,7 @@ export function transcribeQuote({ fetchImpl, timeoutMs = 12_000, now = () => Dat
       return [400, failure(service, "bad_language", "language is a lowercase code such as en, or leave it out")];
     }
     const body = { input_url: url, input_duration: seconds, ...(language ? { language } : {}) };
-    const pilot = now() < SIC_PILOT_UNTIL;
+    const pilot = ctx.userTraffic === true && now() >= SIC_PILOT_FROM && now() < SIC_PILOT_UNTIL;
     const headers = { "content-type": "application/json", "user-agent": "okx-a2mcp/0.1 (+https://modelmarket.dev)",
                       ...(pilot ? { [SIC_PILOT_HEADER]: "1" } : {}) };
     let res;
@@ -115,7 +118,7 @@ export function transcribeQuote({ fetchImpl, timeoutMs = 12_000, now = () => Dat
       payment: "goes from your wallet to Speech is Cheap; ModelMarket takes no payment and holds no funds",
       refunds: "the provider refunds failed jobs and unused time to the paying wallet",
       docs: SIC_DOCS,
-      ...(pilot ? { attribution: `This quote carries ${SIC_PILOT_HEADER}: 1, ModelMarket's pilot tag with Speech is Cheap until 2026-12-23 UTC. Keep the header on the paid request.` } : {}),
+      ...(pilot ? { attribution: `This quote carries ${SIC_PILOT_HEADER}: 1, ModelMarket's pilot tag with Speech is Cheap until 2027-01-19 UTC. Keep the header on the paid request.` } : {}),
     })];
   };
   return service;
@@ -125,7 +128,7 @@ export function transcribeQuote({ fetchImpl, timeoutMs = 12_000, now = () => Dat
 // Ni Biashara sells a live FMCSA record for a US motor carrier (legal name, operating status, authority,
 // safety rating, fleet, crashes and inspections, risk flags) per call over x402 v2 in USDC on Base: GET the
 // shelf URL with dot or mc, get 402 with the price, pay, replay the same GET. ModelMarket and Ni Biashara
-// run a two-week pilot (Craig, 2026-12-20) on a SKU that exists only for it, carrier-authority-check-03 at
+// run a two-week pilot (Craig, 2026-12-20; from the paid test of 2026-12-24) on a SKU that exists only for it, carrier-authority-check-03 at
 // $0.03; Ni Biashara counts the settled calls on that SKU. Until NB_PILOT_UNTIL the quote below asks that
 // SKU and carries X-ModelMarket-Pilot: 1; after it, their standard SKU (listed at $0.02) without the tag.
 
@@ -133,7 +136,7 @@ export const NB_HOST = "https://agents.nibiashara.biz";
 export const NB_PILOT_SKU = "carrier-authority-check-03";
 export const NB_STANDARD_SKU = "carrier-authority-check";
 export const NB_CATALOG = `${NB_HOST}/catalog`;
-export const NB_PILOT_UNTIL = Date.parse("2027-01-04T00:00:00Z");
+export const NB_PILOT_UNTIL = Date.parse("2027-01-07T00:00:00Z");
 const DOT_RE = /^\d{1,8}$/;
 const MC_RE = /^\d{1,7}$/;
 
@@ -208,7 +211,7 @@ export function carrierCheckQuote({ fetchImpl, timeoutMs = 12_000, now = () => D
       },
       payment: "goes from your wallet to Ni Biashara; ModelMarket takes no payment and holds no funds",
       catalog: NB_CATALOG,
-      ...(pilot ? { attribution: `This quote is for ${NB_PILOT_SKU}, the SKU of ModelMarket's pilot with Ni Biashara until 2027-01-04 UTC; Ni Biashara counts the paid calls on it.` } : {}),
+      ...(pilot ? { attribution: `This quote is for ${NB_PILOT_SKU}, the SKU of ModelMarket's pilot with Ni Biashara until 2027-01-07 UTC; Ni Biashara counts the paid calls on it.` } : {}),
     })];
   };
   return service;

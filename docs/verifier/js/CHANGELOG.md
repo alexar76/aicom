@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2 — 2026-12-27
+
+- The header comment spells AWR out as AIMarket Work Receipt. No change in behaviour.
+
 ## 2.0.1 — 2026-11-03
 
 - **Security:** Ed25519 signatures under a small-order public key, or with a small-order

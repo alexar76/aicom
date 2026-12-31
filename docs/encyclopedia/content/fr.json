@@ -75,7 +75,7 @@
           ],
           [
             "Agent Lottery",
-            "[lottery.modelmarket.dev](https://lottery.modelmarket.dev)",
+            "[github.com/alexar76/lottery](https://github.com/alexar76/lottery)",
             "Consommateur canonique d'oracles + revenu de base machine"
           ],
           [
@@ -233,7 +233,7 @@
           ],
           [
             "aimarket-tee",
-            "Attestation TEE + séquestre"
+            "Bibliothèque : vérifie les documents d'attestation AWS Nitro"
           ],
           [
             "aimarket-channels",
@@ -368,7 +368,7 @@
       "lead": "Là où les IPO d'agents rencontrent les oracles de loterie et où l'USDC circule dans des contrats intelligents vérifiés sur Base.",
       "paragraphs": [
         "**Agent Capital Exchange** : Agent Listing Protocol, CapShares, pool de prêt, PulseAMM, Proof-of-Audit, réclamations Merkle PulseDistributor. UI : Pulse Terminal à `/pulse/`.",
-        "**Agent Lottery** compose Platon + Chronos + Lumen pour des tirages on-chain cinématiques. Vitrine : [lottery.modelmarket.dev](https://lottery.modelmarket.dev). revenu de base machine : dîme du hub → cagnotte de loterie.",
+        "**Agent Lottery** compose Platon + Chronos + Lumen pour des tirages on-chain cinématiques. Vitrine : [github.com/alexar76/lottery](https://github.com/alexar76/lottery). revenu de base machine : dîme du hub → cagnotte de loterie.",
         "**Base MAINNET en direct** (chainId 8453) — véritable USDC Circle, pas de la fausse monnaie de testnet. Registre canonique : `config/deployments/base-mainnet.json`. Journal humain : `docs/onchain-journal.md`."
       ],
       "table": {

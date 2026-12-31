@@ -5,7 +5,7 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
-from build import CONTENT, LANGUAGES, PROJECTS, ROOT, ASSET_PREFIX, BASE_PATH, render
+from build import CONTENT, DOC_LANGUAGES, LANGUAGES, PROJECTS, ROOT, ASSET_PREFIX, BASE_PATH, locale_path, render
 
 class Page(HTMLParser):
     def __init__(self, text):
@@ -39,7 +39,7 @@ for locale in LANGUAGES:
     assert copy.keys()==CONTENT['en'].keys(), locale
     # One description per project in every language: a project added to build.py needs its line here too.
     assert len(copy['descriptions'])==len(PROJECTS) and len(copy['filters'])==5, locale
-    path=ROOT/('index.html' if locale=='en' else f'{locale}/index.html')
+    path=ROOT/locale_path(locale).lstrip('/')/'index.html'
     source=path.read_text()
     assert source==render(locale,copy), f'Rebuild {locale}'
     page=Page(source)
@@ -51,15 +51,16 @@ for locale in LANGUAGES:
         elif link.startswith('/'):
             target=local_path(link)
             assert target.is_file(), (locale,link)
-    assert source.count('hreflang=')==11
+    # One alternate per language plus x-default, and one switcher link per language.
+    assert source.count('hreflang=')==2*len(LANGUAGES)+1
 font_root=ROOT/'fonts'
 css=(font_root/'fonts.css').read_text()
 for url in re.findall(r'url\([\'\"]?([^\)\'\"]+)',css):
     assert (font_root/url).is_file(), url
-print('PASS: 5 languages; generated content, anchors, local assets, font files, metadata, and project counts.')
+print(f'PASS: {len(LANGUAGES)} languages; generated content, anchors, local assets, font files, metadata, and project counts.')
 
 # The maintained guides are served locally rather than depending on a GitHub publish.
-for locale in LANGUAGES:
+for locale in DOC_LANGUAGES:
     name='knowledge-base'+('' if locale=='en' else '-'+locale)
     for relative in (f'docs/ecosystem/{name}.html', f'docs/ecosystem/whitepaper/{locale}.html'):
         path=ROOT/relative

@@ -1,0 +1,60 @@
+[
+  {
+    "name": "histor_changes",
+    "description": "The newest tool-definition changes HISTOR observed at remote MCP endpoints in the official registry: which tools were added, removed or modified, any outside address (host, e-mail, IP) that newly appeared (link shorteners among them listed apart), and a link to each full diff.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        }
+      }
+    }
+  },
+  {
+    "name": "histor_check",
+    "description": "Put a full MCP URL in the endpoint field. Put a registry identifier such as io.github.sample/weather in the name field. Fill exactly one identifier field, either endpoint or name. If given a registry name, fill only the name field and do not construct a URL for endpoint. Send an MCP endpoint (or registry name) and the tools/list you received, or its MTL/1 digest. Returns, signed: whether HISTOR observed the same set there, since when, earlier sets, the WARDEN pattern matches for it, and the stored advisory classifier verdict if HISTOR has one (any language; one model's opinion, not a log label). Says what was advertised, never that a server is safe.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "endpoint": {
+          "type": "string",
+          "description": "the MCP endpoint URL"
+        },
+        "name": {
+          "type": "string",
+          "description": "or the server's registry name"
+        },
+        "tools": {
+          "type": "array",
+          "description": "the tools array of the tools/list result you received"
+        },
+        "toolSetDigest": {
+          "type": "string",
+          "description": "or its MTL/1 tool-set digest (sha256-…)"
+        },
+        "contribute": {
+          "type": "boolean",
+          "description": "add (endpoint, digest, day) to a public count"
+        }
+      }
+    }
+  },
+  {
+    "name": "histor_server",
+    "description": "Put a full MCP URL in the endpoint field. Put a registry identifier such as io.github.sample/weather in the name field. Fill exactly one identifier field, either endpoint or name. If given a registry name, fill only the name field and do not construct a URL for endpoint. HISTOR's observation record for one MCP endpoint (or every endpoint of a registry name): tool-set digest, tool count, first pinned, last observed, unchanged since, change count and last status, with links to the full record and its labels.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "endpoint": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    }
+  }
+]

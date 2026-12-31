@@ -8,7 +8,7 @@
   const endpoint = '/tools/mcp/x402';
   const provider = 'https://agents.nibiashara.biz/shelf/';
   const recipient = '0x403b72e2edbc9db738e09d3064a6a54f8a027055';
-  const end = Date.parse('2027-01-04T00:00:00Z');
+  const end = Date.parse('2027-01-07T00:00:00Z');
   let generation = 0, validated = false, paymentInstruction = '', deadline = 0;
   const updatePayment = () => {
     payCopy.hidden = !validated || !paymentInstruction || Date.now() >= deadline;

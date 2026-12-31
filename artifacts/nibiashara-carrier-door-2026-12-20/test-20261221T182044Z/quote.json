@@ -1,0 +1,143 @@
+{
+  "x402Version": 2,
+  "error": "Payment required",
+  "resource": {
+    "url": "https://agents.nibiashara.biz/shelf/carrier-authority-check-03",
+    "description": "US carrier authority & safety check (FMCSA), priority. Live federal FMCSA record for a US motor carrier: legal name, operating status (allowed to operate), authority, safety rating, fleet size, crash and inspection summary \u2014 with plain risk flags. The check a freight-broker or dispatch agent runs before tendering a load.",
+    "mimeType": "application/json",
+    "serviceName": "Ni Biashara Shelves",
+    "tags": [
+      "freight",
+      "fmcsa",
+      "trucking",
+      "us",
+      "ni-biashara"
+    ],
+    "iconUrl": "https://nibiashara.biz/assets/brand/v2/icons/nb-monogram-tile-512.png"
+  },
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "amount": "30000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x403b72e2EdbC9dB738e09D3064a6A54f8A027055",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    }
+  ],
+  "extensions": {
+    "bazaar": {
+      "info": {
+        "input": {
+          "type": "http",
+          "queryParams": {
+            "dot": "44110"
+          },
+          "method": "GET"
+        },
+        "output": {
+          "type": "json",
+          "example": {
+            "found": true,
+            "carrier": {
+              "legal_name": "EXAMPLE TRUCKING LLC",
+              "allowed_to_operate": "Y"
+            },
+            "authority": {
+              "common": "A"
+            },
+            "safety": {
+              "rating": "S"
+            },
+            "flags": [],
+            "verdict": "CLEAR"
+          }
+        }
+      },
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "http"
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "GET"
+                ]
+              },
+              "queryParams": {
+                "type": "object",
+                "properties": {
+                  "dot": {
+                    "type": "string",
+                    "description": "USDOT number (this or mc required)"
+                  },
+                  "mc": {
+                    "type": "string",
+                    "description": "MC/docket number (this or dot required)"
+                  }
+                },
+                "required": []
+              }
+            },
+            "required": [
+              "type",
+              "method"
+            ],
+            "additionalProperties": false
+          },
+          "output": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "example": {
+                "type": "object",
+                "properties": {
+                  "found": {
+                    "type": "boolean"
+                  },
+                  "carrier": {
+                    "type": "object"
+                  },
+                  "authority": {
+                    "type": "object"
+                  },
+                  "safety": {
+                    "type": "object"
+                  },
+                  "flags": {
+                    "type": "array"
+                  },
+                  "verdict": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "input"
+        ]
+      }
+    }
+  },
+  "description": "US carrier authority & safety check (FMCSA), priority. Live federal FMCSA record for a US motor carrier: legal name, operating status (allowed to operate), authority, safety rating, fleet size, crash and inspection summary \u2014 with plain risk flags. The check a freight-broker or dispatch agent runs before tendering a load.",
+  "price": 0.03,
+  "sku": "carrier-authority-check-03"
+}

@@ -114,7 +114,7 @@ def pair(slug, html, catalogue, stamp, cc=None):
         days = 7 if gb == 1 else 30
         left = [o for o in product['offers'] if o['name'] == f'{gb} GB · {days} days'
                 and o['priceCurrency'] == 'USD' and o['availability'] == 'https://schema.org/InStock'
-                and o['sku'].startswith(cc.upper()+'-') and o['url'].startswith(TUTU+slug+'/?plan=')]
+                and o['sku'].startswith(cc.upper()+'-') and re.fullmatch(re.escape(TUTU+slug+'/')+r'(\?plan=[^&]*)?', o['url'])]
         right = [o for o in country['packages'] if o.get('data_amount_gb') == gb and o.get('validity_days') == days
                  and not o.get('is_unlimited')]
         if len(left) > 1 or len(right) > 1:
@@ -125,7 +125,8 @@ def pair(slug, html, catalogue, stamp, cc=None):
         if left:
             # Tutu writes some plan codes with an encoded "@" (P6RP7AV5S%40BT). The code is kept decoded and
             # encoded again wherever a link is built.
-            code = unquote(left[0]['url'].split('?plan=')[1])
+            # Since 2026-12-24 the offer's address no longer names the plan; its sku does (TR-CKH265). ?plan= still opens it.
+            code = unquote(left[0]['url'].partition('?plan=')[2]) or left[0]['sku'].split('-', 1)[1]
             if not re.fullmatch('[a-zA-Z0-9_@-]{1,80}',code):
                 raise ValueError('unexpected Tutu plan')
             row['tutu'] = [cents(left[0]['price']), code]

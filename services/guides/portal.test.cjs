@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
 const out=path.resolve(process.argv[2]),live=process.argv.includes('--live'),host='https://modelmarket.dev',base=host+'/services';
 const urls=Array.from(fs.readFileSync(out+'/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g),m=>m[1]);
-assert.equal(urls.length,291);
+assert.equal(urls.length,296);
 (async()=>{
  const browser=await chromium.launch();
  try{
@@ -94,6 +94,27 @@ assert.equal(urls.length,291);
     await p.setViewportSize({width:360,height:800});
   }
  }
+ // The external Japan embed picks a fixed local link. Only a trusted gesture attaches the channel.
+ await go(base+'/embed/esim?country=japan&from=widget-not-so-innocents-japan',false);
+ const japanWidget=p.locator('a.widget-go:visible');
+ assert.equal(await p.locator('#widget-country option:checked').getAttribute('data-country'),'japan');
+ assert.equal(await japanWidget.getAttribute('href'),'/services/esim/japan?from=widget');
+ await p.keyboard.press('Shift');
+ const japanLink=new URL(await japanWidget.getAttribute('href'),host);
+ assert.equal(japanLink.href,base+'/esim/japan?from=widget&ch=widget-not-so-innocents-japan');
+ const quoteSent=p.waitForRequest(r=>new URL(r.url()).pathname.endsWith('/tutu-esim/quote'));
+ await go(japanLink.href);
+ assert.equal(new URL((await quoteSent).url()).searchParams.get('ch'),'widget-not-so-innocents-japan');
+ await p.waitForSelector('#plans:not([hidden])');
+ const estimateSent=p.waitForRequest(r=>new URL(r.url()).searchParams.get('action')==='estimate');
+ await p.fill('#days','8');
+ assert.equal(new URL((await estimateSent).url()).searchParams.get('ch'),'widget-not-so-innocents-japan');
+ const tutu=p.locator('#plans td[data-provider=tutu] a').first();
+ assert.equal(await tutu.getAttribute('href'),'https://tutuesim.com/en/esim/japan/?src=aimarket&plan=JC063');
+ await tutu.evaluate(a=>a.addEventListener('click',event=>event.preventDefault()));
+ const handoffSent=p.waitForRequest(r=>new URL(r.url()).searchParams.get('action')==='outbound');
+ await tutu.click();
+ assert.equal(new URL((await handoffSent).url()).searchParams.get('ch'),'widget-not-so-innocents-japan');
  for(const lang of ['ru','es','fr','zh']){
   await go(base+'/'+lang+'/transcription?from=interview#duration=3600');
   assert.equal(await p.inputValue('#seconds'),'3600');

@@ -262,6 +262,21 @@ FACTORY_LOCAL_EXCLUDES = [
     "artifacts/histor-xcheck-older-reads-*",
     "artifacts/histor-seo-*",
     "artifacts/hub-a2a-card-signing-*",
+    # Archived npm-security snapshot: Dependabot treated the nested axios lockfile
+    # as a live frontend (alerts #54/#55, PR #14). Keep the pack on Gitea.
+    "artifacts/npm-security-2026-10-28",
+    # Laptop study dumps. README: nothing here is published. Raw tool-call logs
+    # include a Stripe test secret captured from a sandbox vault_store_credential
+    # call; GitHub push protection blocked factory publish 2026-12-31. Gitea keeps
+    # the packs. Public summaries already live on histor.modelmarket.dev/datasets.
+    "artifacts/version-lab-studies-2026-12-30",
+    "artifacts/version-lab-laptop-2026-12-28",
+    "artifacts/version-lab-2026-12-27",
+    "artifacts/version-lab-2026-12-26",
+    # Hub ARD10 and HISTOR v2 takeover snapshots. CodeQL #524–#529 sat on these
+    # copies, not on live product trees. Keep the packs on Gitea.
+    "artifacts/hub-3240-ard10-2026-12-21",
+    "artifacts/histor-v2-takeover-2026-12-20",
     # Remove a previously copied policy file from existing factory clones too.
     "scripts/.mirror-forbidden-hosts*",
     # Fleet diagnostics and security rollout inventories are operator evidence,
@@ -271,6 +286,8 @@ FACTORY_LOCAL_EXCLUDES = [
     # IPs (ssh-*, runtime-status, reboot/connectivity logs). Blocked factory
     # publish 2026-12-05. Pattern covers all dated packs; Gitea keeps the trees.
     "artifacts/security-audit-*",
+    # The same for the audit reports kept in docs/ (host addresses, paths of key files).
+    "docs/security-audit-*",
     "artifacts/security-followup-*",
     # x402 paid-volume measurement packs include .xz logs that trip the raw-key
     # seed-shape heuristic (compressed binary ≠ a signing key). Gitea only.
@@ -317,10 +334,20 @@ FACTORY_LOCAL_EXCLUDES = [
     # HISTOR host move of 2026-12-08: README, kit and evidence name private hosts;
     # blocked factory publish 2026-12-09. Gitea keeps the tree.
     "artifacts/histor-host-move-*",
+    # Operator rollout notes name private fleet IPs (factory gate 2026-12-29).
+    # Same class as histor-ai-catalog-rollout / nginx-container-rollout: Gitea
+    # keeps the packs; the public factory must not receive the host literals.
+    "artifacts/histor-web-reader-rollout-2026-12-28",
+    "artifacts/independent-start-link-2026-12-22",
+    "artifacts/lottery-demo-2026-12-27",
     # Untracked local files at the repo root (a VLESS config and a reality dump
     # with private endpoints). They are not part of any commit; keep them out of
     # a working-tree rsync. Blocked factory publish 2026-12-09.
     "138-mnemosyne-*",
+    # Untracked local payment-capture dump at the repo root. Not source; rsync
+    # would otherwise ship it and check-roots would refuse the unclassified name.
+    # Blocked factory publish 2026-12-29. Working tree keeps the folder.
+    "capture-20261229T165918Z",
     # HISTOR sandbox observer rollout/fix notes name private hosts; blocked factory
     # publish 2026-11-17. Pattern covers dated packs; Gitea keeps the trees.
     "artifacts/histor-observer-*",
@@ -552,6 +579,11 @@ FACTORY_LOCAL_EXCLUDES = [
     # gitleaks' generic-api-key rule and stops the pre-publish scan. The vendored
     # patch and its other files publish; this fixture stays on Gitea.
     "security/vendor/elliptic/p521-leading-zero.fixture.json",
+    # Version-lab study corpus: generated request text contains example tokens,
+    # chain addresses and a synthetic PII blob that gitleaks generic-api-key
+    # flags. Not a live credential. Keep the jsonl on Gitea; factory ships the
+    # rest of the lab kit.
+    "scripts/ops/version-lab/edits.jsonl",
     # Preserve the clean package index used by the startup-regression reproducer.
     "docs/evidence/histor-full-observations-2026-10-27/hub/baseline-wire.json",
     "docs/evidence/histor-full-observations-2026-10-27/hub/recheck-wire.json",

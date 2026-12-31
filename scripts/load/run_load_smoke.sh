@@ -161,7 +161,6 @@ preflight() {
     "monitor ${MONITOR_URL:-http://127.0.0.1:9100}/api/health"
     "frontend ${FRONTEND_URL:-http://127.0.0.1:9080}/"
     "pulse ${PULSE_URL:-http://127.0.0.1:5199}${PULSE_SHELL_PATH:-/pulse/}"
-    "pulse-factory https://magic-ai-factory.com/pulse/"
   )
   case "$SCOPE" in
     full)

@@ -76,3 +76,87 @@ Gateway: `cd /root/nb-carrier-20261220/gw && python3 rollout_container.py okx-a2
 okx-a2mcp:prod-20261219-8c8935787 --health http://127.0.0.1:9485/health`. Hub: `bash
 /root/nb-carrier-20261220/hub/roll_apex.sh hub-fairorder-20261219:modelmarket-hub` (waits for a payout run; removes the
 llms.txt line too).
+
+## Authorized paid repeat, 2026-12-21 18:20 UTC
+
+The owner authorized one paid repeat at $0.03 and activation only after successful paid delivery. The earlier free-taste
+request had returned a rate limit lasting until 22 December 00:01 UTC. We left that endpoint alone. The dedicated paid
+SKU returned a valid unpaid x402 v2 quote for 30,000 atomic USDC, Base 8453, the agreed recipient and USDOT 44110.
+Before signing, Base block 73434171 confirmed the original nonce was unused, its authorization had expired and the
+test payer held 371,674 atomic USDC. The original state was archived; the existing one-shot guard was used for the repeat.
+
+- Paid request sent 18:20:45 UTC. Response 18:20:47: HTTP 503 `fulfilment_failed_before_settlement`,
+  `payment_status: unverified`, `retry_payment: false`, X-Request-Id `a6d8e713eeb1d835`.
+  No carrier record and no PAYMENT-RESPONSE were returned.
+- At 18:22:09 UTC the previous and new authorizations were unused, balance unchanged, on both Base RPCs.
+- At 18:26:10 UTC, after the new authorization's expiry bound of 18:25:45 UTC, blocks 73435963 and 73435969
+  again showed both nonces unused and 371,674 units. The new authorization is expired. No USDC settled.
+- Evidence: [repeat response and quote](test-20261221T182044Z/) and
+  [final chain check](test-20261221T182044Z/chain-after-expiry.json). The only state files retained are the original archived
+  failed authorization and the guard for the new attempt.
+- The existing automatic retest was paused after this single authorized request, following its stopping condition.
+  The public landing still returns 200 and [its status](https://modelmarket.dev/services/carrier-status.json) is pending.
+  The activation condition was not met. No production changes were made.
+
+## Availability monitoring resumed, 2026-12-21
+
+The heartbeat is active again with free-taste checks only, at most once every 15 minutes after 2026-12-22 00:01 UTC.
+It observes further rate limits and pauses on a valid carrier response or at 2026-12-28 00:00 UTC. No new payment is
+authorized by the heartbeat. Pilot activation remains pending a separately authorized successful paid test.
+
+## Fourth paid test, 2026-12-24 06:50:57 UTC: not settled; the failure looks regional
+
+Craig wrote that their FMCSA source answers again (live runs at 13:03 and 17:31 UTC). The owner ran `pay_test.py --pay`: HTTP 503
+`fulfilment_failed_before_settlement` after about a second, X-Request-Id `a6edacbd2df2e70b` (`nb-test-20261224T065055Z/`). At
+06:57:04, after the authorization had expired, it was unused on two RPCs and the balance was 0.371674 USDC: nothing was paid.
+
+Their free sample of the same lookup (`/free/taste/freight`, always USDOT 44110), no payment involved:
+
+| UTC | Cloudflare location | Answer | Request ID |
+| --- | --- | --- | --- |
+| 06:51:44 | Amsterdam | 503 `taste_unavailable`, retry after 300 s | a6edadde6920d919 |
+| 06:57:03 | Newark (from our US host) | 200, fresh Greyhound record | a6edb5a6ea643b08 |
+| 06:57:03 | Amsterdam | 200, from their cache of the Newark run | a6edb5add8b49afc |
+
+All four paid tests (20, 21, 23 and 24 December) went through Amsterdam. That fits FMCSA refusing requests that leave Cloudflare in
+Europe while US ones pass. It is a guess from one fresh US success, not proof: the source may also have come back between 06:51 and
+06:57.
+
+## Paid test passed, 2026-12-24 07:26 UTC; the pilot runs 24 December to 7 January
+
+The owner paid through our US host (`pay_test.py --via attested --pay`, Cloudflare location Newark): HTTP 200, order `ord_c8d28a3cd4e22e86`,
+request ID `a6ede0d1b898443e` (`nb-test-20261224T072628Z/`). On Base: transaction
+`0xacf6cfd9896a0e576306d7ace7381ed0abbd3bda8077bc8bb7cd3b23fe23f5a4`, block 74534080, 07:26:31 UTC, one transfer of 0.03 USDC from
+0x6e94…6c9c to 0x403b…7055; the payer then held 0.341674.
+
+The record against FMCSA SAFER (snapshot of 21 December): legal name, DBA, Dallas TX, 683 power units, 905 drivers, 340 vehicle and 751
+driver inspections, out of service 6.8 % and 1.6 % — all equal.
+
+So the four earlier failures went through Amsterdam and the one paid test through the US passed. That supports the regional
+explanation, and it is still theirs to confirm.
+
+Craig counts two weeks from the day the test passes: 2026-12-24 00:00 to 2027-01-07 00:00 UTC. Moved from 4 January in the gateway
+(`kit-window-20261224/`), on the freight page and in `carrier-status.json`, now `verified`. The comment in the hub's
+`external_services.py` still says 4 January; the hub acts on no date there, so it can wait for the next hub release.
+
+Live since 07:30 UTC on factory-vps: gateway `okx-a2mcp:nb-window-20261224` (previous container kept as
+`okx-a2mcp-security-prev-1798097381395135332`; the tool lists of all doors unchanged), seven page files (previous ones in
+`/root/nb-window-20261224/before-pages`), the page generator's `carrier.py` (previous in `/root/mm-guide-prices-prev-20261224-073023`).
+From outside: `check_carrier` names 2027-01-07, the five language pages show the new dates and the verified state.
+
+## Amsterdam works too, 2026-12-24 17:57 UTC
+
+Craig confirmed the cause the same day: his Worker ran in the Cloudflare city nearest the caller, so calls through Amsterdam reached
+FMCSA from Europe, and FMCSA refuses those. He pinned the Worker to the US and asked for one more paid test through Amsterdam.
+
+The owner paid from the Mac, without `--via`: HTTP 200, order `ord_b5a24b329b227ded`, request ID `a6f17cc4ce0303d0`, `CF-RAY` in AMS,
+`Cf-Placement: remote-IAD` (`nb-test-20261224T175714Z/`). The record was fetched at 17:57:16 UTC and equals the morning's in every
+other field. On Base: transaction `0xbbe8ac6d03f34be009bfbb4278a1baf3e723792aa72e14fced3ac3cf6541d670`, block 74723307, 17:57:17 UTC,
+one transfer of 0.03 USDC from 0x6e94…6c9c to 0x403b…7055; the payer then held 0.311674.
+
+He confirmed the count: 24 December to 7 January, every settled call on `carrier-authority-check-03` except our test wallet.
+
+The freight page said a request from Europe may get an error. The owner had it removed the same evening («Убирай»): the five language
+pages and the page generator's `carrier.py` now say that paid delivery was verified on 24 December with requests from the US and from
+Europe. The built pages differ from the live ones in that sentence only. Previous pages on factory-vps:
+`/root/nb-europe-20261224/before-pages`.

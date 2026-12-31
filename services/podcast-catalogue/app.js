@@ -3,7 +3,7 @@
 // show in Apple's directory and adds up its episodes; this page shows the result and makes a card to share.
 const $ = s => document.querySelector(s);
 // Entry channels, the same list as in services/guides/portal.js.
-const channels = 'school metis portal market examples free-tools mcp-tools argus-chat community widget partner telegram youtube pinterest bluesky x qiita kaggle speechischeap shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript devto-sellers devto-buyers japan-guide podcast-quote share freight-booker freight-majana freight-izy freight-dci freight-loadlinkers freight-blog freight-devto freight-bluesky freight-linkedin freight-partner'.split(' ');
+const channels = 'school metis portal market examples free-tools mcp-tools argus-chat community widget widget-not-so-innocents-japan partner telegram youtube pinterest bluesky x qiita kaggle speechischeap saascity shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript devto-sellers devto-buyers japan-guide podcast-quote share freight-booker freight-majana freight-izy freight-dci freight-loadlinkers freight-blog freight-devto freight-bluesky freight-linkedin freight-partner'.split(' ');
 const query = new URLSearchParams(location.search);
 const from = channels.includes(query.get('from')) ? query.get('from') : 'other';
 const entry = query.getAll('ch');
@@ -20,6 +20,51 @@ function hit(action, kind) {
 
 const usd = n => '$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const whole = n => Math.round(n).toLocaleString('en-US');
+const decimal = n => n.toLocaleString('en-US', {maximumFractionDigits: 1});
+
+// Median audio/wall-clock ratios measured on the MacBook Air M4, rounded to one decimal.
+const WHISPER_SPEEDS = {'base.en': 28.8, 'small.en': 13.5};
+const speed = $('#whisperSpeed');
+const model = $('#whisperModel');
+speed.value = WHISPER_SPEEDS[model.value];
+
+function numericValue(input, min, max) {
+  const value = input.valueAsNumber;
+  return Number.isFinite(value) && value >= min && value <= max ? value : null;
+}
+
+function renderLocal() {
+  if (!current) return;
+  const rate = numericValue(speed, 0.01, 1000);
+  const watts = numericValue($('#whisperPower'), 0, 10000);
+  const tariff = numericValue($('#whisperTariff'), 0, 100);
+  const energy = $('#whisperEnergy');
+  if (rate === null || !Number.isFinite(current.seconds) || current.seconds < 0) {
+    $('#whisperTime').textContent = 'Enter a valid speed';
+    energy.textContent = 'A valid processing speed is required.';
+    return;
+  }
+  const hours = current.seconds / 3600 / rate;
+  $('#whisperTime').textContent = hours < 1 ? decimal(hours * 60) + ' min' :
+    decimal(hours) + ' h' + (hours >= 24 ? ' · ' + decimal(hours / 24) + ' days nonstop' : '');
+  if (watts === null || tariff === null) {
+    energy.textContent = 'Enter your power and electricity price.';
+  } else {
+    const kwh = hours * watts / 1000;
+    energy.textContent = kwh.toLocaleString('en-US', {maximumFractionDigits: 3}) + ' kWh · ' + usd(kwh * tariff) + ' estimated electricity';
+  }
+}
+
+model.addEventListener('change', () => {
+  if (model.value !== 'custom') speed.value = WHISPER_SPEEDS[model.value];
+  renderLocal();
+});
+speed.addEventListener('input', () => {
+  model.value = 'custom';
+  renderLocal();
+});
+$('#whisperPower').addEventListener('input', renderLocal);
+$('#whisperTariff').addEventListener('input', renderLocal);
 
 async function getJson(url) {
   const res = await fetch(url, {credentials: 'omit'});
@@ -100,7 +145,7 @@ function render(show) {
   $('#artist').textContent = show.artist;
   $('#total').textContent = usd(show.card_usd);
   $('#line').textContent = 'to transcribe ' + (show.missing ? whole(show.with_length) + ' of ' + whole(show.episodes) : 'all ' + whole(show.episodes)) +
-    ' episodes · ' + whole(show.hours) + ' hours of audio';
+    ' episodes · ' + whole(show.hours) + ' hours of audio at Speech is Cheap’s card rate';
   const facts = [
     ['Public RSS', whole(show.pages) + (show.pages === 1 ? ' page' : ' pages') + ' · ' +
       whole(show.duplicates) + (show.duplicates === 1 ? ' duplicate skipped' : ' duplicates skipped')],
@@ -117,6 +162,7 @@ function render(show) {
     dd.textContent = v;
     return [dt, dd];
   }));
+  renderLocal();
   const recent = Array.isArray(show.recent) ? show.recent : [];
   $('#episodeOptions').hidden = !recent.length;
   const select = $('#episode');
@@ -194,7 +240,7 @@ function card(show) {
 $('#share').addEventListener('click', async () => {
   if (!current) return;
   const url = location.origin + location.pathname + '?id=' + current.id + '&from=share';
-  const text = 'Transcribing ' + whole(current.with_length) + ' episodes from the public RSS feed of ' + current.name + ' would cost ' + usd(current.card_usd) + '. What would yours cost?';
+  const text = 'Transcribing ' + whole(current.with_length) + ' episodes from the public RSS feed of ' + current.name + ' would cost ' + usd(current.card_usd) + ' with Speech is Cheap. What would yours cost?';
   const status = $('#shareStatus');
   hit('share', 'card');
   const blob = await card(current).catch(() => null);

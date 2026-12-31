@@ -1,0 +1,25 @@
+{
+ "job": "280218642fe20d0a56f2ef310ed6aced",
+ "capture": "../x402-v3-receipt-2026-12-27/capture",
+ "paid_block": 76011356,
+ "paid_at": 1798392646,
+ "opened_at": 1798563397,
+ "decided_at": 1798563398,
+ "reasons": [
+  "schema_matches"
+ ],
+ "details": [],
+ "receipt_output_sha256": "dc00b64b66d4caeb8fe9bc5e8da0e423a4499fbd646017e24f2d4143197cf142",
+ "our_result_sha256": "dc00b64b66d4caeb8fe9bc5e8da0e423a4499fbd646017e24f2d4143197cf142",
+ "jobcheck_result_sha256": "dc00b64b66d4caeb8fe9bc5e8da0e423a4499fbd646017e24f2d4143197cf142",
+ "whole_body_sha256": "2f962e845f538d126ccf76a5e99ca8c99ff4f487c0a0b2c0a69f907ff0506d3f",
+ "got": {
+  "terms-fixed-before-payment": "no",
+  "terms-fingerprint-equals-ours": "yes",
+  "verdict": "pass",
+  "result-fingerprint-equals-receipt": "yes",
+  "record-signature-verifies-offline": "yes",
+  "record-names-the-payment": "no",
+  "seller-reported-to-jobcheck": "no"
+ }
+}

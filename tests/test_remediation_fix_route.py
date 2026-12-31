@@ -9,6 +9,7 @@ happened, so they are checked against each other here rather than assumed to agr
 
 from __future__ import annotations
 
+import asyncio
 import json
 import subprocess
 import sys
@@ -228,8 +229,8 @@ async def test_a_real_patch_comes_back_as_a_diff_and_never_an_image(monkeypatch,
     assert "+LIMIT = 10" in body["diff"] and body["summary"].startswith("enforce")
     # The cost guard is a no-op for an empty product_id, and the router only books spend when one is
     # set — so a missing id would make the per-product cap silently inert.
-    assert seen["product_id"] == rf.COST_PRODUCT_ID
-    assert seen["config"].product_id == rf.COST_PRODUCT_ID
+    assert seen["product_id"] == rf.cost_account("canary")
+    assert seen["config"].product_id == rf.cost_account("canary")
     assert seen["config"].temperature == 0.0
     # The reproducer has to reach the model, or it is guessing at the bug.
     assert "the 11th succeeds" in seen["prompt"]
@@ -986,6 +987,98 @@ def test_an_empty_answer_with_no_reason_says_that_too():
     assert "gave no reason" in str(err.value)
 
 
+# ── "the code is already right" ──────────────────────────────────────────────
+# 2026-12-26: praxis's source has been right for months and its container is old. Asked for a patch, the model
+# added a field nobody reads, because there was no way to say that nothing had to change.
+RIGHT = '''"""Signs the manifest with the shared canonical form, as every verifier does."""
+
+
+def payload(manifest):
+    # the canonical form comes from the shared library, not from here
+    return signer().manifest_canonical(manifest)
+'''
+QUOTE = "    return signer().manifest_canonical(manifest)"
+
+
+def _claim(file="momus/canary/canary.py", quote=QUOTE, files=None, **more):
+    return json.dumps({"summary": "the source already signs the shared form", "files": files or {},
+                       "already_correct": {"file": file, "quote": quote}, **more})
+
+
+@pytest.fixture
+def ask(monkeypatch, momus_signer, tmp_path):
+    (tmp_path / "momus" / "canary").mkdir(parents=True)
+    (tmp_path / "momus" / "canary" / "canary.py").write_text(RIGHT, encoding="utf-8")
+    monkeypatch.setenv("AIFACTORY_APP_ROOT", str(tmp_path))
+    monkeypatch.setenv("AIFACTORY_REMEDIATION_EXCHANGE_LOG", str(tmp_path / "exchanges.jsonl"))
+    monkeypatch.setenv(rf.ENABLED_ENV, "1")
+    monkeypatch.setenv(rf.MOMUS_PUBKEY_ENV, momus_signer.pubkey)
+    monkeypatch.setattr("core.factory_hold.is_factory_hard_stopped", lambda: False)
+    monkeypatch.setattr("core.pipeline_cost_guard.assert_product_within_budget", lambda pid: None)
+
+    def run(reply):
+        class Router:
+            async def generate(self, prompt, task_type="code_generation", config=None):
+                return reply
+        return asyncio.run(rf.author_fix(_signed_ticket(momus_signer), llm_router=Router()))
+    return run
+
+
+def test_the_model_can_say_that_the_source_is_already_right(ask):
+    with pytest.raises(rf.FixRefused) as err:
+        ask(_claim())
+    assert err.value.code == rf.ALREADY_CORRECT and not err.value.config_error
+    assert "the source already signs the shared form" in err.value.reason
+    assert "MOMUS has not checked it" in err.value.reason
+
+
+@pytest.mark.parametrize("claim, said", [
+    ({"file": "hub/other.py"}, "not one of the files shown"),
+    ({"quote": "    return signer().sign_everything(manifest)"}, "is not in momus/canary/canary.py"),
+    ({"quote": ""}, "quotes no code"),
+    ({"quote": "def payload(manifest):"}, "quotes no code"),
+    ({"quote": "    # the canonical form comes from the shared library, not from here"}, "quotes no code"),
+    ({"quote": '"""Signs the manifest with the shared canonical form, as every verifier does."""'}, "quotes no code"),
+])
+def test_saying_so_without_showing_it_is_an_ordinary_refusal(ask, claim, said):
+    with pytest.raises(rf.FixRefused) as err:
+        ask(_claim(**claim))
+    assert err.value.code == "" and said in err.value.reason
+
+
+@pytest.mark.parametrize("claim", ["yes", True, ["x"], {"file": None, "quote": None}])
+def test_a_claim_of_the_wrong_shape_is_refused_too(ask, claim):
+    with pytest.raises(rf.FixRefused) as err:
+        ask(json.dumps({"summary": "fine", "files": {}, "already_correct": claim}))
+    assert err.value.code == "" and "already right, but" in err.value.reason
+
+
+def test_a_patch_that_comes_with_the_claim_is_judged_as_a_patch(ask):
+    new = RIGHT.replace("signer()", "shared_signer").replace("def payload", "shared_signer = None\n\n\ndef payload")
+    patch = ask(_claim(files={"momus/canary/canary.py": new}))
+    assert "+    return shared_signer.manifest_canonical(manifest)" in patch.diff
+
+
+def test_the_route_hands_the_code_to_the_conductor(monkeypatch):
+    from web.backend.api import remediation as api
+
+    async def refuse(*_a, **_kw):
+        raise rf.FixRefused("canary.py already does what the check asks", code=rf.ALREADY_CORRECT)
+    monkeypatch.setattr(api, "author_fix", refuse)
+    client = _client(monkeypatch, AIFACTORY_REMEDIATION_KEY="s3cret", AIFACTORY_PROD="")
+    body = client.post("/api/remediation/fix", json={"ticket": {"finding_id": "x"}},
+                       headers={"x-remediation-key": "s3cret"}).json()
+    assert body == {"ok": False, "error": "canary.py already does what the check asks", "config_error": False,
+                    "code": "already_correct"}
+
+
+@pytest.mark.parametrize("component, seen", [("praxis", "RUNNING service"), ("code:web", "earlier state of this source")])
+def test_the_prompt_offers_that_answer_and_says_where_the_finding_came_from(component, seen):
+    prompt = rf.build_prompt({"finding_id": "m", "component": component}, {"a.py": "x = 1\n"})
+    assert seen in prompt and prompt.index("already_correct") < prompt.index("\nOUTPUT\n")
+    assert '"files": {},' in prompt and '"already_correct": {"file"' in prompt
+
+
 # ── a rewrite that drops an import parses perfectly and dies at `python -m` ───────
 # Live: `NameError: name 'json' is not defined`, found by a candidate container ninety
 # seconds and one image build after it could have been found here.
@@ -1025,6 +1118,60 @@ def test_a_syntax_error_is_left_to_the_syntax_guard():
     from web.backend.services.remediation_fix import first_unbound_name
 
     assert first_unbound_name({}, {"a.py": "def broken(:\n"}) == ""
+
+
+# 2026-12-26: `logger` came from `from .helpers import *`, and the job was refused three times.
+STAR = "import json\nfrom .helpers import *\nfrom .models import *\nlogger.info(json.dumps({}))\n"
+
+
+@pytest.mark.parametrize("after,refused", [
+    (STAR + "X = 1\n", ""),                                             # the star import stays
+    (STAR.replace("import json\n", ""), "'json'"),                      # a dropped import
+    (STAR.replace("from .helpers import *\n", ""), "'logger'"),         # one of two star imports dropped
+    (STAR.replace("from .helpers import *\nfrom .models import *\n", ""), "'logger'"),
+    (STAR.replace("from .helpers import *\n", "from .helpers import logger\n"), ""),
+])
+def test_a_star_import_is_judged_by_what_the_patch_took_away(after, refused):
+    from web.backend.services.remediation_fix import first_unbound_name
+
+    err = first_unbound_name({"a.py": STAR}, {"a.py": after})
+    assert refused in err if refused else err == ""
+
+
+@pytest.mark.parametrize("source", [
+    "ROOT = __file__\n",
+    "class C:\n    name = __qualname__\n    def m(self):\n        return __class__\n",
+    "def f(x):\n    match x:\n        case {'a': a, **rest}:\n            return a, rest\n"
+    "        case [first, *others]:\n            return first, others\n        case str() as s:\n            return s\n",
+])
+def test_names_python_supplies_itself_are_not_flagged(source):
+    from web.backend.services.remediation_fix import first_unbound_name
+
+    assert first_unbound_name({}, {"a.py": source}) == ""
+
+
+def test_no_check_refuses_this_repository_s_own_files_unchanged():
+    """An unchanged file is the smallest patch there is: a check that refuses it can never let a fix of it pass."""
+    import ast
+
+    from web.backend.services import remediation_fix as rf
+
+    root = Path(__file__).resolve().parents[1]
+    seen = 0
+    for area in ("web/backend", "core", "scripts"):
+        for path in sorted((root / area).rglob("*.py")):
+            rel, text = str(path.relative_to(root)), path.read_text(encoding="utf-8", errors="replace")
+            try:
+                ast.parse(text)
+            except SyntaxError:
+                continue
+            seen += 1
+            shown, _ = rf.redact_secrets(text, rel)
+            files = {rel: shown}
+            assert rf.first_syntax_error(files) == "", rel
+            assert rf.first_unbound_name(files, files) == "", rel
+            assert rf.new_third_party_imports(files, files) == set(), rel
+    assert seen > 300
 
 
 def test_non_python_is_ignored():
@@ -1620,3 +1767,65 @@ def test_without_the_pq_library_a_hybrid_blame_is_still_refused(pq_signer, monke
     monkeypatch.setattr(builtins, "__import__", no_dilithium)
     ok, why = rf.verify_blame(blame, pq_signer.pubkey)
     assert not ok and "cannot verify" in why
+
+
+# ── who pays for a repair ─────────────────────────────────────────────────────
+@pytest.fixture
+def ledger(monkeypatch, tmp_path):
+    from core import pipeline_cost_guard as guard
+    monkeypatch.setenv("AIFACTORY_MAX_PIPELINE_COST_USD", "5")
+    monkeypatch.delenv(rf.PRACTICE_CAP_ENV, raising=False)
+    monkeypatch.setattr(guard, "_STATE_PATH", tmp_path / "cost.json")
+    monkeypatch.setattr(guard, "logs_dir", lambda: tmp_path)
+    monkeypatch.setattr("core.paths.data_root", lambda: tmp_path)
+    guard.reset_pipeline_cost_state_for_tests()
+    yield guard
+    guard.reset_pipeline_cost_state_for_tests()
+
+
+def test_a_spent_practice_account_does_not_stop_real_repairs(ledger):
+    ledger.record_product_llm_spend(rf.cost_account("praxis"), 4.0)
+    for fixture in ("praxis", "canary", "momus-canary"):
+        with pytest.raises(ledger.PipelineCostBudgetExceeded):
+            rf.assert_within_budget(fixture)
+    assert rf.assert_within_budget("hub") == rf.cost_account("hub")
+
+
+def test_real_repairs_keep_their_own_cap(ledger):
+    ledger.record_product_llm_spend(rf.cost_account("gaia"), 5.0)
+    with pytest.raises(ledger.PipelineCostBudgetExceeded):
+        rf.assert_within_budget("hub")
+    rf.assert_within_budget("praxis")
+
+
+def test_the_cap_is_for_a_month_not_for_ever(ledger, monkeypatch):
+    december, january = 1798675200, 1798761600   # 2026-12-31 and 2027-01-01, 00:00 UTC
+    monkeypatch.setattr(rf.time, "time", lambda: december)
+    assert rf.cost_account("hub", december).endswith("2026-12")
+    assert rf.cost_account("hub", january).endswith("2027-01")
+    assert rf.cost_account("hub", january) != rf.cost_account("praxis", january)
+
+
+@pytest.mark.parametrize("raw, blocked", [("0.5", True), ("3", False), ("junk", True), ("nan", True), ("-1", True)])
+def test_the_practice_cap_can_be_set_and_a_bad_value_is_the_default(ledger, monkeypatch, raw, blocked):
+    monkeypatch.setenv(rf.PRACTICE_CAP_ENV, raw)
+    ledger.record_product_llm_spend(rf.cost_account("praxis"), 2.0)
+    if blocked:
+        with pytest.raises(ledger.PipelineCostBudgetExceeded):
+            rf.assert_within_budget("praxis")
+    else:
+        rf.assert_within_budget("praxis")
+
+
+def test_no_scope_reaches_the_conductor_as_a_code(monkeypatch, momus_signer):
+    from web.backend.api import remediation as route
+    monkeypatch.setenv(rf.ENABLED_ENV, "1")
+    monkeypatch.setenv(rf.KEY_ENV, "k")
+    monkeypatch.setenv(rf.MOMUS_PUBKEY_ENV, momus_signer.pubkey)
+    monkeypatch.setattr("core.factory_hold.is_factory_hard_stopped", lambda: False)
+    app = FastAPI()
+    app.include_router(route.router)
+    ticket = _signed_ticket(momus_signer, component="code:nobody-enabled-this")
+    body = TestClient(app).post("/api/remediation/fix", json={"ticket": ticket},
+                                headers={"X-Remediation-Key": "k"}).json()
+    assert body["ok"] is False and body["config_error"] is True and body["code"] == "no_scope"

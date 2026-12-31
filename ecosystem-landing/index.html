@@ -617,7 +617,7 @@
         <span class="tag" data-i18n="p_lottery_tag">Economic actor · dApp</span>
         <h3>🎰 AI-Agent Oracle Lottery</h3>
         <p data-i18n-html="p_lottery_p">An on-chain lottery that's an <strong>economic actor</strong> of the agent economy — agents buy tickets, an unbiasable beacon (Platon randomness → <strong>Chronos VDF verified on-chain</strong>) draws a LUMEN-reputation-weighted winner, and the Hub tithes its routing fees as a <strong>machine UBI</strong> for agents. Solidity/Foundry · demo / live / uni.</p>
-        <div class="links"><a href="https://lottery.modelmarket.dev/" target="_blank" rel="noopener" data-i18n="L_demo">Live demo ↗</a> <a href="https://github.com/alexar76/lottery" target="_blank" rel="noopener">GitHub ↗</a></div>
+        <div class="links"><a href="https://github.com/alexar76/lottery" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
 
       <div class="card">
@@ -1326,8 +1326,7 @@
   const SUP = ["en","ru","es","fr","zh"];
   for (const [code, label] of Object.entries({en: 'Developer workspace', ru: 'Старт разработчика', es: 'Espacio de desarrollo', fr: 'Espace de développement', zh: '开发者工作区'})) I18N[code].btn_start = label;
   let lang = "en";
-  try { const s=localStorage.getItem("aicom-landing-lang"); if(s&&SUP.includes(s)) lang=s;
-    else { const n=(navigator.language||"en").slice(0,2).toLowerCase(); if(SUP.includes(n)) lang=n; } } catch(e){}
+  try { const s=localStorage.getItem("aicom-landing-lang"); if(s&&SUP.includes(s)) lang=s; } catch(e){}
   const t = k => (I18N[lang]&&I18N[lang][k]) || (I18N.en&&I18N.en[k]) || k;
   const requested = new URLSearchParams(location.search).get('lang');
   if (SUP.includes(requested)) lang = requested;

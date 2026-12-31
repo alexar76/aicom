@@ -305,9 +305,12 @@ satellites:
     repo: aimarket-protocol
     description: "AIMarket Protocol v2 — open specs, JSON schemas, and test vectors."
     # Dual-licensed: MIT is what implementers have already cleared, Apache-2.0 carries the
-    # express patent grant a specification needs. The mirror must not overwrite the pointer
-    # LICENSE with the monorepo's plain MIT — see mirror_satellites.sh.
+    # express patent grant a specification needs. The folder ships LICENSE-APACHE, LICENSE-MIT
+    # and a note that points to them, LICENSING.md; the mirror must not add the monorepo's plain
+    # MIT as LICENSE — see mirror_satellites.sh. No file is named LICENSE: GitHub reads that
+    # name first and could not match the note to a licence text (shown as none until 2026-12-31).
     license: "Apache-2.0 OR MIT"
+    license_path: LICENSING.md
     # Same door as metis and the factory repo: append-only history, PRs accepted,
     # import_satellite_pr.sh brings a merge back into the monorepo.
     history: live
@@ -414,7 +417,7 @@ satellites:
   - id: aimarket-plugins
     homepage: "https://alexar76.github.io/aicom/"
     repo: aimarket-plugins
-    description: "15 AIMarket hub plugins — TEE escrow, channels, reputation, safety, and more."
+    description: "15 AIMarket hub plugins — channels, reputation, safety, enclave attestation checks, and more."
     # 14 plugins under plugins/ are MIT; aimarket-provenance (the second path) is Apache-2.0.
     license: "MIT AND Apache-2.0"
     paths:
@@ -1852,13 +1855,16 @@ satellites:
       - rails/node_modules
       - store/node_modules
       - data
-    registries: []
+    registries:
+      - npm:@aimarket/esim-rails
     ci:
       - node-test
     notes: >
       GitHub satellite alexar76/esim-operator-kit (rails/ + store/, docs in five languages).
       Excluded from the trimmed factory alexar76/aicom like every satellite. The demo at
       esim.modelmarket.dev runs both halves with DEMO_MODE=1; it sells nothing.
+      npm: @aimarket/esim-rails is published from a v* tag by .github/workflows/publish-npm.yml
+      (Trusted Publishing, environment npm). The storefront is not an npm package.
 
   - id: mcp-tool-set-digest
     # Specification: one digest for what an MCP server lists as its tools (contract + extras),
@@ -1879,9 +1885,11 @@ satellites:
       - json-canonicalization
       - rfc8785
       - test-vectors
-    # Text CC BY 4.0; code and vectors Apache-2.0 OR MIT. The folder ships its own LICENSE,
-    # LICENSE-MIT and LICENSE-APACHE, which the mirror keeps.
+    # Text CC BY 4.0; code and vectors Apache-2.0 OR MIT. The folder ships LICENSE-CC-BY-4.0,
+    # LICENSE-MIT and LICENSE-APACHE, which the mirror keeps, and a note that says which part is
+    # under which, LICENSING.md (not LICENSE: see aimarket-protocol above).
     license: "Apache-2.0 OR MIT"
+    license_path: LICENSING.md
     github_published: true
     history: live
     paths:

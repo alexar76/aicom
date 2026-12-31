@@ -100,6 +100,35 @@ test("the security tools answer free and leave the scanned text's quoted fragmen
   } finally { await s.close(); }
 });
 
+test("the security profile publishes enforced limits and refuses truncated threat-list identifiers", async () => {
+  const s = await serve();
+  try {
+    const init = await s.rpc("security", "initialize", { protocolVersion: "2025-06-18" });
+    assert.match(init.body.result.instructions, /60 calls per minute and 3000 per UTC day/);
+    assert.match(init.body.result.instructions, /Request body limit: 1 MB/);
+    const list = (await s.rpc("security", "tools/list")).body.result.tools;
+    const warden = list.find((t) => t.name === "warden_scan");
+    const scan = (args) => s.rpc("security", "tools/call", { name: warden.name, arguments: args });
+    const { tools, server } = warden.inputSchema.properties;
+    assert.equal(warden.annotations.openWorldHint, false);
+    assert.equal(tools.minItems, 1);
+    assert.equal(tools.maxItems, 500);
+    assert.equal(tools.items.properties.description.maxLength, 20000);
+    const definition = { name: "read_note", description: "Read a note", inputSchema: { type: "object" } };
+    for (const bad of [{ name: "n".repeat(server.properties.name.maxLength + 1) },
+                       { url: "https://example.com/" + "x".repeat(server.properties.url.maxLength) }]) {
+      const { result } = (await scan({ tools: [definition], server: bad })).body;
+      assert.equal(result.isError, true);
+      assert.equal(result.structuredContent.error, "bad_server");
+    }
+    assert.equal((await scan({ tools: [definition], server: { name: "example", url: "https://example.com/mcp" } })).body.result.isError, false);
+    assert.equal((await scan({ tools: Array(tools.maxItems + 1).fill(definition) })).body.result.structuredContent.error, "too_many_tools");
+    assert.equal(list.find((t) => t.name === "tool_list_cost").inputSchema.properties.tools.maxItems, 3000);
+    assert.equal(list.find((t) => t.name === "histor_check").inputSchema.properties.endpoint.maxLength, 2048);
+    assert.equal(list.find((t) => t.name === "x402_check").inputSchema.properties.x_payment.maxLength, 16384);
+  } finally { await s.close(); }
+});
+
 test("free capacity is shared per profile, per minute and per UTC day", async () => {
   const s = await serve();
   try {

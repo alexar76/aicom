@@ -4,7 +4,7 @@ export const ORACLE_PORTAL = 'https://oracles.modelmarket.dev';
 export const DEMO = {
   oraclePortal: ORACLE_PORTAL,
   platonUmbral: 'https://oracles.modelmarket.dev/platon/umbral',
-  lottery: 'https://lottery.modelmarket.dev',
+  lottery: 'https://github.com/alexar76/lottery',
   alienMonitor: 'https://monitor.modelmarket.dev/',
   ecosystem: 'https://modeldev.modelmarket.dev',
   factory: 'https://magic-ai-factory.com',
@@ -106,7 +106,6 @@ export const BARE_DOMAIN_LINKS = [
   ['metis.modelmarket.dev', DEMO.metis],
   ['modeldev.modelmarket.dev', DEMO.ecosystem],
   ['oracles.modelmarket.dev', DEMO.oraclePortal],
-  ['lottery.modelmarket.dev', DEMO.lottery],
   ['magic-ai-factory.com', DEMO.factory],
   ['modelmarket.dev', DEMO.hub],
 ];

@@ -79,6 +79,7 @@ if (page === 'audio') {
       if (estimate() && e.isTrusted && !estimated) { estimated = true; count('estimate'); }
     };
     // An object URL for the chosen file is always blob:<this origin>/…; refuse anything else.
+    // CodeQL js/xss-through-dom (#525) flags media.src; the blob: check is the control.
     const local = URL.createObjectURL(file);
     if (!local.startsWith('blob:')) return media.onerror();
     media.src = local;

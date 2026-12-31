@@ -1,5 +1,5 @@
 const params = new URLSearchParams(location.search);
-const requested = params.get("lang") || navigator.language;
+const requested = params.get("lang") || "en";
 const ru = requested.toLowerCase().startsWith("ru");
 const lang = ru ? "ru" : "en";
 const languageButton = document.querySelector("#lang");

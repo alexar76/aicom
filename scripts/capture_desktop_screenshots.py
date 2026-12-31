@@ -11,8 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DESKTOP = ROOT / "desktop-integrations"
 FLUTTER = Path("/root/flutter/bin/flutter")
-FIXTURES = ROOT / "scripts" / "fixtures"
-SAMPLE_CONTRACT = FIXTURES / "sample-contract.txt"
+SAMPLE_CONTRACT = DESKTOP / "freelance-contract-reviewer" / "test" / "contracts" / "en.txt"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from desktop_sku_manifest import DEV_WALLET_KEY, MANIFEST, ScreenStep, SkuManifest  # noqa: E402
@@ -225,22 +224,21 @@ def _discovery_sdk_export(page) -> None:
     page.wait_for_timeout(WAIT_MS)
 
 
-def _freelance_review_report(page) -> None:
+def _freelance_start(page) -> None:
+    """The check screen before a file is chosen. The demo build opens it with sample findings."""
     _click_bottom_nav(page, 1, slots=4)
-    if not SAMPLE_CONTRACT.is_file():
-        FIXTURES.mkdir(parents=True, exist_ok=True)
-        SAMPLE_CONTRACT.write_text(
-            "FREELANCE MASTER SERVICES AGREEMENT\n\n"
-            "1. Payment terms: Net 30.\n"
-            "2. IP assignment upon full payment.\n"
-            "3. Non-compete for 12 months.\n",
-            encoding="utf-8",
-        )
-    page.locator("input[type='file']").set_input_files(str(SAMPLE_CONTRACT))
-    page.wait_for_timeout(8000)
-    if page.get_by_text("Review:", exact=False).count() == 0:
-        page.get_by_text("Choose File", exact=True).click(timeout=4000)
-        page.wait_for_timeout(2000)
+    # The placeholder lies outside the window, so a mouse click cannot reach it.
+    page.locator("flt-semantics-placeholder").dispatch_event("click")
+    page.get_by_role("button", name="Another contract").click(timeout=8000)
+    page.wait_for_timeout(WAIT_MS)
+
+
+def _freelance_before_sending(page) -> None:
+    """The text of a sample contract with names and amounts hidden."""
+    _freelance_start(page)
+    with page.expect_file_chooser(timeout=8000) as chooser:
+        page.get_by_role("button", name="Choose file").click(timeout=8000)
+    chooser.value.set_files(str(SAMPLE_CONTRACT))
     page.wait_for_timeout(WAIT_MS)
 
 
@@ -374,8 +372,11 @@ def run_step(page, step: ScreenStep, manifest: SkuManifest) -> None:
     if action == "discovery_refresh":
         _discovery_refresh(page)
         return
-    if action == "freelance_review_report":
-        _freelance_review_report(page)
+    if action == "freelance_start":
+        _freelance_start(page)
+        return
+    if action == "freelance_before_sending":
+        _freelance_before_sending(page)
         return
     if action == "interview_mock":
         _interview_mock_interview(page)

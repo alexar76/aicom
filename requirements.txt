@@ -54,6 +54,8 @@ cryptography==50.0.2
 # Remove compromised emSign trust roots in every factory runtime.
 certifi==2026.10.19
 # Pillow 13 clears native image decoder/security fixes from October 2026.
+# CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9 (ImageMath DoS): no patched release yet.
+# Do not run ImageMath on untrusted images; bump when Pillow ships a fix.
 pillow==13.0.0
 # Hybrid manifest signatures (ML-DSA-65) — see services/ai_market_protocol/signing.py.
 dilithium-py==1.4.0

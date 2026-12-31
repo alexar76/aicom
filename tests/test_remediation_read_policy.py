@@ -317,3 +317,64 @@ def test_no_names_is_not_an_error(tmp_path, monkeypatch):
     assert named_reference_sources(None, set()) == {}
     assert named_reference_sources([], set()) == {}
     assert named_reference_sources(["", "  "], set()) == {}
+
+
+# ── Python source is read as Python ──────────────────────────────────────────────
+# 2026-12-26: `api_key = _resolve_provider_api_key(pconf)` was blanked as a key. The copy the model
+# got did not parse, so every import of its answer counted as new and the job escalated.
+
+LONG = "abcdefghij" + "klmnopqrstuvwxyz"
+
+
+@pytest.mark.parametrize("line", [
+    "api_key = _resolve_provider_api_key(pconf)",
+    "client = Client(token=some_long_variable_name, retries=3)",
+    "def f(password: AVeryLongAnnotationName) -> None: ...",
+    "secret = settings_for_this_module.secret",
+])
+def test_a_name_in_python_code_is_not_a_key(line):
+    assert redact_secrets(line, "web/a.py") == (line, 0)
+
+
+def test_the_same_shape_outside_python_is_still_redacted():
+    line = "api_key = " + LONG
+    for path in ("", "deploy/app.env", "config.yaml", "src/a.ts"):
+        out, hits = redact_secrets(line, path)
+        assert hits == 1 and LONG not in out, path
+
+
+@pytest.mark.parametrize("line", [
+    'api_key = "%s"',
+    "password = '%s'",
+    '# token: %s',
+    'HELP = """set api_key=%s first"""',
+    'url = f"https://x/?token=%s&n={n}"',
+])
+def test_a_value_in_a_python_string_or_comment_is_redacted_and_the_file_still_parses(line):
+    import ast
+
+    source = "import json\n" + line % LONG + "\nX = json.dumps({})\n"
+    out, hits = redact_secrets(source, "a.py")
+    assert hits == 1 and LONG not in out
+    ast.parse(out)
+
+
+@pytest.mark.parametrize("value", ["0x" + "a1b2c3d4" * 8, "1234567890" * 2])
+def test_a_bare_number_in_python_is_redacted_and_the_file_still_parses(value):
+    import ast
+
+    out, hits = redact_secrets(f"token = {value}\nkey = {value}\n", "a.py")
+    assert hits >= 1 and f"token = {value}" not in out
+    ast.parse(out)
+
+
+def test_a_bare_name_that_is_itself_a_known_key_format_is_redacted():
+    key = "ghp_" + "abcdefghijklmnopqrstuvwxyz0123"
+    out, hits = redact_secrets(f"token = {key}\n", "a.py")
+    assert hits == 1 and key not in out
+
+
+def test_python_cut_short_is_redacted_past_the_cut():
+    # A reference is read up to a size limit, which can end inside a string.
+    out, hits = redact_secrets('a = 1\ns = """\napi_key = ' + LONG, "a.py")
+    assert hits == 1 and LONG not in out

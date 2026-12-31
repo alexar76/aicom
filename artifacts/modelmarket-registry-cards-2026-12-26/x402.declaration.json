@@ -1,0 +1,26 @@
+{
+  "spec": "addon-declaration/0.2",
+  "name": "dev.modelmarket/x402-jobs",
+  "version": "1.0.2",
+  "toolSetDigest": {
+    "spec": "mcp-tool-set-digest/1",
+    "contract": "sha256-EWHiIkRGL+NaIBp57nWwbw30c8JjCqjOWiS/rLGQC4I=",
+    "extras": "sha256-meE2srCWYPVm+w4M8WGKfzBeFxfm83GcJotCfL0eqsc="
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://modelmarket.dev/tools/mcp/x402"
+    }
+  ],
+  "contact": "mailto:qwezzy721@gmail.com",
+  "issuedAt": "2026-12-26T18:39:22Z",
+  "expiresAt": "2027-06-24T18:39:22Z",
+  "key": {
+    "method": "http",
+    "domain": "modelmarket.dev",
+    "alg": "ed25519",
+    "id": "sha256:caff01d70193e8c6bd7e2eefd007705f5a6a0e29a48b479d5eec0a21f1ffffa2"
+  },
+  "signature": "XZjSNJTjLr5MxDrKF/xyQBiKinsco/1pDmX6Iz7WVJTpGv1vMib4U0Mvcoo2BMt3fLMJgYWrBBlDboXqRw3RBA=="
+}

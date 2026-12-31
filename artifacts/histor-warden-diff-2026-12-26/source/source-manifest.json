@@ -1,0 +1,103 @@
+{
+  "retrievedAt": "2026-12-26T11:20:06Z",
+  "scope": {
+    "server": "dev.formguide/formguide",
+    "endpoint": "https://formguide.dev/mcp",
+    "transport": "streamable-http",
+    "protocolScopeSource": "https://histor.modelmarket.dev/api/v1/servers/f167b258a178ca2f",
+    "observations": {
+      "before": {
+        "firstObserved": "2026-12-23T16:44:46Z",
+        "lastObserved": "2026-12-26T04:37:03Z",
+        "observationCount": 11,
+        "protocolVersion": "2026-07-28",
+        "serverVersion": "1.0.0",
+        "registryVersion": "1.0.0",
+        "labelId": "urn:uuid:1a1ea903-e4f2-4c79-9dcf-cf3da3ab9fce",
+        "leafIndex": 494641,
+        "instructionsDigest": "sha256-rU7yD+AzKnJyW+qMaLk/e3vMCtArFphspnX+gED07uM=",
+        "labelObservedAt": "2026-12-25T17:01:07Z",
+        "labelValidFrom": "2026-12-25T17:01:07Z"
+      },
+      "after": {
+        "firstObserved": "2026-12-26T11:07:49Z",
+        "lastObserved": "2026-12-26T11:07:49Z",
+        "observationCount": 1,
+        "protocolVersion": "2026-07-28",
+        "serverVersion": "1.0.0",
+        "registryVersion": "1.0.0",
+        "labelId": "urn:uuid:fb8448d7-2848-4574-8634-42a0afcdd7e1",
+        "leafIndex": 536396,
+        "instructionsDigest": "sha256-5Zjcs+6Cipm50f+yz3ZwX2+mbltuFoied1LWhzq46CU=",
+        "labelObservedAt": "2026-12-26T11:07:49Z",
+        "labelValidFrom": "2026-12-26T11:07:50Z"
+      }
+    }
+  },
+  "head": {
+    "origin": "logs.modelmarket.dev/log/v2",
+    "treeSize": 536630,
+    "rootHash": "165693c5432ddc55c1f091c0922aaac2583598dc58b5cd5ebd07fbd3c15c916d",
+    "issuerDid": "did:key:z6Mko1qrqDuDGZmbYanhUTadkRZ5JUWPfY7mUnZVcjPaVc3u",
+    "checkpointVKey": "logs.modelmarket.dev/log/v2+029c1018+AX82UMMn49ALancRfpcUuCmmwbQqNkw4QgrjY6PgutHE",
+    "checkpointSignatureFromLogVerified": true,
+    "witnessSignatureLines": 0
+  },
+  "files": {
+    "after.descriptor.json": {
+      "url": "https://histor.modelmarket.dev/api/v1/descriptors/sha256-saRpZWUoGbOr4Efrakx3J49tVDNVh8yilf%2F%2FMutvcEw%3D",
+      "bytes": 319,
+      "sha256": "2431888c1be8dce63d486694a2fd1235765900579842105c8180329067bc45ce"
+    },
+    "after.json": {
+      "url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-yHm6glfKR%2FgkONT2BLuv3flyIqnlJVEsPuxaCcQRuPY%3D",
+      "bytes": 12068,
+      "sha256": "216fb205790f400ee6fad009441429c52b14a3bc879937048424a533a1a6684b"
+    },
+    "after.label.json": {
+      "url": "https://histor.modelmarket.dev/api/v1/labels/urn%3Auuid%3Afb8448d7-2848-4574-8634-42a0afcdd7e1",
+      "bytes": 2258,
+      "sha256": "da73e9a5181c4180dd91b7e603a7e17b11f32c2b71d3437b0b67c59e4cc7e3a2"
+    },
+    "after.proof.json": {
+      "url": "https://histor.modelmarket.dev/api/v1/labels/urn%3Auuid%3Afb8448d7-2848-4574-8634-42a0afcdd7e1/proof?tree_size=536630",
+      "bytes": 1619,
+      "sha256": "18e7fd9dae10e7b232041af2fd985b16d09a325ed2528f52d06bb2fbbfc81ed8"
+    },
+    "before.descriptor.json": {
+      "url": "https://histor.modelmarket.dev/api/v1/descriptors/sha256-F1aMUmuihUyUgNpeq4iFYy4CcG1qgwjrbFSKeeVPhCk%3D",
+      "bytes": 319,
+      "sha256": "9db9848d4b3c03a84f84eaf4456d3fa85ccf8aa20e9d725fe390ad5fae789179"
+    },
+    "before.json": {
+      "url": "https://histor.modelmarket.dev/api/v1/toolsets/sha256-CsZp6zHnofJjN4YQSpYe259dpLLfpD%2Bj4YG1v1mgGSE%3D",
+      "bytes": 11997,
+      "sha256": "e2656a86787eae64db1c40372bfd1f72f4ba7112fa7650f55da8892d4fceca01"
+    },
+    "before.label.json": {
+      "url": "https://histor.modelmarket.dev/api/v1/labels/urn%3Auuid%3A1a1ea903-e4f2-4c79-9dcf-cf3da3ab9fce",
+      "bytes": 2306,
+      "sha256": "13fe5d87720c9593f9f68d36193fc52278c2f82584ed76b97de97d99557759ab"
+    },
+    "before.proof.json": {
+      "url": "https://histor.modelmarket.dev/api/v1/labels/urn%3Auuid%3A1a1ea903-e4f2-4c79-9dcf-cf3da3ab9fce/proof?tree_size=536630",
+      "bytes": 1954,
+      "sha256": "39dec62ecff9ddf05f0d41fde95f59449520dbce5277b292d7b336904c26c3c5"
+    },
+    "change.json": {
+      "url": "https://histor.modelmarket.dev/api/v1/changes/1049608",
+      "bytes": 1207,
+      "sha256": "4cd97b137d3e93c3a54a0e9e3f921807160aa7134d676eb19bb096a5293adeb1"
+    },
+    "checkpoint.txt": {
+      "url": "https://histor.modelmarket.dev/api/v1/log/checkpoint/536630",
+      "bytes": 3483,
+      "sha256": "73f8c14bc39bf12defc90a1f19c45cdff04163a26de88ce91611db4674a93b19"
+    },
+    "signed-head.json": {
+      "url": "https://histor.modelmarket.dev/api/v1/log/sth/536630",
+      "bytes": 476,
+      "sha256": "a08ae2eae5dc141d512a855028957b6304c40e7b8024e298c49fba17db27336c"
+    }
+  }
+}

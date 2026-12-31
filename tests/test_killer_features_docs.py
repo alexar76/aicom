@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_ecosystem_killer_features_index():
     text = (ROOT / "docs" / "killer-features.md").read_text(encoding="utf-8")
-    for phrase in ("Auto-Mesh Pipeline", "Zero-Trust", "TEE Escrow", "1-Click"):
+    for phrase in ("Auto-Mesh Pipeline", "Zero-Trust", "Verified Escrow", "1-Click"):
         assert phrase in text
 
 

@@ -6,9 +6,10 @@ const fs=require('node:fs');
 const out=path.resolve(process.argv[2]);
 const live=process.argv.includes('--live');
 const root='https://modelmarket.dev/services/';
+const saasCityBadge='https://saascity.io/badges/featured-light.svg';
 const urls=[...fs.readFileSync(path.join(out,'sitemap.xml'),'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-const pages=urls.filter(u=>u!==root+'esim/japan' && (u===root+'esim'||/^(esim\/|audio\/(srt|podcast)|documents\/(remove|image)|research\/(compare|clean))/.test(u.slice(root.length))));
-assert.equal(new Set(urls).size,291);
+const pages=urls.filter(u=>u!==root+'esim/japan' && u!==root+'esim/pay-with-usdt' && (u===root+'esim'||/^(esim\/|audio\/(srt|podcast)|documents\/(remove|image)|research\/(compare|clean))/.test(u.slice(root.length))));
+assert.equal(new Set(urls).size,296);
 assert.equal(pages.length,44);
 (async()=>{
  const browser=await chromium.launch();
@@ -22,6 +23,13 @@ assert.equal(pages.length,44);
   await page.route('**/*',async r=>{
     const req=r.request(), u=new URL(req.url());
     if (u.protocol==='blob:') return r.continue();
+    if (u.href===saasCityBadge && req.method()==='GET') {
+      if (live) return r.continue();
+      return r.fulfill({
+        contentType:'image/svg+xml',
+        body:'<svg xmlns="http://www.w3.org/2000/svg" width="150" height="54"></svg>',
+      });
+    }
     if (!u.href.startsWith(root)||req.method()!=='GET') throw Error(u.href);
     if(u.pathname==='/services/event'){
       assert.match(u.search,/^\?page=[a-z-]+&action=(download|copy|tutu|atli|share-trip|estimate)(&from=shop-home)?$/);
@@ -42,7 +50,13 @@ assert.equal(pages.length,44);
     assert.equal(res.status(),200,key);
     assert.equal(await page.getAttribute('link[rel=canonical]','href'),url);
     assert.ok(!/noindex/i.test(res.headers()['x-robots-tag']||''));
-    const links=await page.locator('a[href^="/services"]').evaluateAll(els=>els.map(a=>a.href.split('?')[0]));
+    if (key==='esim') {
+      const badge=page.getByRole('img',{name:'Featured on SaaSCity'});
+      assert.ok(await badge.isVisible(), 'SaaSCity badge is visible');
+      assert.equal(await badge.locator('..').getAttribute('href'),'https://saascity.io');
+      assert.ok(await badge.evaluate(img=>img.complete && img.naturalWidth>0), 'SaaSCity badge loaded');
+    }
+    const links=await page.locator('a[href^="/services"]').evaluateAll(els=>els.map(a=>a.href.split(/[?#]/)[0]));
     for(const href of links) assert.ok(urls.includes(href),href);
     if(!live){
       const dest=path.join(out,key,'preview.png');

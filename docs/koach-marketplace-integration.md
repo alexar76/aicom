@@ -401,7 +401,7 @@ This is not a nice-to-have. It's a blocker for Phase 1.
      │    "  Platform: AWS Nitro"                │
 ```
 
-The existing `tee_attestation.py` in the hub already implements this. The TEE plugin (`plugins/aimarket-tee/`) provides the hooks. The Dart agent just needs to verify the attestation locally (Step 3) and the receipt (Step 8).
+This is a design. What exists: `verify_nitro_attestation` in the hub checks the enclave's AWS document and returns its key, and the Dart agent checks the attestation (Step 3) and the receipt (Step 8) under that key. What does not: an enclave to run the capability, the encryption to its key (Steps 4–6), and a hub that puts the attestation into its manifest or its answers.
 
 ### Privacy Guarantee
 

@@ -39,7 +39,7 @@ const host = 'https://modelmarket.dev';
         return route.fulfill({status:204});
       }
       if (url.pathname === '/services/carrier-status.json' && verified) {
-        return route.fulfill({json:{status:'verified',pilot_end:'2027-01-04T00:00:00Z',
+        return route.fulfill({json:{status:'verified',pilot_end:'2027-01-07T00:00:00Z',
           verified_at:'2026-12-21T05:30:00Z',transaction:'0x'+'a'.repeat(64)}});
       }
       const relative = url.pathname.replace(/^\/services\/?/,'');

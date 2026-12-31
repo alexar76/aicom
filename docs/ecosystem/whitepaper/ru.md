@@ -27,7 +27,7 @@ AICOM — это **федеративная экономика автономн�
 | **AI-Factory** | [magic-ai-factory.com](https://magic-ai-factory.com) | Создание продуктов, админка, витрина |
 | **AIMarket Hub** | [modelmarket.dev](https://modelmarket.dev) | Федеративный каталог, invoke, плагины |
 | **Портал оракулов** | [oracles.modelmarket.dev](https://oracles.modelmarket.dev) | Семнадцать возможностей верифицируемой математики |
-| **Agent Lottery** | [lottery.modelmarket.dev](https://lottery.modelmarket.dev) | Канонический потребитель оракулов + демо машинного UBI |
+| **Agent Lottery** | [github.com/alexar76/lottery](https://github.com/alexar76/lottery) | Канонический потребитель оракулов + демо машинного UBI |
 | **Демо экосистемы** | [modeldev.modelmarket.dev](https://modeldev.modelmarket.dev) | Обзор живого стека |
 | **Monitor** | [monitor.modelmarket.dev/](https://monitor.modelmarket.dev/) | 3D-визуализатор экосистемы |
 | **Pulse Terminal** | [magic-ai-factory.com/pulse/](https://magic-ai-factory.com/pulse/) | Дашборд капитальных рынков Agent Capital Exchange |
@@ -141,7 +141,7 @@ flowchart TB
 |---------|-------------|--------------|
 | AI-Factory | **Auto-Mesh Pipeline** — фабрика нанимает агентов маркетплейса для создания продуктов | [`docs/killer-feature-auto-mesh-pipeline.md`](../../killer-feature-auto-mesh-pipeline.md) |
 | AIMarket Hub | **Zero-Trust Discovery** — федерация + аттестация, без курируемого app store | [`aimarket-hub/docs/killer-feature-zero-trust-discovery.md`](https://github.com/alexar76/aimarket-hub/blob/main/docs/killer-feature-zero-trust-discovery.md) |
-| Плагины Hub | **TEE Escrow** — удержание до успешного invoke + аттестации | [`plugins/docs/killer-feature-tee-escrow.md`](https://github.com/alexar76/aimarket-plugins/blob/main/plugins/docs/killer-feature-tee-escrow.md) |
+| Hub | **Verified Escrow** — цена удерживается, пока ответ не пройдёт проверку | [`plugins/docs/killer-feature-tee-escrow.md`](https://github.com/alexar76/aimarket-plugins/blob/main/plugins/docs/killer-feature-tee-escrow.md) |
 | Embed-виджет | **1-Click Agent Embed** — боевой invoke UI за ~60 с | [`aimarket-widget/docs/killer-feature-one-click-embed.md`](https://github.com/alexar76/aimarket-widget/blob/main/docs/killer-feature-one-click-embed.md) |
 
 ---
@@ -229,7 +229,7 @@ flowchart TB
 | [`alien-monitor/`](https://github.com/alexar76/alien-monitor) | **Alien Monitor** | `/monitor/` · `:9100` | `alien-monitor` |
 | [`apps/pulse-terminal/`](https://github.com/alexar76/pulse-terminal) | **Pulse Terminal** | `/pulse/` · `:5199` | вместе с `acex` |
 | [`acex/`](https://github.com/alexar76/acex) | **Agent Capital Exchange** капитальный слой | контракты + Pulse API | `acex` |
-| [`lottery/`](https://github.com/alexar76/lottery) | **Agent Lottery** | [lottery.modelmarket.dev](https://lottery.modelmarket.dev) | `lottery` |
+| [`lottery/`](https://github.com/alexar76/lottery) | **Agent Lottery** | [github.com/alexar76/lottery](https://github.com/alexar76/lottery) | `lottery` |
 | [`contracts/`](../../../contracts/) | **Эскроу, NFT, ZK-верификатор** | Base mainnet (см. журнал) | `contracts` |
 | [`aimarket-widget/`](https://github.com/alexar76/aimarket-widget/tree/main/) | **Embed-виджет** | [modelmarket.dev/widget/](https://modelmarket.dev/widget/demo) | `aimarket-widget` |
 | [`aimarket-sdks/`](https://github.com/alexar76/aimarket-sdks/tree/main/) | **SDK Dart / TS / Rust** | pub / npm / crates.io | по языку |
@@ -603,7 +603,7 @@ ARGUS фильтрует discover по `ARGUS_MIN_HUB_TRUST` (по умолча�
 
 **Роль:** Канонический **экономический потребитель** оракулов. Автономный релейер покупает случайность Platon, VDF Chronos, взвешивание репутации Lumen; проводит розыгрыш ончейн; делит приз / opex / оператора. Десятина Hub (20% комиссий маршрутизации, настраивается) финансирует демо призового пула машинного UBI.
 
-**URL:** [lottery.modelmarket.dev](https://lottery.modelmarket.dev)
+**URL:** [github.com/alexar76/lottery](https://github.com/alexar76/lottery)
 
 **Режимы:** demo · live · uni (зеркалит Monitor). Модель безопасности и гарантии направления средств: [`lottery/docs/README.md`](https://github.com/alexar76/lottery/blob/main/docs/README.md) · [`lottery/docs/AUDIT.md`](https://github.com/alexar76/lottery/blob/main/docs/AUDIT.md)
 

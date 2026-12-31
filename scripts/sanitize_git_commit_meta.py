@@ -63,6 +63,37 @@ def sanitize_message(text: str) -> str:
     return out + ("\n" if text.endswith("\n") else "")
 
 
+# Outside pull requests keep a human Signed-off-by. Only agent trailers are cut,
+# so a rewritten PR commit still names the person who sent it.
+_AGENT_TRAILER = re.compile(
+    r"^(Co-Authored-By|Signed-off-by|Created-by|Reviewed-by|Assisted-by|"
+    r"Generated-by|Tool-Used|AI-Model|Cursor-IDE):\s*.+$",
+    re.IGNORECASE,
+)
+_ALWAYS_AGENT = re.compile(
+    r"^(Generated-by|Tool-Used|AI-Model|Cursor-IDE):\s*.+$",
+    re.IGNORECASE,
+)
+
+
+def sanitize_agent_trailers(text: str) -> str:
+    """Drop agent trailers from an outside commit and keep human credit.
+
+    Claude, Cursor, Copilot and the other identities in ``_BLOCKED`` are removed
+    from co-author and sign-off lines. A human ``Signed-off-by`` or
+    ``Co-Authored-By`` stays.
+    """
+    lines: list[str] = []
+    for line in text.splitlines():
+        if _ALWAYS_AGENT.match(line):
+            continue
+        if _AGENT_TRAILER.match(line) and _BLOCKED.search(line):
+            continue
+        lines.append(line)
+    out = "\n".join(lines).strip()
+    return out + ("\n" if text.endswith("\n") else "")
+
+
 def validate_author(name: str, email: str) -> None:
     blob = f"{name} <{email}>"
     if _BLOCKED.search(blob):
@@ -73,6 +104,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--message", help="Commit message on stdin if omitted")
     parser.add_argument("--check-author", nargs=2, metavar=("NAME", "EMAIL"))
+    parser.add_argument(
+        "--agents-only",
+        action="store_true",
+        help="Drop only agent trailers; keep a human Signed-off-by",
+    )
     args = parser.parse_args(argv)
 
     if args.check_author:
@@ -80,7 +116,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     raw = args.message if args.message is not None else sys.stdin.read()
-    sys.stdout.write(sanitize_message(raw))
+    clean = sanitize_agent_trailers(raw) if args.agents_only else sanitize_message(raw)
+    sys.stdout.write(clean)
     return 0
 
 

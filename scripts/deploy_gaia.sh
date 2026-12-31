@@ -127,7 +127,7 @@ if [[ -n "$OM_REMOTE" ]]; then
     echo "        or keep the hop inside a private network (WireGuard/Tailscale)." >&2
   fi
   # Prove the remote origin actually answers with a synced value before we rely on it.
-  om_probe="${OM_REMOTE%/}/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m"
+  om_probe="${OM_REMOTE%/}/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m&models=ecmwf_ifs025"
   om_hdr=()
   [[ -n "${GAIA_OM_AUTH_TOKEN:-}" ]] && om_hdr=(-H "Authorization: Bearer ${GAIA_OM_AUTH_TOKEN}")
   if curl -fsS --max-time 15 "${om_hdr[@]}" "$om_probe" 2>/dev/null | grep -q '"temperature_2m"'; then
@@ -193,7 +193,7 @@ if [[ "$OM_SELFHOST" -eq 1 ]]; then
   for _ in $(seq 1 60); do
     if docker compose "${COMPOSE_FILES[@]}" exec -T gaia-backend python -c "
 import sys, urllib.request, json
-u='http://open-meteo:8080/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m'
+u='http://open-meteo:8080/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m&models=ecmwf_ifs025'
 try:
     d=json.load(urllib.request.urlopen(u, timeout=5))
     sys.exit(0 if (d.get('current') or {}).get('temperature_2m') is not None else 1)

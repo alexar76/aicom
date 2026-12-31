@@ -1,0 +1,14 @@
+[Unit]
+Description=Monthly reading of remote MCP servers under five protocol revisions (HISTOR's own reader, lists tools, calls none)
+After=docker.service network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=86000
+StartLimitBurst=4
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/histor-revstudy/monthly.sh
+Nice=10
+TimeoutStartSec=10h
+Restart=on-failure
+RestartSec=30min

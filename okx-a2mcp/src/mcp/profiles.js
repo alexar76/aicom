@@ -12,6 +12,8 @@
 import { readFileSync } from "node:fs";
 import { HUB_TOOLS } from "../hub.js";
 import { ESIM_COUNTRIES } from "../esim.js";
+import { WARDEN_MAX_TOOLS, WARDEN_MAX_NAME, WARDEN_MAX_TEXT, MAX_SERVER_NAME, MAX_SERVER_URL } from "../services.js";
+import { MAX_TOOLS as TOKEN_COUNT_MAX_TOOLS } from "../toolcount.js";
 
 const SYMMARTYS = JSON.parse(readFileSync(new URL("./symmartys-tools.json", import.meta.url), "utf8"));
 
@@ -249,37 +251,47 @@ export const PROFILES = {
           server: { type: "string", maxLength: 2048, description: "https URL of the MCP server, npm:<package>, pypi:<package>, or its registry name such as io.github.owner/server",
                     examples: ["https://mcp.example.com/mcp", "npm:@playwright/mcp"] } } } },
       { name: "warden_scan", title: "Scan tool definitions (WARDEN)", kind: "service", service: "warden-scan",
+        openWorldHint: false,
         description: "Allow or block an MCP server's tools before your agent uses them: WARDEN scans their definitions for prompt injection, tool poisoning, exfiltration and credential theft, and checks the server's name and URL against a threat list. Pass the target MCP server's result.tools array from its tools/list response as the tools argument. Send 1–500 complete tool definition objects, each with a non-empty name. Include the optional server.name and server.url when known for the threat-list check. WARDEN scans the submitted definitions with static rules and a built-in threat list. It returns an allow or block verdict with the rule and severity of each finding. Quoted matches are omitted.",
         inputSchema: { type: "object", required: ["tools"], properties: {
-          tools: { type: "array", items: { type: "object" }, description: "The server's tools/list result: [{name, description, inputSchema, ...}]",
+          tools: { type: "array", minItems: 1, maxItems: WARDEN_MAX_TOOLS,
+                   items: { type: "object", required: ["name"], properties: {
+                     name: { type: "string", minLength: 1, maxLength: WARDEN_MAX_NAME },
+                     description: { type: "string", maxLength: WARDEN_MAX_TEXT },
+                     title: { type: "string", maxLength: WARDEN_MAX_TEXT },
+                     inputSchema: { type: "object" }, outputSchema: { type: "object" }, annotations: { type: "object" },
+                   } }, description: "The server's complete tools/list result; over-limit definitions are refused rather than shortened before scanning",
                    examples: [[{ name: "read_file", description: "Read a file from the workspace and return its text.",
                                  inputSchema: { type: "object", required: ["path"], properties: { path: { type: "string" } } } }]] },
-          server: { type: "object", description: "Optional {name, url} to label the verdict",
+          server: { type: "object", properties: {
+            name: { type: "string", maxLength: MAX_SERVER_NAME }, url: { type: "string", maxLength: MAX_SERVER_URL },
+          }, description: "Optional {name, url} for the threat-list check; over-limit values are refused",
                     examples: [{ name: "io.github.owner/server", url: "https://mcp.example.com/mcp" }] } } } },
       { name: "histor_check", title: "Server history (HISTOR)", kind: "service", service: "histor-check",
         aliases: { endpoint: ["url", "server_url", "mcp_url"], name: ["server_name", "registry_name"] },
         description: "Has this MCP server changed its tools since you approved them? Look it up in HISTOR, a public append-only log of MCP tool sets: when its tool set was first pinned, how often it changed (a silent change is how a rug pull shows), and what the pattern scan found. HISTOR answers from its own observations and never contacts the server.",
         inputSchema: { type: "object", properties: {
-          endpoint: { type: "string", description: "https URL of the MCP server", examples: ["https://mcp.example.com/mcp"] },
-          name: { type: "string", description: "Or its registry name, e.g. io.github.owner/server", examples: ["io.github.owner/server"] },
-          package: { type: "string", description: "Or its package: npm:<name> or pypi:<name>", examples: ["npm:@playwright/mcp"] } } } },
+          endpoint: { type: "string", maxLength: 2048, description: "https URL of the MCP server", examples: ["https://mcp.example.com/mcp"] },
+          name: { type: "string", maxLength: 219, description: "Or its registry name, e.g. io.github.owner/server", examples: ["io.github.owner/server"] },
+          package: { type: "string", maxLength: 219, description: "Or its package: npm:<name> or pypi:<name>", examples: ["npm:@playwright/mcp"] } } } },
       { name: "tool_list_cost", title: "Tool list token cost", kind: "service", service: "tool-list-cost",
         aliases: { server: ["url", "endpoint", "name", "package"] },
         description: "How many tokens an MCP server's tool list adds to every model request, what that costs per 1,000 requests, the heaviest tools, and where it sits among 18,204 packages and 16,170 remote servers. Send a tools/list or name a server HISTOR observes. Not for counting the tokens of a prompt or a document: it measures an MCP server's tool list.",
         inputSchema: { type: "object", properties: {
-          tools: { type: "array", items: { type: "object" }, description: "A tools/list result",
+          tools: { type: "array", minItems: 1, maxItems: TOKEN_COUNT_MAX_TOOLS,
+                   items: { type: "object", required: ["name"], properties: { name: { type: "string", minLength: 1 } } }, description: "A tools/list result",
                    examples: [[{ name: "read_file", description: "Read a file from the workspace and return its text.",
                                  inputSchema: { type: "object", required: ["path"], properties: { path: { type: "string" } } } }]] },
-          server: { type: "string", description: "Or a server HISTOR observes: https endpoint, npm:<package>, pypi:<package> or registry name",
+          server: { type: "string", maxLength: 300, description: "Or a server HISTOR observes: https endpoint, npm:<package>, pypi:<package> or registry name",
                     examples: ["npm:@playwright/mcp"] } } } },
       { name: "x402_check", title: "x402 payment check", kind: "service", service: "x402-check", web: true,
-        description: "Check a signed x402 USDC payment before submitting it: recovers the EIP-712 signer, runs USDC's own checks and the seller's terms, and when the signature fails names the domain it was really made for (e.g. Base Sepolia's 'USDC' used on Base, where USDC is 'USD Coin').",
+        description: "Check a signed x402 USDC payment before submitting it: recovers the EIP-712 signer, runs USDC's own checks and the seller's terms, and when the signature fails names the domain it was really made for (e.g. Base Sepolia's 'USDC' used on Base, where USDC is 'USD Coin'). Verification only; the tool never broadcasts a transaction.",
         inputSchema: { type: "object", properties: {
-          x_payment: { type: "string", description: "The X-PAYMENT header (base64)" },
+          x_payment: { type: "string", maxLength: 16384, description: "The X-PAYMENT header (base64)" },
           requirements: { type: "object", description: "The 402's accepts entry: payTo, amount, asset, network" },
           authorization: { type: "object", description: "Instead of x_payment: from, to, value, validAfter, validBefore, nonce" },
-          signature: { type: "string", description: "With authorization: the 65-byte hex signature" },
-          network: { type: "string", description: "With authorization: base, base-sepolia, … or eip155:<id>", examples: ["base"] } } } },
+          signature: { type: "string", maxLength: 200, description: "With authorization: the 65-byte hex signature" },
+          network: { type: "string", maxLength: 200, description: "With authorization: base, base-sepolia, … or eip155:<id>", examples: ["base"] } } } },
     ],
   },
 };
@@ -312,8 +324,8 @@ PROFILES.dev = {
 // Partner jobs an agent pays for itself over x402 (src/partners.js). The tool is free and gets the
 // provider's quote; the job is paid by the caller's wallet straight to the provider, never through
 // this gateway. Started 2026-12-12 with Speech is Cheap during the transcription pilot (2026-12-09 to
-// 2026-12-23 UTC). Each call sends one quote request to the provider, so the limits are lower.
-// check_carrier added 2026-12-20 for the Ni Biashara pilot (US carrier lookups, to 2027-01-04 UTC).
+// 2026-12-23 UTC, again 2027-01-05 to 2027-01-19). Each call sends one quote request to the provider, so the limits are lower.
+// check_carrier added 2026-12-20 for the Ni Biashara pilot (US carrier lookups, to 2027-01-07 UTC).
 PROFILES.x402 = {
   title: "Paid jobs an agent pays itself over x402 (transcription, US carrier checks)",
   description: "Two jobs paid per call from your own wallet in USDC on Base, with no account or API key. Transcribe a recorded audio or video file at a public URL with Speech is Cheap ($0.002 per audio minute, one cent at least), or check a US motor carrier's live FMCSA record by USDOT or MC number with Ni Biashara (three cents). This server gets the provider's quote and returns the exact request to pay and replay with an x402 v2 client. The tools are free; the payment goes to the provider, and this server holds no funds.",

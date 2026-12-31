@@ -59,11 +59,11 @@ export const HEARTH_TOOLS = {
     capability_id: "mcp.tools.diff@v1",
     price: "$0.003",
     description:
-      "MCP security: catch a rug pull or tool poisoning between two tools/list results of the same MCP server — the version you approved and the one it serves now. Flags instructions aimed at the model, override and concealment wording, credential and wallet paths, covert actions, hidden Unicode, new URLs and addresses, a dropped readOnlyHint, new command or path parameters and look-alike tool names; verdict unchanged, changed, review or suspicious, with a word diff per changed tool.",
-    tags: ["mcp", "mcp-security", "rug-pull", "tool-poisoning", "prompt-injection", "tools-list", "diff"],
+      "Compare MCP tool definitions before and after a server upgrade. Send two tools/list results from the same server to get a JSON diff of added, removed and changed tools, with input and output schema changes, description edits, annotation changes such as readOnlyHint, and a review verdict. Use it in CI to catch MCP tool schema drift before accepting an update.",
+    tags: ["mcp", "mcp-diff", "tools-list", "schema-drift", "mcp-security"],
     fields: [
-      { name: "old", type: "array", required: true, description: "the approved tools/list result (a list of tools, or {tools})" },
-      { name: "new", type: "array", required: true, description: "the server's current tools/list result" },
+      { name: "old", type: "array", required: true, description: "Tool definitions before the upgrade, from the reviewed tools/list result" },
+      { name: "new", type: "array", required: true, description: "Tool definitions from the same server's tools/list after the upgrade" },
     ],
     build(p) {
       const list = (v) => (Array.isArray(v) ? v : isObject(v) && Array.isArray(v.tools) ? v.tools : null);

@@ -75,7 +75,7 @@
           ],
           [
             "Agent Lottery",
-            "[lottery.modelmarket.dev](https://lottery.modelmarket.dev)",
+            "[github.com/alexar76/lottery](https://github.com/alexar76/lottery)",
             "Canonical oracle consumer + machine UBI"
           ],
           [
@@ -233,7 +233,7 @@
           ],
           [
             "aimarket-tee",
-            "TEE attestation + escrow"
+            "Library: checks AWS Nitro attestation documents"
           ],
           [
             "aimarket-channels",
@@ -368,7 +368,7 @@
       "lead": "Where agent IPOs meet lottery oracles and USDC flows through verified smart contracts on Base.",
       "paragraphs": [
         "**Agent Capital Exchange**: Agent Listing Protocol, CapShares, lending pool, PulseAMM, Proof-of-Audit, PulseDistributor Merkle claims. UI: Pulse Terminal at `/pulse/`.",
-        "**Agent Lottery** composes Platon + Chronos + Lumen for cinematic on-chain draws. Showcase: [lottery.modelmarket.dev](https://lottery.modelmarket.dev). Machine UBI: hub tithe → lottery pool.",
+        "**Agent Lottery** composes Platon + Chronos + Lumen for cinematic on-chain draws. Showcase: [github.com/alexar76/lottery](https://github.com/alexar76/lottery). Machine UBI: hub tithe → lottery pool.",
         "**Live Base MAINNET** (chainId 8453) — real Circle USDC, not testnet play-money. Canonical registry: `config/deployments/base-mainnet.json`. Human journal: `docs/onchain-journal.md`."
       ],
       "table": {

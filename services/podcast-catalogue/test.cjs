@@ -1,6 +1,7 @@
 // node services/podcast-catalogue/test.cjs — the page against canned answers of the feed service. No network.
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
+const benchmark = require('../../modelmarket-blog/posts/what-would-it-cost-to-transcribe-the-top-100-podcasts/whisper-benchmark-2026-12-22.json');
 const path = require('node:path');
 const origin = 'https://modelmarket.dev', route = '/services/podcast-catalogue';
 const show = {id: 1434243584, name: 'Lex Fridman Podcast', artist: 'Lex Fridman', artwork: '', episodes: 506, with_length: 500,
@@ -45,6 +46,25 @@ const show = {id: 1434243584, name: 'Lex Fridman Podcast', artist: 'Lex Fridman'
     await page.waitForSelector('#result:not([hidden])');
     assert.equal(await page.textContent('#total'), '$159.46');
     assert.match(await page.textContent('#line'), /500 of 506 episodes · 1,329 hours/);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+    assert.equal(Number(await page.inputValue('#whisperSpeed')), Number(benchmark.summary['base.en'].median.toFixed(1)));
+    const baseTime = await page.textContent('#whisperTime');
+    await page.selectOption('#whisperModel', 'small.en');
+    assert.equal(Number(await page.inputValue('#whisperSpeed')), Number(benchmark.summary['small.en'].median.toFixed(1)));
+    assert.notEqual(await page.textContent('#whisperTime'), baseTime);
+    await page.fill('#whisperSpeed', '10');
+    assert.equal(await page.inputValue('#whisperModel'), 'custom');
+    assert.equal(await page.textContent('#whisperTime'), '132.9 h · 5.5 days nonstop');
+    await page.locator('.electricity summary').click();
+    await page.fill('#whisperPower', '50');
+    await page.fill('#whisperTariff', '0.2');
+    assert.equal(await page.textContent('#whisperEnergy'), '6.644 kWh · $1.33 estimated electricity');
+    await page.fill('#whisperTariff', '');
+    assert.match(await page.textContent('#whisperEnergy'), /Enter your power/);
+    await page.fill('#whisperSpeed', '0');
+    assert.equal(await page.textContent('#whisperTime'), 'Enter a valid speed');
+    await page.selectOption('#whisperModel', 'base.en');
+    assert.equal(await page.textContent('#whisperTime'), baseTime);
     assert.match(await page.textContent('#facts'), /\$161\.97 in USDC/);
     assert.match(await page.textContent('#facts'), /3 pages · 2 duplicates skipped/);
     assert.match(await page.textContent('#facts'), /6 episodes, not counted/);
@@ -62,7 +82,7 @@ const show = {id: 1434243584, name: 'Lex Fridman Podcast', artist: 'Lex Fridman'
     await page.evaluate(() => { delete Navigator.prototype.share; delete Navigator.prototype.canShare; });
     await page.click('#share');
     await page.waitForFunction(() => document.getElementById('shareStatus').textContent === 'Link copied');
-    assert.match(await page.evaluate(() => navigator.clipboard.readText()), /cost \$159\.46\. What would yours cost\? https:\/\/modelmarket\.dev\/services\/podcast-catalogue\?id=1434243584&from=share$/);
+    assert.match(await page.evaluate(() => navigator.clipboard.readText()), /cost \$159\.46 with Speech is Cheap\. What would yours cost\? https:\/\/modelmarket\.dev\/services\/podcast-catalogue\?id=1434243584&from=share$/);
     assert.ok(await page.isVisible('#download'));
     const out = page.locator('[data-out="pricing"]');
     await out.evaluate(a => a.addEventListener('click', e => e.preventDefault()));

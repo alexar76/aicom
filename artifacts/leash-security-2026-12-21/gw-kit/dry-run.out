@@ -1,0 +1,169 @@
+{
+  "dry_run": true,
+  "container": "okx-a2mcp",
+  "image": "okx-a2mcp:leash-security-20261221",
+  "removed_env_names": [],
+  "image_env_names": [
+    "HOST",
+    "NODE_ENV",
+    "NODE_VERSION",
+    "PATH",
+    "PORT",
+    "YARN_VERSION"
+  ],
+  "set_env_names": [],
+  "borrowers": [],
+  "commands": [
+    "docker create --name okx-a2mcp-candidate-1797885883845455689 <create[okx-a2mcp]>",
+    "docker stop -t 30 okx-a2mcp",
+    "docker rename okx-a2mcp okx-a2mcp-security-prev-1797885883845455689",
+    "docker rename okx-a2mcp-candidate-1797885883845455689 okx-a2mcp",
+    "docker start okx-a2mcp",
+    "wait for http://127.0.0.1:9485/health to answer 200"
+  ],
+  "create": {
+    "okx-a2mcp": {
+      "AttachStdin": false,
+      "AttachStdout": false,
+      "AttachStderr": false,
+      "ExposedPorts": {},
+      "Tty": false,
+      "OpenStdin": false,
+      "StdinOnce": false,
+      "Env": [
+        "AICOM_OWN_IPS=<redacted>",
+        "X402_PAY_TO=<redacted>",
+        "OFFER_RECEIPT_KEY_FILE=<redacted>",
+        "HUB_API_KEY_FILE=<redacted>",
+        "HEARTH_API_KEY_FILE=<redacted>",
+        "REVIEW_DATA_FILE=<redacted>",
+        "PUBLIC_URL=<redacted>",
+        "REVIEW_SELLERS_FILE=<redacted>",
+        "REVIEW_ADMIN_TOKEN_FILE=<redacted>",
+        "CALLER_ID_SECRET_FILE=<redacted>",
+        "CDP_KEY_FILE=<redacted>"
+      ],
+      "Image": "okx-a2mcp:leash-security-20261221",
+      "Volumes": null,
+      "Labels": {},
+      "HostConfig": {
+        "Binds": [
+          "okx-a2mcp-review:/data/review:rw",
+          "/opt/okx-a2mcp-secrets:/run/secrets/okx:ro"
+        ],
+        "ContainerIDFile": "",
+        "LogConfig": {
+          "Type": "json-file",
+          "Config": {}
+        },
+        "NetworkMode": "okx-a2mcp",
+        "PortBindings": {
+          "9480/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "9485"
+            }
+          ]
+        },
+        "RestartPolicy": {
+          "Name": "unless-stopped",
+          "MaximumRetryCount": 0
+        },
+        "AutoRemove": false,
+        "VolumeDriver": "",
+        "VolumesFrom": null,
+        "ConsoleSize": [
+          0,
+          0
+        ],
+        "CapAdd": null,
+        "CapDrop": [
+          "ALL"
+        ],
+        "CgroupnsMode": "private",
+        "Dns": null,
+        "DnsOptions": [],
+        "DnsSearch": [],
+        "ExtraHosts": null,
+        "GroupAdd": null,
+        "IpcMode": "private",
+        "Cgroup": "",
+        "Links": null,
+        "OomScoreAdj": 0,
+        "PidMode": "",
+        "Privileged": false,
+        "PublishAllPorts": false,
+        "ReadonlyRootfs": true,
+        "SecurityOpt": [
+          "no-new-privileges"
+        ],
+        "Tmpfs": {
+          "/tmp": "size=16m"
+        },
+        "UTSMode": "",
+        "UsernsMode": "",
+        "ShmSize": 67108864,
+        "Runtime": "runc",
+        "Isolation": "",
+        "CpuShares": 0,
+        "Memory": 469762048,
+        "NanoCpus": 0,
+        "CgroupParent": "",
+        "BlkioWeight": 0,
+        "BlkioWeightDevice": [],
+        "BlkioDeviceReadBps": [],
+        "BlkioDeviceWriteBps": [],
+        "BlkioDeviceReadIOps": [],
+        "BlkioDeviceWriteIOps": [],
+        "CpuPeriod": 0,
+        "CpuQuota": 0,
+        "CpuRealtimePeriod": 0,
+        "CpuRealtimeRuntime": 0,
+        "CpusetCpus": "",
+        "CpusetMems": "",
+        "Devices": [],
+        "DeviceCgroupRules": null,
+        "DeviceRequests": null,
+        "MemoryReservation": 0,
+        "MemorySwap": 939524096,
+        "MemorySwappiness": null,
+        "OomKillDisable": null,
+        "PidsLimit": null,
+        "Ulimits": null,
+        "CpuCount": 0,
+        "CpuPercent": 0,
+        "IOMaximumIOps": 0,
+        "IOMaximumBandwidth": 0,
+        "MaskedPaths": [
+          "/proc/acpi",
+          "/proc/asound",
+          "/proc/interrupts",
+          "/proc/kcore",
+          "/proc/keys",
+          "/proc/latency_stats",
+          "/proc/sched_debug",
+          "/proc/scsi",
+          "/proc/timer_list",
+          "/proc/timer_stats",
+          "/sys/devices/virtual/powercap",
+          "/sys/firmware"
+        ],
+        "ReadonlyPaths": [
+          "/proc/bus",
+          "/proc/fs",
+          "/proc/irq",
+          "/proc/sys",
+          "/proc/sysrq-trigger"
+        ],
+        "Mounts": []
+      },
+      "NetworkingConfig": {
+        "EndpointsConfig": {
+          "okx-a2mcp": {
+            "Aliases": []
+          }
+        }
+      }
+    }
+  }
+}

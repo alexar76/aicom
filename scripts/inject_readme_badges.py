@@ -170,8 +170,11 @@ def badge_block(sat: dict[str, Any], *, use_raw_coverage: bool = False) -> str:
         cov_src = f"{raw}/docs/badges/coverage.svg"
         html_parts.append(f'<a href="{cov_src}"><img src="{cov_src}" alt="Test coverage" /></a>')
     license_src = f"{raw}/docs/badges/license.svg"
+    # A dual-licensed repository has no file named LICENSE (GitHub would read it first and fail to
+    # match it): its badge links the note that names both licences, `license_path` in the map.
+    license_file = sat.get("license_path") or "LICENSE"
     license_badge = (
-        f'<a href="https://github.com/{org}/{repo}/blob/main/LICENSE">'
+        f'<a href="https://github.com/{org}/{repo}/blob/main/{license_file}">'
         f'<img src="{license_src}" alt="License: {license_name}" /></a>'
     )
     html_parts.append(license_badge)

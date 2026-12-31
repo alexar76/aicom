@@ -1,0 +1,9 @@
+[Unit]
+Description=Protocol-revision reading on the 24th of each month at 21:00 UTC
+
+[Timer]
+OnCalendar=*-*-24 21:00:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

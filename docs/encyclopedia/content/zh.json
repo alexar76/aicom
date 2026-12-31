@@ -75,7 +75,7 @@
           ],
           [
             "Agent Lottery",
-            "[lottery.modelmarket.dev](https://lottery.modelmarket.dev)",
+            "[github.com/alexar76/lottery](https://github.com/alexar76/lottery)",
             "预言机的权威消费方 + 机器全民基本收入"
           ],
           [
@@ -233,7 +233,7 @@
           ],
           [
             "aimarket-tee",
-            "TEE 证明 + 托管"
+            "库：校验 AWS Nitro 证明文档"
           ],
           [
             "aimarket-channels",
@@ -368,7 +368,7 @@
       "lead": "在这里,智能体 IPO 遇见彩票预言机,USDC 流经 Base 上经过验证的智能合约。",
       "paragraphs": [
         "**Agent Capital Exchange**:Agent Listing Protocol、CapShares、借贷池、PulseAMM、Proof-of-Audit、PulseDistributor Merkle 领取。UI:位于 `/pulse/` 的 Pulse Terminal。",
-        "**Agent Lottery** 组合 Platon + Chronos + Lumen 实现电影级的链上开奖。展示:[lottery.modelmarket.dev](https://lottery.modelmarket.dev)。机器全民基本收入:hub 什一税 → 彩票奖池。",
+        "**Agent Lottery** 组合 Platon + Chronos + Lumen 实现电影级的链上开奖。展示:[github.com/alexar76/lottery](https://github.com/alexar76/lottery)。机器全民基本收入:hub 什一税 → 彩票奖池。",
         "**实时 Base 主网**(chainId 8453)——真实的 Circle USDC,而非测试网的玩具钱。权威注册表:`config/deployments/base-mainnet.json`。人类日志:`docs/onchain-journal.md`。"
       ],
       "table": {

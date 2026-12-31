@@ -63,29 +63,47 @@ def _is_trial_answer(body: dict[str, Any]) -> bool:
         or receipt.get("sandbox") is True
 
 
+def _is_trial_quota(status: Any, body: dict[str, Any] | None) -> bool:
+    """Peer (or hub-mapped) trial exhaustion — quota, not a dead provider."""
+    payload = body if isinstance(body, dict) else {}
+    blob = json.dumps(payload)
+    if payload.get("error") in ("trial_quota_exhausted", "rate_limit_exceeded"):
+        return True
+    return "trial_quota_exhausted" in blob or "rate_limit_exceeded" in blob
+
+
 def _brokered_check(name: str, probe: dict[str, Any]) -> Check:
     """A peer this hub only BROKERS (not in AIMARKET_SELLS_FOR): the peer bills, not us.
 
-    The hub forwards such a call unpaid under its own shared federation identity and takes
-    no money for it, so what comes back is the PEER's decision — its 402, its free trial for
-    that shared identity, or its own input check. None of that is this hub's paywall, so none
-    of it may page anyone; but a peer answering paid work for free is still worth seeing,
-    hence a warning rather than silence. (2026-10-16: Independent's KOVA answered 402 at
-    06:17 and 200 at 08:36 — the same trial allowance, used up and then renewed.)
+    An unpaid invoke of a brokered capability is forwarded to the peer's own trial. That
+    trial is not this hub's paywall, and spending it (or sitting on an exhausted shared
+    federation visitor) is not a liveness check — peer_alive covers that. When SELLS_FOR
+    is known the canary skips the unpaid invoke. If a probe still ran, the peer's 402,
+    free trial, input check, or trial quota are the peer's business: none of them may
+    page anyone, and trial quota is recorded as quota rather than provider death.
     """
     status = probe.get("status")
     body = probe.get("body") or {}
     cap = probe.get("capability_id", "?")
     hub = probe.get("source_hub") or "?"
+    if probe.get("skipped") == "brokered_unpaid_trial":
+        return Check(name, True,
+                     f"{cap} unpaid invoke skipped: {hub} is brokered, so this canary does "
+                     f"not spend a peer trial; peer liveness is checked separately",
+                     critical=False)
     if status == 402:
         return Check(name, True, f"{cap} answered 402 at the peer (brokered: the peer bills)",
                      critical=False)
     if status == 200:
-        how = ("its free trial answered this hub's shared federation identity"
+        how = ("its free trial answered this hub's federation identity"
                if _is_trial_answer(body) else "it answered without payment")
         return Check(name, False,
                      f"brokered, not sold by this hub: {hub} decides what {cap} costs, and "
                      f"{how} — the peer's policy, not this hub's paywall", critical=False)
+    if _is_trial_quota(status, body if isinstance(body, dict) else {}):
+        return Check(name, False,
+                     f"brokered peer: {cap} answered trial quota (HTTP {status}) — refused/"
+                     f"quota, not a dead provider; {json.dumps(body)[:160]}", critical=False)
     return Check(name, False,
                  f"brokered peer: {cap} answered HTTP {status}, which proves nothing about "
                  f"the peer's paywall; {json.dumps(body)[:160]}", critical=False)
@@ -162,6 +180,14 @@ def evaluate(
                 f"{cap} (${price}/call, provider {hub}) was SERVED FOR FREE (HTTP 200) — "
                 f"either enforcement regressed or this provider is missing from "
                 f"AIMARKET_SELLS_FOR; see docs/payment-enable-runbook.md",
+            ))
+        elif _is_trial_quota(status, body if isinstance(body, dict) else {}):
+            # Quota is not a dead provider, but a sold capability that answers quota
+            # instead of 402 still leaves the paywall unproven.
+            checks.append(Check(
+                name, False,
+                f"{cap} answered trial quota (HTTP {status}) — refused/quota, not a "
+                f"provider outage; the paywall is unproven; {json.dumps(body)[:200]}",
             ))
         else:
             # Not a pass: an error here means the probe proved nothing either way.
@@ -480,6 +506,22 @@ def observe(hub: str, timeout: float,
     probes = []
     for capability in capabilities:
         source_hub = capability.get("source_hub")
+        # Brokered peers bill at their own door. An unpaid probe is forwarded onto a
+        # peer trial (historically one shared hub-fed identity). That spends quota and
+        # paints the live tape; it does not test this hub's paywall. Skip it when we
+        # know who this hub sells for. Peer liveness is probed separately below.
+        if (sells_for is not None and source_hub and source_hub != "local"
+                and not sells_for_matches(str(source_hub), sells_for)):
+            probes.append({
+                "status": None,
+                "body": {},
+                "capability_id": capability["capability_id"],
+                "source_hub": source_hub,
+                "price_usd": capability.get("price_usd"),
+                "seller_of_record": False,
+                "skipped": "brokered_unpaid_trial",
+            })
+            continue
         tried: list[str] = []
         for candidate in [capability, *(capability.get("alternates") or [])][:MAX_TRIES_PER_PROVIDER]:
             body = {

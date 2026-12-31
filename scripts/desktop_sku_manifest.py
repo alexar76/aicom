@@ -15,7 +15,8 @@ ActionKind = Literal[
     "composer_export",
     "discovery_gap_detail",
     "discovery_sdk_export",
-    "freelance_review_report",
+    "freelance_start",
+    "freelance_before_sending",
     "discovery_refresh",
     "interview_mock",
     "wallet_popup",
@@ -108,9 +109,10 @@ MANIFEST: dict[str, SkuManifest] = {
         dart_defines={"SCREENSHOT_DEMO": "true"},
         screens=[
             ScreenStep("dashboard", "landing"),
-            ScreenStep("upload", "nav_bottom", index=1),
-            ScreenStep("marketplace", "nav_bottom", index=2),
+            ScreenStep("upload", "freelance_start"),
+            ScreenStep("before-sending", "freelance_before_sending"),
             ScreenStep("review-report", "nav_bottom", index=1),
+            ScreenStep("marketplace", "nav_bottom", index=2),
         ],
     ),
     "reputation-dashboard": SkuManifest(

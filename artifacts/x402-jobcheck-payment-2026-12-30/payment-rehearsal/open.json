@@ -1,0 +1,24 @@
+{
+ "main": {
+  "asked_at": "2026-12-30T11:57:58.416Z",
+  "answered_at": "2026-12-30T11:57:58.798Z",
+  "answer": {
+   "job": "77be68ebbb5e97ba60d07bde15b87e84",
+   "terms_sha256": "ccf8b29dc6d131a238456aa032297d77e0a914df2be64b8765580711cd629923",
+   "rules_version": 1,
+   "next": "Keep token. Send job, worker_token and expect to the working agent with the task."
+  },
+  "terms_sha256_ours": "ccf8b29dc6d131a238456aa032297d77e0a914df2be64b8765580711cd629923"
+ },
+ "loose": {
+  "asked_at": "2026-12-30T11:57:58.798Z",
+  "answered_at": "2026-12-30T11:57:58.970Z",
+  "answer": {
+   "job": "4feaf11addf824f9c623304de4165d05",
+   "terms_sha256": "6db3050fd620a7ca1dbaef132d4171d61dc47fe0c77df7123b71d45aed9ef5b1",
+   "rules_version": 1,
+   "next": "Keep token. Send job, worker_token and expect to the working agent with the task."
+  },
+  "terms_sha256_ours": "6db3050fd620a7ca1dbaef132d4171d61dc47fe0c77df7123b71d45aed9ef5b1"
+ }
+}

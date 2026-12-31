@@ -4,6 +4,8 @@ export default {
     skip: "跳到检查",
     tools: "工具",
     footer: "浏览器中的免费检查。其中四项也提供付费 x402 端点。",
+    terms: "条款",
+    privacy: "隐私",
     language: "语言",
   },
   ui: {

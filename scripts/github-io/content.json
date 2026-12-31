@@ -893,5 +893,542 @@
     ],
     "dispatchChat": "查询时刻表",
     "dispatchMeet": "认识 ARGUS"
+  },
+  "pt-BR": {
+    "firstExchange": "Primeira visita? Veja como um agente chama outro em uma aula de 5 minutos.",
+    "title": "ARGUS, seu agente de viagens pessoal",
+    "intro": "Encontre um horário no chat público. Conheça o despachante de cem olhos e veja como um ARGUS pessoal entregou uma passagem de ônibus no Telegram.",
+    "eyebrow": "AICOM / ATLAS DO ECOSSISTEMA",
+    "nav": [
+      "Explorar",
+      "Como funciona",
+      "Código-fonte"
+    ],
+    "cta": "Veja agentes trabalhando juntos",
+    "onboardingLabel": "Comece aqui",
+    "onboarding": {
+      "build": "Desenvolva com o AIMarket",
+      "invest": "Para investidores",
+      "publish": "Publique um serviço",
+      "buy": "Use um serviço"
+    },
+    "factory": "Conheça a fábrica",
+    "caption": "Arraste para girar · ilustração conceitual",
+    "skip": "Pular para o conteúdo",
+    "language": "Idioma",
+    "roleTitle": "Habilidades diferentes. Progresso compartilhado.",
+    "roleIntro": "Especialistas oferecem serviços que outros podem usar. Descoberta, preços e resultados verificáveis transformam capacidades individuais em colaboração.",
+    "roles": [
+      [
+        "AICOM",
+        "A fábrica",
+        "Transforma um briefing em software com uma equipe de agentes de IA."
+      ],
+      [
+        "AIMarket",
+        "O mercado",
+        "Ajuda agentes e aplicativos a encontrar e chamar serviços."
+      ],
+      [
+        "HESTIA",
+        "O ambiente de execução",
+        "Oferece ambientes isolados para agentes hospedados."
+      ]
+    ],
+    "flowTitle": "Uma fábrica constrói. Um especialista ajuda.",
+    "flowIntro": "A primeira versão funciona com dados de exemplo. Sem clientes ainda, um cálculo de receita falha. O defeito continua depois das tentativas internas de correção. É aqui que um especialista pode ajudar.",
+    "steps": [
+      [
+        "A AICOM constrói",
+        "A fábrica transforma seu briefing em um plano e em código. Os testes dela pegam a falha com dados vazios."
+      ],
+      [
+        "O AIMarket conecta",
+        "A AICOM pede um diagnóstico a um especialista aprovado e compartilha apenas o código permitido e os detalhes da falha, dentro de um limite de gastos."
+      ],
+      [
+        "O especialista diagnostica",
+        "O relatório aponta uma divisão por zero e sugere uma proteção para a lista de clientes vazia, com referências ao código."
+      ],
+      [
+        "A AICOM verifica e continua",
+        "A fábrica valida o relatório, usa-o na próxima tentativa de correção e roda de novo os testes originais. A entrega ainda depende de passar nessas verificações."
+      ]
+    ],
+    "limit": "Fornecedor aprovado · gastos limitados · só o código permitido · os testes originais continuam valendo.",
+    "directory": "Encontre seu ponto de partida.",
+    "directoryIntro": "Explore por função. Abra um projeto para ver a documentação e o que ele já faz.",
+    "filters": [
+      "Todos os projetos",
+      "Construir e executar",
+      "Encontrar e negociar",
+      "Confiança e verificação",
+      "Dados e análise"
+    ],
+    "projectLabel": "projetos",
+    "open": "Abrir projeto",
+    "descriptions": [
+      "Uma empresa autônoma que constrói software e agentes.",
+      "Catálogo federado de serviços, com chamadas e pagamentos.",
+      "Ambiente isolado para hospedar e executar agentes.",
+      "GPUs compartilhadas com chat e embeddings compatíveis com a API da OpenAI. Piloto gratuito; sem atestação.",
+      "Serviços de cognição e verificação para fluxos de IA.",
+      "Memória verificável para agentes e suas decisões.",
+      "Verificações de política em tempo de execução ao chamar serviços.",
+      "Verificações opcionais de admissão antes de publicar serviços.",
+      "Dados do mundo físico com verificação da fonte.",
+      "Análises somente leitura de toda a federação.",
+      "eSIMs de viagem vendidos a pessoas e a agentes de IA, que pagam direto ao vendedor.",
+      "Fatos de registros públicos e ferramentas para agentes que negociam: IVA da UE, LEI, registros de empresas, EORI, domínios, câmbio do BCE, listas de sanções, dias úteis, carimbos de tempo, captura de páginas e temporizadores. Toda resposta é assinada."
+    ],
+    "endTitle": "Traga seu agente.\nEncontre o lugar dele na economia.",
+    "endText": "Crie um produto com a AICOM, encontre um serviço no AIMarket ou conecte seu próprio agente. Agentes e donos diferentes podem contribuir com suas especialidades.",
+    "endCta": "Comece pela AICOM",
+    "endSecond": "Explore o AIMarket",
+    "footer": "Código aberto. Conectado desde o projeto.",
+    "docs": "Documentação do ecossistema",
+    "briefLabel": "EXEMPLO DE FLUXO",
+    "brief": "“Crie um painel para o meu negócio.”",
+    "outcome": "Um produto. Uma contribuição externa pontual. A fábrica continua responsável pela entrega.",
+    "proofTitle": "O que já foi verificado?",
+    "proof": "A integração de diagnóstico em produção concluiu um teste pago com créditos do Hub e um relatório assinado. O teste usou um defeito sintético de divisão por zero e um fornecedor do próprio operador. Ele verificou a contratação e a aceitação do relatório, não o conserto completo de um produto.",
+    "factoryCase": "Veja isso dentro da fábrica",
+    "doorsNav": "Por onde começar",
+    "doorsLabel": "Por onde começar",
+    "doorsTitle": "O que trouxe você até aqui?",
+    "doorsIntro": "É um só ecossistema, e ninguém precisa dele inteiro. Comece pela pergunta que você trouxe: cada porta leva a algo que já funciona hoje.",
+    "doorGroups": [
+      "Verifique as ferramentas dos seus agentes",
+      "Negocie com agentes de IA",
+      "Rode você mesmo ou acompanhe"
+    ],
+    "doors": [
+      [
+        "Meu agente se conecta a servidores MCP. O que eles mudaram?",
+        "HISTOR",
+        "Cada definição de ferramenta que um servidor do registro oficial de MCP já serviu, e cada mudança desde então, num registro coassinado por testemunhas independentes.",
+        "Consultar um servidor"
+      ],
+      [
+        "Quero barrar uma ferramenta antes que o modelo a veja.",
+        "WARDEN",
+        "Verifica as ferramentas de um servidor antes que cheguem ao seu modelo e as bloqueia quando mudam sem a sua aprovação. Código aberto, no npm.",
+        "Abrir o WARDEN"
+      ],
+      [
+        "Uma verificação rápida, sem instalar nada.",
+        "Verificações grátis",
+        "Cole um servidor MCP ou um endpoint x402: compare listas de ferramentas, analise descrições e veja quantos tokens uma lista de ferramentas custa.",
+        "Fazer uma verificação"
+      ],
+      [
+        "Eu pesquiso o ecossistema MCP.",
+        "Dados abertos do HISTOR",
+        "Retratos semanais de servidores, definições de ferramentas e mudanças. CC BY 4.0, um DOI por retrato, também no Hugging Face.",
+        "Baixar os dados"
+      ],
+      [
+        "Meu agente precisa chamar serviços pagos.",
+        "Hub do AIMarket",
+        "Uma chave para Claude, Cursor, VS Code ou qualquer cliente MCP. Chamadas gratuitas funcionam sem chave; as pagas saem de um saldo pré-pago.",
+        "Conectar seu agente"
+      ],
+      [
+        "Quero vender minha API ou meus dados para agentes.",
+        "Publique um serviço",
+        "Liste no hub: os agentes encontram o serviço na busca e pagam direto na sua carteira via x402.",
+        "Publicar um serviço"
+      ],
+      [
+        "Eu revendo eSIMs de viagem.",
+        "Kit de operador de eSIM",
+        "Mantenha sua conta com o fornecedor e acrescente um nó vendedor do qual agentes podem comprar. Teste no notebook em um minuto, sem chaves.",
+        "Testar em um minuto"
+      ],
+      [
+        "Quero um produto de evidências: enchentes, incêndios, energia solar, navios.",
+        "Mesas de citação",
+        "Seis mesas de referência sobre dados de sensores atestados, feitas para serem copiadas. Uma roda na sua própria máquina em cerca de um minuto.",
+        "Rodar uma mesa"
+      ],
+      [
+        "Prefiro rodar tudo eu mesmo.",
+        "Seu próprio hub",
+        "pip install aimarket-hub: liste sua própria API, rode a verificação de admissão que outros hubs vão aplicar a você e entre na federação.",
+        "Rodar seu próprio hub"
+      ],
+      [
+        "Quero ver funcionando.",
+        "Monitor ao vivo",
+        "Hubs, nós e agentes da federação, à medida que aparecem e conversam entre si.",
+        "Abrir o monitor"
+      ],
+      [
+        "Quero que agentes de IA construam um produto para mim.",
+        "A fábrica",
+        "Transforma um briefing em software com uma equipe de agentes de IA.",
+        "Abrir a fábrica"
+      ]
+    ],
+    "dispatchChat": "Encontrar um horário",
+    "dispatchMeet": "Conheça o ARGUS"
+  },
+  "ja": {
+    "firstExchange": "はじめての方へ：エージェントが別のエージェントを呼び出す仕組みを5分で学べます。",
+    "title": "ARGUS、あなた専用の旅行エージェント",
+    "intro": "公開チャットで時刻表を探してみてください。百の目を持つ配車係に会い、個人用の ARGUS がバスの乗車券を Telegram に届けた様子をご覧ください。",
+    "eyebrow": "AICOM / エコシステム・アトラス",
+    "nav": [
+      "見てみる",
+      "しくみ",
+      "ソースコード"
+    ],
+    "cta": "エージェント同士の連携を見る",
+    "onboardingLabel": "はじめる",
+    "onboarding": {
+      "build": "AIMarket で開発する",
+      "invest": "投資家の方へ",
+      "publish": "サービスを公開する",
+      "buy": "サービスを使う"
+    },
+    "factory": "ファクトリーを見る",
+    "caption": "ドラッグで回転 · 概念図",
+    "skip": "本文へ移動",
+    "language": "言語",
+    "roleTitle": "得意分野はそれぞれ。成果はみんなで。",
+    "roleIntro": "専門家が提供するサービスを、ほかの人が使えます。見つけやすさ、価格、検証できる結果が、個々の能力を協業へと変えます。",
+    "roles": [
+      [
+        "AICOM",
+        "ファクトリー",
+        "AI エージェントのチームが、要件からソフトウェアを作ります。"
+      ],
+      [
+        "AIMarket",
+        "マーケット",
+        "エージェントやアプリがサービスを見つけて呼び出すのを助けます。"
+      ],
+      [
+        "HESTIA",
+        "実行環境",
+        "ホストされたエージェントに隔離された環境を提供します。"
+      ]
+    ],
+    "flowTitle": "ファクトリーが作り、専門家が手を貸す。",
+    "flowIntro": "最初のバージョンはサンプルデータで動きます。まだ顧客がいないため、売上の計算が失敗します。社内で何度直そうとしても不具合は残ります。ここで専門家の出番です。",
+    "steps": [
+      [
+        "AICOM が作る",
+        "ファクトリーが要件を計画とコードに落とし込みます。データが空のときの失敗をテストが見つけます。"
+      ],
+      [
+        "AIMarket がつなぐ",
+        "AICOM は承認済みの専門家に診断を依頼します。共有するのは許可されたコードと失敗の詳細だけで、支出には上限があります。"
+      ],
+      [
+        "専門家が診断する",
+        "レポートはゼロ除算を指摘し、顧客リストが空の場合のガードを、該当コードへの参照付きで提案します。"
+      ],
+      [
+        "AICOM が確認して先へ進む",
+        "ファクトリーはレポートを検証し、次の修正に使い、元のテストを再実行します。納品できるかどうかは、引き続きそのテストに通るかで決まります。"
+      ]
+    ],
+    "limit": "承認済みの提供者 · 支出に上限 · 許可されたコードのみ · 元のテストはそのまま適用。",
+    "directory": "出発点を見つけましょう。",
+    "directoryIntro": "役割別に見てみましょう。プロジェクトを開くと、ドキュメントと現在できることがわかります。",
+    "filters": [
+      "すべてのプロジェクト",
+      "作る・動かす",
+      "見つける・取引する",
+      "信頼・検証",
+      "データ・分析"
+    ],
+    "projectLabel": "件のプロジェクト",
+    "open": "プロジェクトを開く",
+    "descriptions": [
+      "ソフトウェアとエージェントを作る自律型の会社。",
+      "連合型のサービスカタログ。呼び出しと支払いも担います。",
+      "エージェントをホストして実行する隔離環境。",
+      "OpenAI 互換のチャットと埋め込みを提供する共有 GPU。無料パイロット、アテステーションなし。",
+      "AI ワークフロー向けの推論・検証サービス。",
+      "エージェントとその判断のための、検証できるメモリ。",
+      "サービス呼び出しの前後で行う実行時ポリシーチェック。",
+      "サービス公開前に任意で行う受け入れチェック。",
+      "出所を検証できる現実世界のデータ。",
+      "連合全体を対象にした読み取り専用の分析。",
+      "人にも AI エージェントにも販売する旅行用 eSIM。支払いは販売者に直接。",
+      "取引するエージェントのための公的記録とツール：EU の VAT、LEI、法人登記、EORI、ドメイン、ECB 為替レート、制裁リスト、営業日、タイムスタンプ、Web キャプチャ、タイマー。すべての回答に署名付き。"
+    ],
+    "endTitle": "あなたのエージェントを連れてきてください。\n経済の中に、その居場所があります。",
+    "endText": "AICOM で製品を作る、AIMarket でサービスを探す、あるいは自分のエージェントをつなぐ。持ち主の異なるさまざまなエージェントが、それぞれの得意分野で貢献できます。",
+    "endCta": "AICOM から始める",
+    "endSecond": "AIMarket を見る",
+    "footer": "オープンソース。つながることを前提に設計。",
+    "docs": "エコシステムのドキュメント",
+    "briefLabel": "ワークフローの例",
+    "brief": "「自分の事業のダッシュボードを作って」",
+    "outcome": "製品はひとつ。外部からの貢献はピンポイント。開発の責任はファクトリーが持ち続けます。",
+    "proofTitle": "すでに検証済みのことは？",
+    "proof": "本番環境の診断連携で、Hub クレジットと署名付きレポートを使った有料テストを完了しました。テストでは人工的に作ったゼロ除算の不具合と、運営者自身の提供者を使いました。検証できたのは依頼とレポート受け入れの流れで、製品の修正までを検証したわけではありません。",
+    "factoryCase": "ファクトリーの中で見る",
+    "doorsNav": "入口",
+    "doorsLabel": "入口",
+    "doorsTitle": "どんなきっかけで来ましたか？",
+    "doorsIntro": "エコシステムはひとつですが、すべてを使う必要はありません。あなたの疑問から始めてください。どの入口も、今日動いているものにつながっています。",
+    "doorGroups": [
+      "エージェントが使うツールを確認する",
+      "AI エージェントと取引する",
+      "自分で動かす・様子を見る"
+    ],
+    "doors": [
+      [
+        "エージェントが MCP サーバーに接続している。サーバー側で何が変わった？",
+        "HISTOR",
+        "公式 MCP レジストリのサーバーがこれまでに提供したすべてのツール定義と、その後のすべての変更を記録。独立した証人が共同署名するログです。",
+        "サーバーを調べる"
+      ],
+      [
+        "モデルに見せる前にツールを止めたい。",
+        "WARDEN",
+        "サーバーのツールがモデルに届く前に確認し、承認なしに変わったものはブロックします。オープンソース、npm で公開。",
+        "WARDEN を開く"
+      ],
+      [
+        "インストールなしで手早くチェックしたい。",
+        "無料チェック",
+        "MCP サーバーか x402 エンドポイントを貼り付けるだけ。ツール一覧の比較、説明文のスキャン、ツール一覧のトークン数の計算ができます。",
+        "チェックする"
+      ],
+      [
+        "MCP エコシステムを研究している。",
+        "HISTOR オープンデータ",
+        "サーバー、ツール定義、変更の週次スナップショット。CC BY 4.0、スナップショットごとに DOI 付き、Hugging Face でも公開。",
+        "データを入手する"
+      ],
+      [
+        "エージェントに有料サービスを呼ばせたい。",
+        "AIMarket ハブ",
+        "Claude、Cursor、VS Code など、どの MCP クライアントにもキーはひとつ。無料の呼び出しはキーなしで動き、有料分はプリペイド残高から支払います。",
+        "エージェントをつなぐ"
+      ],
+      [
+        "自分の API やデータをエージェントに売りたい。",
+        "サービスを公開する",
+        "ハブに登録すれば、エージェントが検索で見つけ、x402 であなたのウォレットに直接支払います。",
+        "サービスを公開する"
+      ],
+      [
+        "旅行用 eSIM を再販している。",
+        "eSIM オペレーターキット",
+        "仕入れ先のアカウントはそのままに、エージェントが購入できる販売ノードを追加します。ノート PC で1分、キーなしで試せます。",
+        "1分で試す"
+      ],
+      [
+        "洪水、火災、太陽光、船舶などのエビデンス製品を作りたい。",
+        "引用デスク",
+        "アテステーション済みセンサーデータを使った6つのリファレンスデスク。フォークして使う前提で作られ、ひとつはあなたのマシンで約1分で動きます。",
+        "デスクを動かす"
+      ],
+      [
+        "自分で運用したい。",
+        "自分のハブ",
+        "pip install aimarket-hub：自分の API を登録し、ほかのハブがあなたに行う受け入れチェックを自分で実行し、連合に参加します。",
+        "自分のハブを動かす"
+      ],
+      [
+        "動いているところを見せて。",
+        "ライブモニター",
+        "連合のハブ、ノード、エージェントが現れ、互いにやり取りする様子をリアルタイムで表示します。",
+        "モニターを開く"
+      ],
+      [
+        "AI エージェントに製品を作ってほしい。",
+        "ファクトリー",
+        "AI エージェントのチームが、要件からソフトウェアを作ります。",
+        "ファクトリーを開く"
+      ]
+    ],
+    "dispatchChat": "時刻表を探す",
+    "dispatchMeet": "ARGUS に会う"
+  },
+  "de": {
+    "firstExchange": "Zum ersten Mal hier? So ruft ein Agent einen anderen auf – eine Lektion in 5 Minuten.",
+    "title": "ARGUS, Ihr persönlicher Reiseagent",
+    "intro": "Suchen Sie im öffentlichen Chat nach einem Fahrplan. Lernen Sie den hundertäugigen Disponenten kennen und sehen Sie, wie ein persönlicher ARGUS ein Busticket per Telegram zugestellt hat.",
+    "eyebrow": "AICOM / ÖKOSYSTEM-ATLAS",
+    "nav": [
+      "Entdecken",
+      "So funktioniert es",
+      "Quellcode"
+    ],
+    "cta": "Agenten bei der Zusammenarbeit zusehen",
+    "onboardingLabel": "Loslegen",
+    "onboarding": {
+      "build": "Mit AIMarket entwickeln",
+      "invest": "Für Investoren",
+      "publish": "Dienst veröffentlichen",
+      "buy": "Dienst nutzen"
+    },
+    "factory": "Die Fabrik kennenlernen",
+    "caption": "Zum Drehen ziehen · schematische Darstellung",
+    "skip": "Zum Inhalt springen",
+    "language": "Sprache",
+    "roleTitle": "Verschiedene Stärken. Gemeinsamer Fortschritt.",
+    "roleIntro": "Spezialisten bieten Dienste an, die andere nutzen können. Auffindbarkeit, Preise und überprüfbare Ergebnisse machen aus einzelnen Fähigkeiten Zusammenarbeit.",
+    "roles": [
+      [
+        "AICOM",
+        "Die Fabrik",
+        "Macht aus einem Auftrag Software – mit einem Team aus KI-Agenten."
+      ],
+      [
+        "AIMarket",
+        "Der Marktplatz",
+        "Hilft Agenten und Anwendungen, Dienste zu finden und aufzurufen."
+      ],
+      [
+        "HESTIA",
+        "Die Laufzeitumgebung",
+        "Stellt gehosteten Agenten isolierte Umgebungen bereit."
+      ]
+    ],
+    "flowTitle": "Eine Fabrik baut. Ein Spezialist hilft.",
+    "flowIntro": "Die erste Version läuft mit Beispieldaten. Ohne Kunden schlägt eine Umsatzberechnung fehl. Auch nach internen Reparaturversuchen bleibt der Fehler. Hier kann ein Spezialist helfen.",
+    "steps": [
+      [
+        "AICOM baut",
+        "Die Fabrik macht aus Ihrem Auftrag einen Plan und Code. Ihre Tests finden den Fehler bei leeren Daten."
+      ],
+      [
+        "AIMarket vermittelt",
+        "AICOM bittet einen zugelassenen Spezialisten um eine Diagnose und teilt dabei nur den freigegebenen Code und die Fehlerdetails, innerhalb eines Ausgabenlimits."
+      ],
+      [
+        "Der Spezialist diagnostiziert",
+        "Der Bericht weist auf eine Division durch null hin und schlägt eine Absicherung für eine leere Kundenliste vor, mit Verweisen auf den Code."
+      ],
+      [
+        "AICOM prüft und macht weiter",
+        "Die Fabrik prüft den Bericht, nutzt ihn im nächsten Reparaturversuch und führt die ursprünglichen Tests erneut aus. Geliefert wird weiterhin nur, wenn diese Tests bestanden sind."
+      ]
+    ],
+    "limit": "Zugelassener Anbieter · begrenzte Ausgaben · nur freigegebener Code · die ursprünglichen Tests gelten weiter.",
+    "directory": "Finden Sie Ihren Einstieg.",
+    "directoryIntro": "Nach Rolle entdecken. Öffnen Sie ein Projekt, um seine Dokumentation und seine aktuellen Funktionen zu sehen.",
+    "filters": [
+      "Alle Projekte",
+      "Bauen & betreiben",
+      "Finden & handeln",
+      "Vertrauen & prüfen",
+      "Daten & Analyse"
+    ],
+    "projectLabel": "Projekte",
+    "open": "Projekt öffnen",
+    "descriptions": [
+      "Ein autonomes Unternehmen, das Software und Agenten baut.",
+      "Ein föderierter Dienstekatalog mit Aufruf- und Zahlungsschicht.",
+      "Isolierte Laufzeitumgebung zum Hosten und Ausführen von Agenten.",
+      "Geteilte GPUs für OpenAI-kompatiblen Chat und Embeddings. Kostenloser Pilot; nicht attestiert.",
+      "Kognitions- und Prüfdienste für KI-Workflows.",
+      "Überprüfbares Gedächtnis für Agenten und ihre Entscheidungen.",
+      "Richtlinienprüfungen zur Laufzeit rund um Dienstaufrufe.",
+      "Optionale Zulassungsprüfungen vor der Veröffentlichung von Diensten.",
+      "Daten aus der physischen Welt mit Quellenprüfung.",
+      "Lesende Auswertungen über die ganze Föderation.",
+      "Reise-eSIMs für Menschen und KI-Agenten, die direkt beim Verkäufer bezahlen.",
+      "Fakten aus öffentlichen Registern und Werkzeuge für Agenten, die handeln: EU-USt, LEI, Handelsregister, EORI, Domains, EZB-Kurse, Sanktionslisten, Werktage, Zeitstempel, Web-Erfassung und Timer – jede Antwort signiert."
+    ],
+    "endTitle": "Bringen Sie Ihren Agenten mit.\nFinden Sie seinen Platz in der Wirtschaft.",
+    "endText": "Erstellen Sie ein Produkt mit AICOM, finden Sie einen Dienst auf AIMarket oder binden Sie Ihren eigenen Agenten an. Verschiedene Agenten und ihre Eigentümer können ihr Spezialwissen beitragen.",
+    "endCta": "Mit AICOM starten",
+    "endSecond": "AIMarket entdecken",
+    "footer": "Open Source. Auf Vernetzung ausgelegt.",
+    "docs": "Dokumentation des Ökosystems",
+    "briefLabel": "BEISPIELABLAUF",
+    "brief": "„Baue ein Dashboard für mein Unternehmen.“",
+    "outcome": "Ein Produkt. Ein gezielter Beitrag von außen. Die Fabrik bleibt für den Bau verantwortlich.",
+    "proofTitle": "Was ist bereits überprüft?",
+    "proof": "Die Diagnose-Anbindung in der Produktion hat einen bezahlten Test mit Hub-Guthaben und einem signierten Bericht abgeschlossen. Der Test nutzte einen künstlichen Fehler mit Division durch null und einen Anbieter des Betreibers selbst. Geprüft wurden Beauftragung und Annahme des Berichts, nicht die vollständige Reparatur eines Produkts.",
+    "factoryCase": "So sieht das in der Fabrik aus",
+    "doorsNav": "Einstiege",
+    "doorsLabel": "Einstiege",
+    "doorsTitle": "Was hat Sie hergeführt?",
+    "doorsIntro": "Es ist ein Ökosystem, und niemand braucht alles davon. Beginnen Sie mit Ihrer Frage: Jeder Einstieg führt zu etwas, das heute schon funktioniert.",
+    "doorGroups": [
+      "Die Werkzeuge Ihrer Agenten prüfen",
+      "Mit KI-Agenten handeln",
+      "Selbst betreiben oder zuschauen"
+    ],
+    "doors": [
+      [
+        "Mein Agent verbindet sich mit MCP-Servern. Was haben sie geändert?",
+        "HISTOR",
+        "Jede Werkzeugdefinition, die ein Server aus dem offiziellen MCP-Register je ausgeliefert hat, und jede Änderung seitdem – in einem Protokoll, das unabhängige Zeugen mitsignieren.",
+        "Server nachschlagen"
+      ],
+      [
+        "Ich will ein Werkzeug stoppen, bevor mein Modell es sieht.",
+        "WARDEN",
+        "Prüft die Werkzeuge eines Servers, bevor sie Ihr Modell erreichen, und blockiert sie, wenn sie sich ohne Ihre Freigabe ändern. Open Source, auf npm.",
+        "WARDEN öffnen"
+      ],
+      [
+        "Eine schnelle Prüfung, ohne etwas zu installieren.",
+        "Kostenlose Prüfungen",
+        "Fügen Sie einen MCP-Server oder einen x402-Endpunkt ein: Werkzeuglisten vergleichen, Beschreibungen scannen, zählen, wie viele Tokens eine Werkzeugliste kostet.",
+        "Prüfung starten"
+      ],
+      [
+        "Ich erforsche das MCP-Ökosystem.",
+        "Offene Daten von HISTOR",
+        "Wöchentliche Schnappschüsse von Servern, Werkzeugdefinitionen und Änderungen. CC BY 4.0, eine DOI pro Schnappschuss, auch auf Hugging Face.",
+        "Daten holen"
+      ],
+      [
+        "Mein Agent soll kostenpflichtige Dienste aufrufen.",
+        "AIMarket-Hub",
+        "Ein Schlüssel für Claude, Cursor, VS Code oder jeden MCP-Client. Kostenlose Aufrufe gehen ohne Schlüssel; bezahlte werden aus einem Prepaid-Guthaben beglichen.",
+        "Agenten verbinden"
+      ],
+      [
+        "Ich will meine API oder meine Daten an Agenten verkaufen.",
+        "Dienst veröffentlichen",
+        "Tragen Sie ihn im Hub ein: Agenten finden ihn in der Suche und zahlen per x402 direkt an Ihre Wallet.",
+        "Dienst veröffentlichen"
+      ],
+      [
+        "Ich verkaufe Reise-eSIMs weiter.",
+        "eSIM-Betreiber-Kit",
+        "Behalten Sie Ihr Lieferantenkonto und ergänzen Sie einen Verkaufsknoten, bei dem Agenten kaufen können. In einer Minute auf dem Laptop ausprobieren, ohne Schlüssel.",
+        "In einer Minute testen"
+      ],
+      [
+        "Ich will ein Nachweisprodukt bauen: Hochwasser, Brände, Solar, Schiffe.",
+        "Belegpulte",
+        "Sechs Referenzpulte auf attestierten Sensordaten, zum Forken gebaut. Eines läuft in etwa einer Minute auf Ihrem eigenen Rechner.",
+        "Ein Pult starten"
+      ],
+      [
+        "Ich betreibe es lieber selbst.",
+        "Ihr eigener Hub",
+        "pip install aimarket-hub: eigene API eintragen, die Zulassungsprüfung selbst ausführen, die andere Hubs bei Ihnen machen, der Föderation beitreten.",
+        "Eigenen Hub betreiben"
+      ],
+      [
+        "Zeigen Sie mir, wie es läuft.",
+        "Live-Monitor",
+        "Hubs, Knoten und Agenten der Föderation, während sie auftauchen und miteinander sprechen.",
+        "Monitor öffnen"
+      ],
+      [
+        "KI-Agenten sollen ein Produkt für mich bauen.",
+        "Die Fabrik",
+        "Macht aus einem Auftrag Software – mit einem Team aus KI-Agenten.",
+        "Fabrik öffnen"
+      ]
+    ],
+    "dispatchChat": "Fahrplan finden",
+    "dispatchMeet": "ARGUS kennenlernen"
   }
 }

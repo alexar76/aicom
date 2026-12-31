@@ -1,0 +1,11 @@
+{
+ "url": "https://modelmarket.dev/ai-market/v2/invoke",
+ "body": {
+  "product_id": "weather-witness",
+  "capability_id": "weather.witness@v1",
+  "input": {
+   "city": "Berlin"
+  }
+ },
+ "payment_nonce": "0xc33b06810e52f4a2a5746e3cc62afa2d156205b944b17590158a37333a1b9630"
+}
