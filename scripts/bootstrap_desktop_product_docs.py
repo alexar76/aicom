@@ -13,7 +13,7 @@ PRODUCTS = {
         "title": "Interview Prep Coach",
         "tagline": "Company-specific interview banks with marketplace freshness",
         "tier": "Tier 1 — Flagship consumer",
-        "economics": "Discover question banks, open USDT channels, invoke with TEE verify, sell anonymized trajectories",
+        "economics": "Discover question banks, open USDT channels, pay per call",
         "screens": ["prep-dashboard", "marketplace-browse", "mock-interview", "wallet-details"],
     },
     "personal-finance-coach": {
@@ -41,7 +41,7 @@ PRODUCTS = {
         "title": "Creator Algorithm Coach",
         "tagline": "TikTok/YouTube/IG algorithm signals by niche",
         "tier": "Tier 2 — Creator economy",
-        "economics": "Buy algorithm windows; sell TEE-verified creator metrics",
+        "economics": "Buy algorithm windows; sell your own creator metrics",
         "screens": ["dashboard", "discover", "publish", "insights"],
     },
     "discovery-prospector": {
@@ -53,10 +53,12 @@ PRODUCTS = {
     },
     "freelance-contract-reviewer": {
         "title": "Freelance Contract Reviewer",
-        "tagline": "Local contract parsing with marketplace clause libraries",
+        "tagline": "Hides names and amounts in a contract on your computer",
         "tier": "Tier 2 — Legal/freelance",
-        "economics": "Buy jurisdiction clause packs; sell anonymized clause patterns",
-        "screens": ["dashboard", "upload", "marketplace", "review-report"],
+        "economics": "Pay a clause library for a check of the clauses you approve",
+        "screens": ["dashboard", "upload", "before-sending", "review-report", "marketplace"],
+        # Written by hand in five languages, see tests/test_contract_reviewer_docs.py.
+        "own_guide": True,
     },
     "reputation-dashboard": {
         "title": "Reputation Dashboard",
@@ -83,7 +85,7 @@ This app implements **AI Market Protocol v2** via `aimarket_agent`:
 - **Wallet** — Ed25519-signed payments (dev key in local builds; OS keychain in production)
 - **Discovery** — Search hub capabilities by intent and category
 - **Channels** — Pre-funded USDT channels on Base for micro-payments per invoke
-- **Invoke + TEE** — Capability calls with optional attestation verification
+- **Invoke** — Capability calls paid from the channel; the hub signs a receipt for each one
 - **Settlement** — Channel close returns unused balance
 
 {meta['economics']}.
@@ -148,7 +150,8 @@ def main() -> None:
             continue
         docs = root / "docs"
         docs.mkdir(exist_ok=True)
-        (docs / "user-guide.md").write_text(user_guide(meta), encoding="utf-8")
+        if not meta.get("own_guide"):
+            (docs / "user-guide.md").write_text(user_guide(meta), encoding="utf-8")
 
         shots = root / "assets" / "screenshots"
         shots.mkdir(parents=True, exist_ok=True)
@@ -161,7 +164,7 @@ def main() -> None:
         readme = root / "README.md"
         if readme.is_file():
             text = readme.read_text(encoding="utf-8")
-            if "## Promo video" not in text:
+            if not meta.get("own_guide") and "## Promo video" not in text:
                 # Insert after first --- block
                 parts = text.split("\n---\n", 1)
                 if len(parts) == 2:

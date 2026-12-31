@@ -1,0 +1,21 @@
+{
+  "verifiedAt": "2026-12-22T05:18:45.080649+00:00",
+  "liveContract": "sha256-eiydQGg6PcqFgmGED1wsXSY6VA5swRVEwJcoaZdGQLg=",
+  "liveExtras": "sha256-X2fxtBtGZSmWBGoQkhaNh16etRuOfBQk8+bU5vjnFr8=",
+  "histor": {
+    "id": "15a674f0502e8fdc",
+    "name": "dev.modelmarket/mcp-security",
+    "endpoint": "https://modelmarket.dev/tools/mcp/security",
+    "version": "1.0.10",
+    "format": "addon-declaration/0.2",
+    "keyDomain": "modelmarket.dev",
+    "checkedAt": "2026-12-22T03:08:48Z",
+    "declaredToolSetDigest": "sha256-eiydQGg6PcqFgmGED1wsXSY6VA5swRVEwJcoaZdGQLg=",
+    "observedToolSetDigest": "sha256-eiydQGg6PcqFgmGED1wsXSY6VA5swRVEwJcoaZdGQLg=",
+    "agrees": true,
+    "observedAt": "2026-12-22T03:51:34Z",
+    "issuedAt": "2026-12-21T20:43:38Z",
+    "readBeforeStatement": false,
+    "statement": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/mcp-security/by-hash/d547c02ac29c0e7479c010927bdf3c877e6a3118513144ff1188f17be383b590.json"
+  }
+}

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Provenance Verifier — verify.modelmarket.dev</title>
+  <meta name="description" content="Cryptographic receipts for digital work: check where a piece of work came from and whether its signature holds, without trusting the issuer.">
   <link rel="canonical" href="https://verify.modelmarket.dev/">
   <link rel="stylesheet" href="style.css?v=20260812b">
   <style>
@@ -806,7 +807,7 @@
     const saved = localStorage.getItem("verifier-lang");
     if (requested && SUP.includes(requested)) lang = requested;
     else if (saved && SUP.includes(saved)) lang = saved;
-    else { const n = (navigator.language || "en").slice(0, 2).toLowerCase(); if (SUP.includes(n)) lang = n; }
+    
   } catch (_) {}
   const t = k => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
 

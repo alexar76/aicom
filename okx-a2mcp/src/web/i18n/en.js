@@ -7,6 +7,8 @@ export default {
     skip: "Skip to the check",
     tools: "Tools",
     footer: "Free browser checks for developers. Four also have paid x402 endpoints.",
+    terms: "Terms",
+    privacy: "Privacy",
     language: "Language",
   },
   ui: {

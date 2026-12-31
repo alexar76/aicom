@@ -3,9 +3,9 @@
 #
 #   ./scripts/deploy_warden_landing.sh --remote root@warden-host [--install-nginx] [--issue-cert]
 #
-# The landing is ONE self-contained document (five languages inlined, no external
-# assets), so there is nothing to stage in order: a single atomic file replaces the
-# previous release. The package's own suite is what validates it — landing.test.ts
+# Two self-contained documents: the landing and /pin/, the page that checks a pasted MCP
+# config (built from warden/web by scripts/build-pin-page.mjs). Five languages inlined, no
+# external assets, so there is nothing to stage in order: each file is replaced atomically. The package's own suite is what validates it — landing.test.ts
 # checks the quoted ruleset, survey figures and test count against the code and the
 # docs they describe — so this script runs that first and refuses to publish numbers
 # nobody verified.
@@ -39,8 +39,17 @@ done
 [[ -f "$SOURCE" ]] || { echo "missing landing: $SOURCE" >&2; exit 1; }
 [[ -f "$NGINX_SOURCE" ]] || { echo "missing nginx config: $NGINX_SOURCE" >&2; exit 1; }
 
+# The front page tells people to run `npx @aimarket/warden@VERSION`. Until npm serves that version the command fails for
+# everybody who copies it, so only /pin/ goes out (it hides its own command until npm has the version).
+VERSION="$(node -p "require('$ROOT/warden/package.json').version")"
+FRONT=1
+if ! curl -fsS -o /dev/null "https://registry.npmjs.org/@aimarket/warden/$VERSION"; then
+  FRONT=0
+  echo "npm does not serve @aimarket/warden@$VERSION yet: uploading /pin/ only, the front page stays as it is"
+fi
+
 echo "== verify the page against the code it describes =="
-(cd "$ROOT/warden" && npx vitest run test/landing.test.ts)
+(cd "$ROOT/warden" && npx vitest run test/landing.test.ts test/pin-page.test.ts)
 
 ssh_args=(-o BatchMode=yes -o ConnectTimeout=10)
 rsync_rsh="ssh -o BatchMode=yes -o ConnectTimeout=10"
@@ -80,19 +89,23 @@ BOOTSTRAP
   fi"
 fi
 
-rsync -az -e "$rsync_rsh" "$SOURCE" "$REMOTE:$REMOTE_ROOT/index.html"
+if [[ "$FRONT" -eq 1 ]]; then rsync -az -e "$rsync_rsh" "$SOURCE" "$REMOTE:$REMOTE_ROOT/index.html"; fi
 # The social card and the crawler files sit beside the page; without them nginx answered
 # /robots.txt and /sitemap.xml with the page itself (200 text/html).
 for extra in og.png robots.txt sitemap.xml; do
   rsync -az -e "$rsync_rsh" "$(dirname "$SOURCE")/$extra" "$REMOTE:$REMOTE_ROOT/$extra"
 done
+remote_exec "mkdir -p '$REMOTE_ROOT/pin'"
+rsync -az -e "$rsync_rsh" "$(dirname "$SOURCE")/pin/index.html" "$REMOTE:$REMOTE_ROOT/pin/index.html"
 
 if [[ "$INSTALL_NGINX" -eq 1 ]]; then
   scp "${ssh_args[@]}" "$NGINX_SOURCE" "$REMOTE:/tmp/$HOST.conf.next"
   scp "${ssh_args[@]}" "$ROOT/deploy/nginx/warden-security-headers.conf" "$REMOTE:/tmp/warden-security-headers.conf.next"
+  scp "${ssh_args[@]}" "$ROOT/deploy/nginx/warden-pin-headers.conf" "$REMOTE:/tmp/warden-pin-headers.conf.next"
   remote_exec "set -eu
   mkdir -p /etc/nginx/snippets
-  install -m 0644 /tmp/warden-security-headers.conf.next /etc/nginx/snippets/warden-security-headers.conf"
+  install -m 0644 /tmp/warden-security-headers.conf.next /etc/nginx/snippets/warden-security-headers.conf
+  install -m 0644 /tmp/warden-pin-headers.conf.next /etc/nginx/snippets/warden-pin-headers.conf"
   remote_exec "set -eu
   target=/etc/nginx/sites-available/$HOST
   if [ -f \"\$target\" ] && [ ! -L \"\$target\" ]; then
@@ -112,7 +125,7 @@ fi
 
 local_sum="$(shasum -a 256 "$SOURCE" | awk '{print $1}')"
 remote_sum="$(remote_exec "sha256sum '$REMOTE_ROOT/index.html'" | awk '{print $1}')"
-[[ "$local_sum" == "$remote_sum" ]] || { echo "checksum mismatch after upload" >&2; exit 1; }
+[[ "$FRONT" -eq 0 || "$local_sum" == "$remote_sum" ]] || { echo "checksum mismatch after upload" >&2; exit 1; }
 
 curl -fsS "https://$HOST/" >/dev/null
 # A header written in a config is not a header a browser received.
@@ -121,4 +134,8 @@ for required in "content-security-policy" "x-content-type-options"; do
   printf '%s' "$headers" | grep -iq "$required" \
     || { echo "missing response header: $required" >&2; exit 1; }
 done
-echo "WARDEN landing deployed: https://$HOST/  (CSP + nosniff verified on the wire)"
+# /pin/ is useless under the site-wide policy: its requests to npm and PyPI would be blocked.
+curl -fsS "https://$HOST/pin/" | cmp -s - "$(dirname "$SOURCE")/pin/index.html" || { echo "/pin/ is not the page that was uploaded" >&2; exit 1; }
+curl -fsSI "https://$HOST/pin/" | grep -i "^content-security-policy" | grep -q "registry.npmjs.org" \
+  || { echo "/pin/ is served without its own policy: run with --install-nginx" >&2; exit 1; }
+echo "WARDEN landing deployed: https://$HOST/$([[ "$FRONT" -eq 1 ]] || echo "pin/ only")  (CSP + nosniff verified on the wire)"

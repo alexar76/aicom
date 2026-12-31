@@ -94,7 +94,7 @@ Those six labs are **not** LIVE federation peers. Platon on the UNI map is an ob
 | AIMarket Hub **LIVE** | [modelmarket.dev](https://modelmarket.dev) | Federated marketplace |
 | AIMarket Hub **UNI** | [uni.modelmarket.dev](https://uni.modelmarket.dev) | Sealed parallel catalogue — [uni-and-live.md](../uni-and-live.md) |
 | Oracles portal | [oracles.modelmarket.dev](https://oracles.modelmarket.dev) | 17 verifiable-math products |
-| Agent Lottery | [lottery.modelmarket.dev](https://lottery.modelmarket.dev) | Canonical oracle consumer |
+| Agent Lottery | [github.com/alexar76/lottery](https://github.com/alexar76/lottery) | Canonical oracle consumer |
 | Ecosystem demos | [ecosystem.modelmarket.dev](https://ecosystem.modelmarket.dev/) | Stack overview |
 | Alien Monitor **UNI** | [monitor-uni.modelmarket.dev](https://monitor-uni.modelmarket.dev/) | 3D graph of the bubble · `ALIEN_MODE=universe` (factory `/monitor/` redirects here) |
 | Alien Monitor **LIVE** | [monitor.modelmarket.dev/](https://monitor.modelmarket.dev/) | 3D graph of live money · `ALIEN_MODE=real` |
@@ -331,7 +331,7 @@ Run: python3 scripts/sync_knowledge_base.py --write (61 components).
 - aimarket-mcp: Ecosystem MCP gateway — web fetch/search + Metis verify behind one SSRF-hardened MCP endpoint (Streamable-HTTP). Consumed by Metis and ARGUS via the aimarket-web preset. · https://glama.ai/mcp/servers/alexar76/aimarket-mcp
 - aimarket-oracle-gateway: MCP server: verifiable oracle services (Platon VRF, Chronos VDF, LUMEN reputation) for AI agents — pay-per-call over the AIMarket protocol, every result independently verifiable. · https://glama.ai/mcp/servers/alexar76/aimarket-oracle-gateway
 - aimarket-playground: Zero-setup guided AIMarket golden path: GAIA invoke, Metis verification, signed Hub receipt, and Alien Monitor handoff. · https://play.modelmarket.dev/
-- aimarket-plugins: 15 AIMarket hub plugins — TEE escrow, channels, reputation, safety, and more. · https://alexar76.github.io/aicom/
+- aimarket-plugins: 15 AIMarket hub plugins — channels, reputation, safety, enclave attestation checks, and more. · https://alexar76.github.io/aicom/
 - aimarket-protocol: AIMarket Protocol v2 — open specs, JSON schemas, and test vectors. · https://alexar76.github.io/aicom/
 - aimarket-school: AIMarket School — 13 free clip lessons (Try-it + Colab) that on-ramp into the academies. Live portal: edu.modelmarket.dev · https://edu.modelmarket.dev/
 - aimarket-sdks: Official AIMarket client SDKs — Dart, TypeScript, and Rust. · https://alexar76.github.io/aicom/
@@ -442,7 +442,7 @@ sequenceDiagram
 
 - **Protocol economics:** [aimarket-whitepaper.md](../aimarket-whitepaper.md)
 - **Reputation / disputes:** [wp §4.3](./whitepaper/en.md#43-reputation--federation)
-- **TEE escrow plugin:** [plugins/docs/killer-feature-tee-escrow.md](https://github.com/alexar76/aimarket-plugins/blob/main/plugins/docs/killer-feature-tee-escrow.md)
+- **Verified escrow (hub):** [plugins/docs/killer-feature-tee-escrow.md](https://github.com/alexar76/aimarket-plugins/blob/main/plugins/docs/killer-feature-tee-escrow.md)
 - **Threat model:** [ecosystem-threat-assessment.md](../ecosystem-threat-assessment.md)
 
 ---

@@ -1,0 +1,176 @@
+{
+  "name": "HISTOR Watch: send MCP changes to Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "5b24f7a5-9500-431f-b6de-04275b9c79cd",
+      "name": "Every 15 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Set the IDs from histor.modelmarket.dev/s/<id> and your Slack channel ID.\nconst serverIds = ['f167b258a178ca2f']; // Example: Formguide\nconst slackChannel = ''; // For example, C0123456789\n\nif (!serverIds.length || serverIds.length > 100 || serverIds.some(id => !/^[0-9a-f]{16}$/.test(id))) {\n  throw new Error('Provide between 1 and 100 HISTOR server IDs (16 lowercase hex characters)');\n}\nif (!/^[CG][A-Z0-9]{8,}$/.test(slackChannel)) {\n  throw new Error('Set slackChannel to the Slack channel ID in the Configure watch node');\n}\nconst watch = [...new Set(serverIds)].sort().join(',');\nconst key = `${slackChannel}:${watch}`;\nconst saved = $getWorkflowStaticData('global').historWatch;\nconst cursor = saved?.key === key ? saved.cursor : null;\nif (cursor !== null && (!Number.isSafeInteger(cursor) || cursor < 0)) {\n  throw new Error('Invalid saved HISTOR cursor');\n}\nconst query = cursor === null ? `limit=1&watch=${watch}` : `limit=10&watch=${watch}&after=${cursor}`;\nreturn [{ json: { key, watch, slackChannel, cursor, url: `https://histor.modelmarket.dev/api/v1/changes?${query}` } }];"
+      },
+      "id": "8f0d3f10-3782-434e-932d-7e199dbbfb79",
+      "name": "Configure watch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "timeout": 10000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "2b545d36-5ecd-4875-bec2-beb4bf830fd3",
+      "name": "Read HISTOR",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const config = $('Configure watch').first().json;\nconst response = $input.first().json;\nconst batch = response.changes;\nif (!Array.isArray(batch) || batch.length > (config.cursor === null ? 1 : 10)) {\n  throw new Error('Unexpected HISTOR changes response');\n}\nconst watched = new Set(config.watch.split(','));\nlet cursor = config.cursor ?? 0;\nfor (const change of batch) {\n  if (!Number.isSafeInteger(change.id) || change.id <= cursor || !watched.has(change.target_id)) {\n    throw new Error('HISTOR returned an out-of-order or unrequested change');\n  }\n  cursor = change.id;\n}\nif (config.cursor === null) {\n  // Start at the current tip for this watch. An empty watch starts at zero.\n  $getWorkflowStaticData('global').historWatch = { key: config.key, cursor };\n  return [];\n}\nif (response.nextCursor !== cursor) throw new Error('HISTOR returned an inconsistent next cursor');\nif (!batch.length) return [];\n\nconst headline = `HISTOR recorded ${batch.length} MCP ${batch.length === 1 ? 'change' : 'changes'}`;\nconst blocks = [{ type: 'header', text: { type: 'plain_text', text: headline } }];\nconst count = value => Array.isArray(value) ? value.length : 0;\nconst tags = 'utm_source=n8n&utm_medium=slack&utm_campaign=histor_watch';\nfor (const change of batch) {\n  // Publisher-controlled strings are plain text. Do not copy tool text or URLs from the response.\n  const name = String(change.title || change.name || change.target_id).replace(/\\s+/gu, ' ').trim().slice(0, 120);\n  const observed = typeof change.observed_at === 'string' && /^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$/.test(change.observed_at)\n    ? change.observed_at : 'UTC time unavailable';\n  const diff = change.summary || {};\n  const server = `https://histor.modelmarket.dev/s/${change.target_id}?${tags}#change-${change.id}`;\n  const record = `https://histor.modelmarket.dev/api/v1/changes/${change.id}?${tags}`;\n  blocks.push({ type: 'section', text: { type: 'plain_text', text: `${name} \u00b7 ${observed}\\nTools: ${count(diff.added)} added, ${count(diff.removed)} removed, ${count(diff.modified)} modified` } });\n  blocks.push({ type: 'context', elements: [{ type: 'mrkdwn', text: `<${server}|View change on HISTOR> \u00b7 <${record}|Exact record #${change.id}>` }] });\n}\nreturn [{ json: { key: config.key, cursor, previousCursor: config.cursor, slack: {\n  channel: config.slackChannel, text: `${headline}. Open HISTOR for change IDs ${batch[0].id}\u2013${cursor}.`,\n  blocks, mrkdwn: false, unfurl_links: false, unfurl_media: false,\n} } }];"
+      },
+      "id": "de7d8001-df63-49e5-962e-2966078c29da",
+      "name": "Format Slack digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://slack.com/api/chat.postMessage",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.slack) }}",
+        "options": {
+          "timeout": 10000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "333590f1-631b-4915-b2ec-ba3c59119ee7",
+      "name": "Post digest to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const result = $input.first().json;\nif (result.ok !== true) {\n  const code = typeof result.error === 'string' && /^[a-z_]+$/.test(result.error) ? result.error : 'unknown_error';\n  throw new Error(`Slack rejected the digest: ${code}`);\n}\nconst { key, cursor, previousCursor } = $('Format Slack digest').first().json;\nconst state = $getWorkflowStaticData('global');\nif (state.historWatch?.key !== key || state.historWatch.cursor !== previousCursor) {\n  throw new Error('The saved watch changed during delivery; keep only one scheduled execution per workflow');\n}\nstate.historWatch = { key, cursor };\nreturn [{ json: { nextCursor: cursor, delivered: true } }];"
+      },
+      "id": "17061556-008d-4fba-b252-cc21d68a2440",
+      "name": "Save cursor after Slack accepts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Every 15 minutes": {
+      "main": [
+        [
+          {
+            "node": "Configure watch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure watch": {
+      "main": [
+        [
+          {
+            "node": "Read HISTOR",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read HISTOR": {
+      "main": [
+        [
+          {
+            "node": "Format Slack digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Slack digest": {
+      "main": [
+        [
+          {
+            "node": "Post digest to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post digest to Slack": {
+      "main": [
+        [
+          {
+            "node": "Save cursor after Slack accepts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC"
+  },
+  "tags": []
+}

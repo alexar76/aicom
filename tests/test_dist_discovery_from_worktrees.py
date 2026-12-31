@@ -65,6 +65,8 @@ def _fake_monorepo(base: Path, location: str) -> Path:
     # project metadata as the live trees, in a folder git ignores.
     _pyproject(root / ".tmp" / "audit-20261128" / "sources" / "alpha", "demo-alpha")
     _pyproject(root / ".tmp-scratch" / "gone", "demo-only-in-tmp-copy")
+    # Kilo keeps its worktrees in .kilo/ (2026-12-27: aimarket-tee was "declared by 2").
+    _pyproject(root / ".kilo" / "worktrees" / "stale" / "alpha", "demo-alpha")
     (root / ".gitignore").write_text("artifacts/**/uv-cache/\n", encoding="utf-8")
     for generated in ("venv", ".cache", "uv-cache", "build", "dist"):
         _pyproject(root / "alpha" / generated / "copied-source", "demo-alpha")
@@ -231,6 +233,25 @@ def test_publish_resolves_names_and_skips_nested_copies(tmp_path, location) -> N
     artifact = _resolve(root, "demo-only-in-artifacts")
     assert artifact.stdout.strip() == "rc=1", (
         f"an artifact-only source snapshot resolved as a publishable project: {artifact.stdout!r}")
+
+
+@pytest.mark.parametrize("git_entry", ["file", "folder"])
+@pytest.mark.parametrize("location", ROOT_LOCATIONS)
+def test_publish_skips_another_checkout_wherever_it_lies(tmp_path, location, git_entry) -> None:
+    """A worktree has a .git file, a clone a .git folder; neither is a second source project."""
+    root = _fake_monorepo(tmp_path, location)
+    other = root / "somewhere" / "deep" / "copy"
+    _pyproject(other / "packages" / "alpha", "demo-alpha")
+    _pyproject(other / "gone", "demo-only-in-another-checkout")
+    if git_entry == "file":
+        (other / ".git").write_text("gitdir: /elsewhere\n", encoding="utf-8")
+    else:
+        (other / ".git").mkdir()
+    (root / ".git").mkdir()  # the root's own .git must not hide its packages
+
+    alpha = _resolve(root, "demo-alpha")
+    assert alpha.stdout.strip() == "PKG=alpha", (alpha.stdout, alpha.stderr)
+    assert _resolve(root, "demo-only-in-another-checkout").stdout.strip() == "rc=1"
 
 
 @pytest.mark.parametrize("location", ROOT_LOCATIONS)

@@ -57,18 +57,26 @@ resolve_package_dir() {
   # `publish_pypi.sh aimarket-histor` stopped on "declared by 2 pyproject.toml files": the
   # unpacked mirror copy and histor/. Refusing was right; such a copy is not a second source
   # project, so it is pruned like the worktree copies.
-  local f name dir
+  #
+  # On 2026-12-27 it was Kilo's worktree: .kilo/worktrees/goldenrod-freckle stopped aimarket-tee
+  # the same way. Naming each tool's folder never ends, so a match inside another checkout (a
+  # folder below $ROOT with a .git of its own: a worktree, a clone, an unpacked mirror) is
+  # skipped wherever it lies. .kilo is still pruned by name, so find does not walk it.
+  local f name dir up
   local -a matches=()
   while IFS= read -r -d '' f; do
     name="$(grep -E '^name = ' "$f" | head -1 | sed -E 's/^name = "([^"]+)".*/\1/')"
     if [[ "$name" == "$arg" ]]; then
       dir="${f%/pyproject.toml}"
+      up="$dir"
+      while [[ "$up" != "$ROOT" && ! -e "$up/.git" ]]; do up="${up%/*}"; done
+      [[ "$up" == "$ROOT" ]] || continue
       matches+=("${dir#"$ROOT"/}")
     fi
   done < <(
     find "$ROOT" -mindepth 1 \
       \( -path "$ROOT/artifacts" -o -name .git -o -name .venv -o -name venv \
-         -o -name node_modules -o -name .claude -o -name .upstreams -o -name site-packages \
+         -o -name node_modules -o -name .claude -o -name .kilo -o -name .upstreams -o -name site-packages \
          -o -name .cache -o -name uv-cache -o -name build -o -name dist \
          -o -name '.tmp*' \) -prune -o \
       -name pyproject.toml \
@@ -175,7 +183,9 @@ venv="${XDG_CACHE_HOME:-$HOME/.cache}/aicom-publish/venv-$("$base_python" -c 'im
 [[ -x "$venv/bin/python" ]] || "$base_python" -m venv "$venv"
 PY="$venv/bin/python"
 echo "== Build Python: $("$PY" -V 2>&1) ($venv) =="
-"$PY" -m pip install --quiet --upgrade pip build twine
+# cryptography: the secret gate below needs it to tell a private key from other binary-looking text. Without the
+# repository's own .venv (a clean worktree) the gate runs in this venv and stopped aimarket-symmartys on 2026-12-27.
+"$PY" -m pip install --quiet --upgrade pip build twine cryptography
 
 # ── Freshness gate ────────────────────────────────────────────────────────────
 # Is the version about to be published actually a NEW version? A distribution whose
@@ -379,10 +389,12 @@ if [[ "$TEST_PYPI" -eq 1 ]]; then
   TOKEN="${TESTPYPI_API_TOKEN:-${PYPI_API_TOKEN:-}}"
   REPO="testpypi"
   URL="https://test.pypi.org/legacy/"
+  INDEX="https://test.pypi.org"
 else
   TOKEN="${PYPI_API_TOKEN:-}"
   REPO="pypi"
   URL="https://upload.pypi.org/legacy/"
+  INDEX="https://pypi.org"
 fi
 
 [[ -n "$TOKEN" ]] || {
@@ -390,9 +402,20 @@ fi
   exit 3
 }
 
+# An interrupted upload is finished by running the same command again: files that already arrived are left out.
+echo "== What $REPO still needs =="
+needed="$("$PY" -I "$ROOT/scripts/pypi_files_to_upload.py" "$INDEX" dist/*)"
+if [[ -z "$needed" ]]; then
+  echo "OK nothing to upload: this version of $(basename "$PKG") is complete on $REPO"
+  exit 0
+fi
+upload=()
+while IFS= read -r file; do upload+=("$file"); done <<< "$needed"
+printf '  %s\n' "${upload[@]}"
+
 echo "== Upload to $REPO =="
 TWINE_USERNAME=__token__ TWINE_PASSWORD="$TOKEN" \
-  "$PY" -m twine upload $([[ "$VERBOSE" -eq 1 ]] && echo --verbose) --repository-url "$URL" dist/*
+  "$PY" -m twine upload $([[ "$VERBOSE" -eq 1 ]] && echo --verbose) --repository-url "$URL" "${upload[@]}"
 
 echo "OK published $(basename "$PKG") to $REPO"
 if [[ "$REPO" == "pypi" ]]; then

@@ -48,6 +48,13 @@ class SearchTests(unittest.TestCase):
         self.assertNotIn("atli",plans[1])
         self.assertNotIn("tutu",plans[2])
 
+    def test_plan_code_from_sku(self):
+        self.offers[0]["url"]=TUTU+"france/"
+        self.offers[1]["url"]=TUTU+"france/?ref=x"
+        plans=self.match()["plans"]
+        self.assertEqual(plans[0]["tutu"],[399,"abc-1"])
+        self.assertNotIn("tutu",plans[1])
+
     def test_reject(self):
         for update in ({"price":"0"},{"price":"4.999"},{"availability":"sold out"},
                        {"url":TUTU+"france/?plan=abc&redirect=other"}):

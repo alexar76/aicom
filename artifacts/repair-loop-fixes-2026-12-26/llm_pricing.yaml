@@ -1,0 +1,5 @@
+# Prices for the monthly repair budget, USD per 1M tokens, 2026-12-26. DeepSeek is booked at its peak price
+# (01-04 and 06-10 UTC on weekdays); the rest of the time it costs half. Without this file both were guessed.
+models:
+  deepseek-flash: {input_per_mtok: 0.30, output_per_mtok: 1.20, blended_per_mtok: 0.75}
+  qwen/qwen4-max: {input_per_mtok: 1.42, output_per_mtok: 4.27, blended_per_mtok: 2.8}

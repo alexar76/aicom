@@ -34,20 +34,39 @@ GUIDES: dict[str, dict[str, Any]] = {
                  "that was checked is not the one connected to.",
         "right": "Resolve once, check EVERY address that lookup returns, connect to an address that passed. Put that "
                  "address in the URL, keep the name in the Host header and, for HTTPS, in TLS SNI via httpx "
-                 "`extensions={'sni_hostname': name}` so the certificate is still verified against the name.",
-        "never": ["Calling getaddrinfo (or a helper) again after the check and connecting to that new, unchecked "
+                 "`extensions={'sni_hostname': name}` so the certificate is still verified against the name. "
+                 "Refuse in every other case: if the lookup fails, gives no address, or gives any non-public one, "
+                 "raise, and answer with the error this function already returns for an unsafe URL. No request is "
+                 "sent then.",
+        "never": ["Changing what the request says. Check and pin the FULL URL that is requested, path included (not only "
+                  "its base), and keep every path, parameter, header name and body field exactly as it was.",
+                  "Falling back to the original URL when the lookup fails or an address is refused (`except OSError: "
+                  "return url`, `if bad: return url`). That is the request by name again, exactly when the answer is "
+                  "bad.",
+                  "Mixing urlsplit and urlparse: only urlparse's result has `.params`; urlunsplit takes 5 parts, "
+                  "urlunparse 6.",
+                  "Putting the exception's text in the answer (`detail: str(exc)`): it names the inner address the "
+                  "caller was looking for. Keep the message the function already gives.",
+                  "Calling getaddrinfo (or a helper) again after the check and connecting to that new, unchecked "
                   "answer. It is the same gap with one more step, and the gate now rejects it.",
                   "Requesting https://<ip>/ without Host and sni_hostname: the TLS handshake fails.",
                   "Adding `# vx-ok:` or any comment that silences the check."],
         "references": [("aimarket-mcp/aimarket_mcp/security.py", ("_non_public", "_validated_ips", "pin_target",
                                                                  "safe_post")),
                        ("atlas/atlas/delivery.py", ("_is_public", "_delivery_target"))],
+        # When the file already imports this package, its helper is there at run time: call it, do not rewrite it.
+        "helpers": {"aimarket_hub": ("aimarket-hub/aimarket_hub/outbound_http.py",
+                                     ("_pin_target", "_checked_target", "prepare_safe_request_async"),
+                                     "`target, headers, extensions = await prepare_safe_request_async(url)` from "
+                                     "aimarket_hub.outbound_http. It raises ValueError when the address must not be "
+                                     "called; if the import itself fails, refuse too.")},
     },
     "VX-918-UNPINNED-RETURN": {
         "wrong": "A helper that is meant to pin the target returns the URL it was given for HTTPS, so the caller "
                  "connects by name.",
         "right": "Return the checked address for every scheme, with the name for the Host header and sni_hostname.",
-        "never": ["Leaving HTTPS on the name because 'pinning breaks TLS': sni_hostname keeps verification."],
+        "never": ["Leaving HTTPS on the name because 'pinning breaks TLS': sni_hostname keeps verification.",
+                  "Returning the URL as it came when the lookup fails or an address is not public: raise instead."],
         "references": [("aimarket-mcp/aimarket_mcp/security.py", ("_validated_ips", "pin_target"))],
     },
     "VX-FWD-HEADER-TRUST": {
@@ -104,8 +123,27 @@ def _functions(source: str, names: tuple[str, ...]) -> str:
     return "\n\n".join(text for _, text in sorted(parts))
 
 
-def guide_block(ticket: dict[str, Any], code_root: str, read_is_denied=None, redact=None) -> str:
-    """The prompt section for a code finding: what is wrong, the fix this repo uses, and that fix's source."""
+def _imported_packages(files: dict[str, str] | None) -> set[str]:
+    out: set[str] = set()
+    for source in (files or {}).values():
+        try:
+            tree = ast.parse(source)
+        except (SyntaxError, ValueError):
+            continue
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                out |= {a.name.split(".")[0] for a in node.names}
+            elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+                out.add(node.module.split(".")[0])
+    return out
+
+
+def guide_block(ticket: dict[str, Any], code_root: str, read_is_denied=None, redact=None,
+                files: dict[str, str] | None = None) -> str:
+    """The prompt section for a code finding: what is wrong, the fix this repo uses, and that fix's source.
+
+    ``files`` is the source being fixed: when it already imports a package that has the fix as a helper, the model
+    is shown that helper alone and told to call it."""
     rule, function = rule_and_function(ticket)
     guide = GUIDES.get(rule)
     if not guide:
@@ -113,7 +151,9 @@ def guide_block(ticket: dict[str, Any], code_root: str, read_is_denied=None, red
     refs: list[str] = []
     budget = MAX_GUIDE_REFERENCE_CHARS
     root = os.path.realpath(code_root) if code_root else ""
-    for rel, names in guide["references"]:
+    packages = _imported_packages(files)
+    helper = next((h for package, h in guide.get("helpers", {}).items() if package in packages), None)
+    for rel, names in ([helper[:2]] if helper else guide["references"]):
         if not root or budget <= 0 or (read_is_denied and read_is_denied(rel)):
             continue
         path = os.path.realpath(os.path.join(root, rel))
@@ -126,7 +166,7 @@ def guide_block(ticket: dict[str, Any], code_root: str, read_is_denied=None, red
         except OSError:
             continue
         if redact:
-            text, _ = redact(text)
+            text, _ = redact(text, rel)
         if text:
             text = text[:budget]
             budget -= len(text)
@@ -136,9 +176,11 @@ def guide_block(ticket: dict[str, Any], code_root: str, read_is_denied=None, red
             f"  What is wrong: {guide['wrong']}\n"
             f"  The fix: {guide['right']}\n"
             f"  Never:\n{never}\n"
-            "  Your rewrite is checked with the same rule before it is pushed, and a person reviews the branch.\n"
-            "  Follow the shape of the reference below; you may not edit the reference files, so if the component\n"
-            "  cannot import them, write the same logic inside the file you are fixing.\n\n"
+            "  Your rewrite is checked with the same rules before it is pushed, and a person reviews the branch.\n"
+            + (f"  This file already imports the package that has the fix, so call it: {helper[2]}\n"
+               "  Do not write your own copy.\n\n" if helper else
+               "  Follow the shape of the reference below; you may not edit the reference files, so if the component\n"
+               "  cannot import them, write the same logic inside the file you are fixing.\n\n")
             + "\n\n".join(refs) + ("\n" if refs else ""))
 
 
@@ -167,9 +209,14 @@ def _scanner(code_root: str):
     return module
 
 
+def can_check(ticket: dict[str, Any], code_root: str) -> bool:
+    """Whether `still_matches` really runs a rule here, so that its "" means "gone" and not "could not look"."""
+    return bool(rule_and_function(ticket)[0] and code_root and _scanner(code_root) is not None)
+
+
 def still_matches(ticket: dict[str, Any], before: dict[str, str], rewrites: dict[str, str],
                   code_root: str) -> str:
-    """The finding's rule run on the rewrite, as MOMUS's gate will run it. "" when the rewrite no longer matches.
+    """MOMUS's rules run on the rewrite, as its gate will run them. "" when the finding is gone and no new one came.
 
     Acceptance marks count only if they were in the file before the patch, as at the gate."""
     rule, function = rule_and_function(ticket)
@@ -181,8 +228,11 @@ def still_matches(ticket: dict[str, Any], before: dict[str, str], rewrites: dict
         return ""
     for rel, new in rewrites.items():
         honored = scanner.ok_marks(before.get(rel, ""))
+        known = {(f.rule, f.function) for f in scanner.scan_file(rel, before.get(rel, ""))}
         for f in scanner.scan_file(rel, new, honored=honored):
             if f.rule == rule and (f.function == function or f.function.endswith("." + function)
                                    or function.endswith("." + f.function)):
-                return f"{rel}:{f.line} {f.rule} in {f.function}: {f.message}"
+                return f"the finding is still there: {rel}:{f.line} {f.rule} in {f.function}: {f.message}"
+            if (f.rule, f.function) not in known:
+                return f"the patch adds a new finding: {rel}:{f.line} {f.rule} in {f.function}: {f.message}"
     return ""

@@ -28,22 +28,18 @@ def test_github_project_pages_prefix_atlas_assets():
         assert (out / "ecosystem-atlas/assets/scene.js").is_file()
 
 
-def test_github_project_pages_language_switcher_keeps_base_and_preference():
-    """Switcher must target /aicom/… and must not forever fight navigator.language."""
+def test_github_project_pages_language_switcher_keeps_base_and_english_stays_default():
+    """Switcher must target /aicom/…; no page sends a visitor to another language by the browser's setting."""
     with tempfile.TemporaryDirectory(prefix="atlas-lang-") as tmp:
         out = Path(tmp)
         build(out, "https://alexar76.github.io/aicom")
         ru = (out / "ru" / "index.html").read_text()
         assert 'href="/aicom/" lang="en"' in ru
-        assert 'href="/aicom/ru/" lang="ru"' in ru
-        assert 'href="/aicom/es/" lang="es"' in ru
-        assert 'href="/aicom/fr/" lang="fr"' in ru
-        assert 'href="/aicom/zh/" lang="zh"' in ru
-        assert "aicom-ecosystem-lang" in ru
-        assert "localStorage.getItem(key)" in ru
-        # Once a choice (or deep locale) is stored, do not redirect away.
-        assert "if(stored)" in ru and "return;" in ru
-        assert "if(c!=='en')" in ru
+        for code, path in (("ru", "ru"), ("es", "es"), ("fr", "fr"), ("zh", "zh"), ("pt-BR", "pt-br"), ("ja", "ja"), ("de", "de")):
+            assert f'href="/aicom/{path}/" lang="{code}"' in ru
+        for page in (out / "index.html", out / "ru" / "index.html"):
+            html = page.read_text()
+            assert "navigator.language" not in html and "location.replace" not in html
 
 
 def test_apex_host_keeps_root_absolute_atlas_assets():
@@ -55,4 +51,4 @@ def test_apex_host_keeps_root_absolute_atlas_assets():
         assert 'src="/ecosystem-atlas/assets/scene.js' in html
         assert 'href="/aicom/' not in html
         assert '<link rel="canonical" href="https://ecosystem.modelmarket.dev/">' in html
-        assert "aicom-ecosystem-lang" in html
+        assert "navigator.language" not in html

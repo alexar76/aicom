@@ -32,7 +32,7 @@ def merge_prs(clone: Path, merge_prs: str | None, mode: str = "live", root: Path
     env = {k: v for k, v in os.environ.items() if k != "MERGE_PRS"}
     if merge_prs is not None:
         env["MERGE_PRS"] = merge_prs
-    env["ROOT"] = str(root or clone.parent / "no-root")
+    env["ROOT"] = str(root or ROOT)
     env |= {"GIT_CONFIG_GLOBAL": os.devnull,
            "GIT_AUTHOR_NAME": MIRROR[0], "GIT_AUTHOR_EMAIL": MIRROR[1],
            "GIT_COMMITTER_NAME": MIRROR[0], "GIT_COMMITTER_EMAIL": MIRROR[1]}
@@ -45,6 +45,8 @@ def test_the_standard_run_reads_the_list_from_the_file(satellite, tmp_path):
     root = tmp_path / "root"
     (root / "scripts").mkdir(parents=True)
     (root / "scripts/satellite-merge-prs.txt").write_text("# pending outside PRs\n\nhub:3\nwarden:16  # Staford\n")
+    for name in ("sanitize_git_commit_meta.py", "rewrite_pr_agent_trailers.py"):
+        (root / "scripts" / name).write_text((ROOT / "scripts" / name).read_text())
     export_monorepo(clone)
     run = merge_prs(clone, None, root=root)
     assert run.returncode == 0, run.stderr
@@ -119,11 +121,41 @@ def test_a_pull_request_already_in_the_history_is_left_alone(satellite):
     assert git(clone, "rev-parse", "HEAD") == head
 
 
-def test_entries_for_other_satellites_bad_entries_and_mirror_mode(satellite):
+def test_agent_trailers_are_cut_and_the_human_author_stays(satellite):
+    clone, pr_head = satellite
+    git(clone, "fetch", "-q", "origin", "refs/pull/16/head")
+    git(clone, "checkout", "-q", "--detach", pr_head)
+    message = (
+        "feat(wrap): call records\n\n"
+        "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n"
+        "Co-Authored-By: Staford Titus Selvaraj <33339963+stafordtituss@users.noreply.github.com>\n"
+        "Signed-off-by: Staford Titus Selvaraj <33339963+stafordtituss@users.noreply.github.com>\n"
+    )
+    git(clone, "commit", "--amend", "-qm", message, author=OUTSIDE)
+    rewritten_source = git(clone, "rev-parse", "HEAD")
+    git(clone, "push", "-q", "--force", "origin", f"{rewritten_source}:refs/pull/16/head")
+    git(clone, "checkout", "-q", "main")
+    export_monorepo(clone)
+    run = merge_prs(clone, "warden:16")
+    assert run.returncode == 0, run.stderr
+    recorded = git(clone, "log", "-1", "--format=%P").split()[1]
+    assert recorded != rewritten_source
+    body = git(clone, "log", "-1", "--format=%B", recorded)
+    assert "Claude" not in body and "anthropic.com" not in body
+    assert "Co-Authored-By: Staford Titus Selvaraj" in body
+    assert "Signed-off-by: Staford Titus Selvaraj" in body
+    assert git(clone, "log", "-1", "--format=%an", recorded) == OUTSIDE[0]
+    git(clone, "merge-base", "--is-ancestor", recorded, "HEAD")
+    git(clone, "add", "-A")
+    git(clone, "commit", "-qm", SYNC)
+    git(clone, "push", "-q", "origin", "HEAD:main")
+
+
+def test_entries_for_other_satellites_bad_entries_and_mirror_mode(satellite, tmp_path):
     clone, _ = satellite
     tip = git(clone, "rev-parse", "HEAD")
     assert merge_prs(clone, "hub:3").returncode == 0
     assert merge_prs(clone, "warden:x").returncode == 1
     assert merge_prs(clone, "warden:16", mode="mirror").returncode == 1
-    assert merge_prs(clone, "").returncode == 0
+    assert merge_prs(clone, "", root=tmp_path / "no-list").returncode == 0
     assert git(clone, "rev-parse", "HEAD") == tip

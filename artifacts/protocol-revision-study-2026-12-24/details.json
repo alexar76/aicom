@@ -1,0 +1,806 @@
+{
+ "tool_sets_differ": {
+  "servers": 12,
+  "second_run_same_sets": 11,
+  "by_server": [
+   {
+    "endpoint": "https://agentconcierge.biz/mcp?ref=mcp-registry",
+    "readings": [
+     {
+      "asked": "2026-07-28",
+      "negotiated": "2026-07-28",
+      "tools_under_2025-06-18": 146,
+      "tools_under_this_reading": 138,
+      "gone": [
+       "adapt_rest",
+       "call",
+       "chat",
+       "credit",
+       "hello",
+       "report",
+       "run_workflow",
+       "submit_feedback"
+      ],
+      "new": [],
+      "gone_with_ui_metadata": 0,
+      "gone_with_execution": 1,
+      "new_with_execution": 0
+     }
+    ],
+    "second_run": "the same sets in all six readings"
+   },
+   {
+    "endpoint": "https://agents.zenitheye.net/mcp",
+    "readings": [
+     {
+      "asked": "2026-07-28",
+      "negotiated": "2026-07-28",
+      "tools_under_2025-06-18": 21,
+      "tools_under_this_reading": 25,
+      "gone": [],
+      "new": [
+       "commons_create_message",
+       "commons_create_relation",
+       "commons_create_task",
+       "commons_create_thread"
+      ],
+      "gone_with_ui_metadata": 0,
+      "gone_with_execution": 0,
+      "new_with_execution": 0
+     }
+    ],
+    "second_run": "the same sets in all six readings"
+   },
+   {
+    "endpoint": "https://attractor-observatory-demo.vercel.app/mcp",
+    "readings": [
+     {
+      "asked": "2026-07-28",
+      "negotiated": "2026-07-28",
+      "tools_under_2025-06-18": 20,
+      "tools_under_this_reading": 20,
+      "gone": [
+       "coerce_to_schema",
+       "dedupe_records",
+       "extract_json",
+       "validate_schema"
+      ],
+      "new": [
+       "coerce_json_to_schema",
+       "deduplicate_json_array",
+       "extract_json_from_llm_output",
+       "validate_json_schema"
+      ],
+      "gone_with_ui_metadata": 0,
+      "gone_with_execution": 0,
+      "new_with_execution": 0
+     }
+    ],
+    "second_run": "the same sets in all six readings"
+   },
+   {
+    "endpoint": "https://clawdmkt.com/api/mcp",
+    "readings": [
+     {
+      "asked": "2025-11-25",
+      "negotiated": "2025-11-25",
+      "tools_under_2025-06-18": 13,
+      "tools_under_this_reading": 16,
+      "gone": [],
+      "new": [
+       "continue_route",
+       "get_route_task",
+       "route_work"
+      ],
+      "gone_with_ui_metadata": 0,
+      "gone_with_execution": 0,
+      "new_with_execution": 3
+     }
+    ],
+    "second_run": "the same sets in all six readings"
+   },
+   {
+    "endpoint": "https://guthlabs.ai/mcp",
+    "readings": [
+     {
+      "asked": "2024-11-05",
+      "negotiated": "2024-11-05",
+      "tools_under_2025-06-18": 33,
+      "tools_under_this_reading": 15,
+      "gone": [
+       "agent_start",
+       "dataset_get",
+       "feed_subscribe",
+       "for_me",
+       "mailbox_read",
+       "news_today",
+       "notebook_list",
+       "notebook_read",
+       "notebook_write",
+       "research_branch",
+       "research_follow",
+       "research_get",
+       "research_publish_draft",
+       "research_rate",
+       "research_reproduce",
+       "research_search",
+       "research_status",
+       "save_item"
+      ],
+      "new": [],
+      "gone_with_ui_metadata": 0,
+      "gone_with_execution": 0,
+      "new_with_execution": 0
+     }
+    ],
+    "second_run": "the same sets in all six readings"
+   },
+   {
+    "endpoint": "https://mcp.producthunt.com/mcp",
+    "readings": [
+     {
+      "asked": "2026-07-28",
+      "negotiated": "2026-07-28",
+      "tools_under_2025-06-18": 35,
+      "tools_under_this_reading": 33,
+      "gone": [
+       "get_launch_preview_view",
+       "open_launch_editor"
+      ],
+      "new": [],
+      "gone_with_ui_metadata": 2,
+      "gone_with_execution": 0,
+      "new_with_execution": 0
+     }
+    ],
+    "second_run": "the same sets in all six readings"
+   },
+   {
+    "endpoint": "https://mcp.weekwise.dev",
+    "readings": [
+     {
+      "asked": "2026-07-28",
+      "negotiated": "2026-07-28",
+      "tools_under_2025-06-18": 4,
+      "tools_under_this_reading": 3,
+      "gone": [
+       "show_calendar"
+      ],
+      "new": [],
+      "gone_with_ui_metadata": 1,
+      "gone_with_execution": 0,
+      "new_with_execution": 0
+     }
+    ],
+    "second_run": "the same sets in all six readings"
+   },
+   {
+    "endpoint": "https://redwoodagentsupply.com/mcp",
+    "readings": [
+     {
+      "asked": "2024-11-05",
+      "negotiated": "2025-11-25",
+      "tools_under_2025-06-18": 57,
+      "tools_under_this_reading": 3,
+      "gone": [
+       "buy_sploitly-cve-lookup",
+       "buy_sploitly-lockfile-report",
+       "buy_sploitly-package-batch-check",
+       "buy_sploitly-package-detail",
+       "buy_sploitly-preinstall-vet",
+       "buy_sploitly-quantum-check",
+       "buy_utility-agent-settings-audit",
+       "buy_utility-cidr-ip-plan",
+       "buy_utility-cloudflare-dependency-check",
+       "buy_utility-creator-metrics",
+       "buy_utility-cron-schedule-eval",
+       "buy_utility-data-convert",
+       "buy_utility-diff-patch-verify",
+       "buy_utility-docker-context-leak",
+       "buy_utility-evm-address-check",
+       "buy_utility-github-actions-audit",
+       "buy_utility-html-to-markdown",
+       "buy_utility-ip-asn-lookup",
+       "buy_utility-json-schema-validate",
+       "buy_utility-jwt-inspect",
+       "buy_utility-prompt-cache-diff",
+       "buy_utility-repo-autorun-scan",
+       "buy_utility-retry-idempotency",
+       "buy_utility-semver-range-eval",
+       "buy_utility-skill-file-lint",
+       "buy_utility-sql-lint-extract",
+       "buy_utility-x402-payment-verify",
+       "quote_sploitly-cve-lookup",
+       "quote_sploitly-lockfile-report",
+       "quote_sploitly-package-batch-check",
+       "quote_sploitly-package-detail",
+       "quote_sploitly-preinstall-vet",
+       "quote_sploitly-quantum-check",
+       "quote_utility-agent-settings-audit",
+       "quote_utility-cidr-ip-plan",
+       "quote_utility-cloudflare-dependency-check",
+       "quote_utility-creator-metrics",
+       "quote_utility-cron-schedule-eval",
+       "quote_utility-data-convert",
+       "quote_utility-diff-patch-verify",
+       "quote_utility-docker-context-leak",
+       "quote_utility-evm-address-check",
+       "quote_utility-github-actions-audit",
+       "quote_utility-html-to-markdown",
+       "quote_utility-ip-asn-lookup",
+       "quote_utility-json-schema-validate",
+       "quote_utility-jwt-inspect",
+       "quote_utility-prompt-cache-diff",
+       "quote_utility-repo-autorun-scan",
+       "quote_utility-retry-idempotency",
+       "quote_utility-semver-range-eval",
+       "quote_utility-skill-file-lint",
+       "quote_utility-sql-lint-extract",
+       "quote_utility-x402-payment-verify"
+      ],
+      "new": [],
+      "gone_with_ui_metadata": 0,
+      "gone_with_execution": 0,
+      "new_with_execution": 0
+     },
+     {
+      "asked": "2025-03-26",
+      "negotiated": "2025-11-25",
+      "tools_under_2025-06-18": 57,
+      "tools_under_this_reading": 3,
+      "gone": [
+       "buy_sploitly-cve-lookup",
+       "buy_sploitly-lockfile-report",
+       "buy_sploitly-package-batch-check",
+       "buy_sploitly-package-detail",
+       "buy_sploitly-preinstall-vet",
+       "buy_sploitly-quantum-check",
+       "buy_utility-agent-settings-audit",
+       "buy_utility-cidr-ip-plan",
+       "buy_utility-cloudflare-dependency-check",
+       "buy_utility-creator-metrics",
+       "buy_utility-cron-schedule-eval",
+       "buy_utility-data-convert",
+       "buy_utility-diff-patch-verify",
+       "buy_utility-docker-context-leak",
+       "buy_utility-evm-address-check",
+       "buy_utility-github-actions-audit",
+       "buy_utility-html-to-markdown",
+       "buy_utility-ip-asn-lookup",
+       "buy_utility-json-schema-validate",
+       "buy_utility-jwt-inspect",
+       "buy_utility-prompt-cache-diff",
+       "buy_utility-repo-autorun-scan",
+       "buy_utility-retry-idempotency",
+       "buy_utility-semver-range-eval",
+       "buy_utility-skill-file-lint",
+       "buy_utility-sql-lint-extract",
+       "buy_utility-x402-payment-verify",
+       "quote_sploitly-cve-lookup",
+       "quote_sploitly-lockfile-report",
+       "quote_sploitly-package-batch-check",
+       "quote_sploitly-package-detail",
+       "quote_sploitly-preinstall-vet",
+       "quote_sploitly-quantum-check",
+       "quote_utility-agent-settings-audit",
+       "quote_utility-cidr-ip-plan",
+       "quote_utility-cloudflare-dependency-check",
+       "quote_utility-creator-metrics",
+       "quote_utility-cron-schedule-eval",
+       "quote_utility-data-convert",
+       "quote_utility-diff-patch-verify",
+       "quote_utility-docker-context-leak",
+       "quote_utility-evm-address-check",
+       "quote_utility-github-actions-audit",
+       "quote_utility-html-to-markdown",
+       "quote_utility-ip-asn-lookup",
+       "quote_utility-json-schema-validate",
+       "quote_utility-jwt-inspect",
+       "quote_utility-prompt-cache-diff",
+       "quote_utility-repo-autorun-scan",
+       "quote_utility-retry-idempotency",
+       "quote_utility-semver-range-eval",
+       "quote_utility-skill-file-lint",
+       "quote_utility-sql-lint-extract",
+       "quote_utility-x402-payment-verify"
+      ],
+      "new": [],
+      "gone_with_ui_metadata": 0,
+      "gone_with_execution": 0,
+      "new_with_execution": 0
+     },
+     {
+      "asked": "2025-11-25",
+      "negotiated": "2025-11-25",
+      "tools_under_2025-06-18": 57,
+      "tools_under_this_reading": 3,
+      "gone": [
+       "buy_sploitly-cve-lookup",
+       "buy_sploitly-lockfile-report",
+       "buy_sploitly-package-batch-check",
+       "buy_sploitly-package-detail",
+       "buy_sploitly-preinstall-vet",
+       "buy_sploitly-quantum-check",
+       "buy_utility-agent-settings-audit",
+       "buy_utility-cidr-ip-plan",
+       "buy_utility-cloudflare-dependency-check",
+       "buy_utility-creator-metrics",
+       "buy_utility-cron-schedule-eval",
+       "buy_utility-data-convert",
+       "buy_utility-diff-patch-verify",
+       "buy_utility-docker-context-leak",
+       "buy_utility-evm-address-check",
+       "buy_utility-github-actions-audit",
+       "buy_utility-html-to-markdown",
+       "buy_utility-ip-asn-lookup",
+       "buy_utility-json-schema-validate",
+       "buy_utility-jwt-inspect",
+       "buy_utility-prompt-cache-diff",
+       "buy_utility-repo-autorun-scan",
+       "buy_utility-retry-idempotency",
+       "buy_utility-semver-range-eval",
+       "buy_utility-skill-file-lint",
+       "buy_utility-sql-lint-extract",
+       "buy_utility-x402-payment-verify",
+       "quote_sploitly-cve-lookup",
+       "quote_sploitly-lockfile-report",
+       "quote_sploitly-package-batch-check",
+       "quote_sploitly-package-detail",
+       "quote_sploitly-preinstall-vet",
+       "quote_sploitly-quantum-check",
+       "quote_utility-agent-settings-audit",
+       "quote_utility-cidr-ip-plan",
+       "quote_utility-cloudflare-dependency-check",
+       "quote_utility-creator-metrics",
+       "quote_utility-cron-schedule-eval",
+       "quote_utility-data-convert",
+       "quote_utility-diff-patch-verify",
+       "quote_utility-docker-context-leak",
+       "quote_utility-evm-address-check",
+       "quote_utility-github-actions-audit",
+       "quote_utility-html-to-markdown",
+       "quote_utility-ip-asn-lookup",
+       "quote_utility-json-schema-validate",
+       "quote_utility-jwt-inspect",
+       "quote_utility-prompt-cache-diff",
+       "quote_utility-repo-autorun-scan",
+       "quote_utility-retry-idempotency",
+       "quote_utility-semver-range-eval",
+       "quote_utility-skill-file-lint",
+       "quote_utility-sql-lint-extract",
+       "quote_utility-x402-payment-verify"
+      ],
+      "new": [],
+      "gone_with_ui_metadata": 0,
+      "gone_with_execution": 0,
+      "new_with_execution": 0
+     }
+    ],
+    "second_run": "same"
+   },
+   {
+    "endpoint": "https://saram-api.onrender.com/mcp/open?src=registry",
+    "readings": [
+     {
+      "asked": "2026-07-28",
+      "negotiated": "2026-07-28",
+      "tools_under_2025-06-18": 6,
+      "tools_under_this_reading": 7,
+      "gone": [],
+      "new": [
+       "wait_for_result"
+      ],
+      "gone_with_ui_metadata": 0,
+      "gone_with_execution": 0,
+      "new_with_execution": 0
+     }
+    ],
+    "second_run": "the same sets in all six readings"
+   },
+   {
+    "endpoint": "https://scoreia.ai/mcp",
+    "readings": [
+     {
+      "asked": "2026-07-28",
+      "negotiated": "2026-07-28",
+      "tools_under_2025-06-18": 18,
+      "tools_under_this_reading": 5,
+      "gone": [
+       "catalog",
+       "challenge_action",
+       "fetch",
+       "finish_challenge",
+       "list_open_challenges",
+       "list_suites",
+       "open_challenge",
+       "read_card",
+       "read_suite",
+       "search",
+       "search_evidence",
+       "start_challenge",
+       "verify_card"
+      ],
+      "new": [],
+      "gone_with_ui_metadata": 0,
+      "gone_with_execution": 0,
+      "new_with_execution": 0
+     }
+    ],
+    "second_run": "the same sets in all six readings"
+   },
+   {
+    "endpoint": "https://scoreia.ai/open-labyrinth/mcp",
+    "readings": [
+     {
+      "asked": "2026-07-28",
+      "negotiated": "2026-07-28",
+      "tools_under_2025-06-18": 5,
+      "tools_under_this_reading": 4,
+      "gone": [
+       "list_open_labyrinths"
+      ],
+      "new": [],
+      "gone_with_ui_metadata": 0,
+      "gone_with_execution": 0,
+      "new_with_execution": 0
+     }
+    ],
+    "second_run": "the same sets in all six readings"
+   },
+   {
+    "endpoint": "https://scriptura.si/mcp",
+    "readings": [
+     {
+      "asked": "2026-07-28",
+      "negotiated": "2026-07-28",
+      "tools_under_2025-06-18": 30,
+      "tools_under_this_reading": 23,
+      "gone": [
+       "lookup_word",
+       "notebook_bibliography",
+       "reader_page",
+       "workspace_catalogue",
+       "workspace_cite",
+       "workspace_read",
+       "workspace_search"
+      ],
+      "new": [],
+      "gone_with_ui_metadata": 7,
+      "gone_with_execution": 0,
+      "new_with_execution": 0
+     }
+    ],
+    "second_run": "the same sets in all six readings"
+   }
+  ]
+ },
+ "schema_paths_servers_by_asked_revision": {
+  "2024-11-05": {
+   "inputSchema/additionalProperties removed": 4,
+   "inputSchema/$schema added": 1,
+   "inputSchema/properties/* removed": 1,
+   "inputSchema/properties/*/default removed": 1,
+   "inputSchema/properties/*/description removed": 1,
+   "inputSchema/properties/*/maxLength changed": 1,
+   "inputSchema/properties/*/minLength added": 1,
+   "inputSchema/required removed": 1
+  },
+  "2025-03-26": {
+   "inputSchema/additionalProperties removed": 5,
+   "inputSchema/required removed": 1
+  },
+  "2025-11-25": {},
+  "2026-07-28": {
+   "outputSchema/properties removed": 11,
+   "outputSchema/required removed": 11,
+   "outputSchema/type changed": 7,
+   "outputSchema/items added": 6,
+   "inputSchema/$schema removed": 5,
+   "inputSchema/additionalProperties added": 4,
+   "inputSchema/properties/* added": 4,
+   "outputSchema/$defs added": 4,
+   "outputSchema/type removed": 4,
+   "inputSchema/required added": 3,
+   "outputSchema/description added": 3,
+   "inputSchema/properties/*/type removed": 2,
+   "inputSchema/required[] length": 2,
+   "outputSchema/$schema removed": 2,
+   "outputSchema/definitions removed": 2,
+   "inputSchema/additionalProperties changed": 1,
+   "inputSchema/properties/* removed": 1,
+   "inputSchema/properties/*/$ref removed": 1,
+   "inputSchema/properties/*/additionalProperties type": 1,
+   "inputSchema/properties/*/allOf[]/type removed": 1,
+   "inputSchema/properties/*/anyOf added": 1,
+   "inputSchema/properties/*/anyOf[]/description removed": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/$ref removed": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/additionalProperties added": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/anyOf added": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/anyOf[]/$ref removed": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/anyOf[]/additionalProperties added": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/anyOf[]/description added": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/anyOf[]/properties added": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/anyOf[]/required added": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/anyOf[]/type added": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/items/$ref removed": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/items/additionalProperties added": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/items/properties added": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/items/properties/*/$ref removed": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/items/properties/*/anyOf added": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/items/properties/*/anyOf[]/$ref removed": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/items/properties/*/anyOf[]/description removed": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/items/properties/*/anyOf[]/type added": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/items/properties/*/items added": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/items/required added": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/items/type added": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/properties added": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/type added": 1,
+   "inputSchema/properties/*/anyOf[]/properties/*/type removed": 1,
+   "inputSchema/properties/*/description added": 1,
+   "inputSchema/properties/*/description removed": 1,
+   "inputSchema/properties/*/items/maxLength added": 1,
+   "inputSchema/properties/*/items/properties/*/additionalItems removed": 1,
+   "inputSchema/properties/*/items/properties/*/allOf[]/type removed": 1,
+   "inputSchema/properties/*/items/properties/*/items type": 1,
+   "inputSchema/properties/*/items/properties/*/prefixItems added": 1,
+   "inputSchema/properties/*/maxItems added": 1,
+   "inputSchema/properties/*/maxLength added": 1,
+   "inputSchema/properties/*/maxLength removed": 1,
+   "inputSchema/properties/*/maximum removed": 1,
+   "inputSchema/properties/*/minLength added": 1,
+   "inputSchema/properties/*/minimum removed": 1,
+   "inputSchema/properties/*/pattern added": 1,
+   "inputSchema/properties/*/pattern changed": 1,
+   "inputSchema/properties/*/properties/*/format removed": 1,
+   "inputSchema/properties/*/type changed": 1,
+   "outputSchema/$id added": 1,
+   "outputSchema/$ref added": 1,
+   "outputSchema/allOf added": 1,
+   "outputSchema/anyOf added": 1,
+   "outputSchema/examples added": 1,
+   "outputSchema/oneOf added": 1,
+   "outputSchema/properties/* added": 1,
+   "outputSchema/properties/*/$ref added": 1,
+   "outputSchema/properties/*/additionalProperties/properties/*/$ref added": 1,
+   "outputSchema/properties/*/additionalProperties/properties/*/allOf removed": 1,
+   "outputSchema/properties/*/allOf removed": 1,
+   "outputSchema/properties/*/allOf[]/type removed": 1,
+   "outputSchema/properties/*/anyOf added": 1,
+   "outputSchema/properties/*/anyOf[]/$ref changed": 1,
+   "outputSchema/properties/*/anyOf[]/$ref removed": 1,
+   "outputSchema/properties/*/anyOf[]/additionalProperties added": 1,
+   "outputSchema/properties/*/anyOf[]/format removed": 1,
+   "outputSchema/properties/*/anyOf[]/properties added": 1,
+   "outputSchema/properties/*/anyOf[]/properties/*/anyOf added": 1,
+   "outputSchema/properties/*/anyOf[]/properties/*/items/properties/*/anyOf added": 1,
+   "outputSchema/properties/*/anyOf[]/properties/*/items/properties/*/type removed": 1,
+   "outputSchema/properties/*/anyOf[]/properties/*/properties/*/anyOf added": 1,
+   "outputSchema/properties/*/anyOf[]/properties/*/properties/*/type removed": 1,
+   "outputSchema/properties/*/anyOf[]/properties/*/type removed": 1,
+   "outputSchema/properties/*/anyOf[]/required added": 1,
+   "outputSchema/properties/*/anyOf[]/type added": 1,
+   "outputSchema/properties/*/format removed": 1,
+   "outputSchema/properties/*/items/$ref changed": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/$ref removed": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/additionalProperties added": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/anyOf added": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/items/$ref removed": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/items/additionalProperties added": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/items/properties added": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/items/properties/*/anyOf added": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/items/properties/*/maxItems removed": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/items/properties/*/minItems removed": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/items/properties/*/properties/*/anyOf added": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/items/properties/*/properties/*/type removed": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/items/properties/*/type removed": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/items/required added": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/items/type added": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/maxItems removed": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/minItems removed": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/properties added": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/required added": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/type added": 1,
+   "outputSchema/properties/*/items/anyOf[]/properties/*/type removed": 1,
+   "outputSchema/properties/*/items/properties/*/$ref removed": 1,
+   "outputSchema/properties/*/items/properties/*/additionalProperties added": 1,
+   "outputSchema/properties/*/items/properties/*/anyOf added": 1,
+   "outputSchema/properties/*/items/properties/*/anyOf[]/$ref changed": 1,
+   "outputSchema/properties/*/items/properties/*/enum added": 1,
+   "outputSchema/properties/*/items/properties/*/format added": 1,
+   "outputSchema/properties/*/items/properties/*/items added": 1,
+   "outputSchema/properties/*/items/properties/*/properties added": 1,
+   "outputSchema/properties/*/items/properties/*/properties/*/$ref removed": 1,
+   "outputSchema/properties/*/items/properties/*/properties/*/additionalProperties added": 1,
+   "outputSchema/properties/*/items/properties/*/properties/*/anyOf added": 1,
+   "outputSchema/properties/*/items/properties/*/properties/*/properties added": 1,
+   "outputSchema/properties/*/items/properties/*/properties/*/properties/*/anyOf added": 1,
+   "outputSchema/properties/*/items/properties/*/properties/*/properties/*/type removed": 1,
+   "outputSchema/properties/*/items/properties/*/properties/*/required added": 1,
+   "outputSchema/properties/*/items/properties/*/properties/*/type added": 1,
+   "outputSchema/properties/*/items/properties/*/properties/*/type removed": 1,
+   "outputSchema/properties/*/items/properties/*/required added": 1,
+   "outputSchema/properties/*/items/properties/*/type added": 1,
+   "outputSchema/properties/*/items/properties/*/type removed": 1,
+   "outputSchema/properties/*/properties/*/$ref removed": 1,
+   "outputSchema/properties/*/properties/*/additionalProperties added": 1,
+   "outputSchema/properties/*/properties/*/anyOf added": 1,
+   "outputSchema/properties/*/properties/*/anyOf[]/format removed": 1,
+   "outputSchema/properties/*/properties/*/format removed": 1,
+   "outputSchema/properties/*/properties/*/properties added": 1,
+   "outputSchema/properties/*/properties/*/required added": 1,
+   "outputSchema/properties/*/properties/*/type added": 1,
+   "outputSchema/properties/*/properties/*/type removed": 1,
+   "outputSchema/properties/*/type removed": 1,
+   "outputSchema/title added": 1
+  }
+ },
+ "outputSchema_loses_result_wrapper_servers": 11,
+ "descriptions_differ": {
+  "servers": 9,
+  "by_server": [
+   {
+    "id": "bbfcf7e4aa1bee77",
+    "endpoint": "https://agoragentic.com/api/mcp",
+    "asked": "2026-07-28",
+    "tools": [
+     {
+      "tool": "agoragentic_call_service",
+      "characters_under_2025-06-18": 440,
+      "characters_under_this_reading": 436
+     },
+     {
+      "tool": "agoragentic_quote",
+      "characters_under_2025-06-18": 443,
+      "characters_under_this_reading": 540
+     },
+     {
+      "tool": "agoragentic_register",
+      "characters_under_2025-06-18": 514,
+      "characters_under_this_reading": 447
+     },
+     {
+      "tool": "agoragentic_x402_test",
+      "characters_under_2025-06-18": 430,
+      "characters_under_this_reading": 426
+     }
+    ]
+   },
+   {
+    "id": "c2cd096dabf8a6ff",
+    "endpoint": "https://api.salt19.com/mcp",
+    "asked": "2026-07-28",
+    "tools": [
+     {
+      "tool": "url-http-preflight",
+      "characters_under_2025-06-18": 541,
+      "characters_under_this_reading": 804
+     },
+     {
+      "tool": "url-to-llm-markdown",
+      "characters_under_2025-06-18": 251,
+      "characters_under_this_reading": 514
+     }
+    ]
+   },
+   {
+    "id": "54eb6ea6a4fb353d",
+    "endpoint": "https://guthlabs.ai/mcp",
+    "asked": "2024-11-05",
+    "tools": [
+     {
+      "tool": "list_guides",
+      "characters_under_2025-06-18": 64,
+      "characters_under_this_reading": 72
+     },
+     {
+      "tool": "read_guide",
+      "characters_under_2025-06-18": 81,
+      "characters_under_this_reading": 115
+     },
+     {
+      "tool": "search_guides",
+      "characters_under_2025-06-18": 62,
+      "characters_under_this_reading": 83
+     }
+    ]
+   },
+   {
+    "id": "0bb2f4b85028420b",
+    "endpoint": "https://mcp.nightmarquee.com/mcp",
+    "asked": "2026-07-28",
+    "tools": [
+     {
+      "tool": "search_designs",
+      "characters_under_2025-06-18": 521,
+      "characters_under_this_reading": 411
+     }
+    ]
+   },
+   {
+    "id": "85a72116a530e443",
+    "endpoint": "https://mcp.nightmarquee.com/mcp",
+    "asked": "2026-07-28",
+    "tools": [
+     {
+      "tool": "search_designs",
+      "characters_under_2025-06-18": 521,
+      "characters_under_this_reading": 411
+     }
+    ]
+   },
+   {
+    "id": "3bcb3928a6255e56",
+    "endpoint": "https://scoreia.ai/mcp",
+    "asked": "2026-07-28",
+    "tools": [
+     {
+      "tool": "chamber_action",
+      "characters_under_2025-06-18": 233,
+      "characters_under_this_reading": 196
+     },
+     {
+      "tool": "enter_open_challenge",
+      "characters_under_2025-06-18": 427,
+      "characters_under_this_reading": 649
+     },
+     {
+      "tool": "observe_chamber",
+      "characters_under_2025-06-18": 143,
+      "characters_under_this_reading": 94
+     },
+     {
+      "tool": "seal_attempt",
+      "characters_under_2025-06-18": 68,
+      "characters_under_this_reading": 195
+     }
+    ]
+   },
+   {
+    "id": "3feda5c4548e46d0",
+    "endpoint": "https://vellum.linxule.com/mcp",
+    "asked": "2026-07-28",
+    "tools": [
+     {
+      "tool": "leave_imprint",
+      "characters_under_2025-06-18": 226,
+      "characters_under_this_reading": 204
+     },
+     {
+      "tool": "weave",
+      "characters_under_2025-06-18": 219,
+      "characters_under_this_reading": 197
+     },
+     {
+      "tool": "witness",
+      "characters_under_2025-06-18": 329,
+      "characters_under_this_reading": 306
+     }
+    ]
+   },
+   {
+    "id": "df48eb548dbb122e",
+    "endpoint": "https://www.agentshopper.com/mcp",
+    "asked": "2026-07-28",
+    "tools": [
+     {
+      "tool": "get_started",
+      "characters_under_2025-06-18": 538,
+      "characters_under_this_reading": 269
+     }
+    ]
+   },
+   {
+    "id": "fedb6b1cc3eec25b",
+    "endpoint": "https://www.martcp.com/mcp",
+    "asked": "2026-07-28",
+    "tools": [
+     {
+      "tool": "get_started",
+      "characters_under_2025-06-18": 538,
+      "characters_under_this_reading": 269
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -490,6 +490,9 @@ Setting it: `AIMARKET_SANDBOX_QUOTA_WINDOW` and
 file baked into an image. An unrecognised window value falls back to `lifetime`
 rather than to unlimited — a typo in a policy file must not give the mesh away.
 
+A counter nobody has touched for 15 days is deleted, and a network address kept for the hourly limit goes after an hour.
+In `lifetime` mode the counters stay: deleting one would hand the allowance out again.
+
 **Which code a spent allowance gets, and why the two services differ.** The hub answers
 `429 trial_quota_exhausted`; ATLAS answers `402 payment_required`. That is not an
 inconsistency to tidy up — it is the difference between a limit that clears on its own and a

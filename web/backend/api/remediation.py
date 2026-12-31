@@ -121,7 +121,8 @@ async def remediation_fix(request: Request) -> dict[str, Any]:
         # of asking for another patch — an HTTP error would erase that distinction.
         logger.warning("remediation fix refused for %s: %s",
                        ticket.get("finding_id"), exc.reason)
-        return {"ok": False, "error": exc.reason, "config_error": exc.config_error}
+        return {"ok": False, "error": exc.reason, "config_error": exc.config_error,
+                **({"code": exc.code} if exc.code else {})}
     except Exception as exc:  # noqa: BLE001
         # Includes the budget errors, which MUST reach the caller as a refusal rather than being
         # swallowed into a fabricated patch — the failure mode agents/base_agent.py exhibits.

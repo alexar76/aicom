@@ -152,6 +152,15 @@ def review(source: str, title: str, items: list[tuple[dict[str, Any], str]], reg
     return worst
 
 
+def shown(path: Path) -> str:
+    """The file's name as the seller sees it on their page: its place in this repository, else only its name.
+    A folder on the publisher's computer is not theirs to read (it was shown until 2026-12-30)."""
+    try:
+        return path.resolve().relative_to(Path(__file__).resolve().parents[1]).as_posix()
+    except ValueError:
+        return path.name
+
+
 def _blog_posts(posts: Path, only: str | None, live_only: bool, now: datetime) -> list[tuple[str, str, str]]:
     out = []
     for d in sorted(p for p in posts.iterdir() if p.is_dir()):
@@ -192,12 +201,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"unknown seller {args.seller}; registry: {', '.join(reg['sellers'])}", file=sys.stderr)
             return 3
         text = "\n\n".join(paragraphs(args.file.read_text(encoding="utf-8")))
-        return review(str(args.file), args.title or args.file.name, [(reg["sellers"][args.seller], text)], reg, now=now)
+        return review(shown(args.file), args.title or args.file.name, [(reg["sellers"][args.seller], text)], reg, now=now)
 
     if args.cmd == "check-blog":
         docs = _blog_posts(args.posts, args.only, args.live_only, now)
     else:
-        docs = [(str(p), args.title or p.name, p.read_text(encoding="utf-8")) for p in args.files]
+        docs = [(shown(p), args.title or p.name, p.read_text(encoding="utf-8")) for p in args.files]
 
     worst = 0
     for source, title, text in docs:

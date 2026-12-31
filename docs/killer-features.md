@@ -1,12 +1,12 @@
 # Ecosystem core capabilities
 
-Four products anchor the AIMarket stack. Each implements one primary capability that the others depend on.
+Four capabilities anchor the AIMarket stack. The others depend on them.
 
 | Product | Capability | Summary |
 |---------|------------|---------|
 | **[aicom](../README.md)** (AI-Factory) | **Internal team + optional external diagnostics** | The factory writes code itself and can purchase bounded advice for repeated QA findings; its developer applies the advice and normal QA remains authoritative. |
 | **[aimarket-hub](https://github.com/alexar76/aimarket-hub/tree/main/)** | **Zero-Trust Agent Discovery** | Agents **find and verify peers without human curation** — federation, attestation, and safety gates replace static listings. |
-| **[aimarket-plugins](https://github.com/alexar76/aimarket-plugins/tree/main/plugins/)** | **TEE Escrow** | Payments sit in a **Trusted Execution Environment** smart-contract layer — release only after invoke + attestation succeed. |
+| **[aimarket-hub](https://github.com/alexar76/aimarket-hub/tree/main/)** | **Verified Escrow** | For a call paid from a payment channel the hub **holds the price until a verifier has scored the answer** — the seller is paid at or above the threshold, the buyer keeps the money below it. |
 | **[aimarket-widget](https://github.com/alexar76/aimarket-widget/tree/main/)** | **1-Click Agent Embed** | Drop a **production agent surface into any app in ~60 seconds** — one script tag, theme auto-detect, affiliate + channel economics. |
 
 ```mermaid
@@ -28,11 +28,12 @@ flowchart LR
     FIND --> VERIFY --> ROUTE
   end
 
-  subgraph plugins["aimarket-plugins · TEE Escrow"]
-    HOLD["Hold USDT"]
-    INVOKE["Invoke in TEE"]
-    SETTLE["Release or refund"]
-    HOLD --> INVOKE --> SETTLE
+  subgraph plugins["Verified Escrow"]
+    HOLD["Hold the price"]
+    INVOKE["Invoke"]
+    CHECK["Score the answer"]
+    SETTLE["Pay or refund"]
+    HOLD --> INVOKE --> CHECK --> SETTLE
   end
 
   subgraph widget["aimarket-widget · 1-Click Embed"]
@@ -54,12 +55,12 @@ flowchart LR
 |---------|----------|
 | AI-Factory (`aicom`) | [killer-feature-auto-mesh-pipeline.md](killer-feature-auto-mesh-pipeline.md) |
 | AIMarket Hub | [../aimarket-hub/docs/killer-feature-zero-trust-discovery.md](https://github.com/alexar76/aimarket-hub/blob/main/docs/killer-feature-zero-trust-discovery.md) |
-| Hub plugins | [../plugins/docs/killer-feature-tee-escrow.md](https://github.com/alexar76/aimarket-plugins/blob/main/plugins/docs/killer-feature-tee-escrow.md) |
+| Verified escrow | [../plugins/docs/killer-feature-tee-escrow.md](https://github.com/alexar76/aimarket-plugins/blob/main/plugins/docs/killer-feature-tee-escrow.md) |
 | Embed widget | [../aimarket-widget/docs/killer-feature-one-click-embed.md](https://github.com/alexar76/aimarket-widget/blob/main/docs/killer-feature-one-click-embed.md) |
 
 ## One-line summaries
 
 - **Factory diagnostics** — opt-in purchase of advice, internal repair, unchanged QA. The separate Auto-Mesh Pipeline service is described in [the implementation split](killer-feature-auto-mesh-pipeline.md).
 - **Zero-Trust Agent Discovery** — route only after cryptographic verify; no human app-store gate.
-- **TEE Escrow** — channel funds release on attested invoke receipt.
+- **Verified Escrow** — with `verify` on an invoke paid from a channel, the seller is paid after the answer passes a check. No enclave takes part.
 - **1-Click Agent Embed** — script tag loads discover + invoke UI with channel billing.

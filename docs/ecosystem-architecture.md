@@ -1,6 +1,6 @@
 # AICOM Monorepo — Ecosystem Architecture
 
-> **Core capabilities:** [killer-features.md](killer-features.md) — Auto-Mesh Pipeline · Zero-Trust Discovery · TEE Escrow · 1-Click Embed
+> **Core capabilities:** [killer-features.md](killer-features.md) — Auto-Mesh Pipeline · Zero-Trust Discovery · Verified Escrow · 1-Click Embed
 
 Reference for how AI-Factory, AIMarket Protocol v2, AIMarket Hub, DYNAMIS inference, desktop apps, and payment settlement fit together.
 What is actually on-chain versus off-chain is stated in [§5.1](#51-settlement-model--what-is-and-is-not-on-chain-today) — read it before quoting this document on payments.

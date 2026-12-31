@@ -4,6 +4,8 @@ export default {
     skip: "Ir a la comprobación",
     tools: "Herramientas",
     footer: "Comprobaciones gratuitas en el navegador. Cuatro también tienen endpoints x402 de pago.",
+    terms: "Condiciones",
+    privacy: "Privacidad",
     language: "Idioma",
   },
   ui: {

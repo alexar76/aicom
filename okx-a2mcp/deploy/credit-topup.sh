@@ -54,14 +54,32 @@ case "$VERDICT" in
   grant) : ;;
   *) echo "REFUSED: no decision" >&2; exit 2 ;;
 esac
+# The grant is counted before it is asked for: when its answer is lost it may have been made, and an
+# uncounted one would let the day pass its cap. Only the hub's own refusal (exit 3) takes it back.
+printf '%s\n' "$AFTER" > "$STATE"
+RC=0
 docker exec -e ACCT="$ACCT" -e AMOUNT="$AMOUNT" "$HUB_CONTAINER" python -c '
-import json, os, urllib.parse, urllib.request
+import json, os, sys, urllib.error, urllib.parse, urllib.request
 acct = urllib.parse.quote(os.environ["ACCT"], safe="")
 req = urllib.request.Request(f"http://127.0.0.1:9083/ai-market/v2/accounts/{acct}/credit", method="POST",
     data=json.dumps({"amount_usd": float(os.environ["AMOUNT"]), "note": "auto top-up: okx-a2mcp relay below threshold"}).encode(),
     headers={"content-type": "application/json", "authorization": "Bearer " + os.environ["AIMARKET_ADMIN_TOKEN"]})
-r = json.load(urllib.request.urlopen(req, timeout=15))
-print("granted", os.environ["AMOUNT"], "ok" if r.get("success") else r)
-'
-printf '%s\n' "$AFTER" > "$STATE"
+try:
+    r = json.load(urllib.request.urlopen(req, timeout=15))
+except urllib.error.HTTPError as e:
+    print("the hub answered HTTP", e.code, file=sys.stderr)
+    sys.exit(3 if e.code < 500 else 1)
+except urllib.error.URLError as e:
+    print("the hub did not answer:", e.reason, file=sys.stderr)
+    sys.exit(3 if isinstance(e.reason, ConnectionRefusedError) else 1)
+if not r.get("success"):
+    print("the hub refused the grant:", str(r)[:200], file=sys.stderr)
+    sys.exit(3)
+print("granted", os.environ["AMOUNT"], "ok")
+' || RC=$?
+if [ "$RC" -ne 0 ]; then
+  [ "$RC" -ne 3 ] || printf '%s\n' "$TODAY" > "$STATE"
+  echo "FAILED: balance \$$BAL; the grant of \$$AMOUNT was $([ "$RC" -eq 3 ] && echo refused || echo "not confirmed and counts toward today's cap")" >&2
+  exit 1
+fi
 echo "balance was \$$BAL; granted \$$AMOUNT (today \$$AFTER of \$$CAP)"

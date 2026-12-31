@@ -38,53 +38,41 @@ def _federation_hub_url() -> str:
     from core.aimarket_hub_url import DEFAULT_FEDERATION_HUB_URL, resolve_federation_hub_url
 
     # fallback_on_invalid=False preserves the original fail-closed behavior: a
-    # malformed AIMARKET_FEDERATION_HUB_URL is returned as-is so _federation_url_is_safe
+    # malformed AIMARKET_FEDERATION_HUB_URL is returned as-is so _federation_target
     # rejects it, rather than silently falling back to the public default hub.
     return resolve_federation_hub_url(
         default=DEFAULT_FEDERATION_HUB_URL, fallback_on_invalid=False
     )
 
 
-def _federation_url_is_safe(url: str) -> bool:
-    """Reject internal/loopback URLs and non-HTTPS-or-HTTP schemes (API2-1).
+class _FederationUrlUnsafe(Exception):
+    """The configured hub address must not be called."""
 
-    The operator's federation hub MUST be a publicly reachable hostname.
-    Internal hosts in this var would turn /search and /invoke into SSRF
-    proxies forwarding user input to attacker-chosen internal services.
+
+async def _federation_target(path: str) -> tuple[str, dict[str, str], dict[str, str]]:
+    """Where to send a federated call: the URL, and the headers and extensions that go with it.
+
+    The operator's federation hub MUST be a publicly reachable hostname: an internal host in that
+    variable would turn /search and /invoke into SSRF proxies forwarding user input to internal
+    services (API2-1). The hub's own guard resolves the name, checks every address and puts the
+    checked one in the URL, with the name kept in Host and TLS SNI. The connection makes no lookup
+    of its own, so a second DNS answer cannot point it elsewhere (VX-918).
+
+    There is no unchecked way round: without the guard the call is refused.
     """
     try:
-        from aimarket_hub.crawler import _url_is_safe
-
-        return _url_is_safe(url)
-    except Exception:  # pragma: no cover — fall back to a strict prefix check
-        if not url.startswith(("https://", "http://")):
-            return False
-        bad = (
-            "localhost",
-            "127.",
-            "0.0.0.0",
-            "[::1]",
-            "10.",
-            "192.168.",
-            "169.254.",
-            "172.16.",
-            "172.17.",
-            "172.18.",
-            "172.19.",
-            "172.20.",
-            "172.21.",
-            "172.22.",
-            "172.23.",
-            "172.24.",
-            "172.25.",
-            "172.26.",
-            "172.27.",
-            "172.28.",
-            "172.29.",
-            "172.30.",
-            "172.31.",
-        )
-        return not any(b in url.lower() for b in bad)
+        from aimarket_hub.dns_limits import DNSCheckBusy
+        from aimarket_hub.outbound_http import prepare_safe_request_async
+    except ImportError as exc:
+        logger.error("federated call refused: the hub's outbound guard is not installed (%s)", exc)
+        raise _FederationUrlUnsafe from exc
+    try:
+        return await prepare_safe_request_async(f"{_federation_hub_url()}{path}")
+    except DNSCheckBusy:
+        raise  # says nothing about the address: the caller answers "unreachable"
+    except ValueError as exc:
+        logger.warning("federated call refused: %s", exc)
+        raise _FederationUrlUnsafe from exc
 
 
 def _trust_for_state(state: str) -> float:
@@ -181,8 +169,24 @@ async def search_v2(
             break
 
     if not matches and intent.strip() and _widget_federate_search():
-        fed_url = _federation_hub_url()
-        if not _federation_url_is_safe(fed_url):
+        try:
+            target, pin_headers, extensions = await _federation_target("/ai-market/v2/search")
+            # httpx sends None as an empty value, and the hub answers 422 to `budget=`.
+            params = {"intent": intent, "limit": limit, **({} if budget is None else {"budget": budget})}
+            limits = httpx.Limits(max_connections=10, max_keepalive_connections=5)
+            async with httpx.AsyncClient(timeout=20.0, limits=limits) as client:
+                r = await client.get(
+                    target,
+                    params=params,
+                    headers=pin_headers or None,
+                    extensions=extensions or None,
+                )
+                if r.status_code == 200:
+                    body = r.json()
+                    body["catalog"] = "federated"
+                    body["note"] = "Federated fallback; factory catalog had no matches."
+                    return body
+        except _FederationUrlUnsafe:
             # Operator misconfiguration — refuse to make the call (API2-1).
             return {
                 "query": intent,
@@ -192,18 +196,6 @@ async def search_v2(
                 "detail": "AIMARKET_FEDERATION_HUB_URL must be a public, non-loopback URL.",
                 "protocol_version": "v2",
             }
-        try:
-            limits = httpx.Limits(max_connections=10, max_keepalive_connections=5)
-            async with httpx.AsyncClient(timeout=20.0, limits=limits) as client:
-                r = await client.get(
-                    f"{fed_url}/ai-market/v2/search",
-                    params={"intent": intent, "budget": budget, "limit": limit},
-                )
-                if r.status_code == 200:
-                    body = r.json()
-                    body["catalog"] = "federated"
-                    body["note"] = "Federated fallback; factory catalog had no matches."
-                    return body
         except Exception:
             pass
 
@@ -239,17 +231,8 @@ async def invoke_v2(
     # work (LLM call or federated proxy) (A7).
     enforce_invoke_limits(request, authorization)
     if body.source_hub and body.source_hub not in ("local", "") and _widget_federate_search():
-        fed_url = _federation_hub_url()
-        if not _federation_url_is_safe(fed_url):
-            return JSONResponse(
-                status_code=502,
-                content={
-                    "success": False,
-                    "error": "federation_url_unsafe",
-                    "detail": "AIMARKET_FEDERATION_HUB_URL must be a public, non-loopback URL.",
-                },
-            )
         try:
+            target, pin_headers, extensions = await _federation_target("/ai-market/v2/invoke")
             limits = httpx.Limits(max_connections=10, max_keepalive_connections=5)
             async with httpx.AsyncClient(timeout=60.0, limits=limits) as client:
                 headers = {"Content-Type": "application/json"}
@@ -262,11 +245,21 @@ async def invoke_v2(
                 if x_sandbox_visitor:
                     headers["X-AIMarket-Sandbox-Visitor"] = x_sandbox_visitor
                 r = await client.post(
-                    f"{fed_url}/ai-market/v2/invoke",
+                    target,
                     json=body.model_dump(),
-                    headers=headers,
+                    headers={**headers, **pin_headers},
+                    extensions=extensions or None,
                 )
                 return JSONResponse(status_code=r.status_code, content=r.json())
+        except _FederationUrlUnsafe:
+            return JSONResponse(
+                status_code=502,
+                content={
+                    "success": False,
+                    "error": "federation_url_unsafe",
+                    "detail": "AIMARKET_FEDERATION_HUB_URL must be a public, non-loopback URL.",
+                },
+            )
         except Exception as exc:
             logger.warning("federation invoke failed: %s", exc)
             return JSONResponse(

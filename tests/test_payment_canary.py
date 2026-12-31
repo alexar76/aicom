@@ -531,6 +531,9 @@ def test_observe_marks_who_is_seller_of_record(monkeypatch):
     seen = canary.observe("https://hub.test", 5.0, sells_for=["https://iot.modelmarket.dev"])
     by_hub = {p["source_hub"]: p["seller_of_record"] for p in seen["probes"]}
     assert by_hub == {KOVA: False, "https://iot.modelmarket.dev": True, "local": True}
+    # Brokered unpaid invoke is skipped: it would spend a peer trial, not test our paywall.
+    assert next(p for p in seen["probes"] if p["source_hub"] == KOVA).get("skipped") == (
+        "brokered_unpaid_trial")
     # And without the list nothing is marked: the strict, pre-2026-10-16 behaviour.
     assert all("seller_of_record" not in p for p in canary.observe("https://hub.test", 5.0)["probes"])
 
@@ -588,3 +591,56 @@ def test_sells_for_is_read_from_the_container_and_nothing_else(monkeypatch):
 
     monkeypatch.setattr(subprocess, "run", boom)
     assert canary.sells_for_from_container("modelmarket-hub") is None
+
+
+def test_brokered_unpaid_invoke_is_skipped_when_sells_for_is_known(monkeypatch):
+    """The canary must not sit on a peer trial, shared or otherwise."""
+    prices = {"prices": [
+        {"capability_id": "kova.network.status@v1", "product_id": "kova-network", "price_usd": 0.002,
+         "source_hub": KOVA},
+        {"capability_id": "gaia.power.price.read@v1", "product_id": "gaia.gateway", "price_usd": 0.001,
+         "source_hub": "https://iot.modelmarket.dev"},
+    ]}
+    posted: list = []
+    monkeypatch.setattr(canary, "_get", lambda url, t: (200, prices if "prices" in url else {"name": "h"}))
+    monkeypatch.setattr(canary, "_post", lambda url, payload, t: (posted.append(payload), (402, {}))[1])
+    seen = canary.observe("https://hub.test", 5.0, sells_for=["https://iot.modelmarket.dev"])
+    invoked = [p["capability_id"] for p in posted if p.get("capability_id") != "canary.liveness.probe@v0"]
+    assert invoked == ["gaia.power.price.read@v1"]
+    assert "kova.network.status@v1" not in invoked
+    by_hub = {p["source_hub"]: p for p in seen["probes"]}
+    assert by_hub[KOVA]["skipped"] == "brokered_unpaid_trial"
+    assert by_hub[KOVA]["seller_of_record"] is False
+    checks = canary.evaluate(HEALTHY_MANIFEST, seen["probes"], HEALTHY_MCP)
+    skipped = _by_name(checks)[f"priced_capability_gated[{KOVA}]"]
+    assert skipped.ok is True and skipped.critical is False
+    assert "skipped" in skipped.detail
+    assert not _failed(checks)
+
+
+def test_a_brokered_trial_quota_is_quota_not_provider_death():
+    body = {"detail": "Provider returned 429 (trial_quota_exhausted)"}
+    checks = canary.evaluate(
+        HEALTHY_MANIFEST,
+        HEALTHY_PROBES + [_probe(429, body, KOVA, False)],
+        HEALTHY_MCP,
+    )
+    c = _by_name(checks)[f"priced_capability_gated[{KOVA}]"]
+    assert c.ok is False and c.critical is False
+    assert "quota" in c.detail
+    assert "not a dead provider" in c.detail
+    assert not _failed(checks)
+
+
+def test_a_sold_trial_quota_does_not_read_as_a_provider_outage():
+    body = {"error": "trial_quota_exhausted"}
+    checks = canary.evaluate(
+        HEALTHY_MANIFEST,
+        [_probe(429, body, "https://iot.modelmarket.dev", True)],
+        HEALTHY_MCP,
+    )
+    c = _gated(checks)[0]
+    assert c.ok is False and c.critical is True
+    assert "quota" in c.detail
+    assert "provider outage" in c.detail
+    assert _failed(checks)

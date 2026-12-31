@@ -639,8 +639,7 @@ argus serve   <span class="c"># HTTP + optional Telegram + Arena</span></pre>
   var saved;
   try { saved = localStorage.getItem("argus_lang"); } catch (error) {}
   var requested = new URLSearchParams(location.search).get("lang");
-  var browserLanguage = (navigator.language || "en").split("-")[0].toLowerCase();
-  setLang([requested, saved, browserLanguage].find(function (code) { return locales.has(code); }));
+  setLang([requested, saved, "en"].find(function (code) { return locales.has(code); }));
   sel.addEventListener("change", function () { setLang(sel.value); });
 
   copy.addEventListener("click", async function () {

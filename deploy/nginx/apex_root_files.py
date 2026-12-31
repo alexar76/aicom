@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Add the apex host's root files to a modelmarket.dev nginx site file: one host name, a root sitemap, the icon,
-and the ownership proof a directory asked for.
+the ownership proof a directory asked for, the address for security reports, terms and privacy.
 
     python3 apex_root_files.py <site file>      edits the file in place; prints what it added, or that it is there
 
@@ -48,6 +48,27 @@ OWNER_PROOF = """    # Ownership proof for ConnectorRank (get-agent-router.com),
 
 """
 
+SECURITY_TXT = """    # Where to report a security problem (RFC 9116). The file names its own expiry date: renew it before then
+    # (tests/test_security_txt.py fails from 30 days before).
+    location = /.well-known/security.txt {
+        alias /var/www/modelmarket-root/security.txt;
+        default_type text/plain;
+        charset utf-8;
+    }
+
+"""
+
+LEGAL = """    # Terms and privacy policy: written in docs/legal/, built by scripts/build_legal_pages.py, installed in /var/www/modelmarket-root/.
+    location ~ ^/(terms|privacy)$ {
+        root /var/www/modelmarket-root;
+        try_files $uri.html =404;
+        charset utf-8;
+        expires 1h;
+    }
+    location ~ ^/(terms|privacy)/$ { return 301 https://modelmarket.dev/$1; }
+
+"""
+
 
 def patch(text: str) -> tuple[str, list[str]]:
     added = []
@@ -67,6 +88,16 @@ def patch(text: str) -> tuple[str, list[str]]:
             raise SystemExit("the robots.txt block was not found once; nothing changed")
         text = text.replace(ROBOTS, OWNER_PROOF + ROBOTS)
         added.append("ownership proof file")
+    if "security.txt" not in text:
+        if text.count(ROBOTS) != 1:
+            raise SystemExit("the robots.txt block was not found once; nothing changed")
+        text = text.replace(ROBOTS, SECURITY_TXT + ROBOTS)
+        added.append("security contact")
+    if "(terms|privacy)" not in text:
+        if text.count(ROBOTS) != 1:
+            raise SystemExit("the robots.txt block was not found once; nothing changed")
+        text = text.replace(ROBOTS, LEGAL + ROBOTS)
+        added.append("terms and privacy")
     return text, added
 
 

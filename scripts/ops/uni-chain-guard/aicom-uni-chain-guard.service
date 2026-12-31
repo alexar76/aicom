@@ -1,0 +1,11 @@
+[Unit]
+Description=aicom UNI chain guard: keep a good copy of the bubble chain's state and put it back when the file is cut
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/aicom-uni-chain-guard run
+# A run that restores and waits for the chain takes about a minute; two overlapping runs are refused by a lock.
+TimeoutStartSec=300
+# Exit 1 means "not healthy yet" and is reported in the journal; it is not a unit failure to page about.
+SuccessExitStatus=1

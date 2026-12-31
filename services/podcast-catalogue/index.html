@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What would it cost to transcribe your podcast? · ModelMarket</title>
-<meta name="description" content="Estimate transcription costs across linked pages of a public podcast RSS feed. See episode counts, duplicates skipped and prices at Speech is Cheap’s rates.">
+<title>Podcast back catalogue transcription cost, from the RSS feed · ModelMarket</title>
+<meta name="description" content="How much does it cost to transcribe a podcast's whole back catalogue? Enter the show's name: total hours from its public RSS feed, the price at $0.002 a minute, and the time to do it yourself with Whisper.cpp.">
 <link rel="canonical" href="https://modelmarket.dev/services/podcast-catalogue">
 <link rel="alternate" hreflang="en" href="https://modelmarket.dev/services/podcast-catalogue"><link rel="alternate" hreflang="x-default" href="https://modelmarket.dev/services/podcast-catalogue">
 <meta name="referrer" content="no-referrer">
-<meta property="og:title" content="What would it cost to transcribe your podcast?">
-<meta property="og:description" content="See how much audio is in a public RSS feed and what transcription would cost.">
+<meta property="og:title" content="Podcast back catalogue transcription cost, from the RSS feed">
+<meta property="og:description" content="How much does it cost to transcribe a podcast's whole back catalogue? Enter the show's name: total hours from its public RSS feed, the price at $0.002 a minute, and the time to do it yourself with Whisper.cpp.">
 <meta property="og:url" content="https://modelmarket.dev/services/podcast-catalogue">
 <meta property="og:image" content="https://modelmarket.dev/services/audio/preview.png">
-<link rel="stylesheet" href="/services/podcast-catalogue/style.css?v=20261219">
-<script defer src="/services/portal.js"></script><script defer src="/services/podcast-catalogue/app.js?v=20261221-pages"></script>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"What would it cost to transcribe your podcast?","description":"Estimate transcription costs across linked pages of a public podcast RSS feed. See episode counts, duplicates skipped and prices at Speech is Cheap’s rates.","url":"https://modelmarket.dev/services/podcast-catalogue","inLanguage":"en","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"ModelMarket","url":"https://modelmarket.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://modelmarket.dev/services"},{"@type":"ListItem","position":2,"name":"Recordings","item":"https://modelmarket.dev/services/audio"},{"@type":"ListItem","position":3,"name":"What would it cost to transcribe your podcast?","item":"https://modelmarket.dev/services/podcast-catalogue"}]}]</script></head>
+<link rel="stylesheet" href="/services/podcast-catalogue/style.css?v=20261222-whisper">
+<script defer src="/services/portal.js"></script><script defer src="/services/podcast-catalogue/app.js?v=20261222-whisper"></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Podcast back catalogue transcription cost, from the RSS feed","description":"How much does it cost to transcribe a podcast's whole back catalogue? Enter the show's name: total hours from its public RSS feed, the price at $0.002 a minute, and the time to do it yourself with Whisper.cpp.","url":"https://modelmarket.dev/services/podcast-catalogue","inLanguage":"en","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"ModelMarket","url":"https://modelmarket.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://modelmarket.dev/services"},{"@type":"ListItem","position":2,"name":"Recordings","item":"https://modelmarket.dev/services/audio"},{"@type":"ListItem","position":3,"name":"Podcast back catalogue transcription cost, from the RSS feed","item":"https://modelmarket.dev/services/podcast-catalogue"}]}]</script></head>
 <body>
 <header><nav class="wrap" aria-label="Main"><a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 23V9l7 10 6-14 6 14 7-10v14" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>ModelMarket</a><a href="/services/audio">Audio tools</a><a href="/services/transcription">Transcription</a></nav></header>
 <main class="wrap">
 <section class="intro">
-<div class="label"><i></i> Speech is Cheap &nbsp; / &nbsp; Podcasts</div>
-<h1>What would it cost to transcribe <span>your podcast?</span></h1>
-<p>Find a show. We follow the pages of its public RSS feed, skip repeat entries and price the audio at Speech is Cheap’s rates.</p>
+<div class="label"><i></i> Transcription &nbsp; / &nbsp; Podcasts</div>
+<h1>How much does it cost to transcribe a podcast’s <span>back catalogue?</span></h1>
+<p>Enter the show’s name. We add up the length of every episode in its public RSS feed and show the total hours and the cost to transcribe them all: at Speech is Cheap’s rates, or on your own computer with Whisper.cpp. As a guide, 100 hours of audio cost $12 at $0.002 a minute.</p>
 <form id="podcastFind" role="search"><label for="q">Podcast name</label>
 <div class="field"><input id="q" type="search" required minlength="2" maxlength="100" placeholder="e.g. Lex Fridman" autocomplete="off" spellcheck="false"><button type="submit" id="go">Find</button></div></form>
 <p id="status" role="status"></p>
@@ -31,6 +31,19 @@
 <div class="show"><img id="art" alt="" width="96" height="96" hidden><div><h2 id="name"></h2><p id="artist"></p></div></div>
 <p class="big"><strong id="total"></strong> <span id="line"></span></p>
 <dl id="facts"></dl>
+<section class="local" aria-labelledby="local-title">
+<div class="local-heading"><div><h3 id="local-title">Run Whisper.cpp locally</h3><p>No per-minute API fee. Your computer processes the audio.</p></div><strong>$0 <small>API fees</small></strong></div>
+<div class="local-inputs">
+<label for="whisperModel">Processing speed preset<select id="whisperModel"><option value="base.en">MacBook Air M4 · base.en</option><option value="small.en">MacBook Air M4 · small.en</option><option value="custom">My measured speed</option></select></label>
+<label for="whisperSpeed">Audio hours per processing hour (×)<input id="whisperSpeed" type="number" min="0.01" max="1000" step="any" inputmode="decimal"></label>
+</div>
+<div class="local-result" aria-live="polite"><span>Estimated processing time</span><strong id="whisperTime">–</strong></div>
+<details class="electricity"><summary>Estimate electricity cost (optional)</summary><div class="local-inputs">
+<label for="whisperPower">Average computer power (W)<input id="whisperPower" type="number" min="0" max="10000" step="1" inputmode="decimal" placeholder="Your measured watts"></label>
+<label for="whisperTariff">Electricity price (USD/kWh)<input id="whisperTariff" type="number" min="0" max="100" step="0.01" inputmode="decimal" placeholder="Your local tariff"></label></div>
+<p id="whisperEnergy" role="status">Enter your power and electricity price.</p></details>
+<p class="fine">Presets come from timed runs of Whisper.cpp 1.9.6 on an Apple M4 MacBook Air (English models, 22 December 2026). Runtime varies with hardware, model, audio and settings. Downloading and conversion time are excluded; recognition quality and the managed service's speed were not measured. <a href="/blog/what-would-it-cost-to-transcribe-the-top-100-podcasts/#local-whispercpp">Read the benchmark and raw results</a>.</p>
+</section>
 <p class="actions"><button type="button" id="share" class="primary">Share this result</button> <span id="shareStatus" role="status"></span></p>
 <p><a id="download" hidden download="podcast-transcript-cost.png">Download the card</a></p>
 <div class="next"><h3>Transcribe it</h3>
@@ -44,9 +57,10 @@
 <p class="fine" id="fine"></p>
 </section>
 <section class="faq"><h2>How it works</h2>
+<details><summary>How do I find the total hours of a podcast?</summary><p>Enter its name above: the calculator sums the episode lengths declared in the public RSS feed. For 95 of Apple’s top 100 US shows on 21 December 2026 that came to 91,256 hours in 86,784 episodes, or $10,951 to transcribe at $0.002 a minute. <a href="/blog/what-would-it-cost-to-transcribe-the-top-100-podcasts/">See the list, show by show</a>.</p></details>
 <details><summary>Where do the numbers come from?</summary><p>Apple’s directory gives us the public RSS address. We follow the feed’s next-page links and add up declared durations (itunes:duration). We list items without usable lengths separately. The publisher may offer more episodes online or to subscribers. Nothing is transcribed or charged here.</p></details>
 <details><summary>How do you handle repeats and large feeds?</summary><p>We count a repeated episode ID (GUID) once. When the ID is missing, we use the exact audio URL or, if that is missing too, the title and publication date. Separate editions can still contain the same audio. We stop with an error if a page fails or the feed exceeds our limits of 32 pages, 25 MiB per page, 64 MiB total, 50,000 entries or 24 seconds.</p></details>
-<details><summary>Which prices are used?</summary><p>Speech is Cheap’s pay-as-you-go plan by card, $0.002 per audio minute, and its x402 jobs for agents, 0.01 USDC for each started five minutes of a file (1 USDC = $1). Checked on 17 December 2026; the price at the time of the job applies.</p></details>
+<details><summary>Which prices are used?</summary><p>Speech is Cheap’s pay-as-you-go plan by card, $0.002 per audio minute, and its x402 jobs for agents, 0.01 USDC for each started five minutes of a file (1 USDC = $1). Checked on 17 December 2026; the price at the time of the job applies. Local Whisper.cpp has no API fee; hardware, electricity and your time are separate.</p></details>
 <details><summary>Is my search stored?</summary><p>No account and no cookies. Results for a show are kept for six hours so that a shared link opens quickly. Our web server keeps its usual access log.</p></details>
 </section>
 </main>

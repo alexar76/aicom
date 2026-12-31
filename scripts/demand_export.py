@@ -69,8 +69,14 @@ BLOG_HISTOR_PAGE = "/tools/histor-check"
 BLOG_HISTOR_API = "/tools/api/histor-check"
 BLOG_HISTOR_SOURCES = ("blog-description-edits", "blog-observer-comparison")
 GITHUB_REDIRECTS = {
-    "/go/warden-github": ("warden", ("blog-description-edits", "x", "bluesky")),
-    "/go/histor-github": ("histor", ("blog-observer-comparison", "x", "bluesky")),
+    "/go/warden-github": ("warden", (
+        "blog-description-edits", "blog-description-review", "devto-description-review",
+        "site-hero", "site-footer", "x", "bluesky",
+    )),
+    "/go/histor-github": ("histor", (
+        "blog-observer-comparison", "blog-package-releases", "devto-package-releases",
+        "site-nav", "site-hero", "site-footer", "x", "bluesky",
+    )),
 }
 _COMBINED = re.compile(
     r'^(?P<ip>\S+) \S+ \S+ \[(?P<time>[^\]]+)\] "(?P<method>[A-Z]+) (?P<path>\S+)[^"]*" '

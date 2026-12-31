@@ -7,16 +7,18 @@ import re
 import explore
 import pilots
 import carrier
+import usdt
 from catalogue import LANG, LANG_NAMES, text
 from prices import TRIPS
 
 ROOT = 'https://modelmarket.dev'
 HERE = Path(__file__).resolve().parent
 GROUPS = ('travel','audio','documents','research')
-TOOLS = {'esim':'travel','transcription':'audio',**{k:v[0] for k,v in {**pilots.OFFERS,**explore.TASKS}.items()},carrier.KEY:'research'}
+TOOLS = {'esim':'travel','transcription':'audio',**{k:v[0] for k,v in {**pilots.OFFERS,**explore.TASKS}.items()},carrier.KEY:'research',usdt.KEY:'travel'}
 COUNTRIES = dict(sorted({**{k:v[0] for k,v in TRIPS.items()},'japan':'jp'}.items()))
 PATHS = {k:k if k in ('esim','transcription') else group+'/'+k for k,group in TOOLS.items()}
 PATHS[carrier.KEY] = carrier.ROUTE
+PATHS[usdt.KEY] = usdt.ROUTE
 
 
 def url(lang, route=''):
@@ -44,7 +46,7 @@ def enhance(html,route):
 def links(lang, section='', skip=''):
     t=lambda key:text(lang,key)
     def item(key,group):
-        badge='quote' if key in ('transcription','esim',carrier.KEY) else 'guide' if key=='web-search' else 'local'
+        badge='quote' if key in ('transcription','esim',carrier.KEY,usdt.KEY) else 'guide' if key=='web-search' else 'local'
         return f'<a class="item" href="{url(lang,PATHS[key])}"><small>{t(badge)}</small>{t(key)} <span>↗</span></a>'
     return '<div class="options">'+''.join(item(k,g) for k,g in TOOLS.items() if (not section or g==section) and k!=skip)+'</div>'
 
@@ -104,7 +106,8 @@ def country_versions(slug, info, english):
 <div class="inputs">{num('days',t('duration'),days,1,90)}{num('daily',t('daily'),daily,1,50000)}</div>
 {num('extra',t('extra'),extra,0,100000)}
 <div class="result" aria-live="polite"><strong id="budget"></strong><span id="pick"></span></div>
-<p class="share"><button id="shareTrip" type="button">{t('shareTrip')}</button> <span id="shareTripStatus" role="status"></span></p></article></div>
+<p class="share"><button id="shareTrip" type="button">{t('shareTrip')}</button> <span id="shareTripStatus" role="status"></span></p>
+<p><a href="{url(lang,usdt.ROUTE)}#{slug}">{t(usdt.KEY)} →</a></p></article></div>
 <h2 class="more">{t('choose')}</h2>{destinations(lang)}"""
         # The title and the first line name the country and the lowest 1 GB price: that is what a person searches for.
         low=min(row[v][0] for row in info['plans'][:1] for v in ('tutu','atli') if v in row)
@@ -230,7 +233,7 @@ def widgets(out,lang):
         if key=='esim':
             # One fixed link per country; the script only shows the chosen one. No URL is built
             # from the select's value (CodeQL js/xss-through-dom, aicom #517).
-            form=(f'<label>{t("choose")}<select id="widget-country">'+''.join(f'<option value="{i}">{t(k)}</option>' for i,k in enumerate(COUNTRIES))+'</select></label>'
+            form=(f'<label>{t("choose")}<select id="widget-country">'+''.join(f'<option value="{i}" data-country="{k}">{t(k)}</option>' for i,k in enumerate(COUNTRIES))+'</select></label>'
                   +''.join(f'<a class="widget-go" data-i="{i}" target="_blank" rel="noopener" href="{url(lang,"esim/"+k)}?from=widget"{"" if i==0 else " hidden"}>{t("open")} ↗</a>' for i,k in enumerate(COUNTRIES)))
             go=''
         else:
@@ -263,7 +266,7 @@ def build(out,routes):
         shutil.copy(HERE/'node_modules'/path,engine)
     for pkg in ('pdfjs-dist','tesseract.js','tesseract.js-core'):
         shutil.copy(HERE/'node_modules'/pkg/('LICENSE.md' if pkg=='tesseract.js' else 'LICENSE'),engine/(pkg+'-LICENSE.txt'))
-    for f in ('atlas.svg','portal.css','portal.js','pilots.js','carrier.css','carrier.js','carrier-status.json'):
+    for f in ('atlas.svg','portal.css','portal.js','pilots.js','carrier.css','carrier.js','carrier-status.json','usdt.css','usdt.js','usdt-preview.png'):
         shutil.copy(HERE/f,out)
     for route in routes:
         if route.startswith('esim/') or route=='transcription':
@@ -276,14 +279,18 @@ def build(out,routes):
         editions=country_versions(slug,info,html)
         for lang in LANG:
             write(out,lang,'esim/'+slug,editions[('' if lang=='en' else lang+'-')+slug+'.html'])
+    from prices import country_plans
+    snapshot=json.loads(usdt.SNAPSHOT.read_text())
+    cards={slug:usdt.cards(country_plans(slug,info)) for slug,info in data.items()}
     for lang in LANG:
         write(out,lang,'',home(lang))
         write(out,lang,'widgets',widgets(out,lang))
         write(out,lang,carrier.ROUTE,carrier.page(lang,shell))
+        write(out,lang,usdt.ROUTE,usdt.page(lang,shell,snapshot,cards))
         if lang!='en':
             write(out,lang,'esim/japan',japan(lang))
             for key in (*GROUPS,*TOOLS):
-                if key == carrier.KEY:
+                if key in (carrier.KEY,usdt.KEY):
                     continue
                 write(out,lang,PATHS.get(key,key),localized(lang,key))
-    return [ROOT+url(l,r) for l in LANG for r in ('',*routes,'widgets',carrier.ROUTE)]
+    return [ROOT+url(l,r) for l in LANG for r in ('',*routes,'widgets',carrier.ROUTE,usdt.ROUTE)]

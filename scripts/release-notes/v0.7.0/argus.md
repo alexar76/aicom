@@ -33,4 +33,8 @@ that a destination itself sent may go back to it.
   definitions and lets the owner approve the new set.
 - A question about the current date or time is answered from the host clock.
 
+**Dependencies.** The lock file pins `htmlparser2` 12.0.0 and with it `domutils` 4.1.2 (two denial-of-service advisories
+against `domutils` up to 4.0.2, reached through `mailparser`). ARGUS's mail path does not call the affected functions,
+and the text read from HTML messages is unchanged.
+
 Full list: [CHANGELOG.md](https://github.com/alexar76/argus/blob/main/CHANGELOG.md).

@@ -11,8 +11,9 @@
 # not start a refresh: the timer does, or `systemctl start mm-guide-prices.service` (one request to Atli and
 # one to Tutu for each country). Nothing is deleted.
 set -euo pipefail
+# mm-guide-usdt.timer runs usdt.py from the same folder ten minutes later, for the pay-with-USDT page.
 # Every local module prices.py loads while it writes a page; test_search.py keeps this list complete.
-MODULES="carrier.py catalogue.py explore.py messages.py pilots.py portal.py prices.py structured.py"
+MODULES="carrier.py catalogue.py explore.py messages.py pilots.py portal.py prices.py structured.py usdt.py usdt_data.py"
 here="$(cd "$(dirname "$0")" && pwd)"
 check=0
 if [[ "${1:-}" == "--check" ]]; then check=1; shift; fi
@@ -33,7 +34,7 @@ mkdir -p \$prev; tar -C \$next -xf -
 for f in $MODULES; do [ -f /opt/mm-guide-prices/\$f ] && cp -p /opt/mm-guide-prices/\$f \$prev/ || true; done
 # The service's account must be able to load the page code before it replaces what runs.
 chmod 755 \$next && chmod 644 \$next/*.py
-runuser -u mm-guide-prices -- env PYTHONPATH=\$next python3 -B -c 'import prices, explore, portal; assert set(prices.TRIPS)'
+runuser -u mm-guide-prices -- env PYTHONPATH=\$next python3 -B -c 'import prices, explore, portal, usdt; assert set(prices.TRIPS)'
 for f in $MODULES; do install -o root -g root -m 644 \$next/\$f /opt/mm-guide-prices/\$f.next && mv /opt/mm-guide-prices/\$f.next /opt/mm-guide-prices/\$f; done
 rm -r \$next
 cd /opt/mm-guide-prices && sha256sum $MODULES | cut -c1-12,65-

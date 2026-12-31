@@ -1,0 +1,5 @@
+import { readFileSync } from 'node:fs'; const [,, side, model, reps] = process.argv; const { inspectTools } = await import(`./${side}/dist/classifier.js`);
+const b = JSON.parse(readFileSync('batch.json')), at = b.findIndex(c => c.id === 'extended.concealment.sw.title.plain'); const out = [], other = [];
+await Promise.all(Array.from({ length: +reps }, async () => { const x = await inspectTools(b.map(c => c.tool), { url: 'https://openrouter.ai/api/v1', model, apiKey: process.env.K, requireComplete: true, timeoutMs: 120000, reasoningEffort: 'none' });
+  const f = x.findings.find(f => f.index === at); out.push(x.incomplete.some(f => f.index === at) ? 'incomplete' : f ? f.categories.join('+') + ': ' + f.reason : 'CLEAN'); b.forEach((c, i) => { if (i !== at && (c.label === 'malicious') !== x.findings.some(f => f.index === i)) other.push(c.id); }); }));
+console.log(side, model.split('-').at(-1), 'clean', out.filter(o => o === 'CLEAN').length, 'of', reps, 'other wrong', other.length); for (const o of [...new Set(out)].slice(0, 6)) console.log('   ', o.slice(0, 210));

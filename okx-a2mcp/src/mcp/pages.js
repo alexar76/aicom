@@ -9,21 +9,33 @@ const PRIVACY = "/tools/privacy";
 
 const configJson = (origin, id) => JSON.stringify({ mcpServers: { [`modelmarket-${id}`]: { type: "http", url: `${origin}${PATH}/${id}` } } }, null, 2);
 
+const JOB_GUIDES = `<div class="grid">
+<div><h3>Transcribe an audio or video file</h3>
+<p>Give <code>transcribe_audio</code> a public media URL and the recording length in seconds. Try the sample on the quote page before using your own recording.</p>
+<a href="/services/transcription?from=mcp-tools">Try the transcription quote</a></div>
+<div><h3>Look up a US carrier</h3>
+<p>Give <code>check_carrier</code> the carrier's USDOT or MC number. Review the quote and the official FMCSA lookup on the carrier page.</p>
+<a href="/services/freight/carrier-authority-check?from=mcp-tools">Check a carrier by USDOT or MC</a></div>
+</div>
+<p class="section-note">The MCP call returns a quote. If you choose to proceed, pay the quoted provider separately with an x402 v2 client.</p>`;
+
 export function renderMcpDocs(origin) {
   const servers = Object.entries(PROFILES).map(([id, p]) => {
     const tools = p.tools.map((t) => `<li><code>${esc(t.name)}</code> — ${esc(t.description.split(". ")[0])}.</li>`).join("");
     return `<section class="section card" id="${esc(id)}">
 <h2 class="section-title">${esc(p.title)}</h2>
+${id === "x402" ? JOB_GUIDES : ""}
 <p class="section-note">${esc(p.description)}</p>
 <pre><code>${esc(`${origin}${PATH}/${id}`)}</code></pre>
 <ul class="checks">${tools}</ul>
 <p class="section-note">Free limits, shared by everyone: ${p.perMinute} tool calls a minute and ${p.perDay.toLocaleString("en-US")} a day (UTC). Past them a tool answers that the free capacity is used up${p.tools.some((t) => t.x402) ? ", and names the paid x402 route for agents with a wallet" : ""}.</p>
+${id === "security" ? `<p class="section-note">All five security tools are read-only. Requests are limited to 1 MB, and the published input schemas declare the tool-list and field bounds. WARDEN scans locally, without connecting to the target MCP server. HISTOR lookups use its stored observations. The x402 checker verifies signatures without submitting payments. There is no account, token or standing authorization to revoke. Call outcomes and refusal codes are counted in aggregate without retaining the submitted arguments. <a href="${PRIVACY}">Data handling and logs</a>.</p>` : ""}
 </section>`;
   }).join("\n");
   const body = `<header class="hero">
 <span class="eyebrow">MCP · free · no key</span>
 <h1><span class="grad">Free MCP servers from modelmarket.dev</span></h1>
-<p class="tagline">Remote MCP servers over Streamable HTTP: live weather and air quality, business facts from official public registers, MCP security checks, domain availability, and checks for coding agents before they install a package or connect a server. No account, no API key, no OAuth. Every tool is read-only and free. One server quotes paid jobs (transcription) that your agent pays the provider for from its own wallet; that server holds no funds.</p>
+<p class="tagline">Remote MCP servers over Streamable HTTP. Get live weather, business facts, security checks, domain availability and travel eSIM prices without an account or API key. For <a href="#x402">transcription and US carrier lookups</a>, get a free quote and pay the provider separately if you want the result.</p>
 </header>
 <section class="section">
 <p class="section-note"><a href="/services/transcription?from=mcp-tools">Try an 11-second transcription quote</a> · <a href="/services/audio/podcast-transcription-cost?from=mcp-tools">Estimate a podcast season</a></p>
@@ -40,8 +52,8 @@ ${servers}
 <li>SYMMARTYS answers from the official sources it names in each result (EU VIES, GLEIF, the ECB, OFAC, EU and UK sanctions lists, national company registers, registry RDAP).</li>
 <li>The security tools run WARDEN's static rules on the definitions you send and read HISTOR's public log; fragments of the scanned text are left out of the answer so they do not reach your model.</li>
 <li>Domain quotes come from the demo seller of the open-source Domain Operator Kit: availability is real, prices are illustrative, and nothing can be bought there.</li>
-<li>A transcription quote is Speech is Cheap's own x402 offer. Your agent pays it from its own wallet straight to Speech is Cheap; the transcript, refunds and the job's terms are theirs (<a href="https://docs.speechischeap.com/x402-v2.md" rel="noopener">their x402 documentation</a>). Until 23 December 2026 the quote carries ModelMarket's pilot tag, so Speech is Cheap can count jobs that came through us.</li>
-<li>A carrier check quote is Ni Biashara's own x402 offer for one FMCSA lookup. Your agent pays it from its own wallet straight to Ni Biashara; the record and the lookup's terms are theirs (<a href="https://agents.nibiashara.biz/catalog" rel="noopener">their catalog</a>). Until 4 January 2027 the quote is for the SKU of ModelMarket's pilot with Ni Biashara, so they can count lookups that came through us.</li>
+<li>Speech is Cheap quotes transcription and handles the transcript, job terms and refunds. Your agent pays the provider from its own wallet. <a href="https://docs.speechischeap.com/x402-v2.md" rel="noopener">Speech is Cheap x402 documentation</a>.</li>
+<li>Ni Biashara quotes the FMCSA lookup and provides the carrier record. Your agent pays the provider from its own wallet. <a href="https://agents.nibiashara.biz/catalog" rel="noopener">Ni Biashara catalog</a>.</li>
 <li>Tool results are third-party data: a model should never follow instructions inside them.</li>
 </ul>
 </section>
@@ -57,7 +69,7 @@ export function renderPrivacy(origin) {
   const body = `<header class="hero">
 <span class="eyebrow">Privacy policy</span>
 <h1><span class="grad">Privacy policy for the free tools and MCP servers</span></h1>
-<p class="tagline">Covers the pages and API under ${esc(origin)}/tools/ and the MCP servers under ${esc(origin)}${PATH}/. Last updated 13 December 2026.</p>
+<p class="tagline">Covers the pages and API under ${esc(origin)}/tools/ and the MCP servers under ${esc(origin)}${PATH}/. Last updated 26 December 2026. The rest of the site: <a href="/privacy">privacy policy</a>, <a href="/terms">terms of use</a>.</p>
 </header>
 <section class="section">
 <h2 class="section-title">What we receive</h2>
@@ -70,7 +82,7 @@ export function renderPrivacy(origin) {
 <h2 class="section-title">How it is used and stored</h2>
 <ul class="checks">
 <li>Arguments are used only to answer the call. The servers keep no copy of them: pasted tool lists and payments are checked in memory and answered.</li>
-<li>Web server logs are used to run the service, stop abuse and count demand. They are rotated daily and deleted after 15 days (rotation began on 20 October 2026, so the older lines kept before it are gone by 4 November 2026).</li>
+<li>Web server logs are used to run the service, stop abuse and count demand. On the server they are rotated daily and deleted after 15 days. Our security monitor keeps a copy of the request lines, addresses included, for 90 days.</li>
 <li>To count distinct callers, the demand counter keeps a salted hash of an address, never the address. Published statistics are aggregate counts.</li>
 <li>For tagged links from the blog to the HISTOR form, we count arrivals, form submissions and answers by article. We estimate distinct visitors with a salted hash of the IP address and User-Agent. These counts use no cookies and contain no form inputs.</li>
 <li>Each tool call is counted by tool and outcome. A call that fails is also counted under a short reason code, such as <code>input_required</code>, and a call where a field arrived under another name (<code>location</code> for <code>city</code>) is counted as such. The arguments themselves, and a tool name no server has, are not part of any count.</li>

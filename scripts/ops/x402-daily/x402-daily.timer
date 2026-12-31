@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily x402 paid-volume count at 00:05 UTC
+
+[Timer]
+OnCalendar=*-*-* 00:05:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

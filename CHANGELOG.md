@@ -11,6 +11,17 @@ recorded in [`pyproject.toml`](pyproject.toml) is the source of truth.
 
 ## [Unreleased]
 
+- **Hub 3.29.0: a 402 states what the seller promised to return, signed for that payment** (2026-12-30). The listing's
+  output schema is in the 402's JSON body with a statement signed by the hub; it names the nonce the buyer pays with, the
+  same one the receipt of the paid answer names. [Release note](aimarket-hub/docs/release-3.29.0.md).
+
+- **Attestation checks, all four places** (2026-12-26; found while checking our code against the Veraison advisories of
+  that day). Hub 3.28.0: a real AWS Nitro check, [release note](aimarket-hub/docs/release-3.28.0.md). DYNAMIS relay: each
+  GPU token must be the one NVIDIA's overall result covers and carry our nonce. SDKs 0.5.0: an unknown code hash is
+  refused and a receipt's signature is checked. `aimarket-tee` 3.0.0: its page says only what the package does. "TEE
+  Escrow" is now called what it is, [Verified Escrow](plugins/docs/killer-feature-tee-escrow.md): no payment depends on
+  an enclave.
+
 ### Releases prepared on 2026-11-16
 
 - **MOMUS 0.2.2** (tree ready; PyPI upload blocked 2026-11-16 — keychain `pypi-api-token` → twine

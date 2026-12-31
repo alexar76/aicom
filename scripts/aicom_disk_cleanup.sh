@@ -8,7 +8,8 @@
 # within the hour instead of a page and nothing else (owner, 2026-11-02).
 #
 # What it removes, and only this:
-#   - Docker build cache older than 72 h, and dangling images;
+#   - Docker build cache older than 72 h (all unused build cache when / is at or above DISK_TRIGGER_PCT), and
+#     dangling images;
 #   - stopped ROLLBACK containers that finished more than 14 days ago: names with -prev, -security-prev-, -before
 #     or -rollback (rollout_container.py, roll.sh and the hand deploys name them so);
 #   - tagged images older than 14 days that no container uses (running or stopped), that are not the newest image
@@ -65,7 +66,14 @@ fi
 log "=== aicom disk cleanup on $(hostname) (dry_run=$DRY) — before: $(df_line) ==="
 
 clean_docker() {
-  run docker builder prune -f --filter until=72h
+  # The build cache is rebuilt by the next build, so under disk pressure all of it goes, not only what is older
+  # than 72 h: on 2026-12-30 a release built that day left 9.7 GB of cache on the backup receiver while 2.5 GB
+  # were free, and the age filter kept every byte of it.
+  if (( $(use_pct) >= DISK_TRIGGER_PCT )); then
+    run docker builder prune -af
+  else
+    run docker builder prune -f --filter until=72h
+  fi
   run docker image prune -f
 
   now=$(date +%s); keep_s=$(( KEEP_DAYS * 86400 ))

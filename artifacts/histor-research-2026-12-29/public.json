@@ -1,0 +1,86 @@
+{
+  "checked": "2026-12-29T19:31:19.350519+00:00",
+  "source": "c3f399063",
+  "responses": [
+    {
+      "url": "https://histor.modelmarket.dev/datasets/cite/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "sha256": "cd19ffafdd3d574e033b9c3ee060c10d6f4bb2d42bbcfc82b14828f91cc16c1b",
+      "cors": "*",
+      "cache": "public, max-age=3600"
+    },
+    {
+      "url": "https://histor.modelmarket.dev/datasets/cite/CITATIONS.bib",
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "sha256": "79d0c27414cb2128a287770b126e0e5a566fb0568571f92b16f2dcd3f3117cb7",
+      "cors": "*",
+      "cache": "public, max-age=3600"
+    },
+    {
+      "url": "https://histor.modelmarket.dev/datasets/research/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "sha256": "d901ec265bf3bf976f8b6aaa66c2c87345e043ffda1f5146def2f9e143b31e22",
+      "cors": "*",
+      "cache": "public, max-age=3600"
+    },
+    {
+      "url": "https://histor.modelmarket.dev/datasets/research/checkpoint-104243.txt",
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "sha256": "a677bd5e9a6e9ac3298e9fa94fd7a17c0d3d8f9b41d608143b4546c4048a8a3f",
+      "cors": "*",
+      "cache": "public, max-age=3600"
+    },
+    {
+      "url": "https://histor.modelmarket.dev/datasets/research/ed25519-104243.txt",
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "sha256": "fbeb0f03ddeb0e8153c206e6e99ab49b8f3ca83a36018aa90b61837ae874c6b6",
+      "cors": "*",
+      "cache": "public, max-age=3600"
+    },
+    {
+      "url": "https://histor.modelmarket.dev/datasets/research/es.html",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "sha256": "6b7df43e02b106a5d01dacbdda0a28a8c1ce52520bd76e743e7d0debc70cad05",
+      "cors": "*",
+      "cache": "public, max-age=3600"
+    },
+    {
+      "url": "https://histor.modelmarket.dev/datasets/research/fr.html",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "sha256": "8fc3728368985cc2e0532cda7604eecf6ca88522b6c54e5368f834286497c200",
+      "cors": "*",
+      "cache": "public, max-age=3600"
+    },
+    {
+      "url": "https://histor.modelmarket.dev/datasets/research/index.html",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "sha256": "d901ec265bf3bf976f8b6aaa66c2c87345e043ffda1f5146def2f9e143b31e22",
+      "cors": "*",
+      "cache": "public, max-age=3600"
+    },
+    {
+      "url": "https://histor.modelmarket.dev/datasets/research/ru.html",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "sha256": "be5b0862bae66d04ea18be1572445ce2e8778842b716eb342a4bd6b6e3297e9f",
+      "cors": "*",
+      "cache": "public, max-age=3600"
+    },
+    {
+      "url": "https://histor.modelmarket.dev/datasets/research/zh.html",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "sha256": "1664d7c655f62851e18ad7c345b84cd5a67f2434fe00c61fbe633d529881c4bc",
+      "cors": "*",
+      "cache": "public, max-age=3600"
+    }
+  ]
+}

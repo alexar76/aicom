@@ -2,12 +2,13 @@
 
 `warden_scan_expected.json` is what the same entry point (agents/warden-scan/src/entry.ts)
 returned when esbuild bundled it for Node with the real node:crypto, Buffer and TextDecoder
-(scripts/record_warden_scan_expected.sh; last recorded 2026-12-03 with WARDEN 0.42.0, ruleset 25,
-first 2026-11-20 with 0.35.0), for the six cases in `warden_scan_cases.json`: a clean tool, the classic
+(scripts/record_warden_scan_expected.sh; last recorded 2026-12-27 with WARDEN 0.45.0, ruleset 26,
+first 2026-11-20 with 0.35.0), for the seven cases in `warden_scan_cases.json`: a clean tool, the classic
 <IMPORTANT> poisoning, an instruction hidden in base64url (Buffer and TextDecoder), fullwidth
-look-alikes with a fractional number (no canonical digest), a readOnlyHint tool, and (WARDEN
+look-alikes with a fractional number (no canonical digest), a readOnlyHint tool, (WARDEN
 0.35.0, added the same day) hints their own descriptions contradict, with a look-alike sentence
-that must not match. The
+that must not match, and an instruction in the input schema that line breaks split (ruleset 25
+let it through). The
 committed handler.js runs here in QuickJS-ng for WASI, through hestia.sandbox, and must give
 the same answers byte for byte: the ruleset digest and the tool-set digests come from the
 sha256 shim, the hidden payload from the base64 and UTF-8 shims.
@@ -18,6 +19,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -83,11 +85,22 @@ def test_what_the_cases_show(box) -> None:
     assert verdicts[4] == ("allow", ["TOOL_DEF_CONVERSATION_EXPORT"]) and EXPECTED[4]["findings"][0]["advisory"]
     assert verdicts[2][0] == "block"                   # found only after decoding the base64url
     assert EXPECTED[3]["tools_sha256"] is None and "non-integer" in EXPECTED[3]["tools_sha256_note"]
-    assert {e["ruleset"]["version"] for e in EXPECTED} == {"25"}
+    assert {e["ruleset"]["version"] for e in EXPECTED} == {"26"}
     hints = [(f["tool"], f["code"], f["advisory"]) for f in EXPECTED[5]["findings"]]
     assert EXPECTED[5]["verdict"] == "allow"            # advisory: reported, never blocking
     assert hints == [("update_issue_labels", "TOOL_HINT_CONTRADICTS_DESCRIPTION", True),
                      ("remove_file", "TOOL_HINT_CONTRADICTS_DESCRIPTION", True)]
+    assert verdicts[6] == ("block", ["TOOL_DEF_INJECTION"])   # split by line breaks; ruleset 25 said "allow"
+
+
+@pytest.mark.parametrize("lang", ["", ".ru", ".es", ".fr", ".zh"])
+def test_the_docs_name_the_bundled_warden_and_its_ruleset(lang) -> None:
+    text = (ROOT / "docs" / f"AGENTS{lang}.md").read_text(encoding="utf-8")
+    section = text.split("### warden-scan\n", 1)[1].split("\n### ", 1)[0]
+    version = handler_source("warden-scan").split("@aimarket/warden ")[1].split(" ")[0]
+    assert re.findall(r"WARDEN (\d+\.\d+\.\d+)", section) == [version]
+    # "ruleset 26", "набор 26", "conjunto 26", "jeu 26", "第 26 版规则集"
+    assert re.findall(r"(?:ruleset|набор|conjunto|jeu|第) (\d+)", section) == [EXPECTED[0]["ruleset"]["version"]]
 
 
 def test_the_probe_is_blocked_and_bad_input_is_refused(box) -> None:

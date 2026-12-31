@@ -127,6 +127,7 @@ def country_page(slug, info):
 <h3>{esc(trip)}</h3><p>{esc(tip)}</p>
 <p>For this example, {days} days × {daily} MB + {extra} MB comes to {total:,} MB. Your phone’s usage history is a better starting point than a generic estimate.</p>
 <h3>Before you pay</h3><p>{'Atli lists these networks for '+name+' — '+networks+'. ' if networks else ''}Check local coverage on your route, hotspot limits and when the clock starts with your chosen provider. Network lists can change by plan.</p>
+<p><a href="/services/esim/pay-with-usdt#{slug}">Pay for a {name} eSIM with USDT →</a></p>
 </article></div><h2 class="more">Travelling elsewhere?</h2>{destinations()}"""
     low = min(row[v][0] for row in info['plans'][:1] for v in ('tutu','atli') if v in row)
     headline = {'thailand':'How much data for a week in Thailand?', 'turkey':'Turkey eSIMs for an Istanbul weekend'}.get(slug, name+' eSIM prices')
@@ -137,8 +138,11 @@ def country_page(slug, info):
 def directory():
     return shell('travel','esim','Where are you going?', 'Travel eSIM prices by country | Tutu vs Atli',
         'Choose a destination to compare data plans from Tutu and Atli. Check the allowance and how long it lasts before you buy.',
-        destinations()+"""<div class="columns"><article><h2>Seven days or thirty?</h2><p>A 1 GB plan valid for seven days runs out of time on an eight-day trip, even if you have data left. The trip calculators check both limits.</p><p><a href="/services/travel">Estimate data use from your phone’s history →</a></p></article>
-<article><h2>About the prices</h2><p>Japan has a dedicated <a href="/services/esim/japan?from=destinations">1 GB comparison</a>. Other destinations use dated public prices. Across all destinations, ModelMarket may earn a commission on Atli purchases. Tutu links identify ModelMarket as the source. You pay the seller directly.</p><p>For multi-country trips, check whether you need a regional plan. These comparisons cover individual destinations.</p></article></div>""")
+        destinations()+"""<p><a href="/services/esim/pay-with-usdt">Pay for an eSIM with USDT: total price with the network fee →</a></p><div class="columns"><article><h2>Seven days or thirty?</h2><p>A 1 GB plan valid for seven days runs out of time on an eight-day trip, even if you have data left. The trip calculators check both limits.</p><p><a href="/services/travel">Estimate data use from your phone’s history →</a></p></article>
+<article><h2>About the prices</h2><p>Japan has a dedicated <a href="/services/esim/japan?from=destinations">1 GB comparison</a>. Other destinations use dated public prices. Across all destinations, ModelMarket may earn a commission on Atli purchases. Tutu links identify ModelMarket as the source. You pay the seller directly.</p><p>For multi-country trips, check whether you need a regional plan. These comparisons cover individual destinations.</p></article></div>
+<p><a href="https://saascity.io" target="_blank" rel="noopener">
+<img src="https://saascity.io/badges/featured-light.svg" alt="Featured on SaaSCity" width="150" height="54">
+</a></p>""")
 
 
 def textfield(key,label,value=''):

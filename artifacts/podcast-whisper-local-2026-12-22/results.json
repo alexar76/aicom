@@ -1,0 +1,291 @@
+{
+  "schema": "modelmarket.whisper-benchmark/1",
+  "started_at": "2026-12-22T08:46:30.145687+00:00",
+  "hardware": {
+    "model": "MacBook Air",
+    "identifier": "Mac16,13",
+    "chip": "Apple M4",
+    "memory": "32 GB",
+    "cores": "proc 10:0:4:6",
+    "os": "27.0.1",
+    "arch": "arm64"
+  },
+  "whisper_cli": "whisper.cpp version: 1.9.6",
+  "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "settings": {
+    "threads": 4,
+    "processors": 1,
+    "language": "en",
+    "gpu": "default (Metal)",
+    "repeats_per_sample": 2,
+    "audio_format": "mono 16 kHz PCM s16le WAV",
+    "timed_scope": "new whisper-cli process, including model load and transcript JSON output; excludes download and audio conversion"
+  },
+  "samples": {
+    "tell-tale-heart": {
+      "title": "The Tell-Tale Heart",
+      "reader": "TimoleonWash",
+      "url": "https://www.archive.org/download/miscellaneouspoe_1501_librivox/miscellaneouspoe_05_poe_128kb.mp3",
+      "source": "https://librivox.org/8892",
+      "language": "en",
+      "audio_seconds": 797.3555,
+      "mp3_sha256": "3412150056f685372dfb52461baea0bb1412b7e42c94a5bc8db36cce6618f7f8",
+      "wav_sha256": "599a0a07deb1b23c4987fabce91e92b06ff90688fee241dc635777bac6fb319c"
+    },
+    "raven": {
+      "title": "The Raven",
+      "reader": "Roseanne Hoffman",
+      "url": "https://www.archive.org/download/miscellaneouspoe_1501_librivox/miscellaneouspoe_12_poe_128kb.mp3",
+      "source": "https://librivox.org/8892",
+      "language": "en",
+      "audio_seconds": 550.654563,
+      "mp3_sha256": "8214f2577eb3ce0c9b94ee9018ed02f3d1de01965245eb4dd482b16d8d30a052",
+      "wav_sha256": "0f052df968c411ba33ef4030e2b67d7e7a2fe496260489377d0c4c5f82a0401e"
+    }
+  },
+  "models": {
+    "base.en": {
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin",
+      "sha256": "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002",
+      "bytes": 147964211
+    },
+    "small.en": {
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.en.bin",
+      "sha256": "c6138d6d58ecc8322097e0f987c32f1be8bb0a18532a3f88f734d1bbf9c41e5d",
+      "bytes": 487614201
+    }
+  },
+  "runs": [
+    {
+      "model": "base.en",
+      "sample": "tell-tale-heart",
+      "repeat": 1,
+      "audio_seconds": 797.3555,
+      "elapsed_seconds": 27.631047792,
+      "audio_hours_per_wall_hour": 28.857229953865804,
+      "segments": 184,
+      "word_count": 2154,
+      "backend_evidence": [
+        "load_backend: loaded BLAS backend from /opt/homebrew/Cellar/ggml/1.3.0/libexec/libggml-blas.so",
+        "ggml_metal_has_tensor: tensor API disabled for pre-M5 and pre-A19 devices",
+        "ggml_metal_library_init: using embedded metal library",
+        "ggml_metal_library_compile_all: compiled 'fa_aux' library in 2.720 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f8_e4m3' library in 2.605 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f16' library in 3.263 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f32' library in 7.041 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q4_0' library in 2.290 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q4_1' library in 1.465 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q5_0' library in 1.346 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q5_1' library in 1.368 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q8_0' library in 7.996 sec",
+        "whisper_backend_init_gpu: found GPU device 1: MTL0 (type: 1, cnt: 0)",
+        "ggml_metal_init: picking default device: Apple M4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "model": "base.en",
+      "sample": "raven",
+      "repeat": 1,
+      "audio_seconds": 550.654563,
+      "elapsed_seconds": 12.555294332999999,
+      "audio_hours_per_wall_hour": 43.858355558632695,
+      "segments": 98,
+      "word_count": 1136,
+      "backend_evidence": [
+        "load_backend: loaded BLAS backend from /opt/homebrew/Cellar/ggml/1.3.0/libexec/libggml-blas.so",
+        "ggml_metal_has_tensor: tensor API disabled for pre-M5 and pre-A19 devices",
+        "ggml_metal_library_init: using embedded metal library",
+        "ggml_metal_library_compile_all: compiled 'fa_aux' library in 0.028 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f8_e4m3' library in 0.009 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f16' library in 0.060 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f32' library in 0.039 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q4_0' library in 0.026 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q4_1' library in 0.028 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q5_0' library in 0.025 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q5_1' library in 0.008 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q8_0' library in 0.037 sec",
+        "whisper_backend_init_gpu: found GPU device 1: MTL0 (type: 1, cnt: 0)",
+        "ggml_metal_init: picking default device: Apple M4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "model": "small.en",
+      "sample": "tell-tale-heart",
+      "repeat": 1,
+      "audio_seconds": 797.3555,
+      "elapsed_seconds": 69.060040375,
+      "audio_hours_per_wall_hour": 11.545830203259564,
+      "segments": 131,
+      "word_count": 2134,
+      "backend_evidence": [
+        "load_backend: loaded BLAS backend from /opt/homebrew/Cellar/ggml/1.3.0/libexec/libggml-blas.so",
+        "ggml_metal_has_tensor: tensor API disabled for pre-M5 and pre-A19 devices",
+        "ggml_metal_library_init: using embedded metal library",
+        "ggml_metal_library_compile_all: compiled 'fa_aux' library in 0.007 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f8_e4m3' library in 0.017 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f16' library in 0.082 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f32' library in 0.082 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q4_0' library in 0.040 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q4_1' library in 0.067 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q5_0' library in 0.050 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q5_1' library in 0.013 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q8_0' library in 0.005 sec",
+        "whisper_backend_init_gpu: found GPU device 1: MTL0 (type: 1, cnt: 0)",
+        "ggml_metal_init: picking default device: Apple M4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "model": "small.en",
+      "sample": "raven",
+      "repeat": 1,
+      "audio_seconds": 550.654563,
+      "elapsed_seconds": 42.344028957999996,
+      "audio_hours_per_wall_hour": 13.004302532151128,
+      "segments": 89,
+      "word_count": 1093,
+      "backend_evidence": [
+        "load_backend: loaded BLAS backend from /opt/homebrew/Cellar/ggml/1.3.0/libexec/libggml-blas.so",
+        "ggml_metal_has_tensor: tensor API disabled for pre-M5 and pre-A19 devices",
+        "ggml_metal_library_init: using embedded metal library",
+        "ggml_metal_library_compile_all: compiled 'fa_aux' library in 0.064 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f8_e4m3' library in 0.011 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f16' library in 0.085 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f32' library in 0.051 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q4_0' library in 0.090 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q4_1' library in 0.021 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q5_0' library in 0.086 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q5_1' library in 0.020 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q8_0' library in 0.061 sec",
+        "whisper_backend_init_gpu: found GPU device 1: MTL0 (type: 1, cnt: 0)",
+        "ggml_metal_init: picking default device: Apple M4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "model": "base.en",
+      "sample": "tell-tale-heart",
+      "repeat": 2,
+      "audio_seconds": 797.3555,
+      "elapsed_seconds": 27.820449124999982,
+      "audio_hours_per_wall_hour": 28.660770227590657,
+      "segments": 184,
+      "word_count": 2154,
+      "backend_evidence": [
+        "load_backend: loaded BLAS backend from /opt/homebrew/Cellar/ggml/1.3.0/libexec/libggml-blas.so",
+        "ggml_metal_has_tensor: tensor API disabled for pre-M5 and pre-A19 devices",
+        "ggml_metal_library_init: using embedded metal library",
+        "ggml_metal_library_compile_all: compiled 'fa_aux' library in 0.008 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f8_e4m3' library in 0.017 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f16' library in 0.017 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f32' library in 0.026 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q4_0' library in 0.040 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q4_1' library in 0.031 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q5_0' library in 0.033 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q5_1' library in 0.029 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q8_0' library in 0.017 sec",
+        "whisper_backend_init_gpu: found GPU device 1: MTL0 (type: 1, cnt: 0)",
+        "ggml_metal_init: picking default device: Apple M4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "model": "base.en",
+      "sample": "raven",
+      "repeat": 2,
+      "audio_seconds": 550.654563,
+      "elapsed_seconds": 19.624421833000014,
+      "audio_hours_per_wall_hour": 28.059657893922303,
+      "segments": 98,
+      "word_count": 1136,
+      "backend_evidence": [
+        "load_backend: loaded BLAS backend from /opt/homebrew/Cellar/ggml/1.3.0/libexec/libggml-blas.so",
+        "ggml_metal_has_tensor: tensor API disabled for pre-M5 and pre-A19 devices",
+        "ggml_metal_library_init: using embedded metal library",
+        "ggml_metal_library_compile_all: compiled 'fa_aux' library in 0.005 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f8_e4m3' library in 0.006 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f16' library in 0.032 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f32' library in 0.047 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q4_0' library in 0.012 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q4_1' library in 0.012 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q5_0' library in 0.013 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q5_1' library in 0.047 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q8_0' library in 0.013 sec",
+        "whisper_backend_init_gpu: found GPU device 1: MTL0 (type: 1, cnt: 0)",
+        "ggml_metal_init: picking default device: Apple M4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "model": "small.en",
+      "sample": "tell-tale-heart",
+      "repeat": 2,
+      "audio_seconds": 797.3555,
+      "elapsed_seconds": 55.49965658300002,
+      "audio_hours_per_wall_hour": 14.36685466346176,
+      "segments": 131,
+      "word_count": 2134,
+      "backend_evidence": [
+        "load_backend: loaded BLAS backend from /opt/homebrew/Cellar/ggml/1.3.0/libexec/libggml-blas.so",
+        "ggml_metal_has_tensor: tensor API disabled for pre-M5 and pre-A19 devices",
+        "ggml_metal_library_init: using embedded metal library",
+        "ggml_metal_library_compile_all: compiled 'fa_aux' library in 0.003 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f8_e4m3' library in 0.004 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f16' library in 0.004 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f32' library in 0.003 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q4_0' library in 0.021 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q4_1' library in 0.026 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q5_0' library in 0.021 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q5_1' library in 0.021 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q8_0' library in 0.026 sec",
+        "whisper_backend_init_gpu: found GPU device 1: MTL0 (type: 1, cnt: 0)",
+        "ggml_metal_init: picking default device: Apple M4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "model": "small.en",
+      "sample": "raven",
+      "repeat": 2,
+      "audio_seconds": 550.654563,
+      "elapsed_seconds": 39.43697974999998,
+      "audio_hours_per_wall_hour": 13.962898946388012,
+      "segments": 89,
+      "word_count": 1093,
+      "backend_evidence": [
+        "load_backend: loaded BLAS backend from /opt/homebrew/Cellar/ggml/1.3.0/libexec/libggml-blas.so",
+        "ggml_metal_has_tensor: tensor API disabled for pre-M5 and pre-A19 devices",
+        "ggml_metal_library_init: using embedded metal library",
+        "ggml_metal_library_compile_all: compiled 'fa_aux' library in 0.057 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f8_e4m3' library in 0.056 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f16' library in 0.017 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_f32' library in 0.009 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q4_0' library in 0.054 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q4_1' library in 0.017 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q5_0' library in 0.016 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q5_1' library in 0.022 sec",
+        "ggml_metal_library_compile_all: compiled 'fa_q8_0' library in 0.017 sec",
+        "whisper_backend_init_gpu: found GPU device 1: MTL0 (type: 1, cnt: 0)",
+        "ggml_metal_init: picking default device: Apple M4"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "summary": {
+    "base.en": {
+      "median": 28.75900009072823,
+      "min": 28.059657893922303,
+      "max": 43.858355558632695,
+      "runs": 4
+    },
+    "small.en": {
+      "median": 13.48360073926957,
+      "min": 11.545830203259564,
+      "max": 14.36685466346176,
+      "runs": 4
+    }
+  },
+  "finished_at": "2026-12-22T08:51:25.944666+00:00"
+}

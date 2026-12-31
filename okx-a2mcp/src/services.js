@@ -14,6 +14,8 @@ const WARDEN_VERSION = JSON.parse(
 const MAX_TOOLS = 500;
 const MAX_TEXT = 20_000;          // description or title of one tool definition; longer is refused
 const MAX_NAME = 256;
+const MAX_SERVER_NAME = 200;
+const MAX_SERVER_URL = 2048;
 const NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._\-/]{0,199}$/;
 const PACKAGE_RE = /^(npm|pypi):[@A-Za-z0-9][A-Za-z0-9._~\-/]{0,213}$/i;
 
@@ -188,9 +190,13 @@ function wardenScan() {
     }
     const tools = raw.map((t) => ({ ...t, description: t.description ?? "", inputSchema: t.inputSchema ?? {} }));
     const s = params.server && typeof params.server === "object" ? params.server : {};
-    const label = typeof s.name === "string" && s.name.trim() ? s.name.trim().slice(0, 200) : "submitted";
+    if ((typeof s.name === "string" && s.name.length > MAX_SERVER_NAME) ||
+        (typeof s.url === "string" && s.url.length > MAX_SERVER_URL)) {
+      return [400, failure(service, "bad_server", `server.name must be at most ${MAX_SERVER_NAME} characters and server.url at most ${MAX_SERVER_URL}; refused rather than cut before the threat-list check`)];
+    }
+    const label = typeof s.name === "string" && s.name.trim() ? s.name.trim() : "submitted";
     const server = { id: label, name: label, transport: "http",
-                     ...(typeof s.url === "string" ? { url: s.url.slice(0, 2048) } : {}) };
+                     ...(typeof s.url === "string" ? { url: s.url } : {}) };
     const v = await warden.vet(server, tools);
     return [200, ok(service, {
       engine: { package: `@aimarket/warden@${WARDEN_VERSION}`, ruleset: v.rulesets.staticScan },
@@ -523,4 +529,5 @@ export function callerIdFor(ip, secret) {
   return createHmac("sha256", secret).update(String(ip)).digest("hex").slice(0, 32);
 }
 
-export { STATIC_SCAN_RULESET_VERSION, WARDEN_VERSION };
+export { STATIC_SCAN_RULESET_VERSION, WARDEN_VERSION, MAX_TOOLS as WARDEN_MAX_TOOLS,
+         MAX_NAME as WARDEN_MAX_NAME, MAX_TEXT as WARDEN_MAX_TEXT, MAX_SERVER_NAME, MAX_SERVER_URL };

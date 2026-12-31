@@ -1757,11 +1757,13 @@ _copy_governance() {
   local kind="${4:-package}"
 
   # LICENSE
-  # A dual-licensed satellite ships its own LICENSE (a pointer to LICENSE-MIT and
-  # LICENSE-APACHE beside it). Copying the monorepo's plain MIT over that would silently
+  # A dual-licensed satellite ships LICENSE-MIT and LICENSE-APACHE, and a note that points to
+  # them, LICENSING.md. The note is not called LICENSE: GitHub reads that name first, could not
+  # match the note to a licence text and showed the repository as having none (until 2026-12-31).
+  # Copying the monorepo's plain MIT in as LICENSE would do the same harm and silently
   # strip the Apache-2.0 half — including its patent grant — from every mirror.
   if [[ -f "$target/LICENSE-MIT" && -f "$target/LICENSE-APACHE" ]]; then
-    echo "  · LICENSE kept from satellite source (dual-licensed)"
+    echo "  · LICENSE-MIT and LICENSE-APACHE kept from satellite source (dual-licensed)"
   elif [[ "$kind" == "dynamis" && -f "$target/LICENSE" ]] && grep -q "Apache License" "$target/LICENSE"; then
     # DYNAMIS carries its own Apache-2.0 text with "alexar76 and DYNAMIS contributors" as the holder;
     # the hub's copy would replace that notice with "AI-Factory Project Contributors".
@@ -2030,6 +2032,10 @@ jobs:
       - name: Fetch Dart SDK (path dependency)
         run: |
           git clone --depth 1 https://github.com/alexar76/aimarket-sdks.git /tmp/aimarket-sdks
+          # interview-prep-coach calls the 5-arg verifyTeeReceipt (SDK 0.5.0+).
+          # A --depth 1 clone that still has 0.4.0 fails analyze with
+          # "3 allowed, but 5 found".
+          grep -A2 'bool verifyTeeReceipt' /tmp/aimarket-sdks/dart/lib/src/agent.dart | grep -q attestation
           mkdir -p aimarket-sdks
           cp -R /tmp/aimarket-sdks/dart aimarket-sdks/dart
 
@@ -2047,6 +2053,10 @@ jobs:
       - name: Install dependencies
         working-directory: ${{ matrix.app }}
         run: flutter pub get
+
+      - name: Test
+        working-directory: ${{ matrix.app }}
+        run: flutter test
 
       - name: Build web
         working-directory: ${{ matrix.app }}
@@ -2283,8 +2293,10 @@ _move_glama_tag() {
 # commit, close unmerged, and lose its author. This adds, before the sync commit, a merge commit whose parents are the
 # satellite tip and the PR head and whose tree is the tip's unchanged; the sync commit on top brings the content from
 # the monorepo. The PR's own commits are then in the branch history with their authors, GitHub marks the PR merged,
-# and the push stays a fast-forward. Refuses when the export does not carry the PR's changes (land them in the
-# monorepo first: scripts/import_satellite_pr.sh, or the PR applied there with its author), and never rewrites history.
+# and the push stays a fast-forward. Before that merge, scripts/rewrite_pr_agent_trailers.py drops Claude, Cursor and
+# the other agent trailers from those outside commits and keeps the human author. A pull request already on the
+# satellite is left as published. Refuses when the export does not carry the PR's changes (land them in the
+# monorepo first: scripts/import_satellite_pr.sh, or the PR applied there with its author).
 #   MERGE_PRS="warden:16" ./scripts/mirror_satellites.sh warden
 _merge_prs_list() {
   if [[ -n "${MERGE_PRS:-}" ]]; then
@@ -2336,6 +2348,15 @@ _merge_listed_prs() {
     fi
     echo "  🤝 ${repo}: recording PR #${n} as merged; its commits keep their authors:"
     git log --format='       %h %an <%ae>  %s' "HEAD..${prhead}"
+    local recorded
+    recorded="$(python3 "$ROOT/scripts/rewrite_pr_agent_trailers.py" "$base" "$prhead")" || {
+      echo "  ⛔ ${repo}: cannot strip agent trailers from PR #${n}" >&2
+      return 1
+    }
+    if [[ "$recorded" != "$prhead" ]]; then
+      echo "  ✂️  ${repo}: PR #${n} agent trailers removed; recorded head ${recorded:0:7} (GitHub head ${prhead:0:7})"
+      prhead="$recorded"
+    fi
     m="$(git commit-tree "HEAD^{tree}" -p HEAD -p "$prhead" \
       -m "Merge pull request #${n}" \
       -m "Recorded with the tip's tree unchanged: the pull request's commits keep their authors in this history, and its content arrives with the monorepo sync commit that follows (the monorepo is canonical; scripts/mirror_satellites.sh MERGE_PRS).")" || return 1
@@ -2788,7 +2809,7 @@ else:
       export_simple "$sat_id" "esim-kit" "esim-operator-kit" "mit" "$extra_excludes"
       ;;
     mcp-tool-set-digest)
-      # A specification repository: ships its own LICENSE (text CC BY 4.0, code Apache-2.0 OR MIT)
+      # A specification repository: ships its own licence files (text CC BY 4.0, code Apache-2.0 OR MIT)
       # and SECURITY.md, both kept by _copy_governance.
       export_simple "$sat_id" "mcp-tool-set-digest" "mcp-tool-set-digest" "mit"
       ;;

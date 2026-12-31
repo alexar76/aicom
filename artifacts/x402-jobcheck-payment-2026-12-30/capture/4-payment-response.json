@@ -1,0 +1,42 @@
+{
+ "success": true,
+ "transaction": "0x1cade7d43c677546c746fd20b114d5780152d35cae5a215bce3e0d46933937f5",
+ "network": "eip155:8453",
+ "payer": "0x6e94c380d908531f9822035d6cc4c8d2b0186c9c",
+ "extensions": {
+  "offer-receipt": {
+   "info": {
+    "receipt": {
+     "format": "jws",
+     "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRpZDprZXk6ejZNa3BWemMxeWZ6Z2hQcjdROXN3bzhBd0tQc2NwbVhVaEpDZ3ZZNmY0eDlmS1I2I3o2TWtwVnpjMXlmemdoUHI3UTlzd284QXdLUHNjcG1YVWhKQ2d2WTZmNHg5ZktSNiJ9.eyJpc3N1ZWRBdCI6MTc5ODYzMTk0OCwibmV0d29yayI6ImVpcDE1NTo4NDUzIiwicGF5ZXIiOiIweDZlOTRjMzgwZDkwODUzMWY5ODIyMDM1ZDZjYzRjOGQyYjAxODZjOWMiLCJyZXNvdXJjZVVybCI6Imh0dHBzOi8vbW9kZWxtYXJrZXQuZGV2L2FpLW1hcmtldC92Mi9pbnZva2UiLCJ2ZXJzaW9uIjoxfQ.UO1ltAcbt9914WX3RvOT_BkJcifRExLm3zGCVgQeu9RcJsIHDZL0DTY9f0-AXHBtzU6pwk2T0j2L-5DrZo8LAA"
+    }
+   },
+   "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "receipt": {
+      "type": "object",
+      "properties": {
+       "format": {
+        "type": "string",
+        "const": "jws"
+       },
+       "signature": {
+        "type": "string",
+        "description": "JWS compact serialization containing the receipt payload"
+       }
+      },
+      "required": [
+       "format",
+       "signature"
+      ]
+     }
+    },
+    "required": [
+     "receipt"
+    ]
+   }
+  }
+ }
+}

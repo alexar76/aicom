@@ -63,24 +63,7 @@ requests.post(f"{HUB}/ai-market/v2/invoke", json={...}, headers=headers)''',
             ("Batch ETL", "Run 50 capability calls without 50 on-chain transactions"),
         ],
     },
-    "plugins/aimarket-tee": {
-        "title": "aimarket-tee",
-        "category": "security",
-        "tagline": "TEE-attested execution (AWS Nitro / Intel TDX)",
-        "install": "pip install aimarket-tee",
-        "endpoints": [],
-        "hooks": ["on_invoke_post_check"],
-        "integration_snippet": '''from aimarket_tee.tee_attestation import TEEAttestationService
-result = TEEAttestationService().execute_with_attestation(
-    capability_id="legal.review@v1", input_payload={"documents": {...}}
-)
-print(result["attestation"]["platform"], result["receipt"]["input_hash"])''',
-        "user_cases": [
-            ("Legal tech", "Prove NDA text never left the enclave in plaintext"),
-            ("Healthcare", "HIPAA-friendly invoke with hardware attestation report"),
-            ("Model vendor", "Deploy weights inside Nitro; hub operator cannot extract"),
-        ],
-    },
+    # plugins/aimarket-tee is not here: it has no hooks or routes, and its pages are written by hand.
     "plugins/aimarket-auction": {
         "title": "aimarket-auction",
         "category": "monetization",

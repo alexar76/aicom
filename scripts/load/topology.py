@@ -60,7 +60,6 @@ MODULES = (
     ("monitor-live", "https://monitor.modelmarket.dev", "/api/health", "factory", "core"),
     ("monitor-uni", "https://monitor-uni.modelmarket.dev", "/", "factory", "off"),
     ("pulse", "https://pulse.modelmarket.dev", "/pulse/", "factory", "core"),
-    ("pulse-factory", "https://magic-ai-factory.com", "/pulse/", "factory", "core"),
     ("atlas", "https://atlas.modelmarket.dev", "/", "factory", "fleet"),
     ("themis", "https://themis.modelmarket.dev", "/health", "factory", "fleet"),
     ("verify", "https://verify.modelmarket.dev", "/", "factory", "fleet"),

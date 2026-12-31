@@ -1,0 +1,3 @@
+ARG BASE
+FROM ${BASE}
+COPY tree-4126/ /

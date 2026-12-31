@@ -117,6 +117,7 @@ def test_factory_rsync_excludes_cursor_and_github():
     assert "docs/evidence/external-presence-2026-10-24" in excludes
     assert "artifacts/security-audit-2026-10-25" in excludes
     assert "artifacts/security-audit-*" in excludes
+    assert "docs/security-audit-*" in excludes
     assert "artifacts/security-followup-*" in excludes
     assert "artifacts/x402-paid-volume-*" in excludes
     assert "artifacts/security-bincode-2026-10-25" in excludes
@@ -130,6 +131,19 @@ def test_factory_rsync_excludes_cursor_and_github():
     assert "artifacts/stripe-reversals-sandbox" in locals_
     assert "artifacts/stripe-tax-sandbox" in locals_
     assert "artifacts/histor-zenodo-*" in locals_
+    assert "artifacts/histor-web-reader-rollout-2026-12-28" in locals_
+    assert "artifacts/independent-start-link-2026-12-22" in locals_
+    assert "artifacts/lottery-demo-2026-12-27" in locals_
+    assert "artifacts/npm-security-2026-10-28" in locals_
+    assert "artifacts/version-lab-studies-2026-12-30" in locals_
+    assert "artifacts/version-lab-laptop-2026-12-28" in locals_
+    assert "artifacts/version-lab-2026-12-27" in locals_
+    assert "artifacts/version-lab-2026-12-26" in locals_
+    assert "artifacts/hub-3240-ard10-2026-12-21" in locals_
+    assert "artifacts/histor-v2-takeover-2026-12-20" in locals_
+    assert "scripts/ops/version-lab/edits.jsonl" in locals_
+    assert "security/vendor/elliptic/p521-leading-zero.fixture.json" in locals_
+    assert "capture-20261229T165918Z" in locals_
     assert "scripts/delivery-survey/buy.jsonl" in locals_
     assert "iphone-awg.conf" in locals_
     assert "killswitch-*.sh" in locals_
@@ -340,6 +354,7 @@ def test_root_classification_is_exhaustive_and_secrets_are_never_public():
     for name in ("independent", "pantheon", "modelmarket-blog", "cite-desks", "attested", "saas-compose.yml", "domain-kit"):
         assert classify_root(name) != "public", name
     assert classify_root("domain-kit") == "excluded"
+    assert classify_root("capture-20261229T165918Z") == "excluded"
     assert classify_root(".env") == "excluded"
     assert classify_root("aimarket-hub") == "satellite"
     assert "README.md" in PUBLIC_FACTORY_ROOTS

@@ -298,6 +298,68 @@ def test_pin_helper_that_lets_https_through_unpinned_fires():
     assert rules(fixed) == []
 
 
+PIN_HELPER = """
+    def _addresses(host):
+        infos = socket.getaddrinfo(host, 443)
+        if any(_non_public(i[4][0]) for i in infos):
+            raise ValueError("private")
+        return [i[4][0] for i in infos]
+
+    def _pin_federation_target(url):
+        parts = urlsplit(url)
+        host = parts.hostname or ""
+        if not host:
+            return url, {}, {}
+        try:
+            LOOKUP
+        except (OSError, ValueError) as exc:
+            ON_FAILURE
+        addrs = [i[4][0] for i in infos]
+        if not addrs or any(_non_public(a) for a in addrs):
+            ON_PRIVATE
+        if str(addrs[0]) == host:
+            return url, {}, {}
+        return urlunsplit((parts.scheme, addrs[0], parts.path, parts.query, "")), {"Host": host}, {"sni_hostname": host}
+"""
+REFUSE, AS_IT_CAME = "raise ValueError('refused')", "return url, {}, {}"
+
+
+@pytest.mark.parametrize("lookup", ["infos = socket.getaddrinfo(host, 443)", "infos = _addresses(host)"])
+@pytest.mark.parametrize("on_failure,on_private,fires", [
+    (AS_IT_CAME, REFUSE, True), (REFUSE, AS_IT_CAME, True), (AS_IT_CAME, AS_IT_CAME, True),
+    (REFUSE, REFUSE, False), ("return None", "return None", False)])
+def test_a_pin_helper_that_hands_the_url_back_when_the_check_fails_fires(lookup, on_failure, on_private, fires):
+    # momus/fix-mom-5ae46e61c5e84605-3 (2026-11-18): verified by the gate, and it pinned only the good answers
+    code = PIN_HELPER.replace("LOOKUP", lookup).replace("ON_FAILURE", on_failure).replace("ON_PRIVATE", on_private)
+    assert set(rules(code)) == ({"VX-918-UNPINNED-RETURN"} if fires else set())
+
+
+def test_a_check_that_returns_the_url_or_nothing_is_not_a_pin():
+    assert rules("""
+        def clean_url(url):
+            try:
+                infos = socket.getaddrinfo(urlsplit(url).hostname, 443)
+            except OSError:
+                return url
+            return None
+    """) == []
+
+
+def test_falling_back_to_the_name_in_the_except_branch_fires():
+    code = """
+        async def fetch(url):
+            check_url(url)
+            try:
+                target, headers, ext = pin_target(url)
+            except ValueError:
+                target = url
+            async with httpx.AsyncClient() as client:
+                return await client.get(target)
+    """
+    assert rules(code) == ["VX-918-CHECK-THEN-CONNECT"]
+    assert rules(code.replace("target = url", "return None")) == []
+
+
 # --- VX-SSH-NO-HOSTKEY (skopos git push before 5ad17c13a) ----------------------------------------------------------
 
 def test_ssh_without_host_key_check_fires_in_code_and_scripts():

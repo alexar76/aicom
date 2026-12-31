@@ -152,6 +152,10 @@ DECLARED_GRACE_S = 2 * 3600
 # 63,787 reads overdue) and our own doors showed as not matching their statements on stale reads: the alerts named
 # the doors, not HISTOR. A queue with more than a fifth of its reads overdue for two hours is HISTOR falling behind.
 DEFAULT_HISTOR_STATS = "https://histor.modelmarket.dev/api/v1/stats"
+# HISTOR for the web (histor/webmcp): one reading of every site a day, begun at 01:00 UTC and signed within hours. A missed
+# day cannot be made up later, so the stop is told the same day. A day refused by the log leaves the old one standing.
+DEFAULT_HISTOR_WEB = "https://histor.modelmarket.dev/web/latest.json"
+HISTOR_WEB_STALE_HOURS = 32
 HISTOR_BACKLOG_RATIO = 0.2
 HISTOR_BACKLOG_GRACE_S = 2 * 3600
 # A new log (HISTOR log v2 on switch day, artifacts/histor-v2-takeover-2026-12-20) starts with every endpoint due and
@@ -979,6 +983,22 @@ def declared_names_from_env(raw: str | None = None) -> list[str]:
 def _short_digest(value: Any) -> str:
     text = str(value) if value else ""
     return text[:18] + "…" if len(text) > 18 else text or "nothing"
+
+
+def probe_histor_web(url: str, timeout: float = 20.0, now: float | None = None) -> list[Check]:
+    """Is yesterday's or today's reading of the websites in the signed log, and did it cover the list?"""
+    now = time.time() if now is None else now
+    status, body, err = _get(url, timeout)
+    day = body.get("day") if isinstance(body, dict) else None
+    age = _hours_since_iso(str(day.get("endedAt", "")), now) if isinstance(day, dict) else None
+    if status != 200 or age is None:
+        return [Check("histor_web_daily", False, f"{url} -> {err or status}, no readable day")]
+    try:
+        listed, read = int(day["listed"]), int(day["read"])
+    except (KeyError, TypeError, ValueError):
+        return [Check("histor_web_daily", False, f"{url}: listed and read are not numbers")]
+    detail = f"reading of {day.get('date')} ended {age:.1f} h ago, {read:,} of {listed:,} sites"
+    return [Check("histor_web_daily", age <= HISTOR_WEB_STALE_HOURS and read >= 0.9 * listed > 0, detail)]
 
 
 def probe_histor_backlog(url: str, timeout: float = 20.0, now: float | None = None,
@@ -1930,6 +1950,10 @@ _EN: dict[str, tuple[str, str, str]] = {
         "HISTOR's list of signed tool-set statements cannot be read",
         "HISTOR's list of signed tool-set statements can be read again",
         "nobody would see one of our MCP doors serving another tool list than its signed statement declares"),
+    "histor_web_daily": (
+        "the daily record of website tools has stopped or is incomplete", "the daily record of website tools is running again",
+        "a day not read is lost for good; look at histor-web-read on the reading host, then histor-web-publish on HISTOR's "
+        "(a refused day names its reason in the journal; histor/webmcp/README.md)"),
     "histor_remote_keeps_pace": (
         "HISTOR has fallen behind with its remote reads", "HISTOR keeps pace with its remote reads again",
         "its reads of remote MCP servers, ours included, grow old: door-vs-statement checks may report stale reads "
@@ -2243,6 +2267,10 @@ _RU: dict[str, tuple[str, str, str]] = {
     "declared_index_published": (
         "список подписанных заявлений в HISTOR не читается", "список подписанных заявлений в HISTOR снова читается",
         "никто не заметит, если одна из наших MCP-дверей начнёт отдавать не тот список инструментов, что в её заявлении"),
+    "histor_web_daily": (
+        "ежедневная запись инструментов сайтов остановилась или неполная", "ежедневная запись инструментов сайтов снова идёт",
+        "пропущенный день уже не восстановить; смотреть histor-web-read на хосте чтения, потом histor-web-publish на хосте "
+        "HISTOR (причина отказа от дня — в журнале службы; histor/webmcp/README.md)"),
     "histor_remote_keeps_pace": (
         "HISTOR отстаёт с чтением удалённых серверов", "HISTOR снова успевает читать удалённые серверы",
         "его чтения удалённых MCP-серверов, включая наши, стареют: проверки «дверь против заявления» могут "
@@ -2820,7 +2848,7 @@ def collect(mode: str, *, hub: str, signer: str, status_url: str, settlement_url
             remediation_url: str = "", hestia_guard_url: str = "",
             declared_url: str = "", declared_names: list[str] | None = None,
             declared_history: dict[str, Any] | None = None,
-            histor_stats_url: str = "", histor_backlog_history: dict[str, Any] | None = None,
+            histor_web_url: str = "", histor_stats_url: str = "", histor_backlog_history: dict[str, Any] | None = None,
             deposit_hubs: list[str] | None = None,
             backup_url: str = "", backup_hosts: list[str] | None = None,
             fleet_url: str = "", fleet_token: str = "", fleet_hosts: list[str] | None = None,
@@ -2882,6 +2910,8 @@ def collect(mode: str, *, hub: str, signer: str, status_url: str, settlement_url
         checks += probe_remediation_loop(remediation_url, timeout)
     if hestia_guard_url.strip():
         checks += probe_hestia_guard(hestia_guard_url, timeout)
+    if histor_web_url.strip():
+        checks += probe_histor_web(histor_web_url, timeout)
     stale_note = ""
     if histor_stats_url.strip():
         backlog, stale_note = probe_histor_backlog(histor_stats_url, timeout, history=histor_backlog_history)
@@ -2976,6 +3006,7 @@ def _run(args: argparse.Namespace) -> int:
     remediation_url = os.environ.get("AICOM_ALERT_REMEDIATION_URL", DEFAULT_REMEDIATION)
     hestia_guard_url = os.environ.get("AICOM_ALERT_HESTIA_GUARD_URL", "")
     declared_url = os.environ.get("AICOM_ALERT_DECLARED_URL", DEFAULT_DECLARED)
+    histor_web_url = os.environ.get("AICOM_ALERT_HISTOR_WEB_URL", DEFAULT_HISTOR_WEB)
     histor_stats_url = os.environ.get("AICOM_ALERT_HISTOR_STATS_URL", DEFAULT_HISTOR_STATS)
     deposit_hubs = [h.strip() for h in os.environ.get("AICOM_ALERT_DEPOSIT_HUBS", DEFAULT_DEPOSIT_HUBS).split(",")
                     if h.strip()]
@@ -3024,7 +3055,7 @@ def _run(args: argparse.Namespace) -> int:
                      uni_chain_url=uni_chain_url, quality_url=quality_url,
                      remediation_url=remediation_url, hestia_guard_url=hestia_guard_url,
                      declared_url=declared_url, declared_history=state.setdefault("declared_differs", {}),
-                     histor_stats_url=histor_stats_url, histor_backlog_history=state.setdefault("histor_backlog", {}),
+                     histor_web_url=histor_web_url, histor_stats_url=histor_stats_url, histor_backlog_history=state.setdefault("histor_backlog", {}),
                      deposit_hubs=deposit_hubs,
                      backup_url=backup_url, backup_hosts=backup_hosts,
                      fleet_url=fleet_url, fleet_token=fleet_token, fleet_hosts=fleet_hosts,

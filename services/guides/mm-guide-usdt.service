@@ -1,0 +1,21 @@
+[Unit]
+Description=Read the prices of eSIM shops that take USDT and the cost of a USDT transfer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=mm-guide-prices
+Group=mm-guide-prices
+WorkingDirectory=/opt/mm-guide-prices
+ExecStart=/usr/bin/python3 -B usdt.py /var/www/modelmarket-services/prices
+ReadWritePaths=/var/www/modelmarket-services/prices
+UMask=0022
+TimeoutStartSec=5min
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=

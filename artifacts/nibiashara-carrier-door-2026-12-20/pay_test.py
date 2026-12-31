@@ -12,14 +12,23 @@ PAYMENT-SIGNATURE header; their facilitator settles it, so no gas is spent from 
 recipient, token, network or resource before anything is signed, and refuses to run twice (a state file is written
 before the paid request goes out). Prints no key or mnemonic. Without --pay it reads no key and pays nothing.
 Saves the quote, the paid answer and the settlement into ./nb-test-<UTC time>/.
+
+--via HOST sends the requests to Ni Biashara out of that ssh host (their FMCSA source seems to refuse calls that reach
+them through Europe, see README, 24 December). It is an ssh port forward: TLS runs from this machine to them, so the host
+sees neither the key nor the signed payment. Refused unless Cloudflare then places the caller in the US.
 """
 from __future__ import annotations
 
 import argparse
+import atexit
 import base64
+import http.client
 import json
 import pathlib
 import secrets
+import socket
+import ssl
+import subprocess
 import sys
 import time
 import urllib.error
@@ -31,6 +40,7 @@ from aimarket_hub.escrow_bridge import eip712  # noqa: E402
 
 URL = "https://agents.nibiashara.biz/shelf/carrier-authority-check-03?dot=44110"
 RESOURCE = "https://agents.nibiashara.biz/shelf/carrier-authority-check-03"
+HOST = "agents.nibiashara.biz"
 PAY_TO = "0x403b72e2EdbC9dB738e09D3064a6A54f8A027055"
 USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
 NETWORK = "eip155:8453"
@@ -43,7 +53,52 @@ HEADERS = {"accept": "application/json", "user-agent": "modelmarket-pilot-test/1
            "X-ModelMarket-Pilot": "1"}
 
 
+TUNNEL_PORT = 0  # local end of the ssh forward when --via is given
+
+
+def open_tunnel(via: str) -> None:
+    """Forward a local port to Ni Biashara through ``via`` and check that they then see a US caller."""
+    global TUNNEL_PORT
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+    ssh = subprocess.Popen(["ssh", "-N", "-o", "BatchMode=yes", "-o", "ExitOnForwardFailure=yes",
+                            "-L", f"127.0.0.1:{port}:{HOST}:443", "--", via], stdin=subprocess.DEVNULL)
+    atexit.register(ssh.terminate)
+    for _ in range(60):
+        if ssh.poll() is not None:
+            raise SystemExit(f"ssh to {via} failed; nothing signed")
+        try:
+            socket.create_connection(("127.0.0.1", port), timeout=1).close()
+            break
+        except OSError:
+            time.sleep(0.5)
+    else:
+        raise SystemExit(f"no tunnel through {via} after 30 s; nothing signed")
+    TUNNEL_PORT = port
+    status, _, body = tunnelled("/cdn-cgi/trace", {"user-agent": HEADERS["user-agent"]})
+    trace = dict(line.split("=", 1) for line in body.decode().splitlines() if "=" in line)
+    print(f"through {via}: Cloudflare location {trace.get('colo')}, country {trace.get('loc')}")
+    if status != 200 or trace.get("loc") != "US":
+        raise SystemExit("the request would not leave from the US; nothing signed")
+
+
+def tunnelled(path: str, headers: dict[str, str]) -> tuple[int, dict[str, str], bytes]:
+    raw = socket.create_connection(("127.0.0.1", TUNNEL_PORT), timeout=120)
+    connection = http.client.HTTPSConnection(HOST, timeout=120)
+    # The certificate is checked against their name, not against the local end of the tunnel.
+    connection.sock = ssl.create_default_context().wrap_socket(raw, server_hostname=HOST)
+    try:
+        connection.request("GET", path, headers=headers)
+        answer = connection.getresponse()
+        return answer.status, dict(answer.getheaders()), answer.read()
+    finally:
+        connection.close()
+
+
 def get(headers: dict[str, str]) -> tuple[int, dict[str, str], bytes]:
+    if TUNNEL_PORT:
+        return tunnelled(URL.split(HOST, 1)[1], headers)
     request = urllib.request.Request(URL, headers=headers)
     try:
         with urllib.request.urlopen(request, timeout=120) as answer:
@@ -102,7 +157,10 @@ def checked_offer(headers: dict[str, str], body: bytes) -> tuple[dict, dict]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--pay", action="store_true", help="sign and pay the quote (0.03 USDC)")
+    parser.add_argument("--via", metavar="HOST", help="send the requests out of this ssh host, which must be in the US")
     args = parser.parse_args()
+    if args.via:
+        open_tunnel(args.via)
 
     folder = pathlib.Path(f"nb-test-{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}")
     status, headers, body = get(HEADERS)

@@ -78,6 +78,8 @@ def save(folder: pathlib.Path, name: str, status: int, headers: dict[str, str], 
         doc = json.loads(body)
         if isinstance(doc, dict) and "payment_secret" in doc:
             doc["payment_secret"] = "<blanked>"
+        else:
+            (folder / f"{name}.raw").write_bytes(body)   # the bytes as received, for delivery checks
         body = json.dumps(doc, indent=1, ensure_ascii=False).encode()
     except ValueError:
         pass
@@ -105,7 +107,9 @@ def redeem(folder: pathlib.Path, hub_key: bytes, checks: dict, tx_hash: str, non
     print(f"mined in block {int(receipt['blockNumber'], 16)}, status {receipt['status']}")
     if receipt["status"] != "0x1":
         raise SystemExit("the transfer reverted; nothing was paid")
-    paid = {"X-Payment": tx_hash, "X-Payment-Nonce": nonce, "X-Payment-Secret": secret}
+    paid = {"X-Payment": tx_hash, "X-Payment-Nonce": nonce, "X-Payment-Secret": secret,
+            "X-Receipt-Binding-Version": "3"}
+    (folder / "3-request.json").write_text(json.dumps({"url": URL, "body": BODY, "payment_nonce": nonce}, indent=1))
     for _ in range(20):
         status, headers, body = http(URL, BODY, paid)
         if status not in (402, 409, 425):   # the hub may not see the transaction on its RPC yet

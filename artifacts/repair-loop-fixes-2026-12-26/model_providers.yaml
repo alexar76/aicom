@@ -1,0 +1,20 @@
+# Which models write the fixes. Owner, 2026-12-26: DeepSeek, or Qwen when it goes through OpenRouter.
+# DeepSeek is asked first; Qwen answers when DeepSeek does not (no credit, an outage). `light` equals `heavy` on
+# purpose: a tight budget must not hand a security fix to a weaker model. Measured on the two November findings, 3 runs
+# each: deepseek-flash (V4.1) 6 of 6 right in 21-77 s, qwen4-max 6 of 6, deepseek-v4-pro 5 of 6 and 90-158 s.
+default_provider: deepseek_api
+routing_rules:
+- {task_type: code_generation, preferred_provider: deepseek_api, fallback_provider: openrouter, model_role: heavy, timeout_sec: 600}
+providers:
+  deepseek_api:
+    enabled: true
+    api_key_env: DEEPSEEK_API_KEY
+    base_url: https://api.deepseek.com/v1
+    models: {heavy: deepseek-flash, light: deepseek-flash}
+    capabilities: {context_window: 1000000, context_window_light: 1000000, max_tokens: 64000, supports_streaming: true, supports_vision: false}
+  openrouter:
+    enabled: true
+    api_key_env: OPENROUTER_API_KEY
+    base_url: https://openrouter.ai/api/v1
+    models: {heavy: qwen/qwen4-max, light: qwen/qwen4-max}
+    capabilities: {context_window: 1000000, context_window_light: 1000000, max_tokens: 64000, supports_streaming: true, supports_vision: false}

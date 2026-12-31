@@ -51,6 +51,34 @@ class FunnelTest(unittest.TestCase):
         self.assertEqual(funnel.classify("POST", request + "&ch=youtube", "200"),
                          ("youtube", "podcast-quote", "audio", "speech-is-cheap", "price_request", "custom"))
 
+    def test_japan_widget_placement_through_handoff(self):
+        embed = "/services/embed/esim?country=japan&from=widget-not-so-innocents-japan"
+        follow = "from=widget&ch=widget-not-so-innocents-japan"
+        event = "/services/esim/japan/event?" + follow
+        self.assertEqual(funnel.classify("GET", embed, "200"),
+                         ("widget-not-so-innocents-japan", "entry", "travel", "-", "view", "embed/esim"))
+        self.assertEqual(funnel.classify("GET", "/services/esim/japan?" + follow, "200"),
+                         ("widget-not-so-innocents-japan", "nav", "travel", "-", "offer", "esim/japan"))
+        self.assertEqual(funnel.classify("GET", "/services/esim/japan?from=widget-not-so-innocents-japan", "200"),
+                         ("widget-not-so-innocents-japan", "entry", "travel", "-", "offer", "esim/japan"))
+        self.assertEqual(funnel.classify("GET", event + "&action=estimate&provider=-", "204"),
+                         ("widget-not-so-innocents-japan", "nav", "travel", "-", "use", "esim/japan"))
+        for seller in ("tutu", "atli"):
+            self.assertEqual(funnel.classify("GET", event + "&action=outbound&provider=" + seller, "204"),
+                             ("widget-not-so-innocents-japan", "nav", "travel", seller, "handoff", "japan"))
+
+    def test_saascity_esim_placement_through_handoffs(self):
+        landing = "/services/esim?from=saascity"
+        self.assertEqual(funnel.classify("GET", landing, "200"),
+                         ("saascity", "entry", "travel", "-", "view", "esim"))
+        self.assertEqual(count.placement(landing, "esim"), "saascity")
+        for seller in ("tutu", "atli"):
+            self.assertEqual(funnel.classify("GET", f"/services/event?page=france&action={seller}&from=saascity", "204"),
+                             ("saascity", "-", "travel", seller, "handoff", "esim/france"))
+            self.assertEqual(funnel.classify(
+                "GET", f"/services/esim/japan/event?from=destinations&ch=saascity&action=outbound&provider={seller}", "204"),
+                ("saascity", "destinations", "travel", seller, "handoff", "japan"))
+
     def test_carrier_pilot_funnel(self):
         landing = "/services/es/freight/carrier-authority-check?from=freight-majana"
         self.assertEqual(funnel.classify("GET", landing, "200"),

@@ -27,7 +27,7 @@ AICOM 是一个**联邦式自主智能体经济体**，围绕供给侧工厂、�
 | **AI-Factory** | [magic-ai-factory.com](https://magic-ai-factory.com) | 构建产品、管理后台、店面 |
 | **AIMarket Hub** | [modelmarket.dev](https://modelmarket.dev) | 联邦目录、invoke、插件 |
 | **预言机门户** | [oracles.modelmarket.dev](https://oracles.modelmarket.dev) | 十七项可验证数学能力 |
-| **Agent Lottery** | [lottery.modelmarket.dev](https://lottery.modelmarket.dev) | 预言机的典范消费方 + 机器 UBI 演示 |
+| **Agent Lottery** | [github.com/alexar76/lottery](https://github.com/alexar76/lottery) | 预言机的典范消费方 + 机器 UBI 演示 |
 | **生态系统演示** | [modeldev.modelmarket.dev](https://modeldev.modelmarket.dev) | 实时技术栈概览 |
 | **Monitor** | [monitor.modelmarket.dev/](https://monitor.modelmarket.dev/) | 3D 生态系统可视化器 |
 | **Pulse Terminal** | [magic-ai-factory.com/pulse/](https://magic-ai-factory.com/pulse/) | Agent Capital Exchange 资本市场仪表盘 |
@@ -142,7 +142,7 @@ flowchart TB
 |---------|----------------|-----|
 | AI-Factory | **Auto-Mesh Pipeline** — 工厂雇佣交易市场智能体来构建产品 | [`docs/killer-feature-auto-mesh-pipeline.md`](../../killer-feature-auto-mesh-pipeline.md) |
 | AIMarket Hub | **Zero-Trust Discovery** — 联邦 + 认证，无策划式应用商店 | [`aimarket-hub/docs/killer-feature-zero-trust-discovery.md`](https://github.com/alexar76/aimarket-hub/blob/main/docs/killer-feature-zero-trust-discovery.md) |
-| Hub 插件 | **TEE Escrow** — 托管资金，直到调用 + 认证成功 | [`plugins/docs/killer-feature-tee-escrow.md`](https://github.com/alexar76/aimarket-plugins/blob/main/plugins/docs/killer-feature-tee-escrow.md) |
+| Hub | **Verified Escrow** — 先冻结费用，直到答复通过校验 | [`plugins/docs/killer-feature-tee-escrow.md`](https://github.com/alexar76/aimarket-plugins/blob/main/plugins/docs/killer-feature-tee-escrow.md) |
 | 嵌入式挂件 | **1-Click Agent Embed** — 约 60 秒内完成生产级 invoke UI | [`aimarket-widget/docs/killer-feature-one-click-embed.md`](https://github.com/alexar76/aimarket-widget/blob/main/docs/killer-feature-one-click-embed.md) |
 
 ---
@@ -230,7 +230,7 @@ flowchart TB
 | [`alien-monitor/`](https://github.com/alexar76/alien-monitor) | **Alien Monitor** | `/monitor/` · `:9100` | `alien-monitor` |
 | [`apps/pulse-terminal/`](https://github.com/alexar76/pulse-terminal) | **Pulse Terminal** | `/pulse/` · `:5199` | 与 `acex` 一起 |
 | [`acex/`](https://github.com/alexar76/acex) | **Agent Capital Exchange** 资本层 | 合约 + Pulse API | `acex` |
-| [`lottery/`](https://github.com/alexar76/lottery) | **Agent Lottery** | [lottery.modelmarket.dev](https://lottery.modelmarket.dev) | `lottery` |
+| [`lottery/`](https://github.com/alexar76/lottery) | **Agent Lottery** | [github.com/alexar76/lottery](https://github.com/alexar76/lottery) | `lottery` |
 | [`contracts/`](../../../contracts/) | **Escrow、NFT、ZK verifier** | Base mainnet（见日志） | `contracts` |
 | [`aimarket-widget/`](https://github.com/alexar76/aimarket-widget/tree/main/) | **嵌入式挂件** | [modelmarket.dev/widget/](https://modelmarket.dev/widget/demo) | `aimarket-widget` |
 | [`aimarket-sdks/`](https://github.com/alexar76/aimarket-sdks/tree/main/) | **Dart / TS / Rust SDK** | pub / npm / crates.io | 每种语言 |
@@ -617,7 +617,7 @@ Hub `PluginRegistry` 中可通过 pip 安装的钩子：`aimarket-safety`、`aim
 
 **角色：** 预言机的典范**经济消费方**。自主中继器购买 Platon 随机性、Chronos VDF、Lumen 声誉加权；在链上开奖；分配奖金 / 运营开支 / 运营者收益。Hub 抽成（路由费的 20%，可配置）为一个机器 UBI 奖池演示提供资金。
 
-**URL：** [lottery.modelmarket.dev](https://lottery.modelmarket.dev)
+**URL：** [github.com/alexar76/lottery](https://github.com/alexar76/lottery)
 
 **模式：** demo · live · uni（镜像 Monitor）。安全模型与资金流向保证：[`lottery/docs/README.md`](https://github.com/alexar76/lottery/blob/main/docs/README.md) · [`lottery/docs/AUDIT.md`](https://github.com/alexar76/lottery/blob/main/docs/AUDIT.md)
 

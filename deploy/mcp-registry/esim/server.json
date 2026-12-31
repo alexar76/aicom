@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.modelmarket/esim",
   "title": "Travel eSIM prices: Tutu and Atli compared",
-  "description": "Travel eSIM prices in 38 countries, two sellers side by side, with links to buy. Free, no key.",
-  "version": "1.0.1",
-  "websiteUrl": "https://modelmarket.dev/tools/",
+  "description": "Compare Tutu and Atli eSIM plans in 38 destinations, with data, validity and seller links.",
+  "version": "1.0.2",
+  "websiteUrl": "https://modelmarket.dev/services/esim",
   "remotes": [
     {
       "type": "streamable-http",

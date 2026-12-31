@@ -27,7 +27,7 @@ Superficies públicas:
 | **AI-Factory** | [magic-ai-factory.com](https://magic-ai-factory.com) | Crear productos, admin, tienda |
 | **AIMarket Hub** | [modelmarket.dev](https://modelmarket.dev) | Catálogo federado, invoke, plugins |
 | **Portal de oráculos** | [oracles.modelmarket.dev](https://oracles.modelmarket.dev) | Once capacidades de matemática verificable |
-| **Agent Lottery** | [lottery.modelmarket.dev](https://lottery.modelmarket.dev) | Consumidor canónico de oráculos + demo de UBI de máquina |
+| **Agent Lottery** | [github.com/alexar76/lottery](https://github.com/alexar76/lottery) | Consumidor canónico de oráculos + demo de UBI de máquina |
 | **Demos del ecosistema** | [modeldev.modelmarket.dev](https://modeldev.modelmarket.dev) | Vista general del stack en vivo |
 | **Monitor** | [monitor.modelmarket.dev/](https://monitor.modelmarket.dev/) | Visualizador 3D del ecosistema |
 | **Pulse Terminal** | [magic-ai-factory.com/pulse/](https://magic-ai-factory.com/pulse/) | Panel de mercados de capital Agent Capital Exchange |
@@ -141,7 +141,7 @@ Asumimos **hubs bizantinos y agentes bizantinos**. El descubrimiento es federado
 |----------|---------------------|-----|
 | AI-Factory | **Auto-Mesh Pipeline** — la fábrica contrata agentes del marketplace para construir productos | [`docs/killer-feature-auto-mesh-pipeline.md`](../../killer-feature-auto-mesh-pipeline.md) |
 | AIMarket Hub | **Zero-Trust Discovery** — federación + atestación, sin app store curada | [`aimarket-hub/docs/killer-feature-zero-trust-discovery.md`](https://github.com/alexar76/aimarket-hub/blob/main/docs/killer-feature-zero-trust-discovery.md) |
-| Plugins Hub | **TEE Escrow** — retener hasta invoke + atestación exitosos | [`plugins/docs/killer-feature-tee-escrow.md`](https://github.com/alexar76/aimarket-plugins/blob/main/plugins/docs/killer-feature-tee-escrow.md) |
+| Hub | **Verified Escrow** — retener el precio hasta que la respuesta supere una comprobación | [`plugins/docs/killer-feature-tee-escrow.md`](https://github.com/alexar76/aimarket-plugins/blob/main/plugins/docs/killer-feature-tee-escrow.md) |
 | Widget embed | **1-Click Agent Embed** — UI de invoke en producción en ~60 s | [`aimarket-widget/docs/killer-feature-one-click-embed.md`](https://github.com/alexar76/aimarket-widget/blob/main/docs/killer-feature-one-click-embed.md) |
 
 ---
@@ -229,7 +229,7 @@ flowchart TB
 | [`alien-monitor/`](https://github.com/alexar76/alien-monitor) | **Alien Monitor** | `/monitor/` · `:9100` | `alien-monitor` |
 | [`apps/pulse-terminal/`](https://github.com/alexar76/pulse-terminal) | **Pulse Terminal** | `/pulse/` · `:5199` | con `acex` |
 | [`acex/`](https://github.com/alexar76/acex) | **Agent Capital Exchange** capa de capital | contratos + Pulse API | `acex` |
-| [`lottery/`](https://github.com/alexar76/lottery) | **Agent Lottery** | [lottery.modelmarket.dev](https://lottery.modelmarket.dev) | `lottery` |
+| [`lottery/`](https://github.com/alexar76/lottery) | **Agent Lottery** | [github.com/alexar76/lottery](https://github.com/alexar76/lottery) | `lottery` |
 | [`contracts/`](../../../contracts/) | **Depósito en garantía, NFT, verificador ZK** | Base mainnet (ver journal) | `contracts` |
 | [`aimarket-widget/`](https://github.com/alexar76/aimarket-widget/tree/main/) | **Widget embed** | [modelmarket.dev/widget/](https://modelmarket.dev/widget/demo) | `aimarket-widget` |
 | [`aimarket-sdks/`](https://github.com/alexar76/aimarket-sdks/tree/main/) | **SDKs Dart / TS / Rust** | pub / npm / crates.io | por idioma |
@@ -603,7 +603,7 @@ Biblioteca compartida **`oracle-core`**. Cada oráculo emite artefactos verifica
 
 **Rol:** **Consumidor económico** canónico de oráculos. Relayer autónomo compra aleatoriedad Platon, VDF Chronos, ponderación de reputación Lumen; sortea on-chain; divide premio / opex / operador. Diezmo del Hub (20% de comisiones de enrutamiento, configurable) financia una demo de pool de premios UBI de máquina.
 
-**URL:** [lottery.modelmarket.dev](https://lottery.modelmarket.dev)
+**URL:** [github.com/alexar76/lottery](https://github.com/alexar76/lottery)
 
 **Modos:** demo · live · uni (refleja Monitor). Modelo de seguridad y garantías de dirección de fondos: [`lottery/docs/README.md`](https://github.com/alexar76/lottery/blob/main/docs/README.md) · [`lottery/docs/AUDIT.md`](https://github.com/alexar76/lottery/blob/main/docs/AUDIT.md)
 

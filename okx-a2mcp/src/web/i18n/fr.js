@@ -4,6 +4,8 @@ export default {
     skip: "Aller à la vérification",
     tools: "Outils",
     footer: "Vérifications gratuites dans le navigateur. Quatre ont aussi des endpoints x402 payants.",
+    terms: "Conditions",
+    privacy: "Confidentialité",
     language: "Langue",
   },
   ui: {

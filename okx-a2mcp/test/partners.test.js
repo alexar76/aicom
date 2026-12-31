@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createApp } from "../src/app.js";
+import { isUserTraffic } from "../src/mcp/server.js";
 import { NB_HOST, NB_PILOT_SKU, NB_STANDARD_SKU, SIC_ENDPOINT, SIC_PILOT_HEADER, carrierCheckQuote, transcribeQuote } from "../src/partners.js";
 
 const PAY_TO = "0x615ee83c7369491f369bc3e92e562da6f7ad99f1";
@@ -29,13 +30,14 @@ function provider(answer = () => quoteAnswer()) {
   return { calls, fetchImpl };
 }
 
-const PILOT = Date.parse("2026-12-12T10:00:00Z");
-const AFTER = Date.parse("2026-12-23T00:00:00Z");
+const PILOT = Date.parse("2027-01-05T00:00:00Z");
+const AFTER = Date.parse("2027-01-19T00:00:00Z");
+const USER = { userTraffic: true };
 
 test("a quote: one tagged request to the provider, and the exact request to pay back to the agent", async () => {
   const p = provider();
   const s = transcribeQuote({ fetchImpl: p.fetchImpl, now: () => PILOT });
-  const [status, body] = await s.handle({ input_url: "https://cdn.speechischeap.com/shap-grok-25s.mp3", input_duration: 25, language: "EN" });
+  const [status, body] = await s.handle({ input_url: "https://cdn.speechischeap.com/shap-grok-25s.mp3", input_duration: 25, language: "EN" }, USER);
   assert.equal(status, 200);
   assert.equal(p.calls.length, 1);
   assert.equal(p.calls[0].method, "POST");
@@ -47,17 +49,33 @@ test("a quote: one tagged request to the provider, and the exact request to pay 
   assert.equal(body.pay_and_run.headers[SIC_PILOT_HEADER], "1");
   assert.deepEqual(body.pay_and_run.body, p.calls[0].body);
   assert.match(body.payment, /holds no funds/);
-  assert.match(body.attribution, /2026-12-23/);
+  assert.match(body.attribution, /2027-01-19/);
 });
 
-test("after the pilot no tag is sent or offered", async () => {
-  const p = provider();
-  const [status, body] = await transcribeQuote({ fetchImpl: p.fetchImpl, now: () => AFTER })
-    .handle({ input_url: "https://example.com/a.mp3", input_duration: 60 });
-  assert.equal(status, 200);
-  assert.equal(p.calls[0].headers[SIC_PILOT_HEADER], undefined);
-  assert.equal(body.pay_and_run.headers[SIC_PILOT_HEADER], undefined);
-  assert.equal(body.attribution, undefined);
+test("no tag before or after the pilot, nor for a call not known to come from a user", async () => {
+  for (const [at, ctx] of [[PILOT - 1, USER], [AFTER, USER], [PILOT, { userTraffic: false }], [PILOT, {}], [PILOT, undefined]]) {
+    const p = provider();
+    const [status, body] = await transcribeQuote({ fetchImpl: p.fetchImpl, now: () => at })
+      .handle({ input_url: "https://example.com/a.mp3", input_duration: 60 }, ctx);
+    assert.equal(status, 200);
+    assert.equal(p.calls[0].headers[SIC_PILOT_HEADER], undefined);
+    assert.equal(body.pay_and_run.headers[SIC_PILOT_HEADER], undefined);
+    assert.equal(body.attribution, undefined);
+  }
+});
+
+test("user traffic: robots seen in the first window, our own calls and nameless clients are not it", () => {
+  const seen = ["BotsRated-mcp-probe/0.5 (unauthenticated initialize + tools/list)", "FaceabotProbe/1.0 (+https://faceabot.com/reliability; opt-out)",
+    "Toolhub-Crawler/1.0 (+https://toolrator.org)", "kitscout-free-test/1 (MCP client; +https://kitscout.dev)", "mcptry.com indexer (+https://mcptry.com/about)",
+    "Mozilla/5.0 ModelMarket-Production-Capture Headless QA", "SentinelOracle/0.1 (+https://glimind.com/opt-out)", "rollout-check"];
+  for (const ua of seen) assert.equal(isUserTraffic({ own: false, names: [ua] }), false, ua);
+  const users = ["Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/143.0 Safari/537.36", "claude-code/2.1.330 (cli)", "python-httpx/0.28.1", "node", "Cursor/2.3 latest"];
+  for (const ua of users) {
+    assert.equal(isUserTraffic({ own: false, names: [ua] }), true, ua);
+    assert.equal(isUserTraffic({ own: true, names: [ua] }), false, `own ${ua}`);
+  }
+  assert.equal(isUserTraffic({ own: false, names: ["python-httpx/0.28.1", "acme-uptime"] }), false, "either name is enough");
+  assert.equal(isUserTraffic({ own: false, names: [undefined, ""] }), false);
 });
 
 test("the quote is read from the body when the header is missing", async () => {
@@ -119,9 +137,15 @@ test("the x402 door lists transcribe_audio, fills aliases, and counts the call",
     assert.equal(out.result.isError, false);
     assert.equal(out.result.structuredContent.pay_and_run.url, RESOURCE);
     assert.deepEqual(p.calls[0].body, { input_url: "https://example.com/talk.mp3", input_duration: 120 });
+    assert.equal(p.calls[0].headers[SIC_PILOT_HEADER], "1", "a client library's call may be a user's");
+    const probe = await (await fetch(`${base}/tools/mcp/x402`, { method: "POST",
+      headers: { "content-type": "application/json", "user-agent": "BotsRated-mcp-probe/0.5" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "transcribe_audio", arguments: { url: "https://example.com/talk.mp3", duration: 120 } } }) })).json();
+    assert.equal(probe.result.isError, false, "a robot still gets its quote");
+    assert.equal(p.calls[1].headers[SIC_PILOT_HEADER], undefined);
     const counters = await (await fetch(`${base}/tools/mcp/_counters`)).json();
-    assert.deepEqual(counters.counters["x402:tools/call:transcribe_audio:ok"], { node: 1 });
-    assert.deepEqual(counters.counters["x402:tools/alias:transcribe_audio:ok"], { node: 1 });
+    assert.deepEqual(counters.counters["x402:tools/call:transcribe_audio:ok"], { node: 1, bot: 1 });
+    assert.deepEqual(counters.counters["x402:tools/alias:transcribe_audio:ok"], { node: 1, bot: 1 });
     const docs = await (await fetch(`${base}/tools/mcp`)).text();
     assert.match(docs, /tools\/mcp\/x402/);
     const privacy = await (await fetch(`${base}/tools/privacy`)).text();
@@ -156,7 +180,7 @@ function nb(answer) {
 }
 
 const NB_PILOT = Date.parse("2026-12-21T10:00:00Z");
-const NB_AFTER = Date.parse("2027-01-04T00:00:00Z");
+const NB_AFTER = Date.parse("2027-01-07T00:00:00Z");
 
 test("a carrier quote during the pilot asks the pilot SKU with the tag and hands back the GET to pay", async () => {
   const p = nb();
@@ -170,7 +194,7 @@ test("a carrier quote during the pilot asks the pilot SKU with the tag and hands
   assert.equal(body.pay_and_run.headers[SIC_PILOT_HEADER], "1");
   assert.deepEqual(body.carrier, { dot: "44110" });
   assert.match(body.payment, /holds no funds/);
-  assert.match(body.attribution, /2027-01-04/);
+  assert.match(body.attribution, /2027-01-07/);
 });
 
 test("after the pilot the standard SKU is quoted without the tag; mc works too", async () => {

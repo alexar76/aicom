@@ -1810,6 +1810,18 @@ def test_a_journey_that_stopped_running_is_stale(monkeypatch):
     assert not {c.name: c.ok for c in alert.probe_journey("https://x/uni-journey.json")}["uni_journey_fresh"]
 
 
+def test_the_daily_record_of_websites_is_watched(monkeypatch):
+    now = 1_798_300_000.0
+    ended = lambda h: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - h * 3600))  # noqa: E731
+    for hours, read, ok in ((3, 700, True), (31, 640, True), (33, 700, False), (3, 600, False), (3, 0, False)):
+        body = {"day": {"date": "2026-12-26", "endedAt": ended(hours), "listed": 700, "read": read}}
+        monkeypatch.setattr(alert, "_get", lambda *a, _b=body, **k: (200, _b, ""))
+        assert [c.ok for c in alert.probe_histor_web("https://x", now=now)] == [ok], (hours, read)
+    for answer in ((404, None, ""), (200, {}, ""), (200, {"day": {"endedAt": ended(1)}}, ""), (0, None, "timeout")):
+        monkeypatch.setattr(alert, "_get", lambda *a, _a=answer, **k: _a)
+        assert [c.ok for c in alert.probe_histor_web("https://x", now=now)] == [False]
+
+
 def _uni_health(ready: bool, lottery: str = "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9") -> dict:
     return {"status": "ok", "mode": "universe", "blockchain_ready": ready,
             "contracts": {"evm_lottery": lottery}}

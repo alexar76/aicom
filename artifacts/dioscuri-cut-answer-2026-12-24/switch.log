@@ -1,0 +1,14 @@
+2026-12-24T20:55:12Z smoke in the new image: dioscuri smoke ok
+2026-12-24T20:55:13Z the running image fails the smoke, as it must
+2026-12-24T20:55:13Z BUILD-OK aicom-security:dioscuri-cut-answer-20261224 = sha256:2ebbb5f749514b7a1c4641563b259bc2ae4a3d9f508f288e5ad300c49ae0ec1a
+2026-12-24T20:58:08Z smoke in the new image: dioscuri smoke ok
+2026-12-24T20:58:09Z the running image fails the smoke, as it must
+2026-12-24T20:58:09Z BUILD-OK aicom-security:dioscuri-cut-answer-20261224 = sha256:917308ad8236d5f9b5410818a12b4223724a4d391cda8a3fb758e3ffa497c73a
+2026-12-24T20:58:09Z start
+ Container dioscuri Recreate 
+ Container dioscuri Recreated 
+ Container dioscuri Starting 
+ Container dioscuri Started 
+2026-12-24T21:00:26Z health=healthy image=sha256:917308ad8236d5f9b5410818a12b4223724a4d391cda8a3fb758e3ffa497c73a
+2026-12-24T21:00:46Z error lines since start: 0
+2026-12-24T21:00:46Z SWITCH-OK aicom-security:dioscuri-cut-answer-20261224 = sha256:917308ad8236d5f9b5410818a12b4223724a4d391cda8a3fb758e3ffa497c73a

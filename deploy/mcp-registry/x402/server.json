@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.modelmarket/x402-jobs",
-  "title": "Paid jobs an agent pays itself over x402 (transcription, US carrier checks)",
-  "description": "Transcribe audio or video from a URL, or check a US carrier's FMCSA record. Paid in USDC on Base.",
-  "version": "1.0.1",
-  "websiteUrl": "https://modelmarket.dev/tools/",
+  "title": "Transcription and FMCSA carrier checks via x402",
+  "description": "Quote a transcript from a media URL or an FMCSA lookup by USDOT or MC. Pay providers in Base USDC.",
+  "version": "1.0.2",
+  "websiteUrl": "https://modelmarket.dev/tools/mcp#x402",
   "remotes": [
     {
       "type": "streamable-http",

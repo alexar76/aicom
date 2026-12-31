@@ -1,0 +1,7 @@
+DIFFERS      terms-fixed-before-payment: no (expected yes)
+as expected  terms-fingerprint-equals-ours: yes
+as expected  verdict: pass
+as expected  result-fingerprint-equals-receipt: yes
+as expected  record-signature-verifies-offline: yes
+as expected  record-names-the-payment: no
+as expected  seller-reported-to-jobcheck: no

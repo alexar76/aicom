@@ -511,6 +511,9 @@ sobreescribir un archivo horneado en una imagen. Un valor de ventana no reconoci
 a `lifetime` y no a «sin límite»: una errata en un archivo de política no debe regalar
 la malla.
 
+Un contador que nadie ha tocado en 15 días se borra, y la dirección de red del límite por hora, al cabo de una hora. En modo
+`lifetime` los contadores se quedan: borrar uno sería volver a regalar el cupo.
+
 **Qué código recibe un límite agotado, y por qué los dos servicios difieren.** El hub
 responde `429 trial_quota_exhausted`; ATLAS responde `402 payment_required`. No es una
 inconsistencia que haya que peinar: es la diferencia entre un límite que se resuelve solo y un

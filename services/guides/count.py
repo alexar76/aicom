@@ -32,13 +32,15 @@ for name, group in {'scan-to-text':'documents','pdf-info':'documents','prepaid-b
 ROUTES[PAGE+'/widgets']='widgets'
 ROUTES[PAGE+'/freight/carrier-authority-check']='carrier-authority-check'
 ACTIONS['carrier-authority-check']={'carrier-request','carrier-quoted','carrier-unavailable','carrier-official','carrier-command','carrier-payment-instructions'}
+ROUTES[PAGE+'/esim/pay-with-usdt']='pay-with-usdt'
+ACTIONS['pay-with-usdt']={'tutu','atli','estimate','usdt-rules'}|{'usdt-'+k for k in ('cryptorefills','esimwithcrypto','cypher','buyukesim','roamzy','anonesim')}
 BASE_ROUTES = ROUTES.copy()
 for lang in ('ru','es','fr','zh'):
     ROUTES.update({PAGE+'/'+lang+path.removeprefix(PAGE):key for path,key in BASE_ROUTES.items() if path not in ENGLISH_ONLY})
 # Entry channels, the same list as in funnel.py and portal.js.
 PLACEMENTS = set(
-    "school metis portal market examples free-tools mcp-tools argus-chat community widget partner "
-    "telegram youtube pinterest bluesky x qiita kaggle speechischeap "
+    "school metis portal market examples free-tools mcp-tools argus-chat community widget widget-not-so-innocents-japan partner "
+    "telegram youtube pinterest bluesky x qiita kaggle speechischeap saascity "
     "shop-home shop-country shop-jp hestia operator-kit kit-integrations kit-cases "
     "blog-home blog-kit blog-argus blog-prices blog-bus blog-refund blog-transcript blog-sellers blog-survey blog-buyers "
     "devto-kit devto-argus devto-prices devto-pilots devto-bus devto-refund devto-survey devto-transcript "

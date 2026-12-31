@@ -1,0 +1,27 @@
+{
+  "source": "https://verify.modelmarket.dev/demand.json",
+  "generated_at": "2026-12-23T07:51:09Z",
+  "counters": {
+    "x402:tools/call:transcribe_audio:error": {
+      "other": 2,
+      "python": 8
+    },
+    "x402:tools/call:transcribe_audio:ok": {
+      "bot": 70,
+      "other": 8,
+      "python": 1
+    },
+    "x402:tools/refused:transcribe_audio:bad_input_duration": {
+      "other": 1
+    },
+    "x402:tools/refused:transcribe_audio:bad_input_url": {
+      "other": 1
+    },
+    "x402:tools/refused:transcribe_audio:bad_language": {
+      "other": 1
+    },
+    "x402:tools/refused:transcribe_audio:input_required": {
+      "python": 8
+    }
+  }
+}

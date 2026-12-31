@@ -1,0 +1,416 @@
+#!/usr/bin/env python3
+"""aicom-uni-chain-guard: keep the UNI bubble's own chain (container anvil-uni) from staying down.
+
+On 2026-12-30 the host ran out of memory and the kernel killed anvil while it was writing its state
+file. anvil writes that file in place, so it ended in the middle of a string, anvil refused it on
+every start, and Docker restarted the container 577 times in ten hours. Nothing kept a good copy and
+nothing put one back. The same cut took the monitor's demo chain down for fourteen hours on
+2026-10-03; the protection written then lives inside the monitor and does not cover this container.
+
+anvil's state file is one JSON object: block, accounts, best_block_number, blocks, transactions and,
+with --preserve-historical-states, historical_states. The last member is optional, is the only part
+that grows without bound (10 MB to 116 MB in two months) and is where a cut lands almost every time.
+The members before it are the chain: contracts, balances, blocks, receipts.
+
+Modes:
+
+  run       what the timer calls every two minutes:
+            - the chain answers: when the state file changed, copy it WITHOUT the history member to
+              KEEP as the last good state (the previous copy is kept too). When the file is larger
+              than UNI_CHAIN_MAX_STATE_MB, stop the container, write the file back without the
+              history member and start it again, so neither the file nor the process keeps growing;
+            - the chain does not answer and the file is unreadable or missing: move it to KEEP as
+              unreadable-<time>.json, put the last good state back, start the container;
+            - the chain does not answer, the container is crashing and the file still has its
+              history member: write the file back without it (a cut history is the usual cause),
+              start the container; when that does not help, a later run restores the last good
+              state;
+            - the container was stopped and its file is fine: somebody stopped it on purpose.
+              Nothing is started; the run reports it and exits 1.
+  check     report only. Exit 1 when the chain does not answer or there is no good copy.
+  snapshot  take the copy now (the chain has to answer).
+
+--dry-run prints what a run would do and changes nothing.
+
+Every problem is logged as a line starting with ✖, every recovery with ✔
+(journalctl -u aicom-uni-chain-guard). KEEP/status.json says when the guard last ran, whether the
+chain answered, its block, the age of the good copy and the last action. No keys are involved: the
+chain uses the public test mnemonic.
+"""
+from __future__ import annotations
+
+import fcntl
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+STATE = Path(os.environ.get("UNI_CHAIN_STATE", "/var/lib/aicom/anvil/anvil-uni-hc-20261031/anvil-state.json"))
+KEEP = Path(os.environ.get("UNI_CHAIN_KEEP", "/var/lib/aicom/anvil/anvil-uni-keep"))
+RPC = os.environ.get("UNI_CHAIN_RPC", "http://172.17.0.1:8546")
+CONTAINER = os.environ.get("UNI_CHAIN_CONTAINER", "anvil-uni")
+MAX_STATE_MB = float(os.environ.get("UNI_CHAIN_MAX_STATE_MB", "48"))
+SNAPSHOT_EVERY_S = int(os.environ.get("UNI_CHAIN_SNAPSHOT_EVERY_S", "600"))
+MISSES_BEFORE_ACTING = int(os.environ.get("UNI_CHAIN_MISSES", "3"))
+START_WAIT_S = int(os.environ.get("UNI_CHAIN_START_WAIT_S", "60"))
+KEEP_UNREADABLE = 2
+
+HISTORY = b',"historical_states":'
+REQUIRED = ("block", "accounts", "best_block_number")
+GOOD = "last-good.json"
+GOOD_PREV = "last-good.prev.json"
+
+
+def log(mark: str, msg: str) -> None:
+    print(f"{mark} {msg}", flush=True)
+
+
+def now_iso() -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+# ── the state file ───────────────────────────────────────────────────────────────────────────────
+
+def read_stable(path: Path, tries: int = 4, pause: float = 0.5) -> bytes | None:
+    """The file's bytes, or None when it is missing or anvil is rewriting it right now."""
+    for _ in range(tries):
+        try:
+            before = path.stat()
+            data = path.read_bytes()
+            after = path.stat()
+        except FileNotFoundError:
+            return None
+        if (before.st_size, before.st_mtime_ns) == (after.st_size, after.st_mtime_ns) and len(data) == after.st_size:
+            return data
+        time.sleep(pause)
+    return None
+
+
+def _is_state(obj: object) -> bool:
+    return isinstance(obj, dict) and all(k in obj for k in REQUIRED) and bool(obj.get("accounts"))
+
+
+def inspect_state(data: bytes | None) -> tuple[str, bytes | None]:
+    """(kind, core). core is the state without the history member, ready to write, or None.
+
+    kind: "missing"      no file or an empty one
+          "plain"        a complete state with no history member
+          "has-history"  the members before the history are complete; the history itself is not looked at
+          "cut"          the file ends before the chain's own members are complete, or is not a state
+    """
+    if not data:
+        return "missing", None
+    at = data.find(HISTORY)
+    if at >= 0:
+        core = data[:at] + b"}"
+        try:
+            return ("has-history", core) if _is_state(json.loads(core)) else ("cut", None)
+        except ValueError:
+            return "cut", None
+    try:
+        return ("plain", data) if _is_state(json.loads(data)) else ("cut", None)
+    except ValueError:
+        return "cut", None
+
+
+def block_of(core: bytes) -> int | None:
+    try:
+        return int(json.loads(core)["best_block_number"])
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
+def atomic_write(path: Path, data: bytes, like: os.stat_result | None = None) -> None:
+    """Write beside the target and rename: a reader sees the old file or the new one, never a part."""
+    tmp = path.with_name(path.name + ".tmp-guard")
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        if like is not None:
+            os.chmod(tmp, like.st_mode & 0o7777)
+            try:
+                os.chown(tmp, like.st_uid, like.st_gid)
+            except PermissionError:
+                pass
+        os.replace(tmp, path)
+    finally:
+        if tmp.exists():
+            tmp.unlink()
+    dirfd = os.open(path.parent, os.O_RDONLY)
+    try:
+        os.fsync(dirfd)
+    finally:
+        os.close(dirfd)
+
+
+# ── the chain and its container ──────────────────────────────────────────────────────────────────
+
+def rpc_block(url: str = "", timeout: float = 4.0) -> int | None:
+    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "eth_blockNumber", "params": []}).encode()
+    req = urllib.request.Request(url or RPC, data=body, headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310 - a fixed local address
+            return int(json.loads(r.read())["result"], 16)
+    except Exception:  # noqa: BLE001 - any failure means "does not answer"
+        return None
+
+
+def docker(*args: str, timeout: int = 90) -> tuple[int, str]:
+    try:
+        p = subprocess.run(["docker", *args], capture_output=True, text=True, timeout=timeout, check=False)
+        return p.returncode, (p.stdout + p.stderr).strip()
+    except (subprocess.TimeoutExpired, FileNotFoundError) as e:
+        return 124, str(e)
+
+
+def container_state() -> dict:
+    rc, out = docker("inspect", "-f", "{{.State.Status}} {{.State.Restarting}} {{.State.ExitCode}} {{.RestartCount}}", CONTAINER)
+    if rc != 0:
+        return {"status": "absent", "restarting": False, "exit_code": None, "restarts": 0}
+    status, restarting, code, restarts = (out.split() + ["", "", "", ""])[:4]
+    return {"status": status, "restarting": restarting == "true",
+            "exit_code": int(code) if code.lstrip("-").isdigit() else None,
+            "restarts": int(restarts) if restarts.isdigit() else 0}
+
+
+def crashing(c: dict) -> bool:
+    """Docker keeps restarting it, or it exited with an error. A clean stop (0, or 143 = SIGTERM) is not a crash."""
+    return bool(c["restarting"]) or c["status"] == "restarting" or (c["status"] == "exited" and c["exit_code"] not in (0, 143, None))
+
+
+def wait_for_chain(seconds: int = 0) -> int | None:
+    deadline = time.time() + (seconds or START_WAIT_S)
+    while time.time() < deadline:
+        b = rpc_block()
+        if b is not None:
+            return b
+        time.sleep(2)
+    return None
+
+
+# ── what the guard remembers ─────────────────────────────────────────────────────────────────────
+
+def remembered() -> dict:
+    try:
+        return json.loads((KEEP / "status.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def remember(**fields: object) -> None:
+    KEEP.mkdir(parents=True, exist_ok=True)
+    atomic_write(KEEP / "status.json", json.dumps({**remembered(), **fields}, indent=1, sort_keys=True).encode())
+
+
+def good_copy() -> tuple[bytes, str] | None:
+    """The newest usable copy in KEEP and its file name."""
+    for name in (GOOD, GOOD_PREV):
+        kind, core = inspect_state(read_stable(KEEP / name))
+        if kind == "plain" and core:
+            return core, name
+    return None
+
+
+def snapshot(core: bytes, force: bool = False) -> bool:
+    """Keep core as the last good state. True when a new copy was written."""
+    mem = remembered()
+    digest = hashlib.sha256(core).hexdigest()
+    if digest == mem.get("good_sha256") and (KEEP / GOOD).exists():
+        return False
+    if not force and time.time() - float(mem.get("good_taken_ts", 0)) < SNAPSHOT_EVERY_S:
+        return False
+    KEEP.mkdir(parents=True, exist_ok=True)
+    if inspect_state(read_stable(KEEP / GOOD))[0] == "plain":
+        os.replace(KEEP / GOOD, KEEP / GOOD_PREV)
+    atomic_write(KEEP / GOOD, core)
+    remember(good_sha256=digest, good_block=block_of(core), good_taken_at=now_iso(), good_taken_ts=time.time(),
+             good_bytes=len(core))
+    return True
+
+
+def quarantine(reason: str) -> Path | None:
+    """Move the state file aside (same filesystem, so it is a rename). Keeps the newest few."""
+    if not STATE.exists():
+        return None
+    KEEP.mkdir(parents=True, exist_ok=True)
+    dest = KEEP / f"unreadable-{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}.json"
+    os.replace(STATE, dest)
+    for p in sorted(KEEP.glob("unreadable-*.json"))[:-KEEP_UNREADABLE]:
+        p.unlink()
+    log("✖", f"state file moved aside as {dest.name}: {reason}")
+    return dest
+
+
+# ── deciding and acting ──────────────────────────────────────────────────────────────────────────
+
+def plan(chain_up: bool, c: dict, kind: str, size_mb: float, misses: int, have_good: bool) -> str:
+    """What one run should do. kind "busy" means anvil was rewriting the file while we read it."""
+    if chain_up:
+        return "compact" if kind == "has-history" and size_mb > MAX_STATE_MB else "none"
+    if c["status"] == "absent":
+        return "no-container"
+    if kind == "busy":
+        return "wait"
+    if kind in ("cut", "missing"):
+        return "restore" if have_good else "no-good-copy"
+    if crashing(c):
+        if kind == "has-history":
+            return "strip"
+        if misses < MISSES_BEFORE_ACTING:
+            return "wait"
+        return "restore" if have_good else "no-good-copy"
+    if c["status"] == "exited":
+        return "stopped-on-purpose"
+    return "restart" if misses >= MISSES_BEFORE_ACTING else "wait"
+
+
+def put_and_start(core: bytes, like: os.stat_result | None, why: str) -> int | None:
+    docker("stop", "-t", "5", CONTAINER)
+    atomic_write(STATE, core, like)
+    rc, out = docker("start", CONTAINER)
+    if rc != 0:
+        log("✖", f"docker start {CONTAINER} failed: {out[:200]}")
+        return None
+    b = wait_for_chain()
+    if b is None:
+        log("✖", f"{why}: the container started but the chain does not answer yet")
+    else:
+        log("✔", f"{why}: the chain answers again at block {b}")
+    return b
+
+
+def stat_or_none(path: Path) -> os.stat_result | None:
+    try:
+        return path.stat()
+    except FileNotFoundError:
+        return None
+
+
+def run(dry: bool = False) -> int:
+    KEEP.mkdir(parents=True, exist_ok=True)
+    os.chmod(KEEP, 0o700)
+    lock = open(KEEP / ".lock", "w")  # noqa: SIM115 - held until the process ends
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        log("·", "another run is in progress")
+        return 0
+
+    block = rpc_block()
+    chain_up = block is not None
+    like = stat_or_none(STATE)
+    data = read_stable(STATE)
+    kind, core = ("busy", None) if (data is None and like is not None) else inspect_state(data)
+    size_mb = (len(data) / 1e6) if data else 0.0
+    c = container_state()
+    misses = 0 if chain_up else int(remembered().get("misses", 0)) + 1
+    good = good_copy()
+    todo = plan(chain_up, c, kind, size_mb, misses, good is not None)
+
+    base = dict(checked_at=now_iso(), chain_up=chain_up, block=block, state_kind=kind, state_mb=round(size_mb, 1),
+                container=c["status"], misses=misses)
+    if dry:
+        log("·", f"dry run: chain_up={chain_up} block={block} container={c['status']} restarts={c['restarts']} "
+                 f"state={kind} {size_mb:.1f} MB good_copy={'yes' if good else 'no'} -> {todo}")
+        return 0
+
+    acted, ok = "", chain_up
+    if todo == "none":
+        if core and kind in ("plain", "has-history") and snapshot(core):
+            log("✔", f"good copy taken at block {block_of(core)} ({len(core) / 1e6:.1f} MB)")
+            good = good_copy()
+        ok = good is not None
+    elif todo == "compact":
+        log("·", f"state file is {size_mb:.0f} MB (limit {MAX_STATE_MB:.0f}): writing it back without the history")
+        snapshot(core, force=True)  # type: ignore[arg-type]
+        docker("stop", "-t", "30", CONTAINER)
+        kind2, core2 = inspect_state(read_stable(STATE))
+        fresher = kind2 in ("plain", "has-history") and core2 and (block_of(core2) or 0) >= (block_of(core) or 0)  # type: ignore[arg-type]
+        b = put_and_start(core2 if fresher else core, like, "compaction")  # type: ignore[arg-type]
+        acted, ok = "compact", b is not None
+    elif todo == "strip":
+        log("✖", f"the chain is down and {CONTAINER} keeps restarting ({c['restarts']} times); its state has a history "
+                 "member: writing the state back without it")
+        docker("stop", "-t", "5", CONTAINER)
+        quarantine("the container could not load it")
+        b = put_and_start(core, like, "state without history")  # type: ignore[arg-type]
+        acted, ok = "strip", b is not None
+        if b is not None:
+            snapshot(core, force=True)  # type: ignore[arg-type]
+    elif todo == "restore":
+        blob, name = good  # type: ignore[misc]
+        log("✖", f"the chain is down and its state file is {kind}: restoring {name} (block {block_of(blob)})")
+        docker("stop", "-t", "5", CONTAINER)
+        quarantine(f"it is {kind}")
+        b = put_and_start(blob, like, f"restore of {name}")
+        acted, ok = "restore", b is not None
+    elif todo == "restart":
+        log("✖", f"the chain has not answered for {misses} runs although {CONTAINER} is {c['status']}: restarting it")
+        docker("restart", "-t", "30", CONTAINER)
+        b = wait_for_chain()
+        log("✔" if b is not None else "✖", f"restart: {'block ' + str(b) if b is not None else 'still no answer'}")
+        acted, ok = "restart", b is not None
+    elif todo == "wait":
+        log("·", f"the chain does not answer (run {misses}, acting after {MISSES_BEFORE_ACTING}); container {c['status']}, state {kind}")
+    elif todo == "stopped-on-purpose":
+        log("✖", f"{CONTAINER} is stopped and its state file is fine: left alone (start it with: docker start {CONTAINER})")
+    elif todo == "no-good-copy":
+        log("✖", f"the chain is down, its state file is {kind} and KEEP holds no good copy: this needs a person")
+    elif todo == "no-container":
+        log("✖", f"container {CONTAINER} does not exist")
+
+    if acted:
+        base.update(last_action=acted, last_action_at=now_iso(), last_action_ok=ok)
+        if ok:
+            base.update(misses=0, chain_up=True, block=rpc_block())
+    remember(ok=ok, plan=todo, **base)
+    return 0 if ok else 1
+
+
+def check() -> int:
+    block = rpc_block()
+    good = good_copy()
+    mem = remembered()
+    log("✔" if block is not None else "✖", f"chain {'answers at block ' + str(block) if block is not None else 'does not answer'}")
+    if good:
+        log("✔", f"good copy: {good[1]}, block {block_of(good[0])}, taken {mem.get('good_taken_at')}")
+    else:
+        log("✖", "good copy: none")
+    return 0 if block is not None and good else 1
+
+
+def snapshot_now() -> int:
+    if rpc_block() is None:
+        log("✖", "the chain does not answer: no copy taken")
+        return 1
+    kind, core = inspect_state(read_stable(STATE))
+    if kind not in ("plain", "has-history") or not core:
+        log("✖", f"the state file is {kind} right now: no copy taken")
+        return 1
+    wrote = snapshot(core, force=True)
+    log("✔", f"good copy {'taken' if wrote else 'already current'} at block {block_of(core)}")
+    return 0
+
+
+def main(argv: list[str]) -> int:
+    args = [a for a in argv if not a.startswith("--")]
+    mode = args[0] if args else "run"
+    if mode == "run":
+        return run("--dry-run" in argv)
+    if mode == "check":
+        return check()
+    if mode == "snapshot":
+        return snapshot_now()
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

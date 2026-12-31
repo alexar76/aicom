@@ -1,0 +1,219 @@
+endpoint	pattern_A_B_C_D_S_A2	negotiated_A_B_C_D_S_A2	tools_A_B_C_D_S_A2	differs_from_A
+https://a2a2p.com/mcp	000010	2025-03-26 2025-03-26 2025-03-26 2025-03-26 2026-07-28 2025-03-26	47 47 47 47 47 47	S: annotations added, outputSchema added
+https://abs-data-front-door.aicolab.workers.dev/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	8 8 8 8 8 8	S: _meta removed
+https://academy.mctl.ai/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	2 2 2 2 2 2	S: execution removed, inputSchema: $schema value only
+https://afriresolve-mcp.afriresolve28.workers.dev/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	13 13 13 13 13 13	S: _meta removed, annotations removed, execution removed, inputSchema changed, inputSchema: $schema value only
+https://agent.kariaa.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	26 26 26 26 26 26	S: execution removed, inputSchema: $schema value only, outputSchema: $schema value only
+https://agent.kariaa.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	26 26 26 26 26 26	S: execution removed, inputSchema: $schema value only, outputSchema: $schema value only
+https://agentconcierge.biz/mcp?ref=mcp-registry	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	146 146 146 146 138 146	S: tools removed
+https://agentfieldtrip.com/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	37 37 37 37 37 37	B: outputSchema removed; C: outputSchema removed
+https://agents.samedaydesk.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	33 33 33 33 33 33	S: execution removed, inputSchema changed, outputSchema changed
+https://agents.zenitheye.net/mcp	000010	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	21 21 21 21 25 21	S: tools added
+https://agoragentic.com/api/mcp	011020	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	17 17 17 17 17 17	B: inputSchema changed, outputSchema removed; C: inputSchema changed, outputSchema removed; S: _meta added, description changed, x-agoragentic-visibility removed
+https://api.almxpp.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	104 104 104 104 104 104	S: outputSchema changed
+https://api.blackportal.cloud/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	38 38 38 38 38 38	S: outputSchema changed
+https://api.conjure.design/mcp	012000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	5 5 5 5 5 5	B: annotations removed, inputSchema changed, outputSchema removed, title removed; C: inputSchema changed, outputSchema removed, title removed
+https://api.damolive.com/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-06-18 2026-07-28 2025-06-18	4 4 4 4 4 4	B: outputSchema removed; C: outputSchema removed
+https://api.gradient-dynamics.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	90 90 90 90 90 90	S: _meta changed
+https://api.heynimo.com/mcp-server	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	24 24 24 24 24 24	S: execution removed, inputSchema: $schema value only, outputSchema changed, outputSchema: $schema value only
+https://api.meirra.com/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	30 30 30 30 30 30	C: annotations changed, outputSchema removed, title removed
+https://api.myrlin.io/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	10 10 10 10 10 10	C: outputSchema removed
+https://api.openshopgraph.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	6 6 6 6 6 6	S: execution removed, inputSchema changed
+https://api.optionwhales.io/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	38 38 38 38 38 38	S: _meta removed, outputSchema removed
+https://api.optionwhales.io/mcp/connect	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	35 35 35 35 35 35	S: _meta removed, outputSchema removed
+https://api.overpass.ch/v1/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	12 12 12 12 12 12	C: outputSchema removed
+https://api.pricefol.io/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	3 3 3 3 3 3	C: outputSchema removed, title removed
+https://api.rendermate.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	159 159 159 159 159 159	S: outputSchema added
+https://api.salt19.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	33 33 33 33 33 33	S: _meta changed, description changed
+https://api.seiche.info/undertow/mcp	000010	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	17 17 17 17 17 17	S: annotations changed
+https://api.sirenic.eu/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	122 122 122 122 122 122	S: execution removed, inputSchema changed, outputSchema changed
+https://api.sustainabletravel.com/humi/mcp	000010	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	6 6 6 6 6 6	S: execution removed
+https://api.trusteed.xyz/demo-store/mcp/discovery	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	13 13 13 13 13 13	S: execution removed
+https://api.trustverum.com/mcp	001000	2025-11-25 2025-11-25 2025-03-26 2025-11-25 2025-11-25 2025-11-25	10 10 10 10 10 10	C: title removed
+https://api.wayfern.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	17 17 17 17 17 17	S: execution removed, inputSchema changed, inputSchema: $schema value only
+https://app.botdoafiliado.com/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	31 31 31 31 31 31	B: outputSchema removed; C: outputSchema removed
+https://app.investboard.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	27 27 27 27 27 27	S: execution removed, securitySchemes removed
+https://app.pioinc.com/gateway/foundation/mcpPublic	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	3 3 3 3 3 3	C: outputSchema removed, title removed
+https://app.reflowpdf.com/mcp	010000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	14 14 14 14 14 14	B: annotations removed
+https://apprised.news/mcp	012000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	5 5 5 5 5 5	B: annotations removed, outputSchema removed, title removed; C: outputSchema removed, title removed
+https://arifosmcp.arif-fazil.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	9 9 9 9 9 9	S: annotations changed
+https://arnekellmann.de/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	4 4 4 4 4 4	S: execution removed, inputSchema changed, inputSchema: $schema value only, outputSchema: $schema value only
+https://aroundlex.com/mcp	010110	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	10 10 10 10 10 10	B: icons added; D: icons added; S: icons added
+https://attractor-observatory-demo.vercel.app/mcp	000010	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	20 20 20 20 20 20	S: tools added, tools removed
+https://bestellen.domeinopmaat.nl/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	3 3 3 3 3 3	C: outputSchema removed, title removed
+https://boncourant.fr/mcp	000010	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	23 23 23 23 23 23	S: securitySchemes removed
+https://busymate.ai/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	471 471 471 471 471 471	S: _meta changed
+https://buzz.ferrite.run/mcp	000010	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	6 6 6 6 6 6	S: _meta removed
+https://calculatorlib.com/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	8 8 8 8 8 8	C: annotations changed, outputSchema removed
+https://callmemcp.com/mcp	000100	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	9 9 9 9 9 9	D: execution added
+https://casaprivat.com/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	5 5 5 5 5 5	C: outputSchema removed, title removed
+https://cheapflightsalert.com/api/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	12 12 12 12 12 12	S: _meta added
+https://chessclubladder.com/api/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	6 6 6 6 6 6	B: outputSchema removed, title removed; C: outputSchema removed, title removed
+https://clawdmkt.com/api/mcp	000100	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	13 13 13 16 13 13	D: tools added
+https://coletiva.online/mcp	000110	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	24 24 24 24 24 24	D: icons added; S: icons added
+https://compliancecn.netlify.app/mcp?src=official_registry	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	11 11 11 11 11 11	S: execution removed, inputSchema: $schema value only, outputSchema: $schema value only
+https://cristiandesivo.com/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	6 6 6 6 6 6	C: outputSchema removed, title removed
+https://crypto-asistent.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	18 18 18 18 18 18	S: outputSchema changed
+https://curatormatch.com/api/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	4 4 4 4 4 4	B: outputSchema removed, title removed; C: outputSchema removed, title removed
+https://degenhedge.com/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	4 4 4 4 4 4	B: outputSchema removed, title removed; C: outputSchema removed, title removed
+https://digger.fans/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2025-06-18 2025-06-18	15 15 15 15 15 15	C: outputSchema removed
+https://digital-asset-mart.org/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2025-06-18 2025-06-18	9 9 9 9 9 9	C: outputSchema removed
+https://ein.llc/mcp	010000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	11 11 11 11 11 11	B: annotations removed, outputSchema removed, title removed
+https://enshapeapp.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	25 25 25 25 25 25	S: execution removed, inputSchema: $schema value only, outputSchema: $schema value only
+https://envoyant-net.envoyant.app/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	3 3 3 3 3 3	C: annotations changed, outputSchema removed, title removed
+https://eorprovider.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	3 3 3 3 3 3	S: outputSchema changed
+https://eorprovider.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	3 3 3 3 3 3	S: outputSchema changed
+https://exchange-production-9123.up.railway.app/mcp/core?c=reg	001000	2025-06-18 2026-07-28 2025-03-26 2025-11-25 2025-06-18 2025-06-18	20 20 20 20 20 20	C: outputSchema removed
+https://exchange-production-9123.up.railway.app/mcp?c=reg	001000	2025-06-18 2026-07-28 2025-03-26 2025-11-25 2025-06-18 2025-06-18	136 136 136 136 136 136	C: outputSchema removed
+https://exition.co.kr/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	10 10 10 10 10 10	C: outputSchema removed
+https://fileclerk.co.uk/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2025-06-18 2025-06-18	13 13 13 13 13 13	C: inputSchema changed, outputSchema removed, title removed
+https://foldlaundry.com/mcp	000110	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	32 32 32 32 32 32	D: icons added; S: icons added
+https://forexnewsradar.com/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	5 5 5 5 5 5	B: outputSchema removed; C: outputSchema removed
+https://frontofgoal.com/api/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	6 6 6 6 6 6	B: outputSchema removed, title removed; C: outputSchema removed, title removed
+https://gaibra.ai/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	5 5 5 5 5 5	B: outputSchema removed, title removed; C: outputSchema removed, title removed
+https://getagentdepot.com/api/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	5 5 5 5 5 5	S: annotations changed
+https://getagentdepot.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	5 5 5 5 5 5	S: annotations changed
+https://getmarsell.com/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	142 142 142 142 142 142	B: annotations changed; C: annotations changed
+https://gourdes.finance/liquidity/api/agents/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	6 6 6 6 6 6	C: outputSchema removed
+https://guthlabs.ai/mcp	010000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	33 15 33 33 33 33	B: description changed, inputSchema changed, tools removed
+https://hammermap.com/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	3 3 3 3 3 3	C: outputSchema removed, title removed
+https://hc.itsbaba.com/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	16 16 16 16 16 16	C: outputSchema removed, title removed
+https://horizonesim.com/api/v1/mcp/public	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	6 6 6 6 6 6	S: execution removed, inputSchema: $schema value only, outputSchema: $schema value only
+https://http--forest-gas-station-mainnet--lcjl27p8lmjs.code.run/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	10 10 10 10 10 10	S: execution removed, inputSchema changed
+https://incoterms-api.steve-cc1.workers.dev/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2025-06-18 2025-06-18	4 4 4 4 4 4	C: outputSchema removed
+https://intakra.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	18 18 18 18 18 18	S: _meta changed
+https://jeromehandywash.com/mcp	012000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	10 10 10 10 10 10	B: annotations removed, outputSchema removed, title removed; C: outputSchema removed, title removed
+https://joomil-mcp.snowy-surf-deec.workers.dev/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	5 5 5 5 5 5	S: execution removed, inputSchema: $schema value only, outputSchema: $schema value only
+https://jupie202020.pythonanywhere.com/mcp	001010	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	4 4 4 4 4 4	C: title removed; S: title removed
+https://jwatte.com/mcp	012000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	11 11 11 11 11 11	B: _meta removed, annotations removed, outputSchema removed, title removed; C: _meta removed, outputSchema removed, title removed
+https://kesharinfra.com/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	22 22 22 22 22 22	C: outputSchema removed
+https://madegooddesigns.com/inspiration/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	113 113 113 113 113 113	B: outputSchema removed; C: outputSchema removed
+https://mcp-x402-production.up.railway.app/mcp	010110	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	4 4 4 4 4 4	B: inputSchema: $schema value only, outputSchema: $schema value only; D: inputSchema: $schema value only, outputSchema: $schema value only; S: inputSchema: $schema value only, outputSchema: $schema value only
+https://mcp.agentland.us/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	31 31 31 31 31 31	S: execution removed
+https://mcp.aimyear.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	60 60 60 60 60 60	S: execution removed, inputSchema: $schema value only
+https://mcp.apollographql.com	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	53 53 53 53 53 53	B: outputSchema removed; C: outputSchema removed
+https://mcp.arif-fazil.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	9 9 9 9 9 9	S: annotations changed
+https://mcp.bull-run.org/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	49 49 49 49 49 49	S: execution removed, inputSchema changed
+https://mcp.busymate.dev	000010	2025-06-18 2024-11-05 2025-03-26 2025-06-18 2026-07-28 2025-06-18	53 53 53 53 53 53	S: _meta removed
+https://mcp.cheapestinindia.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	11 11 11 11 11 11	S: execution removed, inputSchema: $schema value only, outputSchema: $schema value only
+https://mcp.dalalos.in/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	80 80 80 80 80 80	S: inputSchema changed
+https://mcp.dreamlit.ai/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	33 33 33 33 33 33	S: execution removed, inputSchema: $schema value only, outputSchema: $schema value only
+https://mcp.dropyour.io/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	46 46 46 46 46 46	S: execution removed, inputSchema: $schema value only
+https://mcp.dwelldelta.com.au/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	7 7 7 7 7 7	S: execution removed, inputSchema: $schema value only, outputSchema changed
+https://mcp.etfiq.com	011000	2025-06-18 2024-11-05 2025-03-26 2025-06-18 2025-06-18 2025-06-18	35 35 35 35 35 35	B: outputSchema removed; C: outputSchema removed
+https://mcp.gen.pro	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	19 19 19 19 19 19	S: execution removed
+https://mcp.imprezahost.com/mcp	000010	2025-06-18 2025-06-18 2025-03-26 2025-11-25 2026-07-28 2025-06-18	8 8 8 8 8 8	S: _meta removed
+https://mcp.kansei-link.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	3 3 3 3 3 3	S: execution removed
+https://mcp.kash.click/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	198 198 198 198 198 198	S: execution removed
+https://mcp.kash.click/mcp/buyer	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	5 5 5 5 5 5	S: execution removed
+https://mcp.kash.click/mcp/partner	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	10 10 10 10 10 10	S: execution removed
+https://mcp.kitsdeals.com	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	11 11 11 11 11 11	S: execution removed, inputSchema changed, inputSchema: $schema value only
+https://mcp.kvant.finance/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	4 4 4 4 4 4	S: outputSchema changed
+https://mcp.lightbringer.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	52 52 52 52 52 52	S: execution removed
+https://mcp.lookfor.hk/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	19 19 19 19 19 19	S: _meta added, execution removed, inputSchema changed
+https://mcp.mlops.qa/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	3 3 3 3 3 3	C: annotations changed, outputSchema removed, title removed
+https://mcp.nightmarquee.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	9 9 9 9 9 9	S: _meta changed, description changed
+https://mcp.nightmarquee.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	9 9 9 9 9 9	S: _meta changed, description changed
+https://mcp.online-druck.biz	000010	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	8 8 8 8 8 8	S: execution removed
+https://mcp.pendingdelete.net/mcp	012000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	2 2 2 2 2 2	B: annotations removed, outputSchema removed, title removed; C: outputSchema removed, title removed
+https://mcp.producthunt.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	35 35 35 35 33 35	S: tools removed
+https://mcp.saber.app/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	78 78 78 78 78 78	S: execution removed, inputSchema: $schema value only
+https://mcp.searchless2.com/mcp	000010	2025-11-25 2025-11-25 2025-11-25 2025-11-25 2026-07-28 2025-11-25	9 9 9 9 9 9	S: securitySchemes added
+https://mcp.trustycap.com/mcp	000010	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	13 13 13 13 13 13	S: execution removed
+https://mcp.useronda.com/	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	54 54 54 54 54 54	S: execution removed
+https://mcp.useronda.com/	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	54 54 54 54 54 54	S: execution removed
+https://mcp.vicevox.com/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-06-18 2025-06-18 2025-06-18	115 115 115 115 115 115	B: outputSchema removed; C: outputSchema removed
+https://mcp.weekwise.dev	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	4 4 4 4 3 4	S: tools removed
+https://mcp.withblueberry.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	1 1 1 1 1 1	S: securitySchemes removed
+https://mcpcheckup.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	6 6 6 6 6 6	S: execution removed
+https://menunode.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	25 25 25 25 25 25	S: _meta removed
+https://meridian.mountainwave.ai/mcp	011200	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	128 128 128 128 128 128	B: outputSchema removed; C: outputSchema removed; D: execution added
+https://mmatinca.eu/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	6 6 6 6 6 6	S: execution removed, inputSchema: $schema value only
+https://mos-systems.ch/mcp/free	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	11 11 11 11 11 11	B: outputSchema removed; C: outputSchema removed
+https://mta.holon.tools/mcp/mta	000010	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	5 5 5 5 5 5	S: outputSchema added
+https://narzedzia.rogala.pro/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	3 3 3 3 3 3	C: outputSchema removed, title removed
+https://news.itsbaba.com/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	16 16 16 16 16 16	C: outputSchema removed, title removed
+https://normbeleg.ppftec.com/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	5 5 5 5 5 5	C: outputSchema removed, title removed
+https://oleba.pl/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	15 15 15 15 15 15	C: outputSchema removed, title removed
+https://opencharities.uk/mcp	012000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	19 19 19 19 19 19	B: annotations removed, outputSchema removed, title removed; C: outputSchema removed, title removed
+https://opencompanies.uk/mcp	012000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	24 24 24 24 24 24	B: annotations removed, outputSchema removed, title removed; C: outputSchema removed, title removed
+https://opencontracts.uk/mcp	012000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	12 12 12 12 12 12	B: annotations removed, outputSchema removed, title removed; C: outputSchema removed, title removed
+https://openlegislation.uk/mcp	012000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	13 13 13 13 13 13	B: annotations removed, outputSchema removed, title removed; C: outputSchema removed, title removed
+https://openpostcodes.uk/mcp	012000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	11 11 11 11 11 11	B: annotations removed, outputSchema removed, title removed; C: outputSchema removed, title removed
+https://openproperties.uk/mcp	012000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	14 14 14 14 14 14	B: _meta removed, annotations removed, outputSchema removed, title removed; C: _meta removed, outputSchema removed, title removed
+https://packetexchange.io/mcp/http	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	15 15 15 15 15 15	S: execution removed
+https://pg.ddx.io/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	131 131 131 131 131 131	B: outputSchema removed, title removed; C: outputSchema removed, title removed
+https://pitchiq-mcp-production.up.railway.app/mcp	011110	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	8 8 8 8 8 8	B: securitySchemes added; C: securitySchemes added; D: securitySchemes added; S: securitySchemes added
+https://polycoolapp.com/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	14 14 14 14 14 14	B: outputSchema removed; C: outputSchema removed
+https://postalform.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	13 13 13 13 13 13	S: execution removed, inputSchema: $schema value only, outputSchema: $schema value only
+https://postalref.com/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2025-06-18 2025-06-18	6 6 6 6 6 6	C: inputSchema changed, outputSchema removed, title removed
+https://przetargowyjanusz.pl/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	34 34 34 34 34 34	S: execution removed, inputSchema: $schema value only, outputSchema: $schema value only
+https://psihotelchyne.cz/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	5 5 5 5 5 5	S: execution removed
+https://psilocybin-research.com/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2025-06-18 2025-06-18	9 9 9 9 9 9	C: outputSchema removed
+https://railcrossingatlas.tansolutions.org/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2025-06-18 2025-06-18	5 5 5 5 5 5	C: title removed
+https://recht.nulegal.eu/anwaelte/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	2 2 2 2 2 2	B: outputSchema removed; C: outputSchema removed
+https://recht.nulegal.eu/v1/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	11 11 11 11 11 11	B: outputSchema removed; C: outputSchema removed
+https://redwoodagentsupply.com/mcp	011100	2025-06-18 2025-11-25 2025-11-25 2025-11-25 2025-06-18 2025-06-18	57 3 3 3 57 57	B: tools removed; C: tools removed; D: tools removed
+https://rejstrik.ai/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	12 12 12 12 12 12	S: execution removed
+https://rinatsultan.com/agent-lab/workflow-check/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	3 3 3 3 3 3	S: execution removed, inputSchema changed, inputSchema: $schema value only, outputSchema changed
+https://rinatsultan.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	9 9 9 9 9 9	S: execution removed, inputSchema: $schema value only
+https://rokha.ai/mcp/jsonrpc	000010	2025-11-25 2025-11-25 2025-11-25 2025-11-25 2026-07-28 2025-11-25	38 38 38 38 38 38	S: outputSchema removed
+https://ruleswatch.com/api/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	5 5 5 5 5 5	B: outputSchema removed, title removed; C: outputSchema removed, title removed
+https://runescape-wiki-mcp.fly.dev/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	14 14 14 14 14 14	S: outputSchema changed
+https://sahadeva.magicteams.ai/mcp	010000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	110 110 110 110 110 110	B: _meta removed, annotations removed, outputSchema removed, title removed
+https://saram-api.onrender.com/mcp/open?src=registry	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	6 6 6 6 7 6	S: tools added
+https://scentverdict.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	6 6 6 6 6 6	S: outputSchema changed
+https://scoreia.ai/mcp	000010	2025-11-25 2025-11-25 2025-11-25 2025-11-25 2026-07-28 2025-11-25	18 18 18 18 5 18	S: description changed, inputSchema changed, outputSchema added, tools removed
+https://scoreia.ai/open-labyrinth/mcp	000010	2025-11-25 2025-11-25 2025-11-25 2025-11-25 2026-07-28 2025-11-25	5 5 5 5 4 5	S: inputSchema changed, outputSchema added, tools removed
+https://scriptura.si/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	30 30 30 30 23 30	S: tools removed
+https://serdaroztetik.com/aiphone/mcp	000100	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	9 9 9 9 9 9	D: execution added
+https://signupbouncer.com/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2025-06-18 2025-06-18	4 4 4 4 4 4	C: outputSchema removed, title removed
+https://sjstorage.net/mcp	012000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	11 11 11 11 11 11	B: annotations removed, outputSchema removed, title removed; C: outputSchema removed, title removed
+https://stackblade.app/api/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	6 6 6 6 6 6	B: outputSchema removed, title removed; C: outputSchema removed, title removed
+https://studio.mizan.market/mcp	012000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	4 4 4 4 4 4	B: annotations removed, outputSchema removed, title removed; C: outputSchema removed, title removed
+https://subsola.com/mcp	000110	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	2 2 2 2 2 2	D: icons added; S: icons added
+https://subtensor.com/mcp	000110	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	7 7 7 7 7 7	D: icons added; S: icons added
+https://surfacing-mcp.knightdevelopers.com/mcp	010000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	5 5 5 5 5 5	B: annotations removed, title removed
+https://tax-calc-api.steve-cc1.workers.dev/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2025-06-18 2025-06-18	4 4 4 4 4 4	C: annotations removed, outputSchema removed
+https://tfhandywash.com/mcp	012000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	10 10 10 10 10 10	B: annotations removed, outputSchema removed, title removed; C: outputSchema removed, title removed
+https://thecharterdesk.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	7 7 7 7 7 7	S: _meta added, _meta changed
+https://triestedatum.org/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	6 6 6 6 6 6	C: outputSchema removed, title removed
+https://truvek.io/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	14 14 14 14 14 14	S: execution removed
+https://utility.siteborne.net/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	10 10 10 10 10 10	S: outputSchema changed
+https://valuedge.app/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	50 50 50 50 50 50	S: securitySchemes removed
+https://valuedge.app/mcp/portfolio	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	8 8 8 8 8 8	S: securitySchemes removed
+https://valuedge.app/mcp/screener	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	3 3 3 3 3 3	S: securitySchemes removed
+https://valuedge.app/mcp/stock-analysis	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	7 7 7 7 7 7	S: securitySchemes removed
+https://valuedge.app/mcp/technical-analysis	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	6 6 6 6 6 6	S: securitySchemes removed
+https://vectortrace.app/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	3 3 3 3 3 3	C: outputSchema removed, title removed
+https://vellum.linxule.com/mcp	000010	2025-06-18 2025-03-26 2025-03-26 2025-11-25 2026-07-28 2025-06-18	6 6 6 6 6 6	S: description changed
+https://vergecommon.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	5 5 5 5 5 5	S: execution removed
+https://vigvag.ru/ai/vigvag-public-mcp.php	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2025-06-18 2025-06-18	26 26 26 26 26 26	C: outputSchema removed
+https://vizier.agendamcp.dpdns.org/mcp	012340	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	1 1 1 1 1 1	B: _meta changed; C: _meta changed; D: _meta changed; S: _meta changed
+https://vroemo.nl/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	1 1 1 1 1 1	S: annotations changed, outputSchema added
+https://webshot.site/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	2 2 2 2 2 2	B: outputSchema removed; C: outputSchema removed
+https://worldweatherlive.io/mcp/	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	5 5 5 5 5 5	S: outputSchema changed
+https://www.agentshopper.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	12 12 12 12 12 12	S: description changed
+https://www.article11.ai/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	7 7 7 7 7 7	C: title removed
+https://www.consignatarias.com.ar/api/mcp	011000	2025-06-18 2025-03-26 2025-03-26 2025-06-18 2025-06-18 2025-06-18	30 30 30 30 30 30	B: outputSchema removed; C: outputSchema removed
+https://www.cuevr.com/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	13 13 13 13 13 13	C: outputSchema removed
+https://www.envoire.com/mcp	012000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	9 9 9 9 9 9	B: _meta removed, annotations removed, inputSchema changed, outputSchema removed, title removed; C: _meta removed, inputSchema changed, outputSchema removed, title removed
+https://www.florissimo-shop.ru/catalog-api/mcp.php	000010	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	3 3 3 3 3 3	S: _meta removed
+https://www.hydraulika.zgora.pl/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2025-06-18 2025-06-18	6 6 6 6 6 6	C: outputSchema removed
+https://www.isquare.xin/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2025-06-18 2025-06-18	3 3 3 3 3 3	C: title removed
+https://www.martcp.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	12 12 12 12 12 12	S: description changed
+https://www.modulit.eu/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	8 8 8 8 8 8	S: execution removed, inputSchema: $schema value only
+https://www.nativecluster.com/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2025-06-18 2025-06-18	7 7 7 7 7 7	C: title removed
+https://www.opensecurityarchitecture.org/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	5 5 5 5 5 5	B: outputSchema removed, title removed; C: outputSchema removed, title removed
+https://www.sandcovery.com/api/mcp	012000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	58 58 58 58 58 58	B: _meta removed, annotations removed, inputSchema changed, outputSchema removed, title removed; C: _meta removed, inputSchema changed, outputSchema removed, title removed
+https://www.stackerscan.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	7 7 7 7 7 7	S: outputSchema changed
+https://www.svijet-beba.hr/mcp.php	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	11 11 11 11 11 11	C: outputSchema removed
+https://www.tactmcp.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	56 56 56 56 56 56	S: execution removed, inputSchema: $schema value only, outputSchema: $schema value only
+https://www.ticketfairy.com/agentic/mcp	000010	2025-06-18 2025-11-25 2025-11-25 2025-11-25 2026-07-28 2025-06-18	39 39 39 39 39 39	S: inputSchema changed
+https://www.vibedgames.com/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	62 62 62 62 62 62	S: outputSchema changed
+https://x402-arbitrage.nirholas-api.workers.dev/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	5 5 5 5 5 5	B: outputSchema removed; C: outputSchema removed
+https://x402-bazaar.nirholas-api.workers.dev/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	5 5 5 5 5 5	B: outputSchema removed; C: outputSchema removed
+https://x402-providers.nirholas-api.workers.dev/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2025-06-18 2025-06-18	5 5 5 5 5 5	B: outputSchema removed; C: outputSchema removed
+https://yapayzannet.wavybough64.chatgpt.site/api/agent/v1/mcp	001000	2025-06-18 2025-11-25 2025-03-26 2025-11-25 2026-07-28 2025-06-18	3 3 3 3 3 3	C: outputSchema removed
+https://yogamag.co.in/api/mcp	011000	2025-06-18 2024-11-05 2025-03-26 2025-06-18 2025-06-18 2025-06-18	14 14 14 14 14 14	B: outputSchema removed; C: outputSchema removed
+https://zerm.dev/mcp	000010	2025-06-18 2024-11-05 2025-03-26 2025-11-25 2026-07-28 2025-06-18	24 24 24 24 24 24	S: execution removed

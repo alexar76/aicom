@@ -24,7 +24,7 @@ Options:
 
 Snippets (included in order when present):
   alien-monitor.conf   → /monitor/  → 127.0.0.1:9100
-  pulse-terminal.conf  → /pulse/    → 127.0.0.1:5199
+  pulse-terminal.conf  → /pulse/    → redirect to https://pulse.modelmarket.dev/
   grafana.conf         → /grafana/  → 127.0.0.1:9082
   prometheus.conf      → /prometheus/ → 127.0.0.1:9090 (basic auth)
   argus-arena.conf     → /arena/    → ARGUS arena upstream

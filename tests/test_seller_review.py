@@ -154,3 +154,15 @@ def test_the_registry_never_lets_his_silence_count():
     reg = sr.load_registry()
     assert reg["sellers"]["yutao"]["silence_is_consent"] is False
     assert "@" not in sr.REGISTRY.read_text(encoding="utf-8")
+
+
+def test_the_seller_never_sees_a_folder_on_our_computer(tmp_path, monkeypatch):
+    draft = tmp_path / "rules.txt"
+    draft.write_text("Insight answered 19 of its 20 routes.", encoding="utf-8")
+    assert sr.shown(draft) == "rules.txt"
+    assert sr.shown(ROOT / "scripts" / "seller_review.py") == "scripts/seller_review.py"
+    seen = []
+    monkeypatch.setattr(sr, "review", lambda source, *a, **k: seen.append(source) or 2)
+    sr.main(["file", "--seller", "yutao", str(draft)])
+    sr.main(["check", str(draft)])
+    assert seen == ["rules.txt", "rules.txt"]

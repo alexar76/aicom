@@ -1,0 +1,40 @@
+{
+ "status": 200,
+ "answer": {
+  "job": "77be68ebbb5e97ba60d07bde15b87e84",
+  "state": "decided",
+  "verdict": "pass",
+  "terms_sha256": "ccf8b29dc6d131a238456aa032297d77e0a914df2be64b8765580711cd629923",
+  "rules_version": 1,
+  "signed": {
+   "record": {
+    "v": 1,
+    "issuer": "https://jobcheck.ansinger.workers.dev",
+    "job": "77be68ebbb5e97ba60d07bde15b87e84",
+    "terms_sha256": "ccf8b29dc6d131a238456aa032297d77e0a914df2be64b8765580711cd629923",
+    "deadline": null,
+    "opened_at": 1798631878,
+    "worker_reported": null,
+    "hirer_reported": {
+     "outcome": "result",
+     "sha256": "83c0338b44fc2d84c5eeffdbe3722c2bfa9a16cf424376cb05b94775b4923153",
+     "submitted": "content",
+     "representation": "rfc8785_json",
+     "representation_source": "observed",
+     "payment": "0xc33b06810e52f4a2a5746e3cc62afa2d156205b944b17590158a37333a1b9630"
+    },
+    "verdict": "pass",
+    "reasons": [
+     "schema_matches"
+    ],
+    "decided_by": "check",
+    "decided_at": 1798631879,
+    "rules_version": 1,
+    "opened_rules_version": 1
+   },
+   "signature": "c076f9db4fe7f55302e754ac5b78eca07f1b8844b5fa26fa89015d7836d7e3ee954ffeeed1c1c32a9f45276f2606f2c68a14f55aeb29891b324a9bb586a39e0c",
+   "key": "3dee8b353ca95863da3465d1207d7f08e7b7222631692d26a81f3e1f57b9ecf1"
+  },
+  "next": "The agreed result arrived. This says nothing about its quality."
+ }
+}

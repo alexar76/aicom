@@ -1,0 +1,36 @@
+{
+ "snapshot": "2026-12-14T14:02:00Z",
+ "seed": 20261228,
+ "drawn": "2026-12-28T08:23:11Z",
+ "packages": 58747,
+ "answering": 30535,
+ "readonly": {
+  "packages": 10701,
+  "publishers": 7788,
+  "tools": 162130,
+  "called": {
+   "read-only": 2036,
+   "not read-only": 588
+  }
+ },
+ "clock": {
+  "packages": 30535,
+  "publishers": 18693
+ },
+ "deps-answers": {
+  "packages": 34031,
+  "publishers": 21235,
+  "by_registry": {
+   "npm": 26356,
+   "pypi": 7675
+  }
+ },
+ "deps-silent": {
+  "packages": 20538,
+  "publishers": 18721,
+  "by_registry": {
+   "npm": 7591,
+   "pypi": 12947
+  }
+ }
+}
