@@ -19,6 +19,8 @@ from aicom_publish_config import (
     rsync_exclude_args,
     satellite_export_paths,
     FACTORY_ARTIFACT_KEEP,
+    seller_record_names,
+    unreviewed_seller_records,
 )
 
 
@@ -79,6 +81,8 @@ def test_factory_publish_is_live_append_only():
     assert "chore(factory): sync" in text
     assert "import_factory_pr.sh" in text
     assert "_inject_factory_live_banner" in text
+    assert "FACTORY_ARTIFACT_KEEP" in text
+    assert "kaggle-histor notebook missing" in text
     # Shallow tip clone avoids OOM on full history packs; still append-only push.
     assert "clone --depth 1 --branch" in text
     assert (ROOT / "scripts" / "import_factory_pr.sh").is_file()
@@ -200,6 +204,10 @@ def test_factory_rsync_omits_internal_evidence_and_keeps_public_content(tmp_path
         "artifacts/security-rollout-2026-10-30/admin-inventory.txt",
         "artifacts/hub-delivery-record-yutao-2026-12-31/README.md",
         "artifacts/hub-3269-2026-12-25/tree/app/aimarket_hub/crawler.py",
+        "artifacts/hub-yutao-route-reconciliation-2026-11-24/private-review.txt",
+        "artifacts/hub-probe-ms-2026-11-25/README.md",
+        "artifacts/hub-observed-priorseal-2026-11-11/ROLLOUT.md",
+        "artifacts/hub-outside-records-2026-11-14/README.md",
         "docs/evidence/fleet-cleanup-2026-10-29/snapshot.json",
         "docs/evidence/fleet-resource-check-2026-10-29/collect.py",
         "docs/evidence/external-use-pass4-2026-10-30/social/lobsters-native-stories.html",
@@ -244,6 +252,10 @@ def test_reused_factory_tree_removes_old_internal_glob_matches(tmp_path):
         "artifacts/security-rollout-2026-10-30/inventory.txt",
         "artifacts/hub-delivery-record-yutao-2026-12-31/record.py",
         "artifacts/hub-3269-2026-12-25/tree/app/aimarket_hub/crawler.py",
+        "artifacts/hub-yutao-route-reconciliation-2026-11-24/yutao-findings-2026-11-25.md",
+        "artifacts/hub-probe-ms-2026-11-25/README.md",
+        "artifacts/hub-observed-priorseal-2026-11-11/sellers-after.json",
+        "artifacts/hub-outside-records-2026-11-14/prepare.log",
         "docs/evidence/fleet-cleanup-2026-10-29/snapshot.json",
         "docs/evidence/external-signals-2026-10-30/social/raw/page.html",
         "scripts/.mirror-forbidden-hosts",
@@ -379,3 +391,95 @@ def test_factory_publish_overlays_public_cursor_skills():
     assert "aimarket-hub-mcp" in text
     assert "warden-mcp-firewall" in text
     assert text.count("copy_factory_cursor_skills") >= 3
+
+
+
+# ── Records about a seller who reviews what is published about them ──────────────────────────
+
+
+def _names() -> list[str]:
+    return [name for names in seller_record_names().values() for name in names]
+
+
+def test_every_registered_seller_has_names_for_the_record_check():
+    names = seller_record_names()
+    assert names and all(names.values())
+    assert {"priorseal", "oracleinsight"} <= set(names["yutao"])
+
+
+def test_a_new_record_about_a_registered_seller_stops_the_publish(tmp_path):
+    files = {
+        # by its text, wherever it lies and however the name is cased
+        "artifacts/hub-roll-2027-01-05/README.md": "PRIORSEAL answered 402 on 3 of 4 routes\n",
+        "docs/notes/mail.txt": "He wrote from OracleInsight.xyz about the 503s\n",
+        # by its path alone
+        "artifacts/reply-to-yutao-2027-01-05/draft.md": "no name inside\n",
+        # a name split across two read blocks is still found
+        "artifacts/big/dump.bin": "x" * ((1 << 20) - 4) + "priorseal" + "y" * 100,
+        "artifacts/kaggle-histor/public.txt": "nothing about any seller\n",
+        # listed with its reason
+        "scripts/seller_review_registry.json": "PriorSeal oracleinsight imokokok\n",
+        "artifacts/hub-3299-2027-01-05/tree/app/aimarket_hub/observed_sellers.py": "# (PriorSeal, 2026-11-10)\n",
+        ".git/objects/pack/x": "priorseal inside git's own files is not the tree\n",
+    }
+    for rel, text in files.items():
+        path = tmp_path / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    assert unreviewed_seller_records(tmp_path) == [
+        ("artifacts/big/dump.bin", "yutao"),
+        ("artifacts/hub-roll-2027-01-05/README.md", "yutao"),
+        ("artifacts/reply-to-yutao-2027-01-05/draft.md", "yutao"),
+        ("docs/notes/mail.txt", "yutao"),
+    ]
+
+
+def test_the_check_command_refuses_such_a_tree_and_passes_a_clean_one(tmp_path):
+    import subprocess
+
+    config = str(ROOT / "scripts" / "aicom_publish_config.py")
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "ok.md").write_text("public text\n", encoding="utf-8")
+    clean = subprocess.run([sys.executable, config, "check-seller-records", str(tmp_path)],
+                           capture_output=True, text=True, timeout=60)
+    assert clean.returncode == 0, clean.stderr
+    (tmp_path / "docs" / "note.md").write_text("Insight listing: priorseal.xyz had 4 routes\n", encoding="utf-8")
+    refused = subprocess.run([sys.executable, config, "check-seller-records", str(tmp_path)],
+                             capture_output=True, text=True, timeout=60)
+    assert refused.returncode == 5
+    assert "docs/note.md" in refused.stderr and "refusing to publish" in refused.stderr
+
+
+def test_the_publish_script_runs_the_check_before_it_exports_or_commits():
+    text = (ROOT / "scripts" / "publish_aicom_factory.sh").read_text(encoding="utf-8")
+    export, push = text.index('run_factory_seller_records "$TARGET"'), text.index('run_factory_seller_records "$CLONE"')
+    assert export < text.index('echo "OK exported factory tree')
+    assert push < text.index("git add -A", push)
+    assert "check-seller-records" in text
+
+
+def test_no_tracked_file_that_would_ship_names_a_registered_seller_unreviewed(tmp_path):
+    """The repository as it is: every tracked file that names a registered seller is either kept
+    out of the public tree or listed with its reason. This is the check a new record fails."""
+    import subprocess
+
+    if not (ROOT / ".git").exists():
+        return  # an export without history: the publish script has already checked this tree
+    grep = ["git", "-C", str(ROOT), "grep", "-l", "-i", "-I", "--untracked", "-F"]
+    for name in _names():
+        grep += ["-e", name]
+    by_text = subprocess.run(grep, capture_output=True, text=True, timeout=120).stdout.splitlines()
+    tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files"], capture_output=True, text=True,
+                             timeout=120).stdout.splitlines()
+    by_path = [f for f in tracked if any(n in f.lower() for n in _names())]
+    named = sorted({f for f in (*by_text, *by_path) if (ROOT / f).is_file()})
+    assert named, "the registry names a seller that no file mentions: the search is broken"
+    source, target = tmp_path / "source", tmp_path / "export"
+    target.mkdir()
+    for rel in named:
+        dest = source / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes((ROOT / rel).read_bytes())
+    subprocess.run(["rsync", "-a", "--delete", *rsync_exclude_args(), f"{source}/", f"{target}/"],
+                   check=True, capture_output=True, text=True, timeout=120)
+    assert unreviewed_seller_records(target) == []

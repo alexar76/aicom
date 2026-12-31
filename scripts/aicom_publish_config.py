@@ -292,10 +292,19 @@ FACTORY_LOCAL_EXCLUDES = [
     # x402 paid-volume measurement packs include .xz logs that trip the raw-key
     # seed-shape heuristic (compressed binary ≠ a signing key). Gitea only.
     "artifacts/x402-paid-volume-*",
-    # What a seller wrote to the owner by mail and what was checked for the reply (his OK on
-    # the private review page, the prepared admin call). His rule of 13 November 2026: nothing
-    # that names his services next to a number is published before he has seen it. Gitea only.
+    # Records about a seller who reviews what is published about him (YuTao: Insight and
+    # PriorSeal; scripts/seller_review_registry.json). His rule of 13 November 2026: nothing that
+    # names his services next to a number is published before he has seen it. These folders hold
+    # what he wrote by mail (his log excerpts, his refusal, his OK), texts prepared for his
+    # private review, and route-level results of his services. Gitea only. A new record about a
+    # registered seller that is neither here nor in SELLER_NAMED_PUBLIC stops the publish
+    # (check-seller-records); the folders below were public until 31 December 2026 and are
+    # removed from the factory clone by purge_factory_local_paths.
     "artifacts/hub-delivery-record-yutao-*",
+    "artifacts/hub-yutao-route-reconciliation-*",
+    "artifacts/hub-probe-ms-2026-11-25",
+    "artifacts/hub-observed-priorseal-2026-11-11",
+    "artifacts/hub-outside-records-2026-11-14",
     "docs/evidence/fleet-*",
     # Native social-page captures can contain embedded infrastructure literals;
     # the public summaries and source links remain available separately.
@@ -873,6 +882,109 @@ def purge_factory_local_paths(tree: Path) -> list[str]:
     return removed
 
 
+# ── Records about a seller who reviews what is published about them ──────────────────────────
+#
+# A seller in scripts/seller_review_registry.json asked to see every text that names their
+# services next to a number before it is published. The blog is gated by seller_review.py; this
+# is the same promise for the public repository: a file that names such a seller ships only if
+# it is listed here with the reason, and anything else stops the publish.
+
+SELLER_REGISTRY_PATH = MAP_PATH.parent / "seller_review_registry.json"
+
+#: Files that name a registered seller and may be public: path pattern -> why.
+SELLER_NAMED_PUBLIC: dict[str, str] = {
+    "scripts/seller_review_registry.json": "the gate's own registry: who asked, in their public words",
+    "scripts/aicom_publish_config.py": "this list",
+    "scripts/seller_review.py": "the gate",
+    "tests/test_seller_review.py": "the gate's tests",
+    "tests/test_aicom_factory_publish.py": "this check's tests",
+    "okx-a2mcp/src/web/review.js": "the review page's code",
+    "okx-a2mcp/test/review.test.js": "the review page's tests",
+    "artifacts/seller-review-2026-11-14/README.md": "how the gate was built; quotes the seller's public comment only",
+    "CHANGELOG.md": "the parser fix of 11 November 2026, as released",
+    "artifacts/hub-*/tree/app/aimarket_hub/observed_sellers.py":
+        "copies of the hub's released source: a comment names the document shape first seen there",
+    "hestia-agents/tests/test_x402_seller.py": "test vectors built from public 402 answers",
+    "hestia-agents/tests/x402_preflight_vectors.json": "test vectors built from public 402 answers",
+    "hestia-agents/tests/x402_seller_vectors.json": "test vectors built from public 402 answers",
+    "artifacts/hub-cmc-receipt-2026-11-13/public-postdeploy.json": "a copy of what the hub's public listing served",
+    "artifacts/hub-external-directory-2026-11-13/prepare.log": "a copy of what the hub's public listing served",
+    "artifacts/hub-external-directory-2026-11-13/public-postdeploy.json":
+        "a copy of what the hub's public listing served",
+    "artifacts/hub-x402-observer-2026-11-13/public-postdeploy.json": "a copy of what the hub's public listing served",
+    "artifacts/publisher-worker-and-debian-2026-11-13/catalogue-comparison.json":
+        "rows of the hub's public listing among all its routes",
+    "artifacts/a2a-card-signatures-2026-11-21/cards-found-2026-11-21.json": "one row of a public crawl",
+    "artifacts/ecosystem-chains-2026-10-28/components/issue-candidates.json": "one row of a public crawl",
+    "artifacts/histor-studies-2026-12/s9_hosting/hosts.txt": "one host among those a public crawl read",
+    "artifacts/peer-xcheck-legion-atpp-2026-11-02/atpp/compare.json": "rows of a public crawl",
+    "artifacts/peer-xcheck-legion-atpp-2026-11-02/legion/compare.json": "rows of a public crawl",
+    "artifacts/peer-xcheck-legion-atpp-2026-11-02/sample.jsonl": "rows of a public crawl",
+    "artifacts/protocol-revision-study-2026-12-24/run/targets.tsv": "rows of a public crawl",
+    "artifacts/warden-security-2026-11-07/inventory/public-inventory.csv": "rows of a public crawl",
+    "artifacts/warden-security-2026-11-07/inventory/public-inventory.json": "rows of a public crawl",
+    "docs/evidence/x402-aggregate-comparison-2026-11-11/README.md":
+        "a pilot on synthetic fixtures; links the public thread and says the review is pending",
+}
+
+
+def seller_record_names() -> dict[str, list[str]]:
+    """Seller id -> the lower-case names that identify them in a record (``record_names``)."""
+    import json
+
+    sellers = json.loads(SELLER_REGISTRY_PATH.read_text(encoding="utf-8"))["sellers"]
+    names: dict[str, list[str]] = {}
+    for seller_id, seller in sellers.items():
+        wanted = [str(n).strip().lower() for n in seller.get("record_names") or [] if str(n).strip()]
+        if not wanted:
+            raise ValueError(f"seller {seller_id} has no record_names in {SELLER_REGISTRY_PATH.name}")
+        names[seller_id] = wanted
+    return names
+
+
+def _file_names_any(path: Path, needles: list[bytes]) -> bool:
+    """Whether the file's bytes hold one of the lower-case needles, read in pieces."""
+    keep = max(len(n) for n in needles) - 1
+    tail = b""
+    try:
+        with path.open("rb") as fh:
+            while chunk := fh.read(1 << 20):
+                window = (tail + chunk).lower()
+                if any(n in window for n in needles):
+                    return True
+                tail = window[-keep:] if keep else b""
+    except OSError:
+        return True  # a file that cannot be read is not known to be clean
+    return False
+
+
+def seller_named_files(tree: Path) -> list[tuple[str, str]]:
+    """``(relative path, seller id)`` for each file under *tree* whose path or bytes name a
+    registered seller. ``.git`` is not read; a symlink is judged by its own name only."""
+    tree = tree.resolve()
+    names = seller_record_names()
+    found: list[tuple[str, str]] = []
+    for root, dirs, files in os.walk(tree):
+        dirs[:] = sorted(d for d in dirs if d != ".git" and not (Path(root) / d).is_symlink())
+        for name in sorted(files):
+            path = Path(root) / name
+            rel = path.relative_to(tree).as_posix()
+            for seller_id, wanted in names.items():
+                in_path = any(n in rel.lower() for n in wanted)
+                if in_path or (not path.is_symlink() and _file_names_any(path, [n.encode() for n in wanted])):
+                    found.append((rel, seller_id))
+                    break
+    return found
+
+
+def unreviewed_seller_records(tree: Path) -> list[tuple[str, str]]:
+    """The files of *tree* that name a registered seller and are not in SELLER_NAMED_PUBLIC."""
+    return [
+        (rel, seller_id) for rel, seller_id in seller_named_files(tree)
+        if not any(fnmatch.fnmatchcase(rel, pattern) for pattern in SELLER_NAMED_PUBLIC)
+    ]
+
+
 SATELLITE_PUBLIC_FILES = {".env.example", "quality-public-key.pem", "_signing_key_storage.py"}
 
 # Exact public verification material that a satellite must ship (paths relative to the
@@ -1021,6 +1133,20 @@ def main() -> int:
     if cmd == "rsync-args":
         for arg in rsync_exclude_args():
             print(arg)
+        return 0
+    if cmd == "check-seller-records":
+        if len(sys.argv) != 3:
+            raise SystemExit("usage: aicom_publish_config.py check-seller-records <candidate-tree>")
+        stray = unreviewed_seller_records(Path(sys.argv[2]))
+        if stray:
+            print("records that name a seller who reviews what is published about them "
+                  "(scripts/seller_review_registry.json) — refusing to publish:", file=sys.stderr)
+            for rel, seller_id in stray:
+                print(f"  {rel}  [{seller_id}]", file=sys.stderr)
+            print("Keep each on Gitea (add its folder to FACTORY_LOCAL_EXCLUDES) or, when it holds nothing "
+                  "the seller has not seen, list it in SELLER_NAMED_PUBLIC with the reason.", file=sys.stderr)
+            return 5
+        print("no unreviewed record about a registered seller in the tree")
         return 0
     print(f"unknown command: {cmd}", file=sys.stderr)
     return 1

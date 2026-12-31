@@ -309,6 +309,16 @@ run_factory_mirror_secrets() {
   bash "$ROOT/scripts/verify_mirror_secrets.sh" "$tree"
 }
 
+# Fail closed on records about a seller who reviews what is published about them
+# (scripts/seller_review_registry.json). Until 31 December 2026 nothing checked this, and
+# folders with a seller's mail and route-level results reached alexar76/aicom. A file that
+# names such a seller ships only if SELLER_NAMED_PUBLIC lists it with the reason.
+run_factory_seller_records() {
+  local tree="$1"
+  echo "Checking the factory tree for unreviewed records about registered sellers …"
+  python3 "$ROOT/scripts/aicom_publish_config.py" check-seller-records "$tree"
+}
+
 EXCLUDES=()
 while IFS= read -r line; do EXCLUDES+=("$line"); done < <(python3 "$ROOT/scripts/aicom_publish_config.py" list-excludes)
 RSYNC_EXCLUDE_ARGS=()
@@ -483,6 +493,7 @@ if [[ -n "$EXPORT_DIR" ]]; then
   copy_factory_cursor_skills "$TARGET"
   _inject_factory_live_banner "$TARGET"
   run_factory_mirror_secrets "$TARGET"
+  run_factory_seller_records "$TARGET"
   check_repo_roots
   run_factory_gitleaks "$TARGET"
   echo "OK exported factory tree → $TARGET"
@@ -590,6 +601,19 @@ done
 for p in "${LOCAL_EXCLUDES[@]}"; do
   git rm -rf --ignore-unmatch "$p" 2>/dev/null || true
 done
+# artifacts/* is a git-rm glob. Restore the public keep-list after that pass.
+while IFS= read -r keep; do
+  [[ -n "$keep" ]] || continue
+  if [[ -e "$ROOT/$keep" ]]; then
+    mkdir -p "$(dirname "$keep")"
+    rsync -a "$ROOT/$keep" "$(dirname "$keep")/"
+    git add -- "$keep"
+  fi
+done < <(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); from aicom_publish_config import FACTORY_ARTIFACT_KEEP; print("\n".join(FACTORY_ARTIFACT_KEEP))' "$ROOT/scripts")
+if [[ -f "$ROOT/artifacts/kaggle-histor/notebook.ipynb" && ! -f artifacts/kaggle-histor/notebook.ipynb ]]; then
+  echo "ERROR: public kaggle-histor notebook missing from factory clone — refusing to push." >&2
+  exit 1
+fi
 for p in "${DISTRIBUTION_EXCLUDES[@]}"; do
   git rm -rf --ignore-unmatch "$p" 2>/dev/null || true
 done
@@ -604,6 +628,7 @@ copy_factory_cursor_rules "$CLONE"
 copy_factory_cursor_skills "$CLONE"
 _inject_factory_live_banner "$CLONE"
 run_factory_mirror_secrets "$CLONE"
+run_factory_seller_records "$CLONE"
 check_repo_roots
 run_factory_gitleaks "$CLONE"
 git add -A
