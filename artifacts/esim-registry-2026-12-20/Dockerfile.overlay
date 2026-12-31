@@ -1,7 +1,0 @@
-# okx-a2mcp with the eSIM door's 24 more countries (aicom main fa013db88). Two files change: src/esim.js and
-# src/mcp/profiles.js; every other file of the running image stays.
-ARG BASE
-FROM ${BASE}
-COPY --chown=node:node src/esim.js /app/src/esim.js
-COPY --chown=node:node src/mcp/profiles.js /app/src/mcp/profiles.js
-RUN cd /app && node --input-type=module -e "const e = await import('/app/src/esim.js'); const p = await import('/app/src/mcp/profiles.js'); const n = Object.keys(e.ESIM_COUNTRIES).length; const d = p.PROFILES.esim.tools[0].inputSchema.properties.country.description; if (n !== 38 || e.countrySlug('East Timor') !== 'timor-leste' || !d.includes('Rwanda') || Object.keys(p.PROFILES).length < 7) { console.error('door wrong', n); process.exit(1); } console.log('door ok', n, Object.keys(p.PROFILES).length)"

@@ -292,6 +292,10 @@ FACTORY_LOCAL_EXCLUDES = [
     # x402 paid-volume measurement packs include .xz logs that trip the raw-key
     # seed-shape heuristic (compressed binary ≠ a signing key). Gitea only.
     "artifacts/x402-paid-volume-*",
+    # What a seller wrote to the owner by mail and what was checked for the reply (his OK on
+    # the private review page, the prepared admin call). His rule of 13 November 2026: nothing
+    # that names his services next to a number is published before he has seen it. Gitea only.
+    "artifacts/hub-delivery-record-yutao-*",
     "docs/evidence/fleet-*",
     # Native social-page captures can contain embedded infrastructure literals;
     # the public summaries and source links remain available separately.
@@ -525,6 +529,11 @@ FACTORY_LOCAL_EXCLUDES = [
     # .gitignore already refuses these; rsync copies the working tree and does not
     # read it. The Stripe sandbox holds a test hub key (hub-key, not *.key). The
     # Histor Zenodo dumps and the paid-survey buyer log are local captures.
+    # Snapshot packs under artifacts/ are operator evidence, not live product.
+    # After factory tip f81badd they were scanned as if they were source: CodeQL
+    # 21 and extra Dependabot lockfiles. Keep only the public Kaggle notebook.
+    # Gitea keeps the full trees. See FACTORY_ARTIFACT_KEEP.
+    "artifacts/*",
     # Narrow: artifacts/kaggle-histor stays. See .gitignore and 9d4e0ef.
     "artifacts/stripe-reversals-sandbox",
     "artifacts/stripe-tax-sandbox",
@@ -633,7 +642,7 @@ PUBLIC_FACTORY_ROOTS = frozenset([
     'agent-skills',  # Cursor/Claude skills: Hub MCP paste-URL + WARDEN firewall
     'agents',
     'apps',
-    'artifacts',  # tracked kaggle-histor notebook (9d4e0ef); sandbox and zenodo dumps are excluded
+    'artifacts',  # public kaggle-histor notebook stays; snapshot packs are excluded via artifacts/*
     'awr',
     'batch-demo.sh',
     'cli',
@@ -826,6 +835,14 @@ def factory_local_exclude_paths() -> list[str]:
     return list(FACTORY_LOCAL_EXCLUDES)
 
 
+# Public artifact trees that stay on the trimmed factory after artifacts/* is excluded.
+FACTORY_ARTIFACT_KEEP = ("artifacts/kaggle-histor",)
+
+
+def _factory_artifact_kept(rel: str) -> bool:
+    return any(rel == keep or rel.startswith(keep + "/") for keep in FACTORY_ARTIFACT_KEEP)
+
+
 def purge_factory_local_paths(tree: Path) -> list[str]:
     """Remove excluded material already present in a reused export or mirror clone.
 
@@ -843,13 +860,16 @@ def purge_factory_local_paths(tree: Path) -> list[str]:
         for path in sorted(tree.glob(pattern)):
             if not path.parent.resolve().is_relative_to(tree):
                 raise ValueError("factory exclusion traverses a symlink outside the candidate tree")
+            rel = path.relative_to(tree).as_posix()
+            if _factory_artifact_kept(rel):
+                continue
             if path.is_symlink() or path.is_file():
                 path.unlink()
             elif path.is_dir():
                 shutil.rmtree(path)
             else:
                 continue
-            removed.append(path.relative_to(tree).as_posix())
+            removed.append(rel)
     return removed
 
 
@@ -941,6 +961,10 @@ def factory_submodule_paths() -> list[str]:
 
 def rsync_exclude_args() -> list[str]:
     args: list[str] = []
+    # rsync uses the first matching rule. Keep the public notebook before artifacts/*.
+    for keep in FACTORY_ARTIFACT_KEEP:
+        args.extend(["--include", f"/{keep}/"])
+        args.extend(["--include", f"/{keep}/**"])
     for p in DEFAULT_RSYNC_EXCLUDES:
         args.extend(["--exclude", p])
     for p in factory_local_exclude_paths():

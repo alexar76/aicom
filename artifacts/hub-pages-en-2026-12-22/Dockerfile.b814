@@ -1,3 +1,0 @@
-ARG BASE
-FROM ${BASE}
-COPY tree-b814/ /

@@ -1,4 +1,0 @@
-2026-12-26T15:52:00Z check: SMOKE-OK 3.27.0 binding-v3
-2026-12-26T15:53:31Z check: SMOKE-OK 3.27.0 binding-v3
-2026-12-26T15:53:31Z restart
-2026-12-26T15:53:36Z SWITCH-OK pid=1696544 exe=/opt/independentai/venvs/hub-3270-20261226/bin/python -m aimarket_hub serve  health={"status":"ok","service":"aimarket-hub","version":"3.27.0","database_backend":"postgresql","payment_ready":true,"pqc_rea

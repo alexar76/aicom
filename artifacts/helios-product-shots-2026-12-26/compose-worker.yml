@@ -1,5 +1,0 @@
-services:
-  helios-worker:
-    image: helios-worker:screens-20261226
-    build: !reset null
-    pull_policy: never

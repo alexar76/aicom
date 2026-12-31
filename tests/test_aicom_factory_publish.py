@@ -18,6 +18,7 @@ from aicom_publish_config import (
     purge_factory_local_paths,
     rsync_exclude_args,
     satellite_export_paths,
+    FACTORY_ARTIFACT_KEEP,
 )
 
 
@@ -141,6 +142,8 @@ def test_factory_rsync_excludes_cursor_and_github():
     assert "artifacts/version-lab-2026-12-26" in locals_
     assert "artifacts/hub-3240-ard10-2026-12-21" in locals_
     assert "artifacts/histor-v2-takeover-2026-12-20" in locals_
+    assert "artifacts/*" in locals_
+    assert "artifacts/kaggle-histor" in FACTORY_ARTIFACT_KEEP
     assert "scripts/ops/version-lab/edits.jsonl" in locals_
     assert "security/vendor/elliptic/p521-leading-zero.fixture.json" in locals_
     assert "capture-20261229T165918Z" in locals_
@@ -195,6 +198,8 @@ def test_factory_rsync_omits_internal_evidence_and_keeps_public_content(tmp_path
         "docs/evidence/histor-release-0.4.2-2026-10-27/release.json",
         "docs/evidence/histor-release-0.4.2-2026-10-27/sandboxes.json",
         "artifacts/security-rollout-2026-10-30/admin-inventory.txt",
+        "artifacts/hub-delivery-record-yutao-2026-12-31/README.md",
+        "artifacts/hub-3269-2026-12-25/tree/app/aimarket_hub/crawler.py",
         "docs/evidence/fleet-cleanup-2026-10-29/snapshot.json",
         "docs/evidence/fleet-resource-check-2026-10-29/collect.py",
         "docs/evidence/external-use-pass4-2026-10-30/social/lobsters-native-stories.html",
@@ -237,6 +242,8 @@ def test_reused_factory_tree_removes_old_internal_glob_matches(tmp_path):
         "artifacts/external-signals-2026-11-09/audience/youtube-public-shorts-summary.json",
         "artifacts/youtube-reshoot-audit-future/frames/preview.jpg",
         "artifacts/security-rollout-2026-10-30/inventory.txt",
+        "artifacts/hub-delivery-record-yutao-2026-12-31/record.py",
+        "artifacts/hub-3269-2026-12-25/tree/app/aimarket_hub/crawler.py",
         "docs/evidence/fleet-cleanup-2026-10-29/snapshot.json",
         "docs/evidence/external-signals-2026-10-30/social/raw/page.html",
         "scripts/.mirror-forbidden-hosts",

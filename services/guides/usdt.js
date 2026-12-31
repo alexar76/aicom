@@ -1,6 +1,17 @@
 'use strict';
 // The same sum as usdt.py: the cheapest plan that covers the trip plus one USDT transfer. Everything is in the page.
-(() => {
+// Shop rules, country addresses and card URLs become link hrefs. Only https: without userinfo is allowed,
+// so a javascript: or http: value in the page JSON cannot become a click target.
+function usdtHttpsLink(href, base) {
+  try {
+    const u = new URL(String(href), base || 'https://modelmarket.dev');
+    if (u.protocol !== 'https:' || u.username || u.password) return '';
+    return u.href;
+  } catch (e) {
+    return '';
+  }
+}
+if (typeof document !== 'undefined') (() => {
   const id = key => document.getElementById(key);
   const data = JSON.parse(id('usdtData').textContent), t = data.text;
   const country = id('usdtCountry'), gb = id('usdtGb'), days = id('usdtDays'), net = id('usdtNet'), fee = id('usdtFee');
@@ -16,8 +27,10 @@
     return e;
   };
   const link = (href, text, action, rel) => {
+    const safe = usdtHttpsLink(href, location.origin);
+    if (!safe) return document.createTextNode(text);
     const a = el('a', '', text);
-    a.href = href; a.rel = rel; a.dataset.action = action;
+    a.href = safe; a.rel = rel; a.dataset.action = action;
     return a;
   };
   const report = action => {
@@ -123,3 +136,4 @@
   go(location.hash.slice(1));
   draw();
 })();
+if (typeof module === 'object' && module.exports) module.exports = { usdtHttpsLink };
