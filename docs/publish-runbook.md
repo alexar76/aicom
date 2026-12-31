@@ -133,6 +133,7 @@ git commit -m "docs: running + publish runbooks; start.sh bootstrap-pw parse fix
 Then §2 (Gitea) → §3 (publish `aicom`, which credits Benjamin) → optionally §4 for `metis`.
 
 ## See also
+- [trusted-publishing.md](trusted-publishing.md) — OIDC publish for crates.io, pub.dev, and PyPI.
 - [running.md](running.md) — how to *run* the stack (core / full / dev container).
 - [repository-canonical-policy.md](repository-canonical-policy.md) — monorepo-is-canon + live/mirror policy.
 - [deploy-ecosystem.md](deploy-ecosystem.md) — full fleet redeploy reference.

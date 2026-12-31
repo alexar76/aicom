@@ -1293,6 +1293,11 @@ export_plugins() {
     cp "$ROOT/plugins/.github/workflows/sign-manifest-revision.yml" "$clone/.github/workflows/sign-manifest-revision.yml"
     echo "  ✓ .github/workflows/sign-manifest-revision.yml (OWASP SUPP-06)"
   fi
+  if [[ -f "$ROOT/plugins/.github/workflows/publish-pypi.yml" ]]; then
+    mkdir -p "$clone/.github/workflows"
+    cp "$ROOT/plugins/.github/workflows/publish-pypi.yml" "$clone/.github/workflows/publish-pypi.yml"
+    echo "  ✓ .github/workflows/publish-pypi.yml (PyPI Trusted Publishing)"
+  fi
 
   _copy_badge_tooling "$clone" "$mcp_packager/docs/badges/coverage.svg" "$ROOT/plugins/scripts"
 
@@ -1405,6 +1410,15 @@ jobs:
             -q --cov=core --cov=oracles
 CIEOF
   echo "  ✓ .github/workflows/ci.yml (oracle family tests)"
+
+  if [[ -f "$src/.github/workflows/publish-pypi.yml" ]]; then
+    cp "$src/.github/workflows/publish-pypi.yml" "$clone/.github/workflows/publish-pypi.yml"
+    echo "  ✓ .github/workflows/publish-pypi.yml (PyPI Trusted Publishing)"
+  fi
+  if [[ -f "$src/.github/workflows/npm-dependency-audit.yml" ]]; then
+    cp "$src/.github/workflows/npm-dependency-audit.yml" "$clone/.github/workflows/npm-dependency-audit.yml"
+    echo "  ✓ .github/workflows/npm-dependency-audit.yml"
+  fi
 
   _copy_badge_tooling "$clone" "$src/docs/badges/coverage.svg"
 
@@ -1582,6 +1596,14 @@ jobs:
         run: npm ci && npm run build
 CIEOF
   echo "  ✓ .github/workflows/ci.yml (backend + frontend build)"
+
+  # rsync excludes .github, so the OIDC publish workflow has to be copied
+  # explicitly — same as plugins and oracles. Without this, alexar76/platon
+  # never receives publish-pypi.yml and PyPI Trusted Publishing cannot run.
+  if [[ -f "$src/.github/workflows/publish-pypi.yml" ]]; then
+    cp "$src/.github/workflows/publish-pypi.yml" "$clone/.github/workflows/publish-pypi.yml"
+    echo "  ✓ .github/workflows/publish-pypi.yml (PyPI Trusted Publishing)"
+  fi
 
   local badge_svg="$src/docs/badges/coverage.svg"
   [[ -f "$badge_svg" ]] || badge_svg="$ROOT/oracles/docs/badges/coverage.svg"

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { isProductId } from '@/lib/productId';
-import { getProductForMetadata } from '@/lib/server-api';
+import { lookupProduct } from '@/lib/server-api';
 
 function siteUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
@@ -15,8 +15,10 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  if (!isProductId(id)) return {};
-  const product = await getProductForMetadata(id);
+  if (!isProductId(id)) notFound();
+  const lookup = await lookupProduct(id);
+  if (lookup.kind === 'missing') notFound();
+  const product = lookup.kind === 'found' ? lookup.product : null;
   const titleBase =
     product?.name ||
     (product?.spec as { product_name?: string } | undefined)?.product_name ||
@@ -48,7 +50,8 @@ export async function generateMetadata({
 }
 
 // A malformed id answers 404, so search engines drop it. A well-formed id whose product the API
-// cannot load right now keeps rendering: a backend hiccup must not unlist a real product.
+// says does not exist also answers 404: a 200 "Loading product…" shell is a soft 404. A backend
+// hiccup still renders the client page, so a real product is not unlisted while the API is down.
 export default async function ProductSegmentLayout({
   children,
   params,
@@ -58,5 +61,7 @@ export default async function ProductSegmentLayout({
 }) {
   const { id } = await params;
   if (!isProductId(id)) notFound();
+  const lookup = await lookupProduct(id);
+  if (lookup.kind === 'missing') notFound();
   return children;
 }

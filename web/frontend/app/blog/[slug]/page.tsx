@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
   const post = (await fetchLaunchBlogPost(slug)) ?? getPostBySlug(slug);
-  if (!post) return { title: 'Post not found' };
+  if (!post) notFound();
   return {
     title: post.title,
     description: post.excerpt,

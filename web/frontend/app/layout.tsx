@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { Suspense } from 'react';
 import '@/styles/globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { MarketingShell } from '@/components/MarketingShell';
@@ -85,13 +84,13 @@ export default function RootLayout({
       </head>
       <body className="cyber-grid min-h-screen min-w-0 overflow-x-hidden antialiased">
         {!isFactoryLanding() && <PwaRegister />}
+        {/* A root <Suspense> starts the response before notFound() runs, so missing
+            pages left with HTTP 200. Google then reports them as soft 404s. */}
         <ThemeProvider>
-          <Suspense fallback={null}>
-            <MarketingShell>
-              <div className="relative z-10 min-w-0">{children}</div>
-              {!isFactoryLanding() && <AiMarketWidgetLoader />}
-            </MarketingShell>
-          </Suspense>
+          <MarketingShell>
+            <div className="relative z-10 min-w-0">{children}</div>
+            {!isFactoryLanding() && <AiMarketWidgetLoader />}
+          </MarketingShell>
         </ThemeProvider>
       </body>
     </html>

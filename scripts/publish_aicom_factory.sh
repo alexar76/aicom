@@ -179,7 +179,7 @@ copy_factory_github_assets() {
   mkdir -p "$target/.github/workflows"
 
   # Factory-specific CI / Security (required for green badges on trimmed tree).
-  for pair in "ci.yml:ci.yml" "security-scan.yml:security-scan.yml"; do
+  for pair in "ci.yml:ci.yml" "security-scan.yml:security-scan.yml" "publish-pypi.yml:publish-pypi.yml"; do
     local from="${pair%%:*}"
     local to="${pair##*:}"
     src="$ROOT/.github/workflows/factory/$from"

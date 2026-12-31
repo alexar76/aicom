@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { CATEGORY_LABELS, EXPLORE_SLUGS } from '@/lib/categories';
 
 function siteUrl(): string {
@@ -18,6 +19,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  if (!EXPLORE_SLUGS.includes(slug)) notFound();
   const label = CATEGORY_LABELS[slug] || slug;
   const title = `${label} products`;
   const fullTitle = `${title} — AI-Factory`;

@@ -133,39 +133,55 @@ function normalizedListingDeliveryProfile(
   return 'full_software';
 }
 
-export async function getProductForMetadata(id: string): Promise<Product | null> {
-  const fromApi = async (): Promise<Product | null> => {
-    const res = await fetch(`${apiBase()}/api/products/${encodeURIComponent(id)}`, {
-      next: { revalidate: 120 },
-    });
-    if (!res.ok) return null;
-    return res.json() as Promise<Product>;
-  };
+export type ProductLookup =
+  | { kind: 'found'; product: Product }
+  | { kind: 'missing' }
+  | { kind: 'unavailable' };
 
-  const fromLocal = async (): Promise<Product | null> => {
-    const products = await loadLocalProducts();
-    if (!products || !products[id]) return null;
-    const marketing = await loadLocalMarketing(id);
-    return mapLocalProduct(id, products[id], marketing || undefined);
-  };
+async function loadLocalProduct(id: string): Promise<Product | null> {
+  const products = await loadLocalProducts();
+  if (!products || !products[id]) return null;
+  const marketing = await loadLocalMarketing(id);
+  return mapLocalProduct(id, products[id], marketing || undefined);
+}
 
+async function lookupProductFromApi(id: string): Promise<ProductLookup> {
+  const res = await fetch(`${apiBase()}/api/products/${encodeURIComponent(id)}`, {
+    next: { revalidate: 120 },
+  });
+  if (res.status === 404) return { kind: 'missing' };
+  if (!res.ok) return { kind: 'unavailable' };
+  return { kind: 'found', product: (await res.json()) as Product };
+}
+
+/** Distinguish a missing product (HTTP 404) from a backend that could not answer. */
+export const lookupProduct = cache(async (id: string): Promise<ProductLookup> => {
   const mode = dataSourceMode();
   if (mode === 'api_first') {
     try {
-      const p = await fromApi();
-      if (p) return p;
+      const api = await lookupProductFromApi(id);
+      if (api.kind === 'found') return api;
+      const local = await loadLocalProduct(id);
+      if (local) return { kind: 'found', product: local };
+      return api;
     } catch {
-      // fall through to local
+      const local = await loadLocalProduct(id);
+      if (local) return { kind: 'found', product: local };
+      return { kind: 'unavailable' };
     }
-    return fromLocal();
   }
-  const local = await fromLocal();
-  if (local) return local;
+  const local = await loadLocalProduct(id);
+  if (local) return { kind: 'found', product: local };
   try {
-    return await fromApi();
+    return await lookupProductFromApi(id);
   } catch {
-    return null;
+    return { kind: 'unavailable' };
   }
+});
+
+export async function getProductForMetadata(id: string): Promise<Product | null> {
+  const lookup = await lookupProduct(id);
+  return lookup.kind === 'found' ? lookup.product : null;
 }
 
 // The category index renders all shelves. Share one catalog request instead of
