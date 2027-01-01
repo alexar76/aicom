@@ -1,0 +1,22 @@
+[Unit]
+Description=AICOM build worker: runs the factory's generated code in one-off gVisor sandboxes
+Documentation=file:///opt/aicom-build-worker/README.md
+After=docker.service network-online.target
+Wants=docker.service network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I /opt/aicom-build-worker/aicom_build_worker.py /etc/aicom-build-worker.json
+Restart=always
+RestartSec=3
+# Root: it mounts product directories and talks to Docker. No mount namespace of its own (no
+# ProtectSystem= and the like): Docker must see the mounts this service makes.
+UMask=0077
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_NETLINK
+MemoryMax=512M
+TasksMax=512
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

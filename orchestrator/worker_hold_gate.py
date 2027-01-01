@@ -1,6 +1,6 @@
 """Should this cycle run at all — and if the factory is held, what still moves.
 
-Three separate decisions used to sit inline at the top of a 330-line cycle, where the only way
+Separate decisions used to sit inline at the top of a 330-line cycle, where the only way
 to exercise them was to run a worker against real state:
 
 * a **hard stop** from the environment: nothing runs, full stop.
@@ -11,7 +11,12 @@ to exercise them was to run a worker against real state:
 * a plain **soft hold**: nothing advances, and anything left `running` is put back to `pending`
   so a resumed factory does not inherit tasks whose runners died with the pause.
 
-The last one is the subtle one. Leaving a task `running` across a hold means the recovery sweep
+* a **missing sandbox**: generated code runs in a separate worker service. While that service is
+  configured but silent, every build and test would fail for a reason no repair can fix, and each
+  failure costs a product one of its quality rounds. So the line waits. Nothing is reset: the
+  tasks are as they were when the service comes back.
+
+The soft hold is the subtle one. Leaving a task `running` across a hold means the recovery sweep
 has to guess later whether a runner is alive; resetting it here makes the answer trivial, and it
 is the only mutation this gate performs.
 """
@@ -42,22 +47,27 @@ class HoldVerdict:
 
     focus_ids: tuple[str, ...] = ()
 
+    sandbox_down: bool = False
+    """The line waits for the service that runs generated code."""
+
 
 class HoldGate:
     """Reads the factory's pause switches. Injected so a test never touches the real ones."""
 
-    def __init__(self, *, is_hard_stopped, is_on_hold, focus_ids):
+    def __init__(self, *, is_hard_stopped, is_on_hold, focus_ids, is_sandbox_down=lambda: False):
         self._is_hard_stopped = is_hard_stopped
         self._is_on_hold = is_on_hold
         self._focus_ids = focus_ids
+        self._is_sandbox_down = is_sandbox_down
 
     @classmethod
     def from_defaults(cls) -> HoldGate:
         from core.factory_hold import is_factory_hard_stopped, is_factory_on_hold
+        from core.isolated_worker import worker_unavailable
         from core.pipeline_product_pause import get_factory_focus_product_ids
 
         return cls(is_hard_stopped=is_factory_hard_stopped, is_on_hold=is_factory_on_hold,
-                   focus_ids=get_factory_focus_product_ids)
+                   focus_ids=get_factory_focus_product_ids, is_sandbox_down=worker_unavailable)
 
     def hard_stopped(self) -> bool:
         """The one switch that means "touch nothing", asked separately.
@@ -73,10 +83,14 @@ class HoldGate:
             return HoldVerdict(proceed=False, soft_hold=False,
                                reason="Factory hard-stopped (env) — skipping pipeline processing cycle")
 
-        if not self._is_on_hold():
+        on_hold = self._is_on_hold()
+        focus = tuple(self._focus_ids() or ()) if on_hold else ()
+        if (not on_hold or focus) and self._is_sandbox_down():
+            return HoldVerdict(proceed=False, soft_hold=False, sandbox_down=True, focus_ids=focus,
+                               reason="Isolated worker does not answer — waiting for it, no product is charged")
+        if not on_hold:
             return HoldVerdict(proceed=True, soft_hold=False)
 
-        focus = tuple(self._focus_ids() or ())
         if focus:
             # Honoured THROUGH the hold: everything else stays paused, the named products move.
             return HoldVerdict(proceed=True, soft_hold=False, focus_ids=focus,

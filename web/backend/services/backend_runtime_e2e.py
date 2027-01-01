@@ -23,7 +23,8 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from core.child_env import scrub_child_env
-from core.generated_code_execution import GeneratedCodeIsolationRequired, require_host_execution_opt_in
+from core.generated_code_execution import GeneratedCodeIsolationRequired
+from core.isolated_worker import popen_generated, require_generated_code_execution
 from core.logging_utils import log_suppressed
 
 logger = logging.getLogger(__name__)
@@ -288,7 +289,7 @@ def run_backend_runtime_e2e(product_id: str, data_root: str | Path | None = None
         return {"passed": True, "skipped": True, "reason": "not_backend_like"}
 
     try:
-        require_host_execution_opt_in()
+        require_generated_code_execution()
     except GeneratedCodeIsolationRequired as exc:
         return {"passed": False, "skipped": False, "issues": [str(exc)]}
 
@@ -332,10 +333,12 @@ def run_backend_runtime_e2e(product_id: str, data_root: str | Path | None = None
         env.setdefault("DATABASE_URL", "sqlite:///:memory:")
         env.setdefault("ENVIRONMENT", "test")
         env["PYTHONPATH"] = f"{code_dir}:{env.get('PYTHONPATH', '')}"
-        proc = subprocess.Popen(
+        proc = popen_generated(
             [sys.executable, str(entry.name)],
-            cwd=str(code_dir),
+            cwd=code_dir,
             env=env,
+            port=port,
+            timeout=600,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             stdin=subprocess.DEVNULL,
@@ -418,6 +421,8 @@ def run_backend_runtime_e2e(product_id: str, data_root: str | Path | None = None
         return {"passed": passed, "skipped": False, "issues": issues, "details": details}
     finally:
         try:
+            if proc.pid is None:  # a job in the isolated worker has no process group here
+                raise ProcessLookupError
             os.killpg(proc.pid, signal.SIGTERM)
         except Exception:
             try:
@@ -425,9 +430,11 @@ def run_backend_runtime_e2e(product_id: str, data_root: str | Path | None = None
             except Exception as _suppressed_exc:
                 log_suppressed(logger, "non-fatal (web/backend/services/backend_runtime_e2e.py)", exc_info=_suppressed_exc)
         try:
-            proc.wait(timeout=3)
+            proc.wait(timeout=3 if proc.pid is not None else 15)
         except Exception:
             try:
+                if proc.pid is None:
+                    raise ProcessLookupError
                 os.killpg(proc.pid, signal.SIGKILL)
             except Exception:
                 try:

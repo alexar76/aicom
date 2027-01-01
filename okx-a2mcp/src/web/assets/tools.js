@@ -25,10 +25,14 @@
   }
 
   // Copy buttons on every code block, as on the rest of the site.
-  function copyButton(getText, ui, pre) {
+  function copyButton(getText, ui, pre, quick) {
     var btn = h("button", { type: "button", class: "copy", text: (ui && ui.copy) || "copy" });
     btn.addEventListener("click", function () {
       function manual() {
+        if (quick) {
+          window.location.assign(quick.querySelector("a").href);
+          return;
+        }
         if (!pre) return;
         var range = document.createRange();
         range.selectNodeContents(pre);
@@ -40,6 +44,7 @@
       navigator.clipboard.writeText(getText()).then(function () {
         btn.textContent = (ui && ui.copied) || "copied";
         btn.classList.add("done");
+        if (quick) guideEvent(quick, "copy-config");
         if (pre && pre.dataset.copyKind) guideEvent(pre.closest("[data-profile]"), "copy-" + pre.dataset.copyKind);
         setTimeout(function () { btn.textContent = (ui && ui.copy) || "copy"; btn.classList.remove("done"); }, 1400);
       }, manual);
@@ -60,18 +65,53 @@
   var D = dataEl ? JSON.parse(dataEl.textContent) : null;
   document.querySelectorAll("main pre").forEach(function (pre) { wrapPre(pre, D && D.ui); });
   var from = new URLSearchParams(location.search).get("from");
-  var guideSource = ["registry", "registry-emporion", "tools", "atlas"].includes(from) ? from : "direct";
-  if (/^https:\/\/(www\.)?latlas\.dev\//i.test(document.referrer)) {
-    guideSource = from === "registry-emporion" ? "atlas-emporion" : "atlas";
-    // Existing listings still point to the tools index. Carry only the referring site's label.
-    document.querySelectorAll('.mcp-links a[href^="/tools/mcp?from=tools#"]').forEach(function (link) {
-      link.search = "?from=atlas";
-    });
+  var guideSource = ["registry", "registry-emporion", "tools", "atlas", "stork", "contextdog",
+    "atlas-emporion", "stork-emporion", "contextdog-emporion"].includes(from) ? from : "direct";
+  // A cross-origin referrer normally carries only an origin. Only prioritize a
+  // server for an exact listing. Never forward a path, query, or unknown label.
+  var listing, directory;
+  if (document.referrer) {
+    var ref = new URL(document.referrer);
+    if (/^https:\/\/(www\.)?latlas\.dev$/.test(ref.origin)) {
+      directory = "atlas";
+      listing = ref.pathname.match(/^\/(?:[a-z]{2}\/)?mcp\/dev\.modelmarket\/([\w-]+)\/?$/);
+    } else if (/^https:\/\/(www\.)?stork\.ai$/.test(ref.origin)) {
+      directory = "stork";
+      listing = ref.pathname.match(/^\/mcp\/dev-modelmarket-([\w-]+)\/?$/);
+    } else if (/^https:\/\/(www\.)?contextdog\.com$/.test(ref.origin)) {
+      directory = "contextdog";
+      listing = ref.pathname.match(/^\/s\/dev\.modelmarket\/([\w-]+)\/?$/);
+    }
+    if (directory) guideSource = directory + (from === "registry-emporion" || (listing && listing[1] === "emporion") ? "-emporion" : "");
   }
+  var wanted = listing && listing[1];
+  if (wanted === "emporion") wanted = "symmartys";
+  if (wanted === "mcp-security") wanted = "security";
+  document.querySelectorAll('.mcp-links a[href^="/tools/mcp?from=tools#"]').forEach(function (link) {
+    var id = link.hash.slice(1);
+    if (directory) link.search = "?from=" + (id === "symmartys" ? guideSource : directory);
+    var group = h("span", { class: "quick-guide" });
+    group.dataset.profile = id;
+    link.parentNode.insertBefore(group, link);
+    group.appendChild(link);
+    if (wanted === id) {
+      group.classList.add("preferred");
+      group.parentNode.querySelector("strong").after(group);
+    }
+    if (!navigator.clipboard) return;
+    var button = copyButton(function () {
+      return JSON.stringify({ mcpServers: { ["modelmarket-" + id]: {
+        type: "http", url: "https://modelmarket.dev/tools/mcp/" + id
+      } } }, null, 2);
+    }, { copy: group.parentNode.dataset.copy, copied: group.parentNode.dataset.copied }, null, group);
+    button.setAttribute("aria-label", group.parentNode.dataset.copy + " · " + link.textContent);
+    group.appendChild(button);
+  });
   var guideQuery = "?from=" + guideSource;
   function guideEvent(card, action) {
     if (!card || !card.dataset.profile) return;
-    fetch("/tools/mcp/guide/" + card.dataset.profile + "/" + action + guideQuery,
+    var query = card.dataset.profile === "symmartys" ? guideQuery : guideQuery.replace(/-emporion$/, "");
+    fetch("/tools/mcp/guide/" + card.dataset.profile + "/" + action + query,
       { method: "POST", credentials: "omit", referrerPolicy: "no-referrer", keepalive: true }).catch(function () {});
   }
   if (document.querySelector("[data-profile]")) {
@@ -216,13 +256,30 @@
       var q = val("query").trim();
       if (!q) throw fail(UI.errEmpty);
       var query, head = q.split("/")[0];
-      if (/^(npm|pypi):/i.test(q)) query = { package: q };
+      if (val("since") && /^[a-f0-9]{16}$/.test(q)) query = { targetId: q };
+      else if (/^(npm|pypi):/i.test(q)) query = { package: q };
       else if (/^https?:\/\//i.test(q)) query = { endpoint: q.replace(/^http:/i, "https:") };
       else if (/^(io|com|dev|ai|net|org|app|co|me|sh|xyz)\./i.test(head) || head.indexOf(".") < 0) query = { name: q };
       else query = { endpoint: "https://" + q };
       var since = val("since"), until = val("until");
       if (!field("since").validity.valid || !field("until").validity.valid ||
           (until && (!since || until < since))) throw fail(D.history.invalid);
+      var tool = val("tool"), member = val("field");
+      if ((member && !tool) || (tool && !since)) throw fail(D.history.needTool);
+      if (tool) query.tool = tool;
+      if (member) query.field = member;
+      var arg = val("argument"), op = val("operation");
+      if (arg || op) {
+        if (!arg.trim() || !tool.trim() || (member && member !== "inputSchema")) throw fail(D.history.badArgument);
+        query.argument = arg;
+        query.field = "inputSchema";
+        if (op) query.operation = op;
+        if (op === "type-changed") {
+          if (val("fromType")) query.fromType = val("fromType");
+          if (val("toType")) query.toType = val("toType");
+          if (query.fromType && query.fromType === query.toType) throw fail(D.history.badArgument);
+        }
+      }
       if (since) query.since = since;
       if (until) query.until = until;
       return query;
@@ -440,24 +497,74 @@
         row.protocolVersion, row.access && row.access.method].filter(Boolean).join(" · ");
     }
     out.push(section(target.name || L.server, kv([
+      [t.tool, data.filter && [data.filter.tool, data.filter.field, data.filter.argument,
+        t.ops[data.filter.operation], data.filter.fromType, data.filter.toType].filter(Boolean).join(" · ")],
       ["UTC", data.window.since + " → " + data.window.until],
       ["endpoint", target.endpoint, true], [t.before, reading(data.before)], [t.after, reading(data.after)],
       [L.tools, (data.toolCounts || []).map(function (r) { return r.count; }).join(" → ") + (data.reasons.includes("count-limit") ? " …" : "")],
+      [t.lastRead, target.lastObserved],
       [t.gaps, data.reasons.join(", ")],
+      ["MCP", Array.from(new Set((data.gaps || []).filter(function (g) { return g.diagnostic; }).map(function (g) {
+        var d = g.diagnostic;
+        return [d.stage, d.httpStatus, d.media, d.category].filter(Boolean).join(" · ");
+      }))).join(", ")],
       [L.page, /^https:\/\/histor\.modelmarket\.dev\/s\/[a-f0-9]{16}$/.test(target.page) ?
         h("a", { href: target.page, text: "HISTOR ↗", rel: "noopener", target: "_blank" }) : null]
     ])));
     if (data.candidates) out.push(section(t.choose, data.candidates.map(function (item) {
       return h("p", null, code(item.endpoint));
     })));
-    if (data.sameAtBounds && data.verdict === "changed") out.push(h("p", { text: t.reverted }));
-    data.changes.forEach(function (event) {
+    var evidence = data.externalEvidence;
+    if (evidence && evidence.kind === "third-party-report" && evidence.provider === "ScraperWatch" &&
+        evidence.report === "https://scraperwatch.com/mcp-changes/2026-12/" && Array.isArray(evidence.records)) {
+      var reports = evidence.records.slice(0, 32).map(function (item) {
+        var edits = item.arguments.map(function (arg) {
+          return arg.argument + " · " + (t.ops[arg.operation] || arg.operation);
+        });
+        return h("div", { class: "change" },
+          h("p", null, item.day + " · ", code(item.tool)),
+          h("p", { text: edits.join(", ") }),
+          h("p", { class: "muted small", text: t.csvRow + " " + item.row + " · " + t.impact[item.assessment] }));
+      });
+      out.push(section(t.external, h("p", { text: t.externalNote }), reports,
+        h("p", null, h("a", { href: evidence.report, rel: "noopener noreferrer", target: "_blank",
+          text: "ScraperWatch ↗" }), " · " + reports.length + " / " + evidence.total)));
+    }
+    if (data.relatedTargets && data.relatedTargets.length) {
+      out.push(section(t.related, data.relatedTargets.map(function (item) {
+        var check = h("button", { type: "button", class: "btn btn-ghost", text: t.separate });
+        check.addEventListener("click", function () {
+          if (!/^[0-9a-f]{16}$/.test(item.targetId)) return;
+          field("query").value = item.targetId;
+          run();
+        });
+        return h("div", { class: "change" }, code(item.endpoint),
+          h("p", { class: "muted small", text: [item.firstListed, item.lastListed].filter(Boolean).join(" → ") }), check);
+      })));
+    }
+    if (!data.filter?.argument && data.sameAtBounds && data.verdict === "changed") out.push(h("p", { text: t.reverted }));
+    data.changes.concat(data.comparisons || []).forEach(function (event) {
+      var computed = event.source === "computed-across-logs";
       var lines = [];
       if (event.added.length) lines.push("+ " + event.added.join(", "));
       if (event.removed.length) lines.push("− " + event.removed.join(", "));
-      event.modified.forEach(function (m) { lines.push("~ " + m.tool + " · " + m.fields.join(", ")); });
+      event.modified.forEach(function (m) {
+        lines.push("~ " + m.tool + " · " + m.fields.join(", "));
+        if (m.argumentChange) {
+          var edit = m.argumentChange;
+          lines.push(edit.argument + " · " + edit.operations.map(function (op) { return t.ops[op] || op; }).join(", "));
+          if (edit.operations.indexOf("type-changed") >= 0) lines.push(edit.beforeTypes.join(", ") + " → " + edit.afterTypes.join(", "));
+        }
+        Object.entries(m.schemaChanges || {}).forEach(function (entry) {
+          entry[1].forEach(function (p) {
+            var values = [p.old, p.new].filter(Boolean).join(" → ");
+            lines.push(({ added: "+", removed: "−", changed: "~" })[p.op] + " " + entry[0] + " " + p.path + (values ? " · " + values : ""));
+          });
+        });
+      });
       if (event.truncated) lines.push("…");
-      out.push(section(event.observedAt, h("div", { class: "diff", text: lines.join("\n") }),
+      if (computed) lines.unshift(event.fromObservedAt + " → " + event.toObservedAt, event.from, event.to);
+      out.push(section(computed ? t.computed : event.observedAt, h("div", { class: "diff", text: lines.join("\n") }),
         /^https:\/\/histor\.modelmarket\.dev\/(log\/)?api\/v1\/changes\/[0-9]+$/.test(event.url)
           ? h("a", { href: event.url, text: t.evidence + " ↗", target: "_blank", rel: "noopener" }) : null));
     });
@@ -613,7 +720,8 @@
     // Attribute custom inputs only. Loading the built-in example also runs the form.
     var api = D.api;
     var demo = blog && (body.endpoint === D.example.query && !body.since ||
-      body.endpoint === datedExample.endpoint && body.since === datedExample.since && body.until === datedExample.until);
+      body.endpoint === datedExample.endpoint && body.since === datedExample.since && body.until === datedExample.until &&
+      body.tool === datedExample.tool && body.field === datedExample.field);
     if (blog && !demo) {
       api += "?from=" + source;
     }
@@ -639,12 +747,22 @@
       });
   }
 
+  function clearArgument() {
+    ["argument", "operation", "fromType", "toType"].forEach(function (k) { field(k).value = ""; });
+    document.getElementById("type-filters").hidden = true;
+  }
   if (TOOL === "histor-check") {
+    field("operation").addEventListener("change", function () {
+      document.getElementById("type-filters").hidden = val("operation") !== "type-changed";
+    });
     field("since").max = field("until").max = new Date().toISOString().slice(0, 10);
     document.getElementById("date-example").addEventListener("click", function () {
+      clearArgument();
       field("query").value = datedExample.endpoint;
       field("since").value = datedExample.since;
       field("until").value = datedExample.until;
+      field("tool").value = datedExample.tool || "";
+      field("field").value = datedExample.field || "";
       note.hidden = true;
       run();
     });
@@ -664,11 +782,12 @@
     else if (TOOL === "mcp-diff") { fill("old", ex.old); fill("new", ex.new); }
     else if (TOOL === "warden-scan") { fill("tools", ex.tools); }
     else if (TOOL === "tool-list-cost") { fill("tools", ""); fill("server", ex.server); }
-    else { fill("query", ex.query); fill("since", ""); fill("until", ""); }
+    else { clearArgument(); fill("query", ex.query); fill("since", ""); fill("until", ""); fill("tool", ""); fill("field", ""); }
     note.hidden = false;
     run();
   });
   document.getElementById("clear").addEventListener("click", function () {
+    if (TOOL === "histor-check") { clearArgument(); field("field").value = ""; }
     Array.prototype.forEach.call(form.querySelectorAll("textarea, input"), function (f) { f.value = ""; });
     note.hidden = true;
     result.hidden = true;

@@ -28,7 +28,8 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from core.generated_code_execution import GeneratedCodeIsolationRequired, require_host_execution_opt_in
+from core.generated_code_execution import GeneratedCodeIsolationRequired
+from core.isolated_worker import require_generated_code_execution, run_generated
 from core.paths import data_root
 
 logger = logging.getLogger(__name__)
@@ -56,7 +57,7 @@ def npm_env() -> dict[str, str]:
     core/child_env.py. A private-registry auth token is scrubbed too; if you need one, add
     it to the explicit `keep` list here and accept that untrusted build scripts will see it.
     """
-    require_host_execution_opt_in()
+    require_generated_code_execution()
     from core.child_env import scrub_child_env
 
     env = scrub_child_env(os.environ)
@@ -378,7 +379,7 @@ def run_frontend_build_check(
         return {"passed": True, "skipped": True, "reason": "no_frontend_package_json"}
 
     try:
-        require_host_execution_opt_in()
+        require_generated_code_execution()
     except GeneratedCodeIsolationRequired as exc:
         return {"passed": False, "skipped": False, "issues": [str(exc)]}
 
@@ -396,13 +397,9 @@ def run_frontend_build_check(
     report: dict[str, Any] = {"skipped": False, "frontend_dir": rel}
 
     try:
-        install = subprocess.run(
+        install = run_generated(
             [npm, "install", "--no-audit", "--no-fund"],
-            cwd=str(base),
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-            env=env,
+            cwd=base, env=env, timeout=timeout, network=True, keep_writes=True,
         )
     except (subprocess.TimeoutExpired, OSError) as exc:
         return {
@@ -424,13 +421,9 @@ def run_frontend_build_check(
         }
 
     try:
-        build = subprocess.run(
+        build = run_generated(
             [npm, "run", "build"],
-            cwd=str(base),
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-            env=env,
+            cwd=base, env=env, timeout=timeout, keep_writes=True,
         )
     except (subprocess.TimeoutExpired, OSError) as exc:
         return {

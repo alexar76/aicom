@@ -136,10 +136,11 @@ def find_backend_app(code_dir: Path) -> tuple[Path, str, str] | None:
 
 def _try_build_frontend(code_dir: Path, *, extra_env: dict[str, str] | None = None) -> dict[str, Any]:
     """Best-effort ``npm run build`` when the product ships sources but no dist."""
-    from core.generated_code_execution import GeneratedCodeIsolationRequired, require_host_execution_opt_in
+    from core.generated_code_execution import GeneratedCodeIsolationRequired
+    from core.isolated_worker import require_generated_code_execution, run_generated
 
     try:
-        require_host_execution_opt_in()
+        require_generated_code_execution()
     except GeneratedCodeIsolationRequired as exc:
         return {"ok": False, "error": "generated_code_isolation_required", "detail": str(exc)}
     build_env = npm_env()
@@ -154,21 +155,13 @@ def _try_build_frontend(code_dir: Path, *, extra_env: dict[str, str] | None = No
             return {"ok": False, "error": "npm_not_found"}
         timeout = int(os.environ.get("AIFACTORY_VERCEL_BUILD_TIMEOUT_SEC", "900"))
         try:
-            install = subprocess.run(
+            install = run_generated(
                 [npm, "install", "--no-audit", "--no-fund"],
-                cwd=str(base),
-                capture_output=True,
-                text=True,
-                timeout=timeout,
-                env=build_env,
+                cwd=base, env=build_env, timeout=timeout, network=True, keep_writes=True,
             )
-            build = subprocess.run(
+            build = run_generated(
                 [npm, "run", "build"],
-                cwd=str(base),
-                capture_output=True,
-                text=True,
-                timeout=timeout,
-                env=build_env,
+                cwd=base, env=build_env, timeout=timeout, keep_writes=True,
             )
         except (subprocess.TimeoutExpired, OSError) as exc:
             return {"ok": False, "error": str(exc)[:300], "dir": rel}

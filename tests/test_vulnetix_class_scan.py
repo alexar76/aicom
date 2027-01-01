@@ -87,6 +87,47 @@ def test_forwarding_header_behind_a_peer_check_is_quiet(fixed):
     assert rules(fixed) == []
 
 
+READ = 'return request.headers.get("x-forwarded-for", "").split(",")[-1]'
+
+
+@pytest.mark.parametrize("head", [
+    # ai-service-mesh before 2ffef1477, and the same flag under a name the old rule trusted (2027-01-01)
+    "def client_ip(request, trust_forwarded):\n    if trust_forwarded:\n        ",
+    "def client_ip(request, trust_forwarded):\n    behind_trusted_proxy = trust_forwarded\n    if behind_trusted_proxy:\n        ",
+    "def client_ip(request, behind_proxy):\n    if behind_proxy:\n        ",
+    "def client_ip(request):\n    if settings.trusted_proxy:\n        ",
+    "def client_ip(request):\n    trusted = True\n    if trusted:\n        ",
+    "def client_ip(request):\n    if settings.trusted_proxies:\n        ",
+    "def client_ip(request):\n    if settings.behind_proxy == True:\n        ",
+    # the name of the function that reads the header is not a check either
+    "def client_ip_from_trusted_proxy(request):\n    ",
+    # a check that looks at nothing, or whose result does not decide
+    "def _from_proxy(peer):\n    return True\n\ndef client_ip(request):\n    if _from_proxy(request.client.host):\n        ",
+    "def client_ip(request, flag):\n    if flag or _from_local_proxy(request.client.host):\n        ",
+    "def client_ip(request):\n    if not _from_local_proxy(request.client.host):\n        ",
+    "def client_ip(request):\n    if request.client.host not in TRUSTED_PROXIES:\n        ",
+])
+def test_a_name_that_says_trusted_is_not_a_peer_check(head):
+    assert rules(head + READ + "\n") == ["VX-FWD-HEADER-TRUST"]
+
+
+@pytest.mark.parametrize("head", [
+    "def client_ip(request, flag):\n    if flag and _peer_is_trusted_proxy(request.client.host, nets):\n        ",
+    "def client_ip(request):\n    ok = _from_local_proxy(request.client.host)\n    if ok:\n        ",
+    "def client_ip(request):\n    ok = False\n    if request.client:\n        ok = request.client.host in TRUSTED_PROXIES\n    if ok:\n        ",
+    "def client_ip(request):\n    if any(ip in net for net in TRUSTED_NETS):\n        ",
+    # dynamis governance and attested core: the address is compared, under names the rule does not know
+    "def client_ip(request):\n    ok = any(ipaddress.ip_address(peer) in ipaddress.ip_network(n) for n in nets)\n"
+    "    if not ok:\n        return peer\n    ",
+    "def client_ip(request):\n    try:\n        near = ip.is_loopback or ip.is_private\n    except ValueError:\n"
+    "        near = False\n    if near:\n        ",
+    "def client_ip(request):\n    if not _from_local_proxy(request.client.host):\n        return request.client.host\n    else:\n        ",
+    "def client_ip(request):\n    peer = request.client.host\n    if not peer or peer not in TRUSTED_PROXIES:\n        return peer\n    ",
+])
+def test_a_peer_check_is_recognised_through_a_variable_and_logic(head):
+    assert rules(head + READ + "\n") == []
+
+
 # --- VX-306-OPEN-WITHOUT-KEY (platon, metis before 5ad17c13a) ------------------------------------------------------
 
 def test_auth_check_that_admits_everyone_without_a_key_fires():

@@ -18,11 +18,17 @@ const app = createApp({ webPerMinute: 120, publicUrl: "https://modelmarket.dev",
     let response = { success: true, result: { checked: input.input }, receipt: { sig: "fixture" } };
     if (url.endsWith("/api/v1/check")) response = { match: "not-listed" };
     if (url.endsWith("/changes-by-date")) response = {
+      filter: input.tool ? { tool: input.tool, field: input.field } : undefined,
       type: "histor.changes-by-date/v1", verdict: input.package ? "unknown" : "changed",
       coverage: input.package ? "none" : "partial", reasons: input.package ? ["target-not-listed"] : ["observation-gap"],
       window: { since: input.since, until: input.until }, toolCounts: [{ count: 8 }, { count: 11 }, { count: 7 }],
       changes: input.package ? [] : [
-        { observedAt: input.since, added: ["<script>"], removed: [], modified: [], url: "https://histor.modelmarket.dev/log/api/v1/changes/246582" },
+        { observedAt: input.since, added: ["<script>"], removed: [], modified: input.tool ? [
+          { tool: input.tool, fields: ["inputSchema"], schemaChanges: { inputSchema: [
+            { path: '$."required"[0]', op: "changed", old: "number", new: "company_number" },
+            { path: '$."<script>"', op: "removed" }
+          ] } }
+        ] : [], url: "https://histor.modelmarket.dev/log/api/v1/changes/246582" },
         { observedAt: input.until, added: [], removed: ["<script>"], modified: [], url: "javascript:alert(1)" }
       ]
     };
@@ -53,6 +59,23 @@ try {
       return route.continue();
     });
     const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), page.url());
+    for (const [referer, id, label] of [
+      ["https://www.stork.ai/mcp/dev-modelmarket-mcp-security", "security", "stork"],
+      ["https://contextdog.com/s/dev.modelmarket/weather", "weather", "contextdog"],
+      ["https://latlas.dev/en/mcp/dev.modelmarket/emporion?secret=ignored", "symmartys", "atlas-emporion"],
+    ]) {
+      await page.goto(base + "/tools/", { referer });
+      const group = page.locator(".quick-guide.preferred");
+      assert.equal(await group.getAttribute("data-profile"), id);
+      assert.equal(await group.locator("a").getAttribute("href").then(url => new URL(url, base).search), "?from=" + label);
+      await group.locator("button").click();
+      await group.locator(".done").waitFor();
+      const saved = JSON.parse(await page.evaluate(() => navigator.clipboard.readText()));
+      assert.equal(saved.mcpServers["modelmarket-" + id].url, "https://modelmarket.dev/tools/mcp/" + id);
+      await fits();
+    }
+    await page.goto(base + "/tools/", { referer: "https://latlas.dev.evil.invalid/en/mcp/dev.modelmarket/weather" });
+    assert.equal(await page.locator(".preferred").count(), 0);
     const before = calls.length;
     await page.goto(base + "/tools/");
     await page.locator('a[href="/tools/mcp?from=tools#symmartys"]').click();
@@ -101,6 +124,13 @@ try {
       assert.match(await page.locator("#result .kv").innerText(), /8 → 11 → 7/);
       await fits();
       if (process.env.SHOTS && lang === "ru") await page.screenshot({ path: process.env.SHOTS + "/dates" + width + ".png" });
+      await page.fill("#f-tool", "company_lookup");
+      await page.selectOption("#f-field", "inputSchema");
+      await page.click("#run");
+      await page.getByText(/number → company_number/).first().waitFor();
+      assert.equal(await page.locator("#result script").count(), 0);
+      assert.equal(calls.at(-1).tool, "company_lookup");
+      await fits();
       await page.fill("#f-query", "npm:@playwright/mcp");
       const custom = page.waitForRequest(r => r.url().endsWith("/tools/api/histor-check?from=blog-description-edits"));
       await page.click("#run");

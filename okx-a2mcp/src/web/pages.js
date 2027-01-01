@@ -9,6 +9,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { HUB_TOOLS } from "../hub.js";
 import { priceOf } from "../x402.js";
+import { operations, schemaTypes } from "../historyFilters.js";
 import { HISTORY } from "./i18n/history.js";
 import { DATED_EXAMPLE, EXAMPLES } from "./examples.js";
 import { VET402_RECORD_URL } from "./vet402.js";
@@ -162,7 +163,7 @@ export function renderIndex(lang, { origin, verification = "" }) {
   zh:"旅行、录音、文档和研究工具"
 }[lang])} →</a></p>
 </header>
-<div class="mcp-links"><strong>${esc({
+<div class="mcp-links" data-copy="${esc(t.ui.copy)} JSON" data-copied="${esc(t.ui.copied)}"><strong>${esc({
   en:"Connect an MCP server", ru:"Подключить MCP-сервер", es:"Conectar un servidor MCP",
   fr:"Connecter un serveur MCP", zh:"连接 MCP 服务器",
 }[lang])}</strong>
@@ -228,6 +229,22 @@ function formFor(id, tt, history) {
 <div class="field-pair">${["since", "until"].map(key => `<div class="field">
 <label for="f-${key}">${esc(history[key])}</label>
 <input id="f-${key}" name="${key}" type="date" aria-describedby="h-dates"></div>`).join("")}</div>
+<div class="field-pair">
+<div class="field"><label for="f-tool">${esc(history.tool)}</label>
+<input id="f-tool" name="tool" maxlength="256" placeholder="company_lookup" aria-describedby="h-dates"></div>
+<div class="field"><label for="f-field">${esc(history.field)}</label>
+<select id="f-field" name="field" aria-describedby="h-dates">
+<option value="">${esc(history.all)}</option><option>inputSchema</option><option>outputSchema</option><option>description</option>
+</select></div></div>
+<div class="field-pair">
+<div class="field"><label for="f-argument">${esc(history.argument)}</label>
+<input id="f-argument" name="argument" maxlength="256" placeholder="company_number" aria-describedby="h-dates"></div>
+<div class="field"><label for="f-operation">${esc(history.operation)}</label>
+<select id="f-operation" name="operation"><option value="">${esc(history.all)}</option>${operations.map(op => `<option value="${op}">${esc(history.ops[op])}</option>`).join("")}</select></div>
+</div>
+<div id="type-filters" hidden><div class="field-pair">${["fromType", "toType"].map(key => `<div class="field">
+<label for="f-${key}">${esc(history[key])}</label><select id="f-${key}" name="${key}">
+<option value="">—</option>${schemaTypes.map(type => `<option>${type}</option>`).join("")}</select></div>`).join("")}</div></div>
 <p class="hint" id="h-dates">${esc(history.hint)}</p>`;
   }
 }

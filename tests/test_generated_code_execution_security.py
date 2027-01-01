@@ -123,7 +123,7 @@ def test_frontend_builds_refuse_before_npm_lifecycle_scripts(monkeypatch, malici
     assert not marker.exists()
 
 
-@pytest.mark.parametrize("entry", ["pip_env", "_preview_venv_python", "_pip_install_one", "_pip_install_requirements",
+@pytest.mark.parametrize("entry", ["pip_env", "_preview_venv_python", "_pip_install_each", "_pip_install_requirements",
                                   "_run_alembic_if_present", "_run_seed_script", "build_fastapi_preview_env"])
 def test_each_python_setup_boundary_checks_policy_before_execution(monkeypatch, malicious_product, entry):
     from web.backend.services import sandbox_preview_env as module
@@ -133,7 +133,7 @@ def test_each_python_setup_boundary_checks_policy_before_execution(monkeypatch, 
     calls = {
         "pip_env": lambda: module.pip_env(),
         "_preview_venv_python": lambda: module._preview_venv_python(code, "attack"),
-        "_pip_install_one": lambda: module._pip_install_one(python, str(code)),
+        "_pip_install_each": lambda: module._pip_install_each(python, [str(code)], code),
         "_pip_install_requirements": lambda: module._pip_install_requirements(code, code, python),
         "_run_alembic_if_present": lambda: module._run_alembic_if_present(code, {}, python),
         "_run_seed_script": lambda: module._run_seed_script(code, {}, python),

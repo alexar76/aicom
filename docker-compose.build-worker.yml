@@ -1,0 +1,16 @@
+# Overlay: builds, tests and previews of generated products run in the isolated build worker.
+#
+# The worker is a service of the host (scripts/ops/build-worker/README.md): one throw-away gVisor
+# container per command. The app gets the folder with its Unix socket and nothing else of it, so it
+# needs neither the host's Docker socket nor a DinD sidecar for its gates.
+#
+# Mount the folder, not the socket: a restart of the service makes a new socket.
+#
+# Usage: picked by ./run-compose.sh when the folder exists, or add -f docker-compose.build-worker.yml
+
+services:
+  app:
+    environment:
+      AIFACTORY_ISOLATED_WORKER_SOCKET: /run/aicom-build-worker/worker.sock
+    volumes:
+      - /var/lib/aicom-build-worker/sock:/run/aicom-build-worker

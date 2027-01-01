@@ -10,6 +10,12 @@ from pathlib import Path
 
 from core.child_env import scrub_child_env
 from core.generated_code_execution import GeneratedCodeIsolationRequired, require_host_execution_opt_in
+from core.isolated_worker import (
+    product_root,
+    require_generated_code_execution,
+    run_generated,
+    worker_configured,
+)
 from core.logging_utils import log_suppressed
 
 from .helpers import logger
@@ -115,7 +121,7 @@ class ToolingMixin:
                 return results
 
         try:
-            require_host_execution_opt_in()
+            require_generated_code_execution()
         except GeneratedCodeIsolationRequired as exc:
             return {"passed": 0, "failed": 1, "total": 1, "failures": [{
                 "name": "generated_code_isolation_required", "file": "", "error": str(exc),
@@ -128,9 +134,10 @@ class ToolingMixin:
         child_env.setdefault("PYTHONDONTWRITEBYTECODE", "1")
         for test_file in test_files:
             try:
-                result = subprocess.run(
+                result = run_generated(
                     [sys.executable, "-m", "pytest", test_file, "-v", "--tb=short"],
-                    capture_output=True, text=True, timeout=30, env=child_env,
+                    cwd=product_root(test_file) if worker_configured() else Path(test_file).parent,
+                    timeout=60, env=child_env,
                 )
                 # Parse pytest output
                 stdout = result.stdout
@@ -198,7 +205,11 @@ class ToolingMixin:
                         test_content += "        assert False, f'Import failed: {e}'\n"
                         test_content += "\n"
 
-                    test_dir = Path(tempfile.mkdtemp())
+                    parent = None
+                    if worker_configured():  # the sandbox sees the product's directory and nothing else
+                        parent = product_root(fpath) / ".aicom_sandbox"
+                        parent.mkdir(exist_ok=True)
+                    test_dir = Path(tempfile.mkdtemp(prefix="qa-imports-", dir=parent))
                     test_file = test_dir / f"test_{Path(fpath).stem}.py"
                     test_file.write_text(test_content)
                     generated_tests.append(str(test_file))

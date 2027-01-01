@@ -63,6 +63,10 @@ resolve_compose_files() {
     echo -e "${YELLOW}Where the host allows it, start with AIFACTORY_DIND=rootless (docker-compose.dind-rootless.yml).${NC}" >&2
     COMPOSE_FILES+=(-f docker-compose.dind.yml)
   fi
+  if [[ -d /var/lib/aicom-build-worker/sock ]]; then
+    # This host runs the isolated build worker: generated code goes there, not into the app.
+    COMPOSE_FILES+=(-f docker-compose.build-worker.yml)
+  fi
   local secrets_dir="data/secrets/llm"
   local secrets_overlay=1
   if [[ -d "$secrets_dir" ]]; then

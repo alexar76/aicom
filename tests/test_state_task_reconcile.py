@@ -68,3 +68,20 @@ def test_a_recently_updated_working_state_is_not_called_stranded(caplog):
     with caplog.at_level("ERROR"):
         reconcile_product_task_states(products, [], now)
     assert not any("stranded" in r.message for r in caplog.records)
+
+
+def test_a_stranded_product_is_reported_once_an_hour_not_every_cycle(caplog):
+    from orchestrator import task_queue_hygiene
+
+    task_queue_hygiene._STRANDED_SAID_AT.clear()
+    now = time.time()
+    products = {p: {"state": "DEV_FIXING", "updated_at": now - 9000} for p in ("s1", "s2")}
+    with caplog.at_level("ERROR"):
+        for second in range(50):
+            reconcile_product_task_states(products, [], now + second / 4)
+        assert sum("stranded" in r.message for r in caplog.records) == 2
+        products["s1"]["state"] = "BUG_FOUND"  # a new state is news
+        reconcile_product_task_states(products, [], now + 60)
+        assert sum("stranded" in r.message for r in caplog.records) == 3
+        reconcile_product_task_states(products, [], now + 3700)
+        assert sum("stranded" in r.message for r in caplog.records) == 5

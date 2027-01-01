@@ -21,3 +21,9 @@ Each registry version needs a signed declaration carrying that version. Verify t
 For a local check run `node okx-a2mcp/scripts/check-guides.mjs` from the monorepo with Playwright and Chromium installed. It exercises both configuration formats, URL and request copy, and a sample VAT call through a test hub. Check the recipient's actual MCP client separately if confirming installation.
 
 The gateway's local `/tools/mcp/_counters` groups guide events by profile, source, action and client family. For example, `symmartys:guide:atlas:copy-config` records a successful clipboard write with an L’Atlas referrer. Without a referrer, tagged links use `registry` or `registry-emporion`. Other sources include `atlas-emporion`, `tools` and `direct`. Opens count fragment visits, including navigation within the guide. Copies count browser clipboard success only. Sample calls have a separate `sample-ok`, `sample-error` or `sample-capacity` outcome. The existing demand exporter keeps the counters across restarts. Configured own addresses and recognizable automated clients are excluded. Source tags are hints. These totals cannot identify unique installations or tie a later client call to a particular visitor.
+
+### MCP Security 1.0.12
+
+The sixth tool, `histor_changes_by_date`, accepts one server, a UTC range and optional exact tool and field filters. [Connect and try the example](https://modelmarket.dev/tools/mcp?from=registry#security). [Evidence and coverage](../../histor/docs/changes-by-date.md#find-the-edit-to-one-tool) describe what the response means.
+
+Old tools-index links now offer direct JSON copy. Referrer labels include `stork`, `contextdog` and their `-emporion` variants. A full listing path can select the corresponding guide. An origin alone cannot identify the listing. Directory caches refresh independently of the official registry.

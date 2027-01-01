@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from core.child_env import scrub_child_env
-from core.generated_code_execution import require_host_execution_opt_in
+from core.isolated_worker import require_generated_code_execution, run_generated, run_generated_batch
 from core.paths import data_root
 
 logger = logging.getLogger(__name__)
@@ -119,35 +119,25 @@ def _ensure_relative_sqlite_dirs(cwd: Path, code_dir: Path) -> None:
 
 def _preview_venv_python(code_dir: Path, sandbox_id: str) -> Path:
     """Isolated venv per sandbox — never pip-install into the factory /app/venv."""
-    require_host_execution_opt_in()
+    require_generated_code_execution()
     sid = re.sub(r"[^\w-]", "_", (sandbox_id or "sandbox")[:48])
     venv_dir = code_dir / ".aicom_sandbox" / sid / "preview-venv"
     python_bin = venv_dir / "bin" / "python"
-    if python_bin.is_file():
+    # The interpreter alone proves nothing: an interrupted install, or a tree restored without its
+    # site-packages, left venvs that answered "No module named uvicorn" at every preview.
+    if python_bin.is_file() and any(venv_dir.glob("lib/python3*/site-packages/uvicorn")):
         return python_bin
     venv_dir.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(
-        [sys.executable, "-m", "venv", str(venv_dir)],
-        env=pip_env(),
-        capture_output=True,
-        text=True,
-        timeout=120,
-        check=True,
-    )
+    run_generated([sys.executable, "-m", "venv", "--clear", str(venv_dir)], cwd=code_dir, env=pip_env(), timeout=120,
+                  keep_writes=True, check=True)
     bootstrap = [
         "uvicorn[standard]==0.30.6",
         "fastapi==0.115.0",
         "pydantic==2.9.0",
         "pydantic-settings==2.5.0",
     ]
-    subprocess.run(
-        [str(python_bin), "-m", "pip", "install", "-q", *bootstrap],
-        env=pip_env(),
-        capture_output=True,
-        text=True,
-        timeout=300,
-        check=False,
-    )
+    run_generated([str(python_bin), "-m", "pip", "install", "-q", *bootstrap], cwd=code_dir, env=pip_env(),
+                  timeout=300, network=True, keep_writes=True)
     return python_bin
 
 
@@ -169,7 +159,7 @@ def pip_env() -> dict[str, str]:
     A private-index credential is scrubbed too: add it to an explicit ``keep`` here if you
     need one, and accept that untrusted build hooks will then see it.
     """
-    require_host_execution_opt_in()
+    require_generated_code_execution()
     env = scrub_child_env(os.environ)
     root = Path(data_root())
     cache = root / ".pip"
@@ -184,22 +174,22 @@ def pip_env() -> dict[str, str]:
     return env
 
 
-def _pip_install_one(python_bin: Path, spec: str) -> None:
-    require_host_execution_opt_in()
-    spec = spec.strip()
-    if not spec or spec.startswith("#"):
-        return
+def _pip_install_each(python_bin: Path, specs: list[str], cwd: Path) -> None:
+    """Install packages together; if that fails, one by one, so a bad one leaves the others alone."""
+    require_generated_code_execution()
+    wanted = [s.strip() for s in specs if s.strip() and not s.strip().startswith("#")]
     try:
-        subprocess.run(
-            [str(python_bin), "-m", "pip", "install", "-q", spec],
-            env=pip_env(),
-            capture_output=True,
-            text=True,
-            timeout=120,
-            check=False,
-        )
+        together = run_generated([str(python_bin), "-m", "pip", "install", "-q", *wanted], cwd=cwd, env=pip_env(),
+                                 timeout=240, network=True, keep_writes=True)
+        if together.returncode == 0:
+            return
     except (subprocess.TimeoutExpired, OSError) as e:
-        logger.debug("sandbox_preview_env: pip skipped %s (%s)", spec[:40], e)
+        logger.debug("sandbox_preview_env: pip for all extras at once failed (%s)", e)
+    try:
+        run_generated_batch([[str(python_bin), "-m", "pip", "install", "-q", spec] for spec in wanted],
+                            cwd=cwd, env=pip_env(), timeout_each=120, network=True, keep_writes=True)
+    except (subprocess.TimeoutExpired, OSError) as e:
+        logger.debug("sandbox_preview_env: pip skipped %s (%s)", ", ".join(wanted)[:80], e)
 
 
 def _pip_install_requirements(cwd: Path, code_dir: Path, python_bin: Path) -> dict[str, Any]:
@@ -208,7 +198,7 @@ def _pip_install_requirements(cwd: Path, code_dir: Path, python_bin: Path) -> di
     A line-by-line fallback used to hide ``bcrypt==3.2.2==0.110.0``: pip -r failed,
     extras still installed bcrypt, the sandbox QA'd green, and Vercel --prod died.
     """
-    require_host_execution_opt_in()
+    require_generated_code_execution()
     req_paths: list[Path] = []
     for p in (cwd / "requirements.txt", code_dir / "requirements.txt", cwd.parent / "requirements.txt"):
         if p.is_file() and p not in req_paths:
@@ -217,14 +207,8 @@ def _pip_install_requirements(cwd: Path, code_dir: Path, python_bin: Path) -> di
     result: dict[str, Any] = {"ok": True}
     for req_path in req_paths:
         try:
-            r = subprocess.run(
-                [str(python_bin), "-m", "pip", "install", "-q", "-r", str(req_path)],
-                env=pip_env(),
-                capture_output=True,
-                text=True,
-                timeout=240,
-                check=False,
-            )
+            r = run_generated([str(python_bin), "-m", "pip", "install", "-q", "-r", str(req_path)],
+                              cwd=code_dir, env=pip_env(), timeout=240, network=True, keep_writes=True)
         except (subprocess.TimeoutExpired, OSError) as e:
             logger.warning("sandbox_preview_env: pip -r skipped (%s)", e)
             result = {
@@ -255,14 +239,8 @@ def _pip_install_requirements(cwd: Path, code_dir: Path, python_bin: Path) -> di
             pyprojects.append(p)
     for pyp in pyprojects:
         try:
-            subprocess.run(
-                [str(python_bin), "-m", "pip", "install", "-q", "-e", str(pyp.parent)],
-                env=pip_env(),
-                capture_output=True,
-                text=True,
-                timeout=300,
-                check=False,
-            )
+            run_generated([str(python_bin), "-m", "pip", "install", "-q", "-e", str(pyp.parent)],
+                          cwd=code_dir, env=pip_env(), timeout=300, network=True, keep_writes=True)
         except (subprocess.TimeoutExpired, OSError) as e:
             logger.warning("sandbox_preview_env: pip -e skipped (%s)", e)
 
@@ -286,46 +264,30 @@ def _pip_install_requirements(cwd: Path, code_dir: Path, python_bin: Path) -> di
             "python-jose[cryptography]",
         ]
     )
-    for spec in extras:
-        _pip_install_one(python_bin, spec)
+    _pip_install_each(python_bin, extras, code_dir)
     return result
 
 
 def _run_alembic_if_present(cwd: Path, env: dict[str, str], python_bin: Path) -> None:
-    require_host_execution_opt_in()
+    require_generated_code_execution()
     ini = cwd / "alembic.ini"
     if not ini.is_file() and not (cwd / "app" / "alembic").is_dir():
         return
     try:
-        subprocess.run(
-            [str(python_bin), "-m", "alembic", "upgrade", "head"],
-            cwd=str(cwd),
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=180,
-            check=False,
-        )
+        run_generated([str(python_bin), "-m", "alembic", "upgrade", "head"], cwd=cwd, env=env, timeout=180,
+                      keep_writes=True)
     except (subprocess.TimeoutExpired, OSError) as e:
         logger.warning("sandbox_preview_env: alembic upgrade skipped (%s)", e)
 
 
 def _run_seed_script(cwd: Path, env: dict[str, str], python_bin: Path) -> None:
-    require_host_execution_opt_in()
+    require_generated_code_execution()
     for rel in ("scripts/seed_demo.py", "scripts/seed.py", "app/seed.py"):
         sp = cwd / rel
         if not sp.is_file():
             continue
         try:
-            subprocess.run(
-                [str(python_bin), str(sp)],
-                cwd=str(cwd),
-                env=env,
-                capture_output=True,
-                text=True,
-                timeout=120,
-                check=False,
-            )
+            run_generated([str(python_bin), str(sp)], cwd=cwd, env=env, timeout=120, keep_writes=True)
         except (subprocess.TimeoutExpired, OSError) as e:
             logger.debug("sandbox_preview_env: seed %s skipped (%s)", rel, e)
         break
@@ -346,7 +308,7 @@ def build_fastapi_preview_env(
     When ``skip_heavy_setup`` is True (postgres required but Docker unavailable), returns
     early without pip/alembic/seed so storefront starts do not exhaust host RAM.
     """
-    require_host_execution_opt_in()
+    require_generated_code_execution()
     # Generated product code is UNTRUSTED (docs/sandbox-trust-model.md) and this module
     # RUNS it: pip installs its requirements (build hooks execute) and uvicorn imports
     # its modules (module-level code executes). So the child gets a SCRUBBED copy of the

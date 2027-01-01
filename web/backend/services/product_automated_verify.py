@@ -38,9 +38,10 @@ def _run_pytest_if_present(product_root: Path) -> dict[str, Any]:
     if not has_tests:
         return {"passed": True, "skipped": True, "exit_code": 0, "total": 0, "failed": 0}
 
-    from core.generated_code_execution import GeneratedCodeIsolationRequired, require_host_execution_opt_in
+    from core.generated_code_execution import GeneratedCodeIsolationRequired
+    from core.isolated_worker import require_generated_code_execution, run_generated
     try:
-        require_host_execution_opt_in()
+        require_generated_code_execution()
     except GeneratedCodeIsolationRequired as exc:
         return {"passed": False, "skipped": False, "exit_code": 126, "total": 1, "failed": 1,
                 "reason": "generated_code_isolation_required", "stdout_tail": str(exc)}
@@ -58,13 +59,9 @@ def _run_pytest_if_present(product_root: Path) -> dict[str, Any]:
         timeout = 120
     timeout = max(5, min(timeout, 600))
     try:
-        proc = subprocess.run(
+        proc = run_generated(
             [os.environ.get("AIFACTORY_PYTHON", "python3"), "-m", "pytest", "-q"],
-            cwd=str(product_root),
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=timeout,
+            cwd=product_root, env=env, timeout=timeout,
         )
     except subprocess.TimeoutExpired as exc:
         output = exc.stdout or ""

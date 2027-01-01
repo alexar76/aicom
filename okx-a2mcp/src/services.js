@@ -1,3 +1,4 @@
+import { argumentFilters, filterKeys, operations, schemaTypes } from "./historyFilters.js";
 import { createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
 import {
@@ -54,12 +55,26 @@ function historCheck({ historUrl, fetchImpl, timeoutMs, freePerMinute = 200, now
     const endpoint = typeof params.endpoint === "string" ? params.endpoint.trim() : "";
     const name = typeof params.name === "string" ? params.name.trim() : "";
     const pkg = typeof params.package === "string" ? params.package.trim() : "";
-    if (!endpoint && !name && !pkg) return [200, inputRequired(service, "send endpoint, name or package")];
+    const dated = ctx.web && !ctx.paid && (ctx.dated || ["since", "until", ...filterKeys].some(key => key in params));
+    if (dated) {
+      const keys = ["endpoint", "name", "package", "targetId"].filter(key => key in params);
+      const value = params[keys[0]];
+      if (keys.length !== 1 || typeof value !== "string" || !value || /[\s\\?#\x00-\x1f\x7f\uD800-\uDFFF]/u.test(value)
+          || value.length > (endpoint ? 2000 : 500) || (keys[0] === "targetId" && !/^[0-9a-f]{16}$/.test(value))
+          || (ctx.dated && Object.keys(params).some(k => ![...keys, "since", "until", ...filterKeys].includes(k)))) {
+        return [400, failure(service, "bad_target", "Give exactly one endpoint, registry name, package or targetId")];
+      }
+    }
+    if (!dated && !endpoint && !name && !pkg) return [200, inputRequired(service, "send endpoint, name or package")];
     let query;
     // npm:<package> and pypi:<package> name a server too; under `name` they used to be refused as
     // "not a registry name" (seen live 2026-12-03 with npm:@playwright/mcp).
     const asPackage = pkg || (PACKAGE_RE.test(name) ? name : "");
-    if (asPackage && !endpoint) {
+    if (dated && params.targetId) {
+      query = { targetId: params.targetId };
+    } else if (dated && name && !asPackage) {
+      query = { name };
+    } else if (asPackage && !endpoint) {
       if (!PACKAGE_RE.test(asPackage)) return [400, failure(service, "bad_package", "package must be npm:<name> or pypi:<name>")];
       query = { package: asPackage.replace(/^(npm|pypi):/i, (m) => m.toLowerCase()) };
     } else if (endpoint) {
@@ -68,23 +83,42 @@ function historCheck({ historUrl, fetchImpl, timeoutMs, freePerMinute = 200, now
       if (!url || url.protocol !== "https:" || endpoint.length > 2048) {
         return [400, failure(service, "bad_endpoint", "endpoint must be an https URL of at most 2048 characters")];
       }
-      query = { endpoint: url.href };
+      query = { endpoint: dated ? endpoint : url.href };
     } else {
       if (!NAME_RE.test(name)) return [400, failure(service, "bad_name", "name must be a registry name like io.github.owner/server")];
       query = { name };
     }
-    const dated = ctx.web && !ctx.paid && ("since" in params || "until" in params);
     if (dated) {
       const { since, until } = params;
       const isDay = (day) => typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day)
         && Number.isFinite(Date.parse(day)) && new Date(day).toISOString().startsWith(day);
-      if (!isDay(since) || (until !== undefined && (!isDay(until) || until < since))
+      if (!isDay(since) || since.startsWith("0000") || (until !== undefined && (!isDay(until) || until < since))
           || (until || since) > new Date(now()).toISOString().slice(0, 10)) {
         return [400, failure(service, "bad_dates", "Use YYYY-MM-DD in UTC, since through until, up to today")];
       }
-      if ([name, endpoint, pkg].filter(Boolean).length !== 1 || /[?#]/.test(endpoint)
-          || (endpoint && (new URL(endpoint).username || new URL(endpoint).password))) {
+      if (endpoint && (!/^https:\/\/[^/]+/i.test(endpoint) || new URL(endpoint).username || new URL(endpoint).password || /^https:\/\/[^/]*@/i.test(endpoint))) {
         return [400, failure(service, "bad_target", "Give one server without credentials, query or fragment")];
+      }
+      const { tool, field } = params;
+      if (("tool" in params && (typeof tool !== "string" || !tool.trim() || Array.from(tool).length > 256
+          || /[\x00-\x1f\x7f\uD800-\uDFFF]/u.test(tool)))
+          || ("field" in params && (!tool || !["inputSchema", "outputSchema", "description"].includes(field)))) {
+        return [400, failure(service, "bad_filter", "Use an exact tool name and optionally inputSchema, outputSchema or description")];
+      }
+      if (tool) query.tool = tool;
+      if (field) query.field = field;
+      if (Object.keys(argumentFilters).some(k => k in params)) {
+        const { argument, operation, fromType, toType } = params;
+        if (!tool || (field && field !== "inputSchema") || typeof argument !== "string" || !argument.trim()
+            || Array.from(argument).length > 256 || /[\x00-\x1f\x7f\uD800-\uDFFF]/u.test(argument)
+            || ("operation" in params && !operations.includes(operation))
+            || ("fromType" in params && !schemaTypes.includes(fromType))
+            || ("toType" in params && !schemaTypes.includes(toType))
+            || (("fromType" in params || "toType" in params) && (operation !== "type-changed" || fromType === toType))) {
+          return [400, failure(service, "bad_filter", "Use an input argument with a tool and an optional operation. Type filters require type-changed.")];
+        }
+        query.field = "inputSchema";
+        for (const k of Object.keys(argumentFilters)) if (k in params) query[k] = params[k];
       }
       query.since = since;
       if (until) query.until = until;
@@ -127,6 +161,7 @@ function historCheck({ historUrl, fetchImpl, timeoutMs, freePerMinute = 200, now
     if (dated) {
       if (body.type !== "histor.changes-by-date/v1" || !["changed", "unchanged", "unknown"].includes(body.verdict)
           || !["none", "partial", "complete"].includes(body.coverage)
+          || filterKeys.some(k => body.filter?.[k] !== query[k])
           || !body.window || !Array.isArray(body.changes) || !Array.isArray(body.reasons)) {
         return [502, failure(service, "upstream_error", "Invalid HISTOR history response")];
       }

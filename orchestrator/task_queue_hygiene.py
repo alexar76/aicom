@@ -908,6 +908,10 @@ _WORKING_STATES = frozenset(
 _TASK_STATE_TO_PRODUCT_STATE = {"DEV_FIXING": "BUG_FOUND"}
 
 
+# When each parked product was last reported. Module memory: a restart may say it again.
+_STRANDED_SAID_AT: dict[tuple[str, str], float] = {}
+
+
 def stranded_since_seconds() -> float:
     raw = os.environ.get("AIFACTORY_STRANDED_PRODUCT_SEC", "1800").strip()
     try:
@@ -961,7 +965,11 @@ def reconcile_product_task_states(products: dict, task_queue: list, now: float) 
 
         if state in _WORKING_STATES:
             idle = now - float(product.get("updated_at") or now)
-            if idle > stranded_since_seconds():
+            # Once an hour per product and state. The sweep runs several times a second, and thirteen
+            # parked products wrote 140,000 of these lines an hour (2027-01-01).
+            said_at = _STRANDED_SAID_AT.get((pid, state), float("-inf"))
+            if idle > stranded_since_seconds() and not 0 <= now - said_at < 3600:
+                _STRANDED_SAID_AT[(pid, state)] = now
                 logger.error(
                     "Product %s stranded: state %s with no active task for %.0f min — "
                     "needs an operator reopen at the correct stage",

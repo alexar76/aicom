@@ -4,7 +4,9 @@
 Requires an explicit HTTP health URL and runs on the Docker host. Secrets remain
 in memory and in a root-only rollback snapshot. On failure the previous container
 is restored. This does not rebuild images, and changes no setting but those --set
-names explicitly (NAME=VALUE, repeatable; names are reported, values never).
+names explicitly (NAME=VALUE, repeatable; names are reported, values never) and no
+mount but those --bind and --unbind name. --log-max-size sets a log limit. --keep-env NAME carries a variable that the
+old image set and the new one no longer does (a key that was baked into an image).
 
 Containers that borrow this one's network namespace (THEMIS runs with
 --network container:modelmarket-hub) are recreated inside the new container, and
@@ -152,7 +154,7 @@ def create_body(info, factory_export=None):
     return config
 
 
-def rebase(config, old_image, image):
+def rebase(config, old_image, image, keep_env=()):
     """Point config at image, dropping what it only inherited from old_image.
 
     A container's inspected config is its image's defaults merged with what was
@@ -165,7 +167,7 @@ def rebase(config, old_image, image):
     env = config.get("Env") or []
     # The last assignment is the one the process sees.
     last = dict(e.partition("=")[::2] for e in env)
-    inherited = sorted(k for k, v in last.items() if k in image_env and image_env[k] == v)
+    inherited = sorted(k for k, v in last.items() if k in image_env and image_env[k] == v and k not in keep_env)
     config["Env"] = [e for e in env if e.partition("=")[0] not in inherited]
     image_labels = base.get("Labels") or {}
     config["Labels"] = {k: v for k, v in (config.get("Labels") or {}).items()
@@ -350,6 +352,26 @@ def apply_settings(config, assignments):
     return sorted(names)
 
 
+def apply_mounts(config, binds, unbinds):
+    """Add each SOURCE:TARGET[:ro|:rw] and drop each TARGET. A mount nobody named is never touched."""
+    host = config["HostConfig"]
+    current = {b.split(":")[1]: b for b in host["Binds"]}
+    for target in unbinds:
+        if target not in current:
+            raise SystemExit(f"--unbind: nothing is mounted at {target}")
+        del current[target]
+    for item in binds:
+        source, target, mode = (item.split(":") + ["rw"])[:3] if item.count(":") in (1, 2) else ("", "", "")
+        if not (source.startswith("/") and target.startswith("/") and mode in ("ro", "rw")):
+            raise SystemExit(f"--bind takes /SOURCE:/TARGET[:ro], not {item!r}")
+        if target in current:
+            raise SystemExit(f"--bind: {target} is mounted already; --unbind it to replace it")
+        if not Path(source).is_dir():
+            raise SystemExit(f"--bind: {source} is not a directory on this host")
+        current[target] = f"{source}:{target}:{mode}"
+    host["Binds"] = list(current.values())
+
+
 def redacted(body):
     body = copy.deepcopy(body)
     body["Env"] = [e.partition("=")[0] + "=<redacted>" for e in body.get("Env") or []]
@@ -367,6 +389,14 @@ def main():
     ap.add_argument("--env-output", type=Path)
     ap.add_argument("--set", action="append", default=[], metavar="NAME=VALUE",
                     help="set one environment variable on the new container; repeat for each")
+    ap.add_argument("--keep-env", action="append", default=[], metavar="NAME",
+                    help="keep a variable the container has only from its old image; repeat for each")
+    ap.add_argument("--bind", action="append", default=[], metavar="/SOURCE:/TARGET[:ro]",
+                    help="mount one more host directory; repeat for each")
+    ap.add_argument("--unbind", action="append", default=[], metavar="/TARGET",
+                    help="leave out what is mounted at TARGET (nothing is deleted); repeat for each")
+    ap.add_argument("--log-max-size", metavar="SIZE",
+                    help="rotate the container's json log at SIZE (e.g. 50m), three files")
     ap.add_argument("--loopback-ports", action="store_true",
                     help="republish every published port on 127.0.0.1 only (docker's own NAT "
                          "bypasses ufw, so 0.0.0.0 means the internet reaches it around nginx)")
@@ -384,10 +414,14 @@ def main():
     inherited = []
     if args.image:
         api("GET", f"/images/{args.image}/json")  # Refuse before anything stops.
-        inherited = rebase(config, api("GET", f"/images/{old['Image']}/json"), args.image)
+        inherited = rebase(config, api("GET", f"/images/{old['Image']}/json"), args.image, args.keep_env)
     if args.service:
         config["Env"] = filtered(args.service, config.get("Env", []))
     set_names = apply_settings(config, args.set)
+    apply_mounts(config, args.bind, args.unbind)
+    if args.log_max_size:
+        config["HostConfig"]["LogConfig"] = {"Type": "json-file",
+                                             "Config": {"max-size": args.log_max_size, "max-file": "3"}}
     if args.loopback_ports:
         for bindings in (config["HostConfig"].get("PortBindings") or {}).values():
             for b in bindings or []:

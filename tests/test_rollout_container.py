@@ -394,6 +394,45 @@ def test_set_changes_only_the_named_variables_and_never_prints_a_value(rollout, 
     assert json.loads(out.strip().splitlines()[-1])["set_env_names"] == ["AIMARKET_HUB_NAME", "AIMARKET_TOPUP_ENABLED"]
 
 
+def test_bind_and_unbind_change_only_the_named_mounts(rollout, engine, monkeypatch, capsys, tmp_path):
+    before = list(engine.named("modelmarket-hub")["HostConfig"]["Binds"])
+    old = {m["Destination"] for m in engine.named("modelmarket-hub")["Mounts"]}
+    gone = sorted(old)[0]
+    run(rollout, monkeypatch, *HUB_ARGS, "--bind", f"{tmp_path}:/run/worker:ro", "--unbind", gone)
+    binds = {b.split(":")[1]: b for b in engine.named("modelmarket-hub")["HostConfig"]["Binds"]}
+    assert binds["/run/worker"] == f"{tmp_path}:/run/worker:ro"
+    assert set(binds) == (old - {gone}) | {"/run/worker"}, before
+
+
+@pytest.mark.parametrize("bad", [
+    ["--bind", "relative:/x"], ["--bind", "/nonexistent-dir:/x"], ["--bind", "/tmp"], ["--bind", "/tmp:/x:rx"],
+    ["--bind", "/tmp:/x:ro:z"], ["--unbind", "/never/mounted"],
+])
+def test_a_malformed_mount_stops_before_anything_changes(rollout, engine, monkeypatch, bad):
+    before = copy.deepcopy(engine.containers)
+    with pytest.raises(SystemExit):
+        run(rollout, monkeypatch, *HUB_ARGS, *bad)
+    assert engine.containers == before
+
+
+def test_log_limit_is_set_only_when_asked_for(rollout, engine, monkeypatch, capsys):
+    run(rollout, monkeypatch, *HUB_ARGS)
+    assert "max-size" not in str(engine.named("modelmarket-hub")["HostConfig"].get("LogConfig"))
+    run(rollout, monkeypatch, *HUB_ARGS, "--log-max-size", "50m")
+    assert engine.named("modelmarket-hub")["HostConfig"]["LogConfig"] == {
+        "Type": "json-file", "Config": {"max-size": "50m", "max-file": "3"}}
+
+
+def test_keep_env_carries_a_value_only_the_old_image_had(rollout, engine, monkeypatch, capsys):
+    image = engine.images[engine.named("modelmarket-hub")["Image"]]["Config"]
+    image["Env"] = [*(image.get("Env") or []), "BAKED_KEY=baked-value", "BAKED_OTHER=x"]
+    engine.named("modelmarket-hub")["Config"]["Env"] += ["BAKED_KEY=baked-value", "BAKED_OTHER=x"]
+    run(rollout, monkeypatch, *HUB_ARGS, "--image", "modelmarket-hub:new", "--keep-env", "BAKED_KEY")
+    env = dict(e.partition("=")[::2] for e in engine.named("modelmarket-hub")["Config"]["Env"])
+    assert env["BAKED_KEY"] == "baked-value" and "BAKED_OTHER" not in env
+    assert "baked-value" not in capsys.readouterr().out
+
+
 @pytest.mark.parametrize("bad", ["AIMARKET_TOPUP_ENABLED", "=1", "1ABC=x", "BAD-NAME=x"])
 def test_a_malformed_set_stops_before_anything_changes(rollout, engine, monkeypatch, capsys, bad):
     before = copy.deepcopy(engine.containers)

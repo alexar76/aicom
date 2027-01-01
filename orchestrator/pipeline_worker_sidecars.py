@@ -12,11 +12,12 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import shlex
 import shutil
 import subprocess
 import sys
-import tempfile
+import tomllib
 import uuid
 from pathlib import Path
 from typing import Any
@@ -40,8 +41,108 @@ _ALLOWED_TEST_RUNNERS = frozenset(
     {"python", "python3", "py", "pytest", "node", "npm", "npx", "yarn", "pnpm"}
 )
 
+_NPM_RUNNERS = frozenset({"npm", "npx", "yarn", "pnpm", "node"})
+
 #: Arguments that turn an allowed runner back into an arbitrary-code primitive.
 _DENIED_RUNNER_ARGS = frozenset({"-c", "--command", "-e", "--eval", "--print", "-p"})
+
+
+_CD_PREFIX = re.compile(r"\s*cd\s+(?:\./)?([A-Za-z0-9_][\w.-]*(?:/[A-Za-z0-9_][\w.-]*)*)/?\s*&&\s*(\S.*)", re.S)
+
+
+def _split_test_folder(command: str) -> tuple[str, str]:
+    """``cd backend && python -m pytest`` -> ``("backend", "python -m pytest")``.
+
+    The developer agent writes its commands this way for every product with a backend and a
+    frontend. Without a shell ``cd`` is not a program, so all of them were refused and the product
+    went to repair for tests nobody had run. Only one plain folder inside the product is taken; the
+    rest is judged like any other command.
+    """
+    found = _CD_PREFIX.fullmatch(command)
+    return (found[1], found[2]) if found else ("", command)
+
+
+def _says_no_tests(command: Any) -> bool:
+    """``echo 'No automated tests for a static page'`` is an answer, not a test."""
+    return isinstance(command, str) and bool(re.match(r"\s*(?:echo\b|true\s*$|:\s*$)", command)) \
+        and not re.search(r"[;&|`$\n]", command)
+
+
+def _test_home(test_file: Path, workdir: Path) -> Path:
+    """The folder a test is meant to run from: the nearest one that is a Python project of its own."""
+    for folder in test_file.parents:
+        if folder == workdir:
+            break
+        if any((folder / name).is_file() for name in ("pyproject.toml", "pytest.ini", "setup.cfg", "requirements.txt")):
+            return folder
+    return workdir
+
+
+def _browser_for_tests() -> dict[str, str]:
+    """Puppeteer tests use the factory's Chromium: the packages are installed without the browser download."""
+    found = sorted(Path("/app/ms-playwright").glob("chromium-*/chrome-linux*/chrome"))  # both images keep it here
+    return {"PUPPETEER_EXECUTABLE_PATH": str(found[-1])} if found else {}
+
+
+def _python_requirements(folder: Path) -> list[str]:
+    """pip arguments for what a Python project in ``folder`` says it needs; empty when it says nothing."""
+    if (folder / "requirements.txt").is_file():
+        return ["-r", str(folder / "requirements.txt")]
+    try:
+        project = tomllib.loads((folder / "pyproject.toml").read_text(encoding="utf-8")).get("project") or {}
+        extras = project.get("optional-dependencies") or {}
+        wanted = [*(project.get("dependencies") or [])]
+        for name in ("test", "tests", "dev"):
+            wanted += extras.get(name) or []
+    except (OSError, ValueError, AttributeError, TypeError):
+        return []
+    # A requirement never starts with a dash: what does would be an option of pip.
+    return [w for w in wanted if isinstance(w, str) and w.strip() and not w.lstrip().startswith("-")]
+
+
+def _install_python_before_tests(folder: Path, *, workdir: Path, root: Path) -> tuple[Path | None, dict[str, Any] | None]:
+    """Install the product's own Python packages beside the copy. Returns (folder for PYTHONPATH, problem)."""
+    from core.isolated_worker import run_generated
+    from web.backend.services.sandbox_preview_env import pip_env
+
+    wanted = _python_requirements(folder) or _python_requirements(workdir)
+    if not wanted:
+        return None, None
+    target = root / "python-packages"
+    argv = [sys.executable, "-m", "pip", "install", "-q", "--target", str(target), *wanted]
+    try:
+        done = run_generated(argv, cwd=folder, root=root, env=pip_env(), timeout=300, network=True, keep_writes=True)
+    except (subprocess.TimeoutExpired, OSError) as exc:
+        done = subprocess.CompletedProcess(argv, -1, "", str(exc))
+    if done.returncode == 0:
+        return target, None
+    return None, {"command": f"pip install ({folder.name})", "exit_code": done.returncode,
+                  "stdout": (done.stdout or "")[-2000:], "stderr": (done.stderr or "")[-4000:]}
+
+
+def _install_before_tests(folders: list[Path], *, root: Path) -> list[dict[str, Any]]:
+    """Install what the npm tests in these folders need; the copied product has no node_modules."""
+    from core.isolated_worker import run_generated
+    from web.backend.services.frontend_build_check import npm_env
+
+    failed: list[dict[str, Any]] = []
+    for folder in folders:
+        try:
+            package = json.loads((folder / "package.json").read_text(encoding="utf-8"))
+            wanted = bool(package.get("dependencies") or package.get("devDependencies"))
+        except (OSError, ValueError, AttributeError):
+            continue
+        if not wanted or (folder / "node_modules").exists():
+            continue
+        argv = ["npm", "install", "--no-audit", "--no-fund", "--ignore-scripts"]
+        try:
+            done = run_generated(argv, cwd=folder, root=root, env=npm_env(), timeout=300, network=True, keep_writes=True)
+        except (subprocess.TimeoutExpired, OSError) as exc:
+            done = subprocess.CompletedProcess(argv, -1, "", str(exc))
+        if done.returncode:
+            failed.append({"command": f"npm install ({folder.name})", "exit_code": done.returncode,
+                           "stdout": (done.stdout or "")[-2000:], "stderr": (done.stderr or "")[-4000:]})
+    return failed
 
 
 def _reject_test_command(argv: list[str]) -> str:
@@ -321,10 +422,11 @@ class PipelineWorkerSidecarMixin:
         code_dir = self.data_root / "code" / product_id
         if not code_dir.exists():
             return {"passed": False, "error": "code directory missing", "results": []}
-        from core.generated_code_execution import GeneratedCodeIsolationRequired, require_host_execution_opt_in
+        from core.generated_code_execution import GeneratedCodeIsolationRequired
+        from core.isolated_worker import require_generated_code_execution, run_generated_batch, scratch_dir
 
         try:
-            require_host_execution_opt_in()
+            require_generated_code_execution()
         except GeneratedCodeIsolationRequired as exc:
             return _record_test_badge(code_dir, {
                 "passed": False, "skipped": False, "error": "generated_code_isolation_required",
@@ -342,6 +444,7 @@ class PipelineWorkerSidecarMixin:
         test_commands = manifest.get("test_commands") or []
         if not isinstance(test_commands, list):
             test_commands = []
+        test_commands = [c for c in test_commands if not _says_no_tests(c)]
         # Provenance decides whether each command is vetted below: the manifest is
         # LLM-authored (agents/dev.py writes code_data["test_commands"] verbatim),
         # while _infer_default_test_commands builds its argv itself and legitimately
@@ -349,7 +452,7 @@ class PipelineWorkerSidecarMixin:
         commands_from_manifest = bool(test_commands)
         results: list[dict[str, Any]] = []
         passed = True
-        with tempfile.TemporaryDirectory(prefix=f"aifactory-{product_id}-") as td:
+        with scratch_dir(f"aifactory-{product_id}-") as td:
             workdir = Path(td) / "workspace"
             from core.code_discovery import copytree_ignore
 
@@ -371,48 +474,70 @@ class PipelineWorkerSidecarMixin:
             child_env = scrub_child_env(os.environ)
             child_env.setdefault("DATABASE_URL", "sqlite:///./runtime_test.db")
             child_env.setdefault("ENVIRONMENT", "test")
+            # Tests in backend/ run from backend/ and import either `app…` (their folder) or
+            # `backend.app…` (the product's root). The root has to be importable for the second kind.
+            child_env["PYTHONPATH"] = str(workdir)
+            child_env.update(_browser_for_tests())
+            runnable: list[list[str]] = []
+            folders: list[Path] = []
+            pending: list[dict[str, Any]] = []
             for cmd in test_commands:
                 if not isinstance(cmd, str) or not cmd.strip():
                     continue
+                folder, rest = _split_test_folder(cmd)
                 try:
-                    argv = shlex.split(cmd, posix=os.name != "nt")
-                    if not argv:
-                        continue
-                    # SECURITY: `test_commands` reaches us from code_manifest.json, which
-                    # agents/dev.py writes straight from the developer agent's JSON. The
-                    # product brief that shapes that JSON arrives from an unauthenticated
-                    # POST /api/public/generate-landing, so argv[0] is attacker-reachable
-                    # and "run the project's test command" is an in-distribution request
-                    # no jailbreak filter will flag. shell=False stops metacharacter
-                    # injection but not `bash -c …`, `curl`, or `sh`. Only the runners the
-                    # trusted _infer_default_test_commands branch itself emits may run.
-                    rejected = _reject_test_command(argv) if commands_from_manifest else ""
-                    if rejected:
-                        results.append({"command": cmd, "exit_code": -1, "stdout": "",
-                                        "stderr": rejected, "rejected": True})
-                        passed = False
-                        continue
-                    proc = subprocess.run(
-                        argv,
-                        shell=False,
-                        cwd=str(workdir),
-                        capture_output=True,
-                        text=True,
-                        timeout=120,
-                        env=child_env,
-                    )
-                    item = {
-                        "command": cmd,
-                        "exit_code": proc.returncode,
-                        "stdout": (proc.stdout or "")[:4000],
-                        "stderr": (proc.stderr or "")[:4000],
-                    }
-                    if proc.returncode != 0:
-                        passed = False
-                except Exception as e:
-                    item = {"command": cmd, "exit_code": -1, "stdout": "", "stderr": str(e)}
+                    argv = shlex.split(rest, posix=os.name != "nt")
+                except ValueError as exc:
+                    results.append({"command": cmd, "exit_code": -1, "stdout": "", "stderr": str(exc)})
                     passed = False
+                    continue
+                if not argv:
+                    continue
+                # SECURITY: `test_commands` reaches us from code_manifest.json, which
+                # agents/dev.py writes straight from the developer agent's JSON. The
+                # product brief that shapes that JSON arrives from an unauthenticated
+                # POST /api/public/generate-landing, so argv[0] is attacker-reachable
+                # and "run the project's test command" is an in-distribution request
+                # no jailbreak filter will flag. shell=False stops metacharacter
+                # injection but not `bash -c …`, `curl`, or `sh`. Only the runners the
+                # trusted _infer_default_test_commands branch itself emits may run.
+                rejected = _reject_test_command(argv) if commands_from_manifest else ""
+                if folder and not rejected and not (workdir / folder).is_dir():
+                    rejected = f"refused: there is no folder {folder!r} in the product"
+                item = {"command": cmd, "exit_code": -1, "stdout": "", "stderr": rejected}
+                if rejected:
+                    item["rejected"] = True
+                    passed = False
+                else:
+                    runnable.append(argv)
+                    folders.append(workdir / folder)
+                    pending.append(item)
                 results.append(item)
+            # One sandbox for the whole list: the commands share the working copy, and the
+            # inferred list holds a syntax check per source file.
+            npm_folders = [f for argv, f in zip(runnable, folders, strict=True) if Path(argv[0]).name in _NPM_RUNNERS]
+            pytest_folders = [f for argv, f in zip(runnable, folders, strict=True)
+                              if "pytest" in (Path(argv[0]).name, *argv[1:3])]
+            if pytest_folders:
+                packages, problem = _install_python_before_tests(pytest_folders[0], workdir=workdir, root=Path(td))
+                if packages:
+                    child_env["PYTHONPATH"] = f"{workdir}{os.pathsep}{packages}"
+                if problem:
+                    results.append(problem)
+                    passed = False
+            for problem in _install_before_tests(list(dict.fromkeys(npm_folders)), root=Path(td)):
+                results.append(problem)
+                passed = False
+            try:
+                outcomes = run_generated_batch(runnable, cwd=workdir, root=Path(td), env=child_env, timeout_each=120,
+                                               folders=folders)
+            except (subprocess.TimeoutExpired, OSError) as exc:
+                outcomes = [subprocess.CompletedProcess(argv, -1, "", str(exc)) for argv in runnable]
+            for item, done in zip(pending, outcomes, strict=True):
+                item.update(exit_code=done.returncode, stdout=(done.stdout or "")[:4000],
+                            stderr=(done.stderr or "")[:4000])
+                if done.returncode != 0:
+                    passed = False
         return _record_test_badge(code_dir, {"passed": passed, "results": results, "commands": test_commands})
 
     def _infer_default_test_commands(self, workdir: Path) -> list[str]:
@@ -439,11 +564,17 @@ class PipelineWorkerSidecarMixin:
                     p for p in py_files
                     if p.name.startswith("test_") or p.name.endswith("_test.py")
                 ]
-                for test_path in product_tests[:8]:
-                    rel = test_path.relative_to(workdir)
+                homes: dict[Path, list[str]] = {}
+                for test_path in product_tests[:40]:
+                    home = _test_home(test_path, workdir)
+                    homes.setdefault(home, []).append(shlex.quote(str(test_path.relative_to(home))))
+                for home, names in homes.items():
                     # SECURITY: -- before filename prevents arg injection when
                     # filename starts with "-" (e.g. pytest interpreting it as a flag).
-                    commands.append(f"{sys.executable} -m pytest -- {shlex.quote(str(rel))} -q --maxfail=1")
+                    # Options go in front: after -- pytest takes "-q" for a file name and exits with 4.
+                    command = f"{sys.executable} -m pytest -q --maxfail=1 -- {' '.join(names)}"
+                    placed = f"cd {home.relative_to(workdir)} && {command}"
+                    commands.append(placed if home != workdir and _split_test_folder(placed)[0] else command)
 
         pkg_json = workdir / "package.json"
         if pkg_json.exists():

@@ -176,6 +176,7 @@ See **[security.md](./security.md)** for narrative and production checklist. Qui
 | `AIFACTORY_SECRETS_MASTER_KEY_FILE` | Fernet master key path (default `data/secrets/master.key`) — keep separate from vault file. |
 | `GRAFANA_ADMIN_PASSWORD` | Grafana UI password — `fill_production_env.py` generates when missing. |
 | `AIFACTORY_SANDBOX_REQUIRE_CONTAINER` | `1` = pipeline sandbox fails if Docker cannot start; also defaults execution mode to **container**. |
+| `AIFACTORY_ISOLATED_WORKER_SOCKET` | Unix socket of the isolated build worker ([README](../scripts/ops/build-worker/README.md)). When set, every build, test, install and FastAPI preview of a generated product runs there and never in the factory's container; while the worker is down the pipeline waits. |
 | `AIFACTORY_SANDBOX_EXECUTION_MODE` | `container` or `process` (overrides default). |
 | `AIFACTORY_PIPELINE_IDLE_POLL_SEC` | Worker sleep when queue idle (default `2.0`; overridden immediately on wake). |
 | `AIFACTORY_PIPELINE_ACTIVE_POLL_SEC` | Worker poll when tasks pending/running (default `0.25`). |

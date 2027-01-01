@@ -36,6 +36,7 @@ from orchestrator.worker_components import PeerReviewEngine, QualityManager, Tas
 from orchestrator.runtime_guards import RuntimeGuards
 from orchestrator.task_executor import PipelineTaskExecutor
 from core.factory_hold import is_factory_hard_stopped, is_factory_on_hold
+from core.isolated_worker import worker_unavailable
 from orchestrator.worker_dispatch import TaskDispatcher
 from orchestrator.worker_hold_gate import HoldGate
 from orchestrator.worker_idle_healer import IdleProductHealer
@@ -117,7 +118,9 @@ class PipelineWorker(PipelineWorkerSidecarMixin):
             is_hard_stopped=lambda: is_factory_hard_stopped(),
             is_on_hold=lambda: is_factory_on_hold(),
             focus_ids=_factory_focus_product_ids,
+            is_sandbox_down=worker_unavailable,
         )
+        self._sandbox_down_logged = 0.0
         self.task_orchestrator = TaskOrchestrator(self._get_priority)
         self.quality_manager = QualityManager(self._get_priority)
         self.peer_review_engine = PeerReviewEngine(self._get_priority)
@@ -590,7 +593,11 @@ class PipelineWorker(PipelineWorkerSidecarMixin):
         # A plain soft hold says nothing: the pre-split code was silent unless it actually
         # reset running tasks, and a line every poll interval turns a paused factory into a
         # log nobody reads. The reset below still announces itself.
-        if verdict.reason and not (verdict.soft_hold and not verdict.reset_running):
+        if verdict.sandbox_down:
+            if now - self._sandbox_down_logged > 300:  # once in five minutes, not once a cycle
+                self._sandbox_down_logged = now
+                logger.error("%s", verdict.reason)
+        elif verdict.reason and not (verdict.soft_hold and not verdict.reset_running):
             logger.info("%s", verdict.reason)
         if not verdict.proceed:
             self._has_active_pipeline_work = False

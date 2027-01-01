@@ -140,6 +140,33 @@ def test_preview_venv_isolated_from_factory_python(tmp_path: Path, monkeypatch) 
     assert sys.executable not in {call[0] for call in pip_calls}
 
 
+def test_a_preview_venv_without_its_packages_is_built_again(tmp_path: Path, monkeypatch) -> None:
+    """Two products kept venvs with an interpreter and no site-packages: every preview ended in "No module named uvicorn"."""
+    import subprocess
+
+    from web.backend.services import sandbox_preview_env as env_mod
+
+    venv = tmp_path / ".aicom_sandbox" / "sb" / "preview-venv"
+    python_bin = venv / "bin" / "python"
+    python_bin.parent.mkdir(parents=True)
+    python_bin.write_text("")
+    (venv / "lib").mkdir()
+    calls: list[list[str]] = []
+
+    def run(argv, **_kw):
+        calls.append(list(argv))
+        if "pip" in argv:
+            (venv / "lib" / "python3.12" / "site-packages" / "uvicorn").mkdir(parents=True)
+        return subprocess.CompletedProcess(argv, 0, "", "")
+
+    monkeypatch.setattr(env_mod, "require_generated_code_execution", lambda: None)
+    monkeypatch.setattr(env_mod, "run_generated", run)
+    assert env_mod._preview_venv_python(tmp_path, "sb") == python_bin
+    assert [("venv" in c and "--clear" in c) for c in calls] == [True, False]
+    assert env_mod._preview_venv_python(tmp_path, "sb") == python_bin
+    assert len(calls) == 2, "a whole venv is reused"
+
+
 def test_docker_cli_env_rewrites_dind_hostname(monkeypatch) -> None:
     from web.backend.services.sandbox_docker import docker_cli_env, docker_daemon_host
 

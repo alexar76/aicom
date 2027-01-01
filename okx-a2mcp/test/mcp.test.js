@@ -699,3 +699,46 @@ test("guide counts copies and successful samples separately from MCP clients, ex
     assert.equal(Object.keys(c).length, 4);
   } finally { await s.close(); }
 });
+
+test("HISTOR date tool requires a bounded query and forwards exact selectors and filters", async () => {
+  const calls = [];
+  const s = await serve({ fetchImpl: async (url, init) => {
+    const input = JSON.parse(init.body);
+    calls.push({url, input});
+    return json(200, { type: "histor.changes-by-date/v1", verdict: "unknown", coverage: "none",
+      filter: input.tool !== "ignored" ? { tool: input.tool, field: input.field,
+        argument: input.argument === "stripped" ? undefined : input.argument, operation: input.operation,
+        fromType: input.fromType, toType: input.toType } : undefined,
+      window: { since: input.since }, changes: [], reasons: ["no-baseline"] });
+  } });
+  try {
+    const call = async args => (await s.rpc("security", "tools/call", { name: "histor_changes_by_date", arguments: args })).body.result;
+    const valid = { since: "2026-10-01", until: "2026-10-02", tool: "company_lookup", field: "inputSchema" };
+    for (const selector of [{ targetId: "1996cb129eb8dad4" }, { name: "dev.modelmarket/emporion" },
+                            { package: "npm:@playwright/mcp" }, { endpoint: "https://example.test" }]) {
+      const args = { ...valid, ...selector };
+      const result = await call(args);
+      assert.equal(JSON.parse(result.content[0].text).history.filter.tool, valid.tool);
+      assert.deepEqual(calls.at(-1).input, args);
+      assert.ok(calls.at(-1).url.endsWith("/api/v1/changes-by-date"));
+    }
+    const query = { ...valid, name: "dev.modelmarket/example" };
+    for (const extra of [{ since: undefined }, { since: "2026-02-29" }, { until: "2026-10-21" },
+          { tool: undefined }, { field: "arbitrary" }, { tool: " " }, { tool: "t".repeat(257) }, { tool: "x\ny" },
+          { name: undefined, targetId: "x" }, { name: undefined, endpoint: "https://user:test@example.test" },
+          { endpoint: "https://example.test" }, { targetId: "" }, { debug: true }]) {
+      assert.equal((await call({ ...query, ...extra })).isError, true, JSON.stringify(extra));
+    }
+    assert.equal(calls.length, 4);
+    assert.equal((await call({ ...query, tool: "ignored" })).isError, true);
+    const exact = { ...query, argument: "fields", operation: "type-changed", fromType: "string", toType: "array" };
+    assert.equal(JSON.parse((await call({ ...exact, field: undefined })).content[0].text).history.filter.toType, "array");
+    assert.deepEqual(calls.at(-1).input, exact);
+    for (const extra of [{ argument: "" }, { field: "description" }, { operation: "other" },
+          { toType: "string" }, { toType: "list" }, { operation: "required" }, { argument: undefined }]) {
+      assert.equal((await call({ ...exact, ...extra })).isError, true, JSON.stringify(extra));
+    }
+    assert.equal(calls.length, 6);
+    assert.equal((await call({ ...exact, argument: "stripped" })).isError, true);
+  } finally { await s.close(); }
+});

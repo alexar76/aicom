@@ -50,13 +50,13 @@
              border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 16px; }
 .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
 .field label { font-family: var(--head); font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--cyan); }
-.field textarea, .field input {
+.field textarea, .field input, .field select {
   width: 100%; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; color: var(--ink);
   background: rgba(2,3,10,.78); border: 1px solid var(--brd); border-radius: 10px; padding: 12px 14px;
   resize: vertical; transition: border-color .15s, box-shadow .15s;
 }
 .field input { font-size: 14px; }
-.field textarea:focus, .field input:focus { outline: none; border-color: var(--brd-hot); box-shadow: 0 0 0 3px rgba(56,224,255,.12); }
+.field textarea:focus, .field input:focus, .field select:focus { outline: none; border-color: var(--brd-hot); box-shadow: 0 0 0 3px rgba(56,224,255,.12); }
 .field textarea::placeholder, .field input::placeholder { color: var(--faint); }
 .hint { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
 .field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -85,7 +85,7 @@
            display: flex; flex-direction: column; gap: 8px; }
 .callout h3 { font-family: var(--head); font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--amber); }
 .callout-bad { border-color: rgba(255,93,138,.45); background: rgba(255,93,138,.07); }
-.r-section { display: flex; flex-direction: column; gap: 10px; }
+.r-section { display: flex; flex-direction: column; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
 .r-section h3, .r-title, .split-lists h3 { font-family: var(--head); font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
 .r-section h4, .change h4 { font-size: 15px; margin-top: 4px; }
 .change { border-top: 1px solid var(--brd); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
@@ -196,6 +196,11 @@
 /* Deep links from the MCP directory land just below the site navigation. */
 .mcp-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 18px 0; }
 .mcp-links a { border: 1px solid var(--brd); border-radius: 20px; padding: 8px 14px; color: var(--cyan); }
+.field select { min-height: 48px; color-scheme: dark; }
+.quick-guide { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; }
+.quick-guide a { padding-inline: 10px; }
+.quick-guide.preferred a { background: rgba(56,224,255,.12); border-color: var(--brd-hot); }
+.quick-guide .copy { position: static; opacity: 1; min-height: 44px; padding: 6px 9px; color: var(--ink); }
 .mcp-links a:hover, .guide:target { border-color: var(--brd-hot); }
 .guide { scroll-margin-top: 85px; min-width: 0; overflow-wrap: anywhere; }
 .guide details, .guide-demo, .guide p { margin-top: 12px; }

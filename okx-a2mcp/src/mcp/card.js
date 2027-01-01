@@ -19,7 +19,7 @@ export const CARDS = {
   domains: { name: "domains", repository: "domain-operator-kit",
              description: "Is a .com/.net/.org name free, and a signed one-year quote. Demo seller, orders refused. Free." },
   security: { name: "mcp-security",
-              description: "Check an MCP server by its address, scan tool definitions, count tool-list tokens. Free." },
+              description: "Compare MCP tools and schema changes by date with HISTOR. Scan tool definitions with WARDEN. Free." },
   dev: { name: "coding-agents",
          description: "Before npm/pip install or connecting an MCP server: is the package real, which server fits. Free." },
   x402: { name: "x402-jobs",

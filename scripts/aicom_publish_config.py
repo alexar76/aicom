@@ -680,6 +680,7 @@ PUBLIC_FACTORY_ROOTS = frozenset([
     'demo.sh',
     'deploy',
     'director',
+    'docker-compose.build-worker.yml',
     'docker-compose.core.yml',
     'docker-compose.dind-rootless.yml',
     'docker-compose.dind.yml',

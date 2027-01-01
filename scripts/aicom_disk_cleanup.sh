@@ -72,7 +72,10 @@ clean_docker() {
   if (( $(use_pct) >= DISK_TRIGGER_PCT )); then
     run docker builder prune -af
   else
-    run docker builder prune -f --filter until=72h
+    # --all: with the containerd image store Docker calls a cache layer "shared" when an image has the same layer,
+    # and without --all it never removes those, although the cache holds its own copy on disk (factory-vps,
+    # 2027-01-01: 22.5 GB of such copies).
+    run docker builder prune -af --filter until=72h
   fi
   run docker image prune -f
 

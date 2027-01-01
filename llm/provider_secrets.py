@@ -170,11 +170,16 @@ def save_provider_config(path: str | Path, config: dict[str, Any]) -> dict[str, 
             if "api_key_file" in provider and provider["api_key_file"]:
                 _filename(provider["api_key_file"])
             provider["api_key"] = None
-    write_text_atomic(
-        path,
-        yaml.safe_dump(public, sort_keys=False, allow_unicode=True, default_flow_style=False),
-        mode=0o600,
-    )
+    text = yaml.safe_dump(public, sort_keys=False, allow_unicode=True, default_flow_style=False)
+    target = Path(path)
+    try:
+        if target.read_text(encoding="utf-8") == text and target.stat().st_mode & 0o777 == 0o600:
+            # Nothing to save. The provider sync runs at every start, and an atomic write gives the file a
+            # new inode: containers that bind this one file keep the old one until they are restarted.
+            return public
+    except (OSError, UnicodeDecodeError):
+        pass
+    write_text_atomic(target, text, mode=0o600)
     return public
 
 

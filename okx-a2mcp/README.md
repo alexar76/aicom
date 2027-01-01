@@ -14,6 +14,24 @@ pay-per-call mode, where an agent calls an HTTPS endpoint directly. These servic
 Only services we run ourselves are listed. Reselling other sellers' hub listings here would make
 this endpoint hold their money, which the hub's seller-direct rails exist to avoid.
 
+## MCP Security history and directory links
+
+Connect to [MCP Security](https://modelmarket.dev/tools/mcp#security) over Streamable HTTP at
+`https://modelmarket.dev/tools/mcp/security`. Call `histor_changes_by_date` with
+`since`, optional inclusive `until` and one of `endpoint` (HTTPS), `name`, `package` or `targetId`.
+Optional `tool` and `field` filters work in both MCP and the [web form](https://modelmarket.dev/tools/histor-check).
+With HISTOR 0.14.42 use `argument` with `tool` to inspect one input property. Optional
+`operation` selects a change, and `fromType` or `toType` specifies the direction of a
+`type-changed` edit. Read events in `history.changes`, computed differences in
+`history.comparisons` and same-name alternatives in `history.relatedTargets`. Choose each
+alternative explicitly. A missing upstream filter echo is an error. [The example and evidence guide](../histor/docs/changes-by-date.md#find-the-edit-to-one-tool)
+explain coverage, scope and schema paths. The free comparison is separate from the paid API.
+
+The tools index offers Cursor JSON for SYMMARTYS (also EMPORION), domains, weather and security.
+When a directory still links to the index, an exact L’Atlas, ContextDog or Stork listing referrer promotes the
+matching guide. Origin-only referrers retain all choices. Only the directory label reaches the guide counter.
+Copy counts require a successful clipboard write. They do not measure installation or subsequent use.
+
 ## The A2MCP contract
 
 What OKX.AI calls, and what this server answers:

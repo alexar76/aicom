@@ -84,7 +84,7 @@ export function mountTools(app, { services, allow, countHistory, callerIdOf, ori
       const [status, body] = await service.handle(params,
                                                   { callerId: callerIdOf(ip), web: true });
       if (id === "histor-check" && body.history) {
-        const sample = Object.entries(DATED_EXAMPLE).every(([key, value]) => params[key] === value);
+        const sample = !params.tool && Object.entries(DATED_EXAMPLE).every(([key, value]) => params[key] === value);
         countHistory(req, sample, body.history.verdict, body.history.coverage);
       }
       return res.status(status).set("Cache-Control", "no-store").json(body);

@@ -11,7 +11,7 @@ const EXAMPLES = {
   symmartys: ["vat_check", { vat: "NL004495445B01" }],
   weather: ["weather_now", { latitude: 35.6762, longitude: 139.6503 }],
   domains: ["domain_quote", { domain: "example.com" }],
-  security: ["check_server", { server: "npm:@playwright/mcp" }],
+  security: ["histor_changes_by_date", {"endpoint":"https://modelmarket.dev/tools/mcp/emporion","since":"2026-12-03","until":"2026-12-03","tool":"company_lookup","field":"inputSchema"}],
   dev: ["package_check", { package: "pypi:requests" }],
   esim: ["esim_prices", { country: "JP" }],
 };
@@ -55,7 +55,7 @@ ${id === "x402" ? JOB_GUIDES : ""}
 ${setup(origin, id)}
 <ul class="checks">${tools}</ul>
 <p class="section-note">Free limits, shared by everyone: ${p.perMinute} tool calls a minute and ${p.perDay.toLocaleString("en-US")} a day (UTC). Past them a tool answers that the free capacity is used up${p.tools.some((t) => t.x402) ? ", and names the paid x402 route for agents with a wallet" : ""}.</p>
-${id === "security" ? `<p class="section-note">All five security tools are read-only. Requests are limited to 1 MB, and the published input schemas declare the tool-list and field bounds. WARDEN scans locally, without connecting to the target MCP server. HISTOR lookups use its stored observations. The x402 checker verifies signatures without submitting payments. There is no account, token or standing authorization to revoke. Call outcomes and refusal codes are counted in aggregate without retaining the submitted arguments. <a href="${PRIVACY}">Data handling and logs</a>.</p>` : ""}
+${id === "security" ? `<p class="section-note">All six security tools are read-only. Requests are limited to 1 MB, and the published input schemas declare the tool-list and field bounds. WARDEN scans locally, without connecting to the target MCP server. HISTOR uses stored observations. <a href="/tools/histor-check">Search by date and tool</a> to see which schema paths changed. The example shows a required argument changing from <code>number</code> to <code>company_number</code>. The x402 checker verifies signatures without submitting payments. There is no account, token or standing authorization to revoke. Call outcomes and refusal codes are counted in aggregate without retaining the submitted arguments. <a href="${PRIVACY}">Data handling and logs</a>.</p>` : ""}
 </section>`;
   }).join("\n");
   const body = `<header class="hero">

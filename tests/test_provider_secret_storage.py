@@ -328,3 +328,33 @@ def test_malformed_inline_config_does_not_echo_key_in_logs_or_validation(private
     assert issues
     assert CANARY not in json.dumps(issues)
     assert CANARY not in caplog.text
+
+
+def test_saving_the_same_config_again_keeps_the_file_containers_have_mounted(private_data):
+    """An atomic write gives a new inode; a container that binds the single file would keep the old one."""
+    path = private_data / "config" / "model_providers.yaml"
+    path.parent.mkdir(parents=True)
+    config = {"providers": {"openrouter_api": {"enabled": True, "api_key": CANARY, "models": ["m"]}}}
+    saved = save_provider_config(path, config)
+    first = path.stat()
+    assert save_provider_config(path, saved) == saved
+    assert (path.stat().st_ino, path.stat().st_mtime_ns) == (first.st_ino, first.st_mtime_ns)
+    path.chmod(0o644)  # an open file is still replaced by a private one
+    save_provider_config(path, saved)
+    assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    saved["providers"]["openrouter_api"]["models"] = ["n"]
+    save_provider_config(path, saved)
+    assert yaml.safe_load(path.read_text())["providers"]["openrouter_api"]["models"] == ["n"]
+
+
+def test_the_sync_at_start_changes_nothing_the_second_time(private_data):
+    from llm.persist_openrouter import sync_openrouter_provider_config
+
+    path = private_data / "config" / "model_providers.yaml"
+    path.parent.mkdir(parents=True)
+    path.write_text(yaml.safe_dump({"providers": {"openrouter_api": {"enabled": True, "api_key": CANARY}}}))
+    assert sync_openrouter_provider_config(api_key=CANARY)["ok"]
+    first = path.stat()
+    assert CANARY not in path.read_text()
+    assert sync_openrouter_provider_config(api_key=CANARY)["ok"]
+    assert (path.stat().st_ino, path.stat().st_mtime_ns) == (first.st_ino, first.st_mtime_ns)

@@ -2,7 +2,7 @@
 
 Generated products are untrusted code. Host execution is refused by default, including QA pytest/plugins, property checks, npm/pip build hooks, migrations, seeds and FastAPI previews. A subprocess, working directory, scrubbed environment and Python venv do not isolate host privileges.
 
-Use an isolated worker or the hardened Docker/Compose execution paths. A host-backed gate reports `generated_code_isolation_required` when it cannot run safely; it must not count that check as a pass. Static syntax/source inspection and already-built static previews remain available.
+Production runs them in the [isolated build worker](../scripts/ops/build-worker/README.md): a service on the factory's host that starts one throw-away gVisor container per command. The factory reaches it through one Unix socket and has no access to Docker. Without a worker, use the hardened Docker/Compose execution paths. A host-backed gate reports `generated_code_isolation_required` when it cannot run safely; it must not count that check as a pass. Static syntax/source inspection and already-built static previews remain available.
 
 ## What we enforce
 
@@ -11,6 +11,7 @@ Use an isolated worker or the hardened Docker/Compose execution paths. A host-ba
 | Browser | CSP on factory pages; sandbox iframe `sandbox` attribute where applicable |
 | API | Authenticated `/api/sandbox/*` routes; path traversal checks on file reads |
 | Host execution | Refused unless explicitly enabled for disposable private development; always refused in production, public demo or container-required mode |
+| Isolated worker | With `AIFACTORY_ISOLATED_WORKER_SOCKET` set, a job sees its own product directory and no other file of the factory, has no factory credentials, and leaves only through an HTTPS allow-list. Tests, checks and servers cannot change the product. The host is never used instead; if the worker is silent the pipeline waits |
 | Child processes | On the private local opt-in path, factory credentials, database URLs, publish tokens and Docker client credentials are still removed |
 | Preview Python | The optional private development venv separates packages only; it is never treated as a security boundary |
 | Preview proxy | Factory cookies, CSRF and factory-signed admin/customer Bearer tokens are never forwarded to generated applications; independent product Bearer tokens are preserved |
@@ -19,9 +20,9 @@ Use an isolated worker or the hardened Docker/Compose execution paths. A host-ba
 
 ## What we do **not** guarantee
 
-- **gVisor / Firecracker / Kata** — not deployed; Docker alone is not a separate kernel.
-- **A complete container adapter for every QA gate** — host-backed tests/builds fail closed until an isolated worker runs them.
-- **Universal outbound blocking** — the Compose preview path can enforce its isolation network; private local host execution has no network sandbox.
+- **A second boundary behind gVisor** — a flaw in gVisor is a flaw here; keep `runsc` current. Generated Compose stacks and deployments without the worker have Docker alone, which is not a separate kernel.
+- **Browser checks outside the factory** — Chromium opens generated pages inside the factory's container, in the browser's own sandbox.
+- **Universal outbound blocking** — the worker and the Compose preview path enforce theirs; private local host execution has no network sandbox.
 
 ## Threat assumptions
 
@@ -35,14 +36,14 @@ Only a private development host may explicitly set `AIFACTORY_UNSAFE_ALLOW_HOST_
 ## Hardening checklist (production)
 
 1. Run preview workers on a separate host or VM from payment/admin DB.
-2. Do not mount `/var/run/docker.sock` into the public API; keep Compose execution on a dedicated worker with a narrowly scoped Docker daemon.
+2. Install the isolated build worker and do not mount `/var/run/docker.sock` into the public API; keep Compose execution on a dedicated worker with a narrowly scoped Docker daemon.
 3. Set `AIFACTORY_SANDBOX_PREVIEW_ENABLED=0` if previews are not required.
 4. Cap upload sizes and disable arbitrary `pip install` in preview unless needed.
 5. Scan artifacts with the security agent gate before `COMPLETED`.
 6. Use read-only root filesystem + tmpfs for preview roots where possible.
 
 Related: `core/child_env.py`, `web/backend/services/sandbox_preview_env.py`,
-`core/generated_code_execution.py`, `web/backend/services/sandbox_compose_preview.py`, `security/sandbox_isolation.py`.
+`core/generated_code_execution.py`, `core/isolated_worker.py`, `web/backend/services/sandbox_compose_preview.py`, `security/sandbox_isolation.py`.
 
 ## Git metadata for generated products
 

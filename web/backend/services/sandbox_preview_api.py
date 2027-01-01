@@ -4,7 +4,7 @@ Optional live API preview for sandbox: run generated FastAPI on loopback and pro
 Security / ops:
   - Off by default (`AIFACTORY_SANDBOX_PREVIEW_API=1` to enable).
   - Binds **127.0.0.1** only — reachable only via same-host reverse proxy.
-  - Subprocess runs generated code (same trust model as pipeline QA running dev servers).
+  - The server runs in the isolated worker when one is configured (``core/isolated_worker.py``).
   - Auto-installs ``requirements.txt`` + common drivers (aiosqlite/asyncpg) before uvicorn.
   - Ephemeral Postgres via ``docker run`` when generated code requires PostgreSQL (needs Docker socket).
 
@@ -24,7 +24,8 @@ import time
 from pathlib import Path
 from typing import Any, Optional
 
-from core.generated_code_execution import GeneratedCodeIsolationRequired, require_host_execution_opt_in
+from core.generated_code_execution import GeneratedCodeIsolationRequired
+from core.isolated_worker import popen_generated, require_generated_code_execution
 from core.logging_utils import log_suppressed
 from web.backend.services.sandbox_docker import pick_loopback_port, stop_ephemeral_services
 from web.backend.services.sandbox_preview_env import build_fastapi_preview_env
@@ -335,7 +336,7 @@ def start_fastapi_preview(
         return None, None, "no_fastapi_entry"
 
     try:
-        require_host_execution_opt_in()
+        require_generated_code_execution()
     except GeneratedCodeIsolationRequired as exc:
         return None, None, str(exc)
 
@@ -412,10 +413,11 @@ def start_fastapi_preview(
         str(port),
     ]
     try:
-        proc = subprocess.Popen(
+        proc = popen_generated(
             cmd,
-            cwd=str(cwd),
+            cwd=cwd,
             env=env,
+            port=port,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             stdin=subprocess.DEVNULL,
@@ -455,7 +457,8 @@ def terminate_preview_process(proc: Optional[subprocess.Popen]) -> None:
     try:
         proc.terminate()
         try:
-            proc.wait(timeout=5)
+            # A job in the isolated worker also has a container to remove before its output arrives.
+            proc.wait(timeout=5 if proc.pid is not None else 20)
         except subprocess.TimeoutExpired:
             proc.kill()
     except Exception as e:

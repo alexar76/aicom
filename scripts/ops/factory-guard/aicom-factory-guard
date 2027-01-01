@@ -43,7 +43,10 @@ REQUIRED = ["docker-compose.yml", "docker-compose.host-docker.yml", "data/secret
 EXCLUDES = [".git", "node_modules", ".venv", "venv", "__pycache__", ".next", ".cache", ".npm", ".pytest_cache",
             ".mypy_cache", ".ruff_cache", "data/prometheus", "data/alien-monitor/universe/anvil-state",
             "*.db", "*.db-wal", "*.db-shm", "*.sqlite3", "*.sqlite3-wal", "*.sqlite3-shm", "*.part-*",
-            "anvil-state.unreadable-*", "anvil.log", "logs/*.log"]
+            "anvil-state.unreadable-*", "anvil.log", "logs/*.log",
+            # The factory keeps its two newest copies and deletes the rest (orchestrator/migrate.py). KEEP never
+            # deletes, so it gathered 27 of them, 5.65 GB, by 2027-01-01, and a repair would have put them all back.
+            "pipeline.db.bak.*"]
 ANVIL_STATE = "data/alien-monitor/universe/anvil-state/state.json"
 ANVIL_CONTAINER = "alien-monitor"
 ANVIL_UID = 10001  # the `monitor` user alien-monitor runs as

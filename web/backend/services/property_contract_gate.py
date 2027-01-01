@@ -61,7 +61,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from core.generated_code_execution import require_host_execution_opt_in
+from core.isolated_worker import popen_generated
 
 logger = logging.getLogger(__name__)
 
@@ -496,10 +496,10 @@ def run_properties(
 
     payload = json.dumps({"properties": properties})
     try:
-        require_host_execution_opt_in()
-        proc = subprocess.Popen(
+        proc = popen_generated(
             [sys.executable, "-c", _RUNNER, payload],
-            cwd=str(code_dir),
+            cwd=code_dir,
+            timeout=max(10.0, float(timeout_sec)) + 15,  # the limit below is the one that counts
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,

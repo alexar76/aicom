@@ -364,9 +364,9 @@ def import_failure_report(code_dir: Path, *, sandbox_id: str = "import-probe") -
     interpreter the preview uses recovers the real causes —
     ``NameError: name 'Boolean' is not defined  (app/models/source.py:16)``.
     """
-    import subprocess
     import sys
 
+    from core.isolated_worker import run_generated
     from web.backend.services.sandbox_preview_api import detect_fastapi_backend
     from web.backend.services.sandbox_preview_env import build_fastapi_preview_env
 
@@ -386,14 +386,7 @@ def import_failure_report(code_dir: Path, *, sandbox_id: str = "import-probe") -
             skip_heavy_setup=False,
         )
         python = prep.get("preview_python") or sys.executable
-        proc = subprocess.run(
-            [str(python), "-c", _IMPORT_SWEEP, module],
-            cwd=str(cwd),
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=240,
-        )
+        proc = run_generated([str(python), "-c", _IMPORT_SWEEP, module], cwd=cwd, env=env, timeout=240)
     except Exception as exc:
         return [f"import probe failed: {exc}"[:400]]
 
