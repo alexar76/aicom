@@ -3,6 +3,10 @@ import json
 from catalogue import LANG
 
 MESSAGES = """
+View plan on |Открыть тариф у |Ver plan en |Voir le forfait chez |查看套餐 ·\x20
+Check the latest prices with the sellers before choosing a plan.|Перед выбором тарифа уточните цены у продавцов.|Consulta los precios actualizados antes de elegir un plan.|Vérifiez les tarifs auprès des vendeurs avant de choisir.|选择套餐前，请向商家确认最新价格。
+Review the episode link and duration before requesting a quote.|Проверьте ссылку на выпуск и длительность перед запросом цены.|Comprueba el enlace del episodio y su duración antes de pedir el precio.|Vérifiez le lien et la durée de l’épisode avant de demander un devis.|询价前请核对节目链接和时长。
+Duration filled in. Paste the public recording link to get a quote.|Длительность уже указана. Вставьте публичную ссылку на запись для расчёта цены.|Ya tienes la duración. Pega el enlace público de la grabación para consultar el precio.|Durée renseignée. Collez le lien public de l’enregistrement pour obtenir un devis.|已填好时长。请粘贴录音的公开链接获取报价。
 1 / 3 · Loading OCR engine (4 MB)…|1 / 3 · Загрузка модуля OCR (4 МБ)…|1 / 3 · Descargando el motor OCR (4 MB)…|1 / 3 · Chargement du moteur OCR (4 Mo)…|1 / 3 · 下载 OCR 引擎（4 MB）…
 2 / 3 · Loading English data (3 MB)…|2 / 3 · Загрузка английской модели (3 МБ)…|2 / 3 · Descargando datos de inglés (3 MB)…|2 / 3 · Chargement des données pour l’anglais (3 Mo)…|2 / 3 · 下载英语模型（3 MB）…
 Use whole numbers for days and data. Enter zero if there are no downloads.|Введите целые числа. Без загрузок укажите ноль.|Usa números enteros y cero si no hay descargas.|Utilisez des entiers et zéro sans téléchargement.|请输入整数，无需下载时填零。

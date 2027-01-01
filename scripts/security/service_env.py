@@ -192,6 +192,15 @@ DENY = {
         # its local Hub database's adjacent peer-rejections.json for local listings.
         "AIMARKET_ORACLE_PAID_TIER_CREDENTIALS", "AIMARKET_FEDERATION_INDEX_WITNESSES",
         "AIMARKET_PEER_IDENTITY_ALIASES", "AIMARKET_PEER_REJECTIONS_FILE",
+        # Free trials, the buyer ids peers see, the hub's own-seller list and its did:web
+        # signature belong to the hub's server (sandbox_trials.py, peer_routing.py, config.py,
+        # ard.py). The Factory lists products into a hub database and serves none of these;
+        # the salt must stay with the hub, because whoever holds it can link its buyers.
+        "AIMARKET_BUYER_SALT", "AIMARKET_DID_WEB_AT_ORIGIN", "AIMARKET_MARKET_OWN_SELLERS",
+        "AIMARKET_SANDBOX_DATABASE_URL", "AIMARKET_SANDBOX_DB_PATH", "AIMARKET_SANDBOX_ENABLED",
+        "AIMARKET_SANDBOX_MAX_PER_IP_HOUR", "AIMARKET_SANDBOX_MAX_PER_VISITOR",
+        "AIMARKET_SANDBOX_MODEL_BACKED", "AIMARKET_SANDBOX_POLICY_PATH",
+        "AIMARKET_SANDBOX_QUOTA_WINDOW", "AIMARKET_TRIAL_RESALE_MAX_PRICE_USD",
         # A buyer's wallet key (see the hub's entry). Nothing in the Factory reads it, and its
         # PIPELINE_ namespace would otherwise let it through.
         "PIPELINE_WALLET_KEY",

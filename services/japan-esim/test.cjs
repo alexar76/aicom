@@ -76,7 +76,16 @@ const plansFixture = {checked: new Date().toISOString().slice(0, 16).replace('T'
     assert.match(await page.textContent('#pick'), /fits · \$4\.19 · Tutu 3 GB \/ 30 days/);
     assert.equal(await page.getAttribute('#plans tr[data-gb="5"] td[data-provider="atli"]', 'data-provider'), 'atli');
     assert.equal(await page.textContent('#plans tr[data-gb="5"] td[data-provider="atli"]'), '—');
+    const best = page.locator('#open-plan');
+    assert.equal(await best.getAttribute('href'),plansFixture.plans[1].tutu.url);
+    await best.evaluate(a=>a.addEventListener('click',e=>e.preventDefault()));
+    await Promise.all([page.waitForRequest(r=>r.url().includes('placement=recommendation')),best.click()]);
+    assert.equal(events.at(-1).provider,'tutu');
+    await page.fill('#extra','');
+    assert.equal(await best.count(),0);
+    await page.fill('#extra','250');
     await page.fill('#days', '40');
+    assert.equal(await best.count(),0);
     assert.match(await page.textContent('#pick'), /No single plan/);
     await page.fill('#days', '10');
     await page.fill('#daily', '1500');
@@ -147,6 +156,10 @@ const plansFixture = {checked: new Date().toISOString().slice(0, 16).replace('T'
     await page.waitForSelector('#plans:not([hidden])', {timeout: 5000});
     assert.equal(await page.inputValue('#daily'), '1500');
     assert.match(await page.textContent('#pick'), /Tutu 20 GB/);
+    assert.equal(await best.getAttribute('href'),plansFixture.plans[3].tutu.url);
+    await page.evaluate(()=>{ const now=Date.now(); Date.now=()=>now+49*3600000;
+      document.dispatchEvent(new Event('visibilitychange')); });
+    assert.equal(await best.count(),0);
     assert.deepEqual(errors, []);
     console.log('Passed price, expiry, failure, link, attribution and layout checks');
   } finally { await browser.close(); }

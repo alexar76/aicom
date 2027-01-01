@@ -116,6 +116,11 @@ def health(port):
     return probe(port)[0]
 
 
+def same_fleet(row, baseline):
+    """A release may change the version in /health. Every other member must equal the incumbent's."""
+    return isinstance(row, dict) and {**row, "version": None} == {**baseline, "version": None}
+
+
 def serving(port, baseline):
     try:
         return probe(port) == (baseline, None)
@@ -147,6 +152,7 @@ def transfer(old, new, directory, site, expected, src, dst, devices, *, legacy=F
         legacy_lock(old, directory)
     require(locked(directory), "incumbent does not own the volume")
     start = time.monotonic()
+    fresh = {}
     run("docker", "start", new, timeout=60)
 
     def listening():
@@ -155,8 +161,9 @@ def transfer(old, new, directory, site, expected, src, dst, devices, *, legacy=F
             row, marker = probe(dst)
         except (OSError, ValueError):
             return False
-        require(row == baseline and re.fullmatch("[0-9a-f]{24}", marker or ""),
+        require(same_fleet(row, baseline) and re.fullmatch("[0-9a-f]{24}", marker or ""),
                 "standby health or marker mismatch")
+        fresh.update(row)
         return True
 
     deadline = start + 420
@@ -166,14 +173,14 @@ def transfer(old, new, directory, site, expected, src, dst, devices, *, legacy=F
     require(inspect(old, directory, src, incumbent)["Running"] and locked(directory), "lost incumbent")
     require(serving(src, baseline), "incumbent preflight failed")
     row, marker = probe(dst)
-    require(row == baseline and re.fullmatch("[0-9a-f]{24}", marker or ""), "standby lost")
+    require(row == fresh and re.fullmatch("[0-9a-f]{24}", marker or ""), "standby lost")
     require(site.read_bytes() == expected, "nginx site changed during warmup")
     warmed = time.monotonic()
     reload_site(site, expected, updated)
     try:
         wait(lambda: routed(marker), 4, "new nginx workers did not reach standby")
         require(inspect(new, directory, dst)["Running"] and locked(directory)
-                and probe(dst) == (baseline, marker), "standby lost")
+                and probe(dst) == (fresh, marker), "standby lost")
     except BaseException:
         reload_site(site, updated, expected)
         raise
@@ -182,13 +189,14 @@ def transfer(old, new, directory, site, expected, src, dst, devices, *, legacy=F
     exited = inspect(old, directory, src, incumbent)
     require(exited["Status"] == "exited" and exited["ExitCode"] in (0, 143)
             and not exited["OOMKilled"], "unclean exit")
-    wait(lambda: serving(dst, baseline) and locked(directory), 15, "new owner not healthy")
+    wait(lambda: serving(dst, fresh) and locked(directory), 15, "new owner not healthy")
     require(inspect(new, directory, dst)["Running"], "replacement exited")
     end = time.monotonic()
     return {
         "warm_s": round(warmed - start, 3), "reload_s": round(draining - warmed, 3),
         "drain_and_activate_s": round(end - draining, 3), "standby_health": 200,
         "old_exit": exited["ExitCode"], "from_port": src, "to_port": dst,
+        "from_version": baseline.get("version"), "to_version": fresh.get("version"),
     }
 
 

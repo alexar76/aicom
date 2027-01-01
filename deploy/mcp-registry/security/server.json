@@ -3,8 +3,8 @@
   "name": "dev.modelmarket/mcp-security",
   "title": "MCP security checks — WARDEN and HISTOR",
   "description": "Check an MCP server by its address, scan tool definitions, count tool-list tokens. Free.",
-  "version": "1.0.10",
-  "websiteUrl": "https://modelmarket.dev/tools/",
+  "version": "1.0.11",
+  "websiteUrl": "https://modelmarket.dev/tools/mcp?from=registry#security",
   "remotes": [
     {
       "type": "streamable-http",
@@ -14,8 +14,8 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "addonDeclaration": {
-        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/mcp-security/by-hash/d547c02ac29c0e7479c010927bdf3c877e6a3118513144ff1188f17be383b590.json",
-        "hash": "sha256:d547c02ac29c0e7479c010927bdf3c877e6a3118513144ff1188f17be383b590"
+        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/mcp-security/by-hash/4cd6019269d6bb628a347249372ddadd419a15a2d4c13f1f0b449c12513a38a7.json",
+        "hash": "sha256:4cd6019269d6bb628a347249372ddadd419a15a2d4c13f1f0b449c12513a38a7"
       }
     }
   }

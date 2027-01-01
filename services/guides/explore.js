@@ -2,8 +2,9 @@
 const byId = id => document.getElementById(id);
 const tool = document.body.dataset.tool;
 // portal.js checks the entry channel and tags the links. Read its result when an event fires.
-function eventHit(action) {
+function eventHit(action, placement) {
   const params = new URLSearchParams({page:tool,action});
+  if (placement) params.set('placement',placement);
   if (window.mmPlacement) params.set('from',window.mmPlacement);
   if(document.documentElement.lang!=='en') params.set('lang',document.documentElement.lang);
   fetch('/services/event?' + params, {keepalive:true, credentials:'omit', cache:'no-store'}).catch(()=>{});
@@ -97,6 +98,7 @@ function planner() {
   function update() {
     cells.forEach(c=>c.classList.remove('match'));
     const pick = byId('pick');
+    byId('open-plans')?.remove();
     byId('budget').textContent = '—';
     if (fields.some(f=>!f.value || !f.validity.valid)) {
       pick.textContent = 'Use whole numbers for days and data. Enter zero if there are no downloads.';
@@ -105,7 +107,7 @@ function planner() {
     const [days,daily,extra] = fields.map(f=>f.valueAsNumber);
     const total = days*daily+extra;
     byId('budget').textContent = total.toLocaleString('en-US')+' MB · '+days+(days===1?' day':' days');
-    if (!Number.isFinite(checked) || Date.now()-checked > 48*3600000) {
+    if (!Number.isFinite(checked) || checked > Date.now()+60000 || Date.now()-checked > 48*3600000) {
       pick.textContent = 'These prices are over two days old. Check both sellers for current offers.';
       return;
     }
@@ -115,12 +117,22 @@ function planner() {
       return;
     }
     const best = Math.min(...offers.map(c=>Number(c.dataset.cents)));
+    const actions = document.createElement('div');
+    actions.id = 'open-plans';
     const names = offers.filter(c=>Number(c.dataset.cents)===best).map(c=>{
       c.classList.add('match');
       const plan = c.parentNode.dataset;
+      const link = c.querySelector('a').cloneNode(false);
+      link.className = 'button';
+      link.rel = 'sponsored noopener noreferrer';
+      link.textContent = 'View plan on ' + (c.cellIndex===1?'Tutu':'Atli') + ' · $' + (best/100).toFixed(2) + ' ↗';
+      link.addEventListener('click', track);
+      link.addEventListener('auxclick', track);
+      actions.append(link);
       return (c.cellIndex===1?'Tutu':'Atli')+' '+plan.gb+' GB / '+plan.days+' days';
     });
     pick.textContent = 'Lowest listed price that fits · $'+(best/100).toFixed(2)+' · '+names.join(' or ');
+    pick.parentElement.after(actions);
   }
   let estimated = false;
   fields.forEach(f=>f.oninput=event=>{
@@ -130,7 +142,22 @@ function planner() {
       eventHit('estimate');
     }
   });
-  cells.forEach(c=>c.querySelector('a').onclick=e=>eventHit(e.currentTarget.dataset.action));
+  function track(e) {
+    if (e.type==='auxclick' && e.button!==1) return;
+    const recommendation = e.currentTarget.parentElement.id==='open-plans';
+    if (recommendation && Date.now()-checked > 48*3600000) {
+      e.preventDefault();
+      update();
+      return;
+    }
+    eventHit(e.currentTarget.dataset.action, recommendation ? 'recommendation' : 'table');
+  }
+  cells.forEach(c=>{
+    c.querySelector('a').addEventListener('click',track);
+    c.querySelector('a').addEventListener('auxclick',track);
+  });
+  document.addEventListener('visibilitychange',update);
+  window.addEventListener('pageshow',update);
   const accent = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#176753';
   byId('shareTrip')?.addEventListener('click', () => shareTrip(fields, accent, () => eventHit('share-trip')));
   update();

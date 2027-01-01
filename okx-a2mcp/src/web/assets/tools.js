@@ -25,15 +25,24 @@
   }
 
   // Copy buttons on every code block, as on the rest of the site.
-  function copyButton(getText, ui) {
+  function copyButton(getText, ui, pre) {
     var btn = h("button", { type: "button", class: "copy", text: (ui && ui.copy) || "copy" });
     btn.addEventListener("click", function () {
-      if (!navigator.clipboard) return;
+      function manual() {
+        if (!pre) return;
+        var range = document.createRange();
+        range.selectNodeContents(pre);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        btn.textContent = "Copy selected text";
+      }
+      if (!navigator.clipboard) return manual();
       navigator.clipboard.writeText(getText()).then(function () {
         btn.textContent = (ui && ui.copied) || "copied";
         btn.classList.add("done");
+        if (pre && pre.dataset.copyKind) guideEvent(pre.closest("[data-profile]"), "copy-" + pre.dataset.copyKind);
         setTimeout(function () { btn.textContent = (ui && ui.copy) || "copy"; btn.classList.remove("done"); }, 1400);
-      }, function () {});
+      }, manual);
     });
     return btn;
   }
@@ -42,12 +51,54 @@
     var wrap = h("div", { class: "pre-wrap" });
     pre.parentNode.insertBefore(wrap, pre);
     wrap.appendChild(pre);
-    wrap.appendChild(copyButton(function () { return pre.innerText; }, ui));
+    var btn = copyButton(function () { return pre.textContent; }, ui, pre);
+    if (pre.dataset.copyKind) btn.setAttribute("aria-label", "Copy " + pre.dataset.copyKind + " for " + pre.closest("[data-profile]").id);
+    wrap.appendChild(btn);
   }
 
   var dataEl = document.getElementById("tool-data");
   var D = dataEl ? JSON.parse(dataEl.textContent) : null;
   document.querySelectorAll("main pre").forEach(function (pre) { wrapPre(pre, D && D.ui); });
+  var from = new URLSearchParams(location.search).get("from");
+  var guideSource = ["registry", "registry-emporion", "tools", "atlas"].includes(from) ? from : "direct";
+  if (/^https:\/\/(www\.)?latlas\.dev\//i.test(document.referrer)) {
+    guideSource = from === "registry-emporion" ? "atlas-emporion" : "atlas";
+    // Existing listings still point to the tools index. Carry only the referring site's label.
+    document.querySelectorAll('.mcp-links a[href^="/tools/mcp?from=tools#"]').forEach(function (link) {
+      link.search = "?from=atlas";
+    });
+  }
+  var guideQuery = "?from=" + guideSource;
+  function guideEvent(card, action) {
+    if (!card || !card.dataset.profile) return;
+    fetch("/tools/mcp/guide/" + card.dataset.profile + "/" + action + guideQuery,
+      { method: "POST", credentials: "omit", referrerPolicy: "no-referrer", keepalive: true }).catch(function () {});
+  }
+  if (document.querySelector("[data-profile]")) {
+    function opened() { guideEvent(document.getElementById(location.hash.slice(1)), "open"); }
+    window.addEventListener("hashchange", opened);
+    opened();
+    document.querySelectorAll("[data-demo]").forEach(function (button) {
+      var card = button.closest("[data-profile]");
+      var output = card.querySelector("output");
+      button.hidden = false;
+      button.addEventListener("click", async function () {
+        button.disabled = true;
+        output.textContent = "Running sample…";
+        try {
+          var res = await fetch("/tools/mcp/" + card.dataset.profile + guideQuery + "&demo=guide", {
+            method: "POST", headers: { "content-type": "application/json" },
+            body: card.querySelector('[data-copy-kind="example"]').textContent
+          });
+          var rpc = await res.json();
+          var reply = rpc.result;
+          var content = reply && (reply.structuredContent || reply.content);
+          output.textContent = JSON.stringify(content || rpc.error || rpc, null, 2);
+        } catch (e) { output.textContent = "The sample could not run. Try again shortly."; }
+        finally { button.disabled = false; }
+      });
+    });
+  }
   if (!D) return;
 
   var UI = D.ui, L = D.labels, TOOL = D.tool;
@@ -57,6 +108,12 @@
   var note = document.getElementById("example-note");
   var source = TOOL === "histor-check" ? new URLSearchParams(window.location.search).get("from") : null;
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var blog = /^blog-(description-edits|observer-comparison)$/.test(source);
+  if (blog) document.querySelectorAll(".lang-menu a[hreflang]").forEach(function (link) {
+    link.search = "?from=" + source;
+  });
+  var datedExample = D.history && D.history.exampleQuery;
 
   function field(name) { return form.elements.namedItem(name); }
   function val(name) { var f = field(name); return f ? f.value : ""; }
@@ -158,11 +215,17 @@
     "histor-check": function () {
       var q = val("query").trim();
       if (!q) throw fail(UI.errEmpty);
-      if (/^https?:\/\//i.test(q)) return { endpoint: q.replace(/^http:/i, "https:") };
-      var head = q.split("/")[0];
-      // Registry names are reverse-DNS (io.github.owner/server); a host name reads the other way.
-      if (/^(io|com|dev|ai|net|org|app|co|me|sh|xyz)\./i.test(head) || head.indexOf(".") < 0) return { name: q };
-      return { endpoint: "https://" + q };
+      var query, head = q.split("/")[0];
+      if (/^(npm|pypi):/i.test(q)) query = { package: q };
+      else if (/^https?:\/\//i.test(q)) query = { endpoint: q.replace(/^http:/i, "https:") };
+      else if (/^(io|com|dev|ai|net|org|app|co|me|sh|xyz)\./i.test(head) || head.indexOf(".") < 0) query = { name: q };
+      else query = { endpoint: "https://" + q };
+      var since = val("since"), until = val("until");
+      if (!field("since").validity.valid || !field("until").validity.valid ||
+          (until && (!since || until < since))) throw fail(D.history.invalid);
+      if (since) query.since = since;
+      if (until) query.until = until;
+      return query;
     },
   };
 
@@ -368,7 +431,41 @@
   }
 
   var HISTOR_KIND = { "no-digest": "info", "not-listed": "warn", "not-observed": "warn" };
+  function drawHistory(data) {
+    var t = D.history, target = data.target || {};
+    var out = [verdictHead(data.verdict === "unknown" ? "warn" : "info", t[data.verdict], t[data.coverage])];
+    function reading(row) {
+      if (!row) return t.missing;
+      return [row.observedAt, row.status === "ok" ? row.toolCount + " " + L.tools : row.status,
+        row.protocolVersion, row.access && row.access.method].filter(Boolean).join(" · ");
+    }
+    out.push(section(target.name || L.server, kv([
+      ["UTC", data.window.since + " → " + data.window.until],
+      ["endpoint", target.endpoint, true], [t.before, reading(data.before)], [t.after, reading(data.after)],
+      [L.tools, (data.toolCounts || []).map(function (r) { return r.count; }).join(" → ") + (data.reasons.includes("count-limit") ? " …" : "")],
+      [t.gaps, data.reasons.join(", ")],
+      [L.page, /^https:\/\/histor\.modelmarket\.dev\/s\/[a-f0-9]{16}$/.test(target.page) ?
+        h("a", { href: target.page, text: "HISTOR ↗", rel: "noopener", target: "_blank" }) : null]
+    ])));
+    if (data.candidates) out.push(section(t.choose, data.candidates.map(function (item) {
+      return h("p", null, code(item.endpoint));
+    })));
+    if (data.sameAtBounds && data.verdict === "changed") out.push(h("p", { text: t.reverted }));
+    data.changes.forEach(function (event) {
+      var lines = [];
+      if (event.added.length) lines.push("+ " + event.added.join(", "));
+      if (event.removed.length) lines.push("− " + event.removed.join(", "));
+      event.modified.forEach(function (m) { lines.push("~ " + m.tool + " · " + m.fields.join(", ")); });
+      if (event.truncated) lines.push("…");
+      out.push(section(event.observedAt, h("div", { class: "diff", text: lines.join("\n") }),
+        /^https:\/\/histor\.modelmarket\.dev\/(log\/)?api\/v1\/changes\/[0-9]+$/.test(event.url)
+          ? h("a", { href: event.url, text: t.evidence + " ↗", target: "_blank", rel: "noopener" }) : null));
+    });
+    return out;
+  }
+
   function drawHistor(body) {
+    if (body.history) return drawHistory(body.history);
     var c = body.check || {};
     var state = c.match || "";
     var out = [verdictHead(HISTOR_KIND[state] || "info", (L.state && L.state[state]) || state,
@@ -515,7 +612,9 @@
     result.setAttribute("aria-busy", "true");
     // Attribute custom inputs only. Loading the built-in example also runs the form.
     var api = D.api;
-    if (/^blog-(description-edits|observer-comparison)$/.test(source) && body.endpoint !== D.example.query) {
+    var demo = blog && (body.endpoint === D.example.query && !body.since ||
+      body.endpoint === datedExample.endpoint && body.since === datedExample.since && body.until === datedExample.until);
+    if (blog && !demo) {
       api += "?from=" + source;
     }
     fetch(api, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
@@ -540,6 +639,17 @@
       });
   }
 
+  if (TOOL === "histor-check") {
+    field("since").max = field("until").max = new Date().toISOString().slice(0, 10);
+    document.getElementById("date-example").addEventListener("click", function () {
+      field("query").value = datedExample.endpoint;
+      field("since").value = datedExample.since;
+      field("until").value = datedExample.until;
+      note.hidden = true;
+      run();
+    });
+    form.addEventListener("input", function () { note.hidden = true; });
+  }
   form.addEventListener("submit", function (e) { e.preventDefault(); run(); });
   form.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); }
@@ -554,7 +664,7 @@
     else if (TOOL === "mcp-diff") { fill("old", ex.old); fill("new", ex.new); }
     else if (TOOL === "warden-scan") { fill("tools", ex.tools); }
     else if (TOOL === "tool-list-cost") { fill("tools", ""); fill("server", ex.server); }
-    else { fill("query", ex.query); }
+    else { fill("query", ex.query); fill("since", ""); fill("until", ""); }
     note.hidden = false;
     run();
   });

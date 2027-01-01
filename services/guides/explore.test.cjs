@@ -19,7 +19,7 @@ assert.equal(pages.length,44);
   const errors=[], events=[];
   page.on('pageerror',err=>errors.push(err.message));
   page.on('response',res=>{if(res.status()>=400) errors.push(res.url())});
-  if (!live) await page.clock.setFixedTime(new Date('2026-12-17T09:00:00Z'));
+
   await page.route('**/*',async r=>{
     const req=r.request(), u=new URL(req.url());
     if (u.protocol==='blob:') return r.continue();
@@ -32,7 +32,7 @@ assert.equal(pages.length,44);
     }
     if (!u.href.startsWith(root)||req.method()!=='GET') throw Error(u.href);
     if(u.pathname==='/services/event'){
-      assert.match(u.search,/^\?page=[a-z-]+&action=(download|copy|tutu|atli|share-trip|estimate)(&from=shop-home)?$/);
+      assert.match(u.search,/^\?page=[a-z-]+&action=(download|copy|tutu|atli|share-trip|estimate)(&placement=(table|recommendation))?(&from=shop-home)?$/);
       events.push(u.search);
       return r.fulfill({status:204});
     }
@@ -46,6 +46,11 @@ assert.equal(pages.length,44);
   for(const url of pages){
     const key=url.slice(root.length);
     await page.setViewportSize({width:1280,height:840});
+    if (!live && key.startsWith('esim/')) {
+      // Country fixtures were captured on different days. Evaluate each at its own publication time.
+      const timestamp=fs.readFileSync(path.join(out,key+'.html'),'utf8').match(/<time datetime="([^"]+)"/)[1];
+      await page.clock.setFixedTime(new Date(timestamp));
+    }
     const res=await page.goto(url);
     assert.equal(res.status(),200,key);
     assert.equal(await page.getAttribute('link[rel=canonical]','href'),url);
@@ -78,7 +83,12 @@ assert.equal(pages.length,44);
       assert.match(await val('pick'),/30 days/);
       const cheapest=await page.locator('tr[data-days="30"] td[data-cents]').evaluateAll(cs=>Math.min(...cs.map(c=>+c.dataset.cents)));
       assert.equal(+(await page.locator('.match').first().getAttribute('data-cents')),cheapest);
-      await page.fill('#days','31'); assert.match(await val('pick'),/No single/);
+      assert.deepEqual(await page.locator('#open-plans a').evaluateAll(as=>as.map(a=>a.href)),
+                       await page.locator('td.match a').evaluateAll(as=>as.map(a=>a.href)));
+      const plan = page.locator('#open-plans a').first();
+      await plan.evaluate(a=>a.addEventListener('click',e=>e.preventDefault()));
+      await Promise.all([page.waitForRequest(r=>r.url().includes('placement=recommendation')),plan.click()]);
+      await page.fill('#days','31'); assert.equal(await page.locator('#open-plans a').count(),0); assert.match(await val('pick'),/No single/);
       await page.fill('#days','0'); assert.match(await val('pick'),/whole/);
       await page.evaluate(()=>document.querySelector('a[data-action=tutu]').addEventListener('click',e=>e.preventDefault()));
       await page.locator('a[data-action=tutu]').first().click();
@@ -124,7 +134,7 @@ assert.equal(pages.length,44);
   const offer=page.locator('a[data-action=atli]').first();
   assert.ok(!(await offer.getAttribute('href')).includes('shop-home'));
   await offer.evaluate(a=>a.addEventListener('click',e=>e.preventDefault()));
-  const hit=page.waitForRequest(r=>r.url().endsWith('page=france&action=atli&from=shop-home'));
+  const hit=page.waitForRequest(r=>r.url().endsWith('page=france&action=atli&placement=table&from=shop-home'));
   await offer.click();
   await hit;
   // A free tool outside the travel section reports the channel too.
@@ -136,7 +146,7 @@ assert.equal(pages.length,44);
   await page.goto(root+'esim/france?from=shop-home&from=private');
   assert.ok(!(await page.getAttribute('.countries a[href*="/germany"]','href')).includes('?'));
   assert.ok(events.some(e=>e.endsWith('=download')));
-  assert.ok(events.some(e=>e.endsWith('=tutu')));
+  assert.ok(events.some(e=>e.includes('action=tutu&placement=table')));
   assert.ok(events.some(e=>e.endsWith('=estimate')));
   assert.deepEqual(errors,[]);
   console.log('PASS',pages.length,'pages, four widths, canonical URLs, prices, six tools, file privacy and events');

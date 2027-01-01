@@ -6,6 +6,8 @@ import { HEARTH_TOOLS } from "../hearth.js";
 
 const BASE_USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 
+export const DATED_EXAMPLE = { endpoint: "https://dietitians.fyi/mcp", since: "2026-12-01", until: "2026-12-22" };
+
 export const EXAMPLES = {
   "x402-check": {
     // A Base mainnet payment signed with Base Sepolia's token name ("USDC", not "USD Coin"), by a

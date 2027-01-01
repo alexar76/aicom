@@ -116,6 +116,17 @@ def test_standby_is_not_the_volume_owner(monkeypatch):
         assert h.available(9320, 1155) == (marker is None)
 
 
+def test_a_release_may_change_only_the_version():
+    """1 January 2027: GAIA 0.6.1 -> 0.6.2 was refused although the standby was fine."""
+    old = {"status": "ok", "service": "gaia", "version": "0.6.1", "devices": 1239, "sim_control": False}
+    assert h.same_fleet({**old, "version": "0.6.2"}, old)
+    assert h.same_fleet(dict(old), old)
+    for other in ({"devices": 1238}, {"status": "starting"}, {"sim_control": True}, {"extra": 1}):
+        assert not h.same_fleet({**old, "version": "0.6.2", **other}, old)
+    assert not h.same_fleet({k: v for k, v in old.items() if k != "devices"}, old)
+    assert not h.same_fleet(None, old)
+
+
 @pytest.mark.parametrize("route_ok", [False, True])
 def test_stop_requires_tls_marker_and_activation_requires_its_removal(tmp_path, monkeypatch, route_ok):
     site = tmp_path / "nginx.conf"

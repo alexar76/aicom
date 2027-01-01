@@ -34,6 +34,8 @@ test("every door, the old address included, has a card that passes the v1 schema
       assert.equal(card.remotes[0].url, `https://modelmarket.dev/tools/mcp/${address}`);
       const init = await (await fetch(`${s.base}/${address}`, { method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18" } }) })).json();
+      assert.equal(card.websiteUrl, "https://modelmarket.dev/tools/mcp#" + (address === "emporion" ? "symmartys" : address));
+      assert.equal(init.result.serverInfo.websiteUrl, card.websiteUrl);
       assert.equal(card.version, init.result.serverInfo.version);
       assert.equal(card.title, init.result.serverInfo.title);
       assert.ok(card.remotes[0].supportedProtocolVersions.includes(init.result.protocolVersion));

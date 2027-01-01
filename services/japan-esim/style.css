@@ -116,3 +116,7 @@ footer{font-size:12px}
 .bar h2{font-size:17px}
 #plans .inputs{grid-template-columns:1fr}
 }
+
+#open-plan,#open-plans .button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;max-width:100%;margin:12px 0 0;padding:10px 16px;border-radius:10px;background:var(--accent,#176753);color:#fff;font-weight:650;line-height:1.35;text-decoration:none;text-align:center;overflow-wrap:anywhere;box-sizing:border-box}
+#open-plan:hover,#open-plans .button:hover{background:#104e40}
+#open-plans{display:flex;flex-wrap:wrap;gap:0 10px}

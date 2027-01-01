@@ -73,6 +73,22 @@ function historCheck({ historUrl, fetchImpl, timeoutMs, freePerMinute = 200, now
       if (!NAME_RE.test(name)) return [400, failure(service, "bad_name", "name must be a registry name like io.github.owner/server")];
       query = { name };
     }
+    const dated = ctx.web && !ctx.paid && ("since" in params || "until" in params);
+    if (dated) {
+      const { since, until } = params;
+      const isDay = (day) => typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day)
+        && Number.isFinite(Date.parse(day)) && new Date(day).toISOString().startsWith(day);
+      if (!isDay(since) || (until !== undefined && (!isDay(until) || until < since))
+          || (until || since) > new Date(now()).toISOString().slice(0, 10)) {
+        return [400, failure(service, "bad_dates", "Use YYYY-MM-DD in UTC, since through until, up to today")];
+      }
+      if ([name, endpoint, pkg].filter(Boolean).length !== 1 || /[?#]/.test(endpoint)
+          || (endpoint && (new URL(endpoint).username || new URL(endpoint).password))) {
+        return [400, failure(service, "bad_target", "Give one server without credentials, query or fragment")];
+      }
+      query.since = since;
+      if (until) query.until = until;
+    }
     if (!ctx.paid && !freeAllowed()) {
       return [429, failure(service, "free_capacity", "free checks are at capacity this minute; retry shortly, or use the paid x402 route")];
     }
@@ -83,7 +99,7 @@ function historCheck({ historUrl, fetchImpl, timeoutMs, freePerMinute = 200, now
     let res;
     for (let attempt = 1; attempt <= HISTOR_ATTEMPTS && !res; attempt++) {
       try {
-        res = await fetchImpl(`${historUrl}/api/v1/check`, {
+        res = await fetchImpl(`${historUrl}/api/v1/${dated ? "changes-by-date" : "check"}`, {
           method: "POST",
           headers: {
             "content-type": "application/json",
@@ -104,8 +120,17 @@ function historCheck({ historUrl, fetchImpl, timeoutMs, freePerMinute = 200, now
     if (res.status === 429) return [429, failure(service, "rate_limited", "too many checks; slow down")];
     let body;
     try { body = await res.json(); } catch { body = null; }
+    if (dated && res.status === 400) return [400, failure(service, "bad_history_query", "Check the server and UTC dates")];
     if (!res.ok || !body || typeof body !== "object") {
       return [502, failure(service, "upstream_error", `HISTOR answered ${res.status}`)];
+    }
+    if (dated) {
+      if (body.type !== "histor.changes-by-date/v1" || !["changed", "unchanged", "unknown"].includes(body.verdict)
+          || !["none", "partial", "complete"].includes(body.coverage)
+          || !body.window || !Array.isArray(body.changes) || !Array.isArray(body.reasons)) {
+        return [502, failure(service, "upstream_error", "Invalid HISTOR history response")];
+      }
+      return [200, ok(service, { source: historUrl, history: body })];
     }
     return [200, ok(service, { source: historUrl, check: body })];
   };

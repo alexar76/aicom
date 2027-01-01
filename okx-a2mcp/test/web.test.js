@@ -313,3 +313,51 @@ test("vet402 badge: /tools/badge/vet402.svg serves the copy with its own CSP, an
     assert.equal(res.headers.get("cache-control"), "no-store");
   } finally { await none.close(); }
 });
+
+test("all five index pages and directory entries lead to a usable MCP profile", async () => {
+  const { call, close } = await serve({ hubApiKey: "hk" });
+  try {
+    const docs = await (await call("/tools/mcp")).text();
+    for (const id of ["symmartys", "emporion", "weather", "domains", "security"]) {
+      const file = new URL("../../deploy/mcp-registry/" + id + "/server.json", import.meta.url);
+      const entry = JSON.parse(readFileSync(file, "utf8"));
+      const link = new URL(entry.websiteUrl);
+      const profile = id === "emporion" ? "symmartys" : id;
+      assert.equal(link.pathname + link.hash, "/tools/mcp#" + profile);
+      assert.equal(link.searchParams.get("from"), id === "emporion" ? "registry-emporion" : "registry");
+      const section = docs.split('data-profile="' + profile + '"')[1].split("</section>")[0];
+      for (const kind of ["url", "config", "vscode", "example"]) assert.ok(section.includes('data-copy-kind="' + kind + '"'));
+      for (const lang of LANGS) {
+        const html = await (await call(pathFor(lang))).text();
+        assert.ok(html.includes("/tools/mcp?from=tools#" + profile));
+      }
+    }
+  } finally { await close(); }
+});
+
+test("date lookup forwards only the selected server and UTC dates and rejects invalid ranges", async () => {
+  const calls = [];
+  const { call, close } = await serve({ now: () => Date.parse("2027-01-01T12:00:00Z"),
+    fetchImpl: async (url, init) => {
+      calls.push({ url, body: JSON.parse(init.body) });
+      return json(200, { type: "histor.changes-by-date/v1", verdict: "unknown", coverage: "none",
+        window: {}, changes: [], reasons: ["no-baseline"] });
+    } });
+  try {
+    const path = "/tools/api/histor-check";
+    const query = { package: "npm:@playwright/mcp", since: "2026-12-01", until: "2026-12-22" };
+    const result = await call(path, post({ ...query, other: "ignored" }));
+    assert.equal(result.status, 200);
+    assert.equal((await result.json()).history.verdict, "unknown");
+    assert.match(calls[0].url, /\/api\/v1\/changes-by-date$/);
+    assert.deepEqual(calls[0].body, query);
+    const stats = (await (await call("/tools/mcp/_counters")).json()).counters;
+    assert.deepEqual(stats["histor:web:dates:custom:unknown:none"], { node: 1 });
+    for (const bad of [{ since: null }, { since: "2026-02-29" }, { until: "2026-11-30" },
+      { since: undefined }, { until: "2027-01-02" }, { name: "duplicate" },
+      { package: undefined, endpoint: "https://a.example/mcp?token=secret" }]) {
+      assert.equal((await call(path, post({ ...query, ...bad }))).status, 400);
+    }
+    assert.equal(calls.length, 1);
+  } finally { await close(); }
+});

@@ -16,8 +16,9 @@ const summary = document.querySelector('#summary');
 const money = cents => '$' + (cents / 100).toFixed(2);
 let expiryTimer;
 
-function logEvent(provider, action) {
+function logEvent(provider, action, placement) {
   const params = new URLSearchParams({from: source, action, provider});
+  if (placement) params.set('placement', placement);
   if (channel) params.set('ch', channel);
   fetch('/services/esim/japan/event?' + params, {keepalive: true, cache: 'no-store'}).catch(() => {});
 }
@@ -128,7 +129,7 @@ for (const provider of providers) {
       render();
       return;
     }
-    logEvent(provider, 'outbound');
+    logEvent(provider, 'outbound', 'card');
   }
   link.addEventListener('click', track);
   link.addEventListener('auxclick', track);
@@ -219,6 +220,28 @@ async function shareTrip(fields, accent, onEvent) {
 const plansBox = document.querySelector('#plans');
 const PLAN_LINKS = {tutu: 'https://tutuesim.com/en/esim/japan/?src=aimarket&plan=', atli: 'https://app.heyatli.com/explore/jp/'};
 let catalogue = [];
+let catalogueTime;
+function freshCatalogue() {
+  const age = Date.now() - catalogueTime;
+  return Number.isFinite(age) && age >= -60000 && age <= 48 * 3600000;
+}
+function trackPlan(link, provider, placement) {
+  function clicked(event) {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    if (placement === 'recommendation' && !freshCatalogue()) {
+      event.preventDefault();
+      fitPlan();
+      return;
+    }
+    logEvent(provider, 'outbound', placement);
+  }
+  link.addEventListener('click', clicked);
+  link.addEventListener('auxclick', clicked);
+}
+for (const link of document.querySelectorAll('#faq a[href]')) {
+  if (link.hostname === 'tutuesim.com') trackPlan(link, 'tutu', 'faq');
+  if (link.hostname === 'heyatli.com') trackPlan(link, 'atli', 'faq');
+}
 
 function plainPlan(raw) {
   if (!Number.isInteger(raw.gb) || !Number.isInteger(raw.days) || raw.gb < 1 || raw.days < 1) throw Error('Unexpected plan');
@@ -235,17 +258,24 @@ function plainPlan(raw) {
 }
 
 function fitPlan() {
-  const [days, daily, extra] = ['#days', '#daily', '#extra'].map(id => Number(plansBox.querySelector(id).value));
+  const inputs = ['#days', '#daily', '#extra'].map(id => plansBox.querySelector(id));
+  const [days, daily, extra] = inputs.map(f => f.valueAsNumber);
   const budget = plansBox.querySelector('#budget');
   const pick = plansBox.querySelector('#pick');
+  const action = plansBox.querySelector('#open-plan');
+  action?.remove();
   for (const cell of plansBox.querySelectorAll('.fits')) cell.classList.remove('fits');
-  if (![days, daily, extra].every(Number.isInteger) || days < 1 || daily < 1 || extra < 0) {
+  if (inputs.some(f => !f.value || !f.validity.valid)) {
     budget.textContent = '';
     pick.textContent = 'Use whole numbers for days and data. Enter zero if there are no downloads.';
     return;
   }
   const total = days * daily + extra;
   budget.textContent = total.toLocaleString('en-US') + ' MB · ' + days + ' days';
+  if (!freshCatalogue()) {
+    pick.textContent = 'Check the latest prices with the sellers before choosing a plan.';
+    return;
+  }
   let best = null;
   for (const plan of catalogue) {
     if (plan.gb * 1000 < total || plan.days < days) continue;
@@ -260,6 +290,15 @@ function fitPlan() {
   }
   pick.textContent = 'Lowest listed price that fits · $' + (best.offer.cents / 100).toFixed(2) + ' · ' +
     (best.provider === 'tutu' ? 'Tutu' : 'Atli') + ' ' + best.plan.gb + ' GB / ' + best.plan.days + ' days';
+  const link = document.createElement('a');
+  link.id = 'open-plan';
+  link.className = 'button';
+  link.target = '_blank';
+  link.rel = best.provider === 'atli' ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
+  link.href = best.offer.url;
+  link.textContent = 'View plan on ' + (best.provider === 'tutu' ? 'Tutu' : 'Atli') + ' · ' + money(best.offer.cents) + ' ↗';
+  trackPlan(link, best.provider, 'recommendation');
+  pick.parentElement.after(link);
   const row = plansBox.querySelector('tr[data-gb="' + best.plan.gb + '"][data-days="' + best.plan.days + '"]');
   row?.querySelector('th').classList.add('fits');
   row?.querySelector('td[data-provider="' + best.provider + '"]').classList.add('fits');
@@ -298,7 +337,7 @@ async function loadCatalogue() {
         link.target = '_blank';
         link.rel = provider === 'atli' ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
         link.textContent = money(offer.cents) + ' ↗';
-        link.addEventListener('click', () => logEvent(provider, 'outbound'));
+        trackPlan(link, provider, 'table');
         cell.append(link);
       } else {
         cell.textContent = '—';
@@ -309,7 +348,8 @@ async function loadCatalogue() {
   }
   const checked = plansBox.querySelector('#plans-checked');
   checked.textContent = data.checked;
-  const age = Date.now() - Date.parse(data.checked.replace(' UTC', 'Z').replace(' ', 'T'));
+  catalogueTime = Date.parse(String(data.checked).replace(' UTC', 'Z').replace(' ', 'T'));
+  const age = Date.now() - catalogueTime;
   if (age > 2 * 86400000) checked.textContent += ' · ' + 'These prices are over two days old. Check both sellers for current offers.';
   const fields = ['#days', '#daily', '#extra'].map(id => plansBox.querySelector(id));
   tripFromLink(fields);
@@ -328,6 +368,8 @@ async function loadCatalogue() {
   }));
   plansBox.hidden = false;
   fitPlan();
+  window.addEventListener('pageshow', fitPlan);
+  document.addEventListener('visibilitychange', fitPlan);
 }
 
 window.addEventListener('pageshow', render);

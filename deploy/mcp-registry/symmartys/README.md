@@ -1,11 +1,7 @@
-# SYMMARTYS registry draft
+# SYMMARTYS in the MCP Registry
 
-`server.json` prepares `dev.modelmarket/symmartys`, version `0.5.0`, for the new
-Streamable HTTP route. The provider is live at
-[symmartys.modelmarket.dev](https://symmartys.modelmarket.dev/). This registry draft
-has not been submitted, and its MCP route is still pending deployment. There is no
-new GitHub repository entry.
+[Version 1.0.12](https://registry.modelcontextprotocol.io/v0.1/servers/dev.modelmarket%2Fsymmartys/versions/1.0.12) went live on 1 January 2027. The [connection guide](https://modelmarket.dev/tools/mcp?from=registry#symmartys) includes the URL, Cursor and VS Code configurations, and a sample `vat_check` call.
 
-After deployment, verify `/tools/mcp/symmartys` lists the expected eight read-only
-tools before submitting this draft. Existing registry observations and receipts
-under the old name are historical records, not proof of a new-name publication.
+The Streamable HTTP endpoint is `https://modelmarket.dev/tools/mcp/symmartys`. The server listed nine tools at publication. The VAT sample returned a hub receipt. The old endpoint `/tools/mcp/emporion` serves the same profile. Keep the EMPORION registry entry deprecated.
+
+[Publication and browser checks](../../../artifacts/outside-signals-2027-01-01-growth/production/README.md)

@@ -101,6 +101,8 @@ def classify(method, target, status):
     args = parse_qs(query, keep_blank_values=True)
     channel, via = labels(args)
     kind = one(args, "kind")
+    placement = one(args, "placement")
+    suffix = "." + placement if placement in ("card", "recommendation", "table", "faq") else ""
     if path == "/tools/mcp/x402":
         if method == "POST" and one(args, "via") == "transcription" and kind in ("sample", "custom"):
             return channel, via, "audio", "speech-is-cheap", "price_request", kind
@@ -138,14 +140,14 @@ def classify(method, target, status):
             return channel, via, "travel", "-", "use", "esim/japan"
         stage = {"ready": "price_shown", "unavailable": "price_failed", "outbound": "handoff"}.get(one(args, "action"))
         if stage and one(args, "provider") in ("tutu", "atli"):
-            return channel, via, "travel", one(args, "provider"), stage, "japan"
+            return channel, via, "travel", one(args, "provider"), stage, "japan" + (suffix if stage == "handoff" else "")
         return None
     if path == "/services/event" and status == "204":
         page, action = KEYS.get(one(args, "page")), ACTIONS.get(one(args, "action"))
         if page is None or not action:
             return None
         # A page event carries the channel in from and says nothing about the way to the page.
-        return channel, "-", PAGES[page], action[0], action[1], page or "home"
+        return channel, "-", PAGES[page], action[0], action[1], (page or "home") + (suffix if action[0] in ("tutu", "atli") else "")
     hit = PORTAL.fullmatch(path)
     if hit and status in ("200", "304") and (hit[1] or "") in PAGES:
         page = hit[1] or ""

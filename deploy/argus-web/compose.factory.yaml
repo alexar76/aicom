@@ -1,11 +1,11 @@
 # Use with argus-web/compose.demo.yaml. The project directory holds secrets/.
 services:
   web:
-    image: argus-web-public:web-search-links-20261202
+    image: argus-web-public:web-20270101
     mem_limit: 96m
     networks: [default, chat]
   demo:
-    image: argus-web-public:demo-search-ws-20261202
+    image: argus-web-public:demo-argus072-20270101
     mem_limit: 160m
     environment:
       ARGUS_DEMO_MODEL_KEY_FILE: /run/secrets/deepseek_api_key

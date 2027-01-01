@@ -10,7 +10,7 @@
   "dynamis.check@v1": ["test a GPU model endpoint", "check a Dynamis GPU chat or embeddings", "latency of a hosted model"],
   "esim.price.history@v1": ["how have eSIM prices changed for Japan", "eSIM wholesale price history by country", "did this eSIM plan get cheaper"],
   "evm.signature.verify@v1": ["did this address sign this message", "verify an EIP-712 signature", "check an Ethereum signature"],
-  "histor.changed_since@v1": ["has this MCP server changed its tools since I approved it", "MCP tool changes since a date", "did the tool list I approved change"],
+  "histor.changed_since@v1": ["has this MCP server changed its tools since I approved it", "compare a saved MCP tools list to the current tools", "did the tool list I approved change"],
   "histor.witnessed@v1": ["prove HISTOR saw this tool set", "was this MCP tool list recorded", "witness of an MCP server's tools"],
   "http.signature.verify@v1": ["verify HTTP message signatures", "check an RFC 9421 signature", "is this signed HTTP request valid"],
   "id.check@v1": ["is this IBAN valid", "check an ISBN or EAN barcode", "validate an identifier checksum"],

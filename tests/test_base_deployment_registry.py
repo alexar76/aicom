@@ -95,6 +95,11 @@ _ADDRESS_ALLOWED = (
     "pov-demo/runs/",
     # Captured public responses are dated evidence, not deployment configuration.
     "artifacts/payment-chain-audit-2026-10-23/public-snapshot.json",
+    # The x402 volume studies list every contract of ours, retired ones included, so that our
+    # own transfers are left out of the count. They read public logs and call no contract; a
+    # list that followed the registry would forget the old addresses and count us as buyers.
+    "scripts/ops/x402-daily/measure.py",
+    "modelmarket-blog/posts/who-pays-x402-sellers-two-days-of-base-usdc-twelve-days-apart/measure.py",
     # Templates, fixtures and course content legitimately carry a literal — their whole
     # purpose is to SHOW an address. They are still worth updating on a redeploy (and were,
     # on 2026-09-04), but a literal there is not the drift this check is about: nothing reads

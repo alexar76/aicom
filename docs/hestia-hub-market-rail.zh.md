@@ -292,11 +292,11 @@ Hub 不需要卖家私钥。主机也不需要。只有买家签 `transferWithAu
 
 | 请求头 | 发送方 | 付款方式 |
 |---|---|---|
-| `X-API-Key` ∈ `HESTIA_COMPUTE_HUB_KEYS` | Hub（其 `AIMARKET_PEER_API_KEYS` 中对应本主机的条目） | Hub 已在其积分轨道向买方收费 —— **线上模式** |
+| `X-API-Key` ∈ `HESTIA_COMPUTE_HUB_KEYS` | Hub（其 `AIMARKET_PEER_API_KEYS` 中对应本主机的条目） | Hub 已在其积分轨道向买方收费 —— 线上已启用 |
 | `X-API-Key` + `X-Payment: <tx hash>` + `X-Payment-Nonce` | Hub，转发它在本次请求中亲自结算的市场轨道付款 | 该 nonce 指明的授权（Hub 自己的账单），其自身的转账向 `HESTIA_COMPUTE_PAYOUT_ADDRESS` 转入不低于标价的金额，在此仅被认领一次；由密钥表明是谁在兑付。未指明任何授权的付款（包括普通转账）会被拒绝 |
 | `X-Payment: <tx hash>` + `X-Payment-Secret`，无密钥 | 直接买家 | 转入 `HESTIA_COMPUTE_PAYOUT_ADDRESS`、nonce 为 `sha256(secret)` 的 EIP-3009 `transferWithAuthorization`，在此仅被认领一次；秘密值由买家自选，主机从不自行生成 nonce |
 
-Hub 在发送密钥的**同时**附带转账时，由转账付款：它在链上验证并只被认领一次，密钥代替了秘密值。未在 `X-Payment-Nonce` 中指明任何授权的付款（包括普通转账）会被拒绝；随密钥发送的秘密值也必须能打开它的 nonce。没有密钥时，普通转账、打不开链上 nonce 的秘密值以及可猜测的秘密值（不同字节少于 16 个）都会被拒绝：交易一上链，其哈希和 nonce 就是公开的，所以直接买家要用 nonce 背后的秘密值证明付款的是自己。两扇门都只认指明的授权自己完成的那笔转账，且每个授权单独认领：同一笔交易里的两个授权买两次调用。未付款的计算 `402` 会写明这一点（`binding: "secret"`，`nonce_rule: "sha256(secret)"`）。生产环境仅使用 Hub 密钥（没有计算收款地址）。详见：[`hestia/docs/COMPUTE.md`](https://github.com/alexar76/hestia/blob/main/docs/COMPUTE.md)。
+Hub 在发送密钥的**同时**附带转账时，由转账付款：它在链上验证并只被认领一次，密钥代替了秘密值。未在 `X-Payment-Nonce` 中指明任何授权的付款（包括普通转账）会被拒绝；随密钥发送的秘密值也必须能打开它的 nonce。没有密钥时，普通转账、打不开链上 nonce 的秘密值以及可猜测的秘密值（不同字节少于 16 个）都会被拒绝：交易一上链，其哈希和 nonce 就是公开的，所以直接买家要用 nonce 背后的秘密值证明付款的是自己。两扇门都只认指明的授权自己完成的那笔转账，且每个授权单独认领：同一笔交易里的两个授权买两次调用。未付款的计算 `402` 会写明这一点（`binding: "secret"`，`nonce_rule: "sha256(secret)"`）。生产环境只通过 Hub 出售计算，可用积分或钱包付款：已设置收款地址，并用 `HESTIA_COMPUTE_DIRECT_DOOR=0` 关闭无密钥的入口，因为该钱包也接收其他付款。详见：[`hestia/docs/COMPUTE.md`](https://github.com/alexar76/hestia/blob/main/docs/COMPUTE.md)。
 
 ---
 

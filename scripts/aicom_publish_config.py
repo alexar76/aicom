@@ -269,6 +269,8 @@ FACTORY_LOCAL_EXCLUDES = [
     # include a Stripe test secret captured from a sandbox vault_store_credential
     # call; GitHub push protection blocked factory publish 2026-12-31. Gitea keeps
     # the packs. Public summaries already live on histor.modelmarket.dev/datasets.
+    # Lists what HISTOR's sandbox does not see yet; stays on Gitea until the gaps are closed.
+    "research/sandbox-traps",
     "artifacts/version-lab-studies-2026-12-30",
     "artifacts/version-lab-laptop-2026-12-28",
     "artifacts/version-lab-2026-12-27",

@@ -7,8 +7,8 @@
     "url": "https://github.com/alexar76/domain-operator-kit",
     "source": "github"
   },
-  "version": "1.0.2",
-  "websiteUrl": "https://modelmarket.dev/tools/",
+  "version": "1.0.3",
+  "websiteUrl": "https://modelmarket.dev/tools/mcp?from=registry#domains",
   "remotes": [
     {
       "type": "streamable-http",
@@ -18,8 +18,8 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "addonDeclaration": {
-        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/domains/by-hash/dda2613a4232b19e8c294f2210245b46225a4c754fb6957ecb566ebd0d982fc6.json",
-        "hash": "sha256:dda2613a4232b19e8c294f2210245b46225a4c754fb6957ecb566ebd0d982fc6"
+        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/domains/by-hash/0001d0639f2ce4ddbd8fbaab723172a524dc9a84d78971cbe16fd48111ab6f46.json",
+        "hash": "sha256:0001d0639f2ce4ddbd8fbaab723172a524dc9a84d78971cbe16fd48111ab6f46"
       }
     }
   }

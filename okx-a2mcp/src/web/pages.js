@@ -9,7 +9,8 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { HUB_TOOLS } from "../hub.js";
 import { priceOf } from "../x402.js";
-import { EXAMPLES } from "./examples.js";
+import { HISTORY } from "./i18n/history.js";
+import { DATED_EXAMPLE, EXAMPLES } from "./examples.js";
 import { VET402_RECORD_URL } from "./vet402.js";
 import { HTML_LANG, LANGS, OG_LOCALE, STRINGS } from "./i18n/index.js";
 
@@ -161,6 +162,15 @@ export function renderIndex(lang, { origin, verification = "" }) {
   zh:"旅行、录音、文档和研究工具"
 }[lang])} →</a></p>
 </header>
+<div class="mcp-links"><strong>${esc({
+  en:"Connect an MCP server", ru:"Подключить MCP-сервер", es:"Conectar un servidor MCP",
+  fr:"Connecter un serveur MCP", zh:"连接 MCP 服务器",
+}[lang])}</strong>
+<a href="/tools/mcp?from=tools#symmartys">SYMMARTYS · EMPORION</a>
+<a href="/tools/mcp?from=tools#weather">GAIA · Weather</a>
+<a href="/tools/mcp?from=tools#domains">Domains</a>
+<a href="/tools/mcp?from=tools#security">MCP Security</a>
+</div>
 <section class="tool-grid" aria-label="${esc(t.site.tools)}">
 ${cards}
 </section>
@@ -202,7 +212,7 @@ ${control}
 </div>`;
 }
 
-function formFor(id, tt) {
+function formFor(id, tt, history) {
   const f = tt.fields;
   switch (id) {
     case "x402-check":
@@ -214,7 +224,11 @@ function formFor(id, tt) {
     case "tool-list-cost":
       return field(id, "server", f.server, { input: true }) + field(id, "tools", f.tools, { rows: 8 });
     default:
-      return field(id, "query", f.query, { input: true });
+      return field(id, "query", f.query, { input: true }) + `
+<div class="field-pair">${["since", "until"].map(key => `<div class="field">
+<label for="f-${key}">${esc(history[key])}</label>
+<input id="f-${key}" name="${key}" type="date" aria-describedby="h-dates"></div>`).join("")}</div>
+<p class="hint" id="h-dates">${esc(history.hint)}</p>`;
   }
 }
 
@@ -269,10 +283,11 @@ export function renderTool(lang, id, { origin, verification = "" }) {
 <p class="free-line"><span class="pill free">${esc(t.ui.free)}</span>${SOURCE_REPO[id] ? ` <a class="source-link" href="https://github.com/alexar76/${SOURCE_REPO[id]}" rel="noopener">${esc(t.ui.source)}</a>` : ""}</p>
 </header>
 <form id="check" class="tool-form" novalidate>
-${formFor(id, tt)}
+${formFor(id, tt, HISTORY[lang])}
 <div class="actions">
 <button type="submit" class="btn" id="run">${esc(t.ui.run)}</button>
 <button type="button" class="btn btn-ghost" id="example">${esc(t.ui.example)}</button>
+${id === "histor-check" ? `<button type="button" class="btn btn-ghost" id="date-example">${esc(HISTORY[lang].example)}</button>` : ""}
 <button type="button" class="btn btn-ghost" id="clear">${esc(t.ui.clear)}</button>
 <span class="kbd">${esc(t.ui.shortcut)}</span>
 </div>
@@ -301,7 +316,8 @@ ${agents(lang, id, origin)}
       crumbs(origin, [["modelmarket.dev", "/"], [t.site.tools, pathFor(lang)], [tt.name, pathFor(lang, id)]]),
     ],
   };
-  const data = { tool: id, lang, api: `/tools/api/${id}`, ui: t.ui, labels: tt.labels, example: EXAMPLES[id] };
+  const data = { tool: id, lang, api: `/tools/api/${id}`, ui: t.ui, labels: tt.labels,
+    history: id === "histor-check" ? { ...HISTORY[lang], exampleQuery: DATED_EXAMPLE } : undefined, example: EXAMPLES[id] };
   return page({ lang, tool: id, title: `${tt.title} · modelmarket.dev`, description: tt.description,
                 path: pathFor(lang, id), origin, verification, alternates, jsonLd, body, data });
 }

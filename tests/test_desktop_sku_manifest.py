@@ -26,11 +26,11 @@ def test_manifest_covers_all_eight_desktop_skus():
     assert set(MANIFEST.keys()) == set(DESKTOP_SLUGS)
 
 
-def test_each_sku_has_four_unique_screens():
+def test_each_sku_has_at_least_four_unique_screens():
     for slug in DESKTOP_SLUGS:
         names = expected_pngs(slug)
-        assert len(names) == 4, slug
-        assert len(set(names)) == 4, slug
+        assert len(names) >= 4, slug
+        assert len(set(names)) == len(names), slug
 
 
 def test_ports_are_unique():

@@ -9,7 +9,7 @@ import { esimPrices } from "./esim.js";
 import { openapiDocument, priceOf, wellKnownManifest } from "./x402.js";
 import { mountTools } from "./web/routes.js";
 import { mountReview } from "./web/review.js";
-import { mountMcp } from "./mcp/server.js";
+import { clientFamily, isUserTraffic, mountMcp } from "./mcp/server.js";
 
 /** The paying wallet named inside an x402 payment header (base64 JSON), lower-cased, or "". */
 export function payerOf(header) {
@@ -205,7 +205,9 @@ export function createApp({
   });
 
   // Free MCP servers by topic (src/mcp): before the pages, whose router answers 404 for the rest of /tools/.
+  const counters = {};
   const mcpToolsByService = mountMcp(app, {
+    counters,
     services,
     hub: { base: hubUrl.replace(/\/+$/, ""), apiKey: hubApiKey, fetchImpl, timeoutMs: 30_000 },
     origin: publicUrl || "https://modelmarket.dev",
@@ -218,6 +220,14 @@ export function createApp({
   mountTools(app, {
     services,
     allow: rateLimiter(webPerMinute, now),
+    countHistory(req, example, verdict, coverage) {
+      const ua = req.get("user-agent");
+      if (!isUserTraffic({ own: ownIps.has(req.ip), names: [ua] })) return;
+      const key = `histor:web:dates:${example ? "sample" : "custom"}:${verdict}:${coverage}`;
+      const family = clientFamily(ua);
+      counters[key] ??= {};
+      counters[key][family] = (counters[key][family] || 0) + 1;
+    },
     callerIdOf: (ip) => callerIdFor(ip, callerSecret),
     origin: publicUrl || "https://modelmarket.dev",
     verification: siteVerification,

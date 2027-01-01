@@ -37,7 +37,7 @@ export function serverCard(address, { origin, path, title, version, protocolVers
     version,
     title: title.slice(0, 100),
     description: own.description,
-    websiteUrl: `${base}${path}`,
+    websiteUrl: `${base}${path}#${address === "emporion" ? "symmartys" : address}`,
     ...(own.repository ? { repository: { url: REPOSITORY + own.repository, source: "github" } } : {}),
     remotes: [{ type: "streamable-http", url: `${base}${path}/${address}`, supportedProtocolVersions: [...protocolVersions] }],
   };

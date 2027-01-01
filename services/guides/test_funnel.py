@@ -15,6 +15,13 @@ def line(target, status=200, method="GET", time="10:00:00", ip="203.0.113.7", ag
 
 
 class FunnelTest(unittest.TestCase):
+    def test_plan_handoffs_keep_the_placement_but_never_free_text(self):
+        for event, place in (("/services/event?page=france&action=tutu", "esim/france"),
+                             ("/services/esim/japan/event?provider=tutu&action=outbound", "japan")):
+            for label in ("recommendation", "table", "card", "faq", "invalid"):
+                result = funnel.classify("GET", event + "&placement=" + label, "204")
+                self.assertEqual(result[-3:], ("tutu", "handoff", place + ("" if label == "invalid" else "." + label)))
+
     def test_one_channel_list(self):
         # Each page script is deployed on its own, so each keeps a copy of the list.
         for path in ("portal.js", "../japan-esim/app.js", "../../transcription-landing/app.js", "../podcast-catalogue/app.js"):

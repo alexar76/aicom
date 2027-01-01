@@ -109,25 +109,46 @@ function update() {
   byId("cost").textContent = seconds.validity.valid ? (Math.ceil(duration / 300) / 100).toFixed(2) + " USDC" : "—";
   document.querySelectorAll("[data-sec]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.sec) === duration)));
 }
+let prefilled = false;
 const lengthHint = location.hash.match(/^#duration=(\d{1,5})$/);
 if (["audio", "podcast", "podcast-quote", "interview", "widget"].includes(from) && lengthHint && Number(lengthHint[1]) >= 6 && Number(lengthHint[1]) <= 86400) {
   seconds.value = lengthHint[1];
+  prefilled = true;
 }
 // A public enclosure from the podcast catalogue is a proposed input. The visitor still submits the quote.
 if (from === "podcast") {
   const hint = new URLSearchParams(location.hash.slice(1));
   const mediaHint = hint.get("media");
   const durationHint = hint.get("duration");
-  if (mediaHint && mediaHint.length <= 2000 && /^\d{1,5}$/.test(durationHint || "") &&
+  if (hint.getAll("media").length === 1 && hint.getAll("duration").length === 1 && mediaHint && mediaHint.length <= 2000 && /^\d{1,5}$/.test(durationHint || "") &&
       Number(durationHint) >= 6 && Number(durationHint) <= 86400) {
     try {
       const proposed = new URL(mediaHint);
       if (["http:", "https:"].includes(proposed.protocol) && !proposed.username && !proposed.password) {
         url.value = proposed.href;
         seconds.value = durationHint;
+        prefilled = true;
       }
     } catch { /* Leave the form empty for an invalid link. */ }
   }
+}
+// Only a valid handoff gets a focused summary. Never fetch the URL or open the keyboard.
+if (prefilled) {
+  const intro = document.createElement("p");
+  intro.className = "quote-intro";
+  intro.tabIndex = -1;
+  intro.textContent = url.value
+    ? "Review the episode link and duration before requesting a quote."
+    : "Duration filled in. Paste the public recording link to get a quote.";
+  byId("quote").before(intro);
+  const dismiss = () => intro.remove();
+  byId("quote").addEventListener("input", dismiss, { once: true });
+  byId("sample").addEventListener("click", dismiss, { once: true });
+  window.addEventListener("pageshow", e => {
+    if (e.persisted || !intro.isConnected || window.scrollY > 0) return;
+    intro.focus({preventScroll: true});
+    intro.scrollIntoView({block: "start", behavior: "instant"});
+  }, { once: true });
 }
 byId("quote").oninput = update;
 document.querySelectorAll("[data-sec]").forEach(b => b.onclick = () => { seconds.value = b.dataset.sec; update(); });

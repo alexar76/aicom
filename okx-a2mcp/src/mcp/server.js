@@ -102,14 +102,13 @@ export function isUserTraffic({ own, names }) {
   return !own && said.length > 0 && !said.some((n) => AUTOMATED.test(n));
 }
 
-export function mountMcp(app, { services, hub, origin, callerIdOf, perIpPerMinute = 120, ownIps = new Set(), now = () => Date.now() }) {
+export function mountMcp(app, { counters = {}, services, hub, origin, callerIdOf, perIpPerMinute = 120, ownIps = new Set(), now = () => Date.now() }) {
   // Requests by profile, method (tools/call per tool and outcome) and client family, since this
   // process started; scripts/demand_export.py keeps the running total across restarts. Our own
   // addresses (AICOM_OWN_IPS) are not counted. Beside each failed call, tools/refused:<tool>:<reason>
   // says why (reasonOf), tools/alias:<tool>:<outcome> counts calls an alias filled a field for, and
   // tools/call:unknown_tool counts names no tool has.
   const started = new Date(now()).toISOString();
-  const counters = {};
   const count = (ip, key, family) => {
     if (ownIps.has(ip)) return;
     counters[key] ??= {};
@@ -146,7 +145,7 @@ export function mountMcp(app, { services, hub, origin, callerIdOf, perIpPerMinut
     return reason;
   };
 
-  async function callTool(name, profileId, profile, args, ip, family, names) {
+  async function callTool(name, profileId, profile, args, ip, family, names, guide = null) {
     const tool = profile.tools.find((t) => t.name === name);
     if (!tool) {
       // The name a caller invented is the caller's text: counted, not kept.
@@ -155,6 +154,10 @@ export function mountMcp(app, { services, hub, origin, callerIdOf, perIpPerMinut
     }
     const { out, reason, aliased } = await runTool(tool, profileId, profile, args, ip, names);
     const outcome = out.isError ? (out.structuredContent?.error === "free_capacity" ? "capacity" : "error") : "ok";
+    if (guide) {
+      if (isUserTraffic({ own: ownIps.has(ip), names })) count(ip, `${profileId}:guide:${guide}:sample-${outcome}`, family);
+      return out;
+    }
     count(ip, `${profileId}:tools/call:${name}:${outcome}`, family);
     if (outcome === "error") count(ip, `${profileId}:tools/refused:${name}:${bounded(`${profileId}:${name}`, reason)}`, family);
     if (aliased) count(ip, `${profileId}:tools/alias:${name}:${outcome}`, family);
@@ -197,6 +200,19 @@ export function mountMcp(app, { services, hub, origin, callerIdOf, perIpPerMinut
     ? res.redirect(301, "/tools/mcp") : html(res, 200, renderMcpDocs(origin))));
   const canonical = (name) => (Object.hasOwn(PROFILE_ALIASES, name) ? PROFILE_ALIASES[name] : name);
   const profileOf = (id) => (Object.hasOwn(PROFILES, id) ? PROFILES[id] : undefined);
+  const guideSource = (req) => ["registry", "registry-emporion", "atlas", "atlas-emporion", "tools"].includes(req.query.from) ? req.query.from : "direct";
+  const actions = new Set(["open", "copy-url", "copy-config", "copy-vscode", "copy-example"]);
+  r.post("/guide/:profile/:action", (req, res) => {
+    const { profile, action } = req.params;
+    if (!profileOf(profile) || !actions.has(action)) return res.sendStatus(404);
+    const ip = req.ip || "unknown";
+    if (!ipAllowed(ip)) return res.sendStatus(429);
+    const agent = req.get("user-agent");
+    if (isUserTraffic({ own: ownIps.has(ip), names: [agent] })) {
+      count(ip, `${profile}:guide:${guideSource(req)}:${action}`, clientFamily(agent));
+    }
+    return res.status(204).end();
+  });
   mountCards(r, { origin, path: MCP_PATH, version: SERVER_VERSION, protocolVersions: EVERY_VERSION,
     available: (address) => { const p = profileOf(canonical(address)); return p && available(p) ? p.title : null; } });
   r.get("/:profile", (req, res) => {
@@ -266,7 +282,7 @@ export function mountMcp(app, { services, hub, origin, callerIdOf, perIpPerMinut
           protocolVersion: VERSIONS.includes(asked) ? asked : LATEST,
           capabilities: { tools: { listChanged: false } },
           serverInfo: { name: `modelmarket-${profileId}`, title: profile.title, version: SERVER_VERSION,
-                        websiteUrl: `${origin}/tools/`, ...(profileId === "security" ? { description: `WARDEN ${WARDEN_VERSION}` } : {}) },
+                        websiteUrl: `${origin}/tools/mcp#${profileId}`, ...(profileId === "security" ? { description: `WARDEN ${WARDEN_VERSION}` } : {}) },
           instructions,
         }));
       }
@@ -275,7 +291,8 @@ export function mountMcp(app, { services, hub, origin, callerIdOf, perIpPerMinut
       if (method === "resources/list") return res.json(rpcResult(id, { resources: [] }));
       if (method === "prompts/list") return res.json(rpcResult(id, { prompts: [] }));
       if (method === "tools/call") {
-        const out = await callTool(String(params?.name || ""), profileId, profile, params?.arguments, ip, family, [req.get("user-agent")]);
+        const out = await callTool(String(params?.name || ""), profileId, profile, params?.arguments, ip, family, [req.get("user-agent")],
+          req.query.demo === "guide" ? guideSource(req) : null);
         if (!out) return res.json(rpcError(id, -32602, `unknown tool: ${String(params?.name || "").slice(0, 80)}`));
         return res.json(rpcResult(id, out));
       }

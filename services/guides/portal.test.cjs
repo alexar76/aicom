@@ -21,6 +21,7 @@ assert.equal(urls.length,296);
   if(u.pathname==='/services/esim/japan/plans.json')return r.fulfill({json:{checked:new Date().toISOString().slice(0,16).replace('T',' ')+' UTC',networks:[],plans:[
     {gb:1,days:7,tutu:{cents:189,url:'https://tutuesim.com/en/esim/japan/?src=aimarket&plan=JC063'},atli:{cents:499,url:'https://app.heyatli.com/explore/jp/a1?referral=MODELMARKET'}},
     {gb:5,days:30,tutu:{cents:609,url:'https://tutuesim.com/en/esim/japan/?src=aimarket&plan=JC065'}}]}});
+  if(u.href==='https://saascity.io/badges/featured-light.svg'&&!live)return r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="150" height="54"/>'});
   if(u.origin!==host || r.request().method()!=='GET')throw Error('Unexpected request '+u.origin+u.pathname);
   if(live)return r.continue();
   let file=path.join(out,k||'index');
@@ -31,6 +32,8 @@ assert.equal(urls.length,296);
   if(!fs.existsSync(file))throw Error(file);
   const headers=file.endsWith('.mjs')?{'Content-Type':'application/javascript'}:{};
   if(file.endsWith('.html')&&!file.includes('landing')&&!file.includes('japan-esim'))headers['Content-Security-Policy']="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src blob: https://cdn.jsdelivr.net; frame-src 'self'; form-action 'none'; base-uri 'none'";
+  // Only the English eSIM index permits this image in service-guides.conf.
+  if(k==='esim')headers['Content-Security-Policy']="default-src 'none'; script-src 'self'; style-src 'self'; media-src blob:; connect-src 'self'; img-src 'self' https://saascity.io/badges/featured-light.svg; frame-ancestors 'none'; form-action 'none'; base-uri 'none'";
   return r.fulfill({path:file,headers});
  });
  // A visitor's first key press or touch is what puts the channel label on the links.
@@ -56,6 +59,9 @@ assert.equal(urls.length,296);
   if(data.width>360)errors.push([url,data.width]);
   const prefix=base+(data.lang==='en'?'':'/'+data.lang);
   if(url.endsWith('/esim/japan')){
+   await p.waitForSelector('#open-plan');
+   assert.equal(await p.getAttribute('#open-plan','href'),await p.getAttribute('td.fits a','href'));
+   if(data.lang!=='en')assert.doesNotMatch(await p.textContent('#open-plan'),/View plan on/);
    assert.ok(await p.locator('#trip-planner').isVisible(),url);
    assert.equal(await p.locator('#trip-planner').evaluate(a=>a.href),prefix+'/travel');
   }
@@ -117,6 +123,8 @@ assert.equal(urls.length,296);
  assert.equal(new URL((await handoffSent).url()).searchParams.get('ch'),'widget-not-so-innocents-japan');
  for(const lang of ['ru','es','fr','zh']){
   await go(base+'/'+lang+'/transcription?from=interview#duration=3600');
+  assert.doesNotMatch(await p.textContent('.quote-intro'),/Duration filled/);
+  assert.ok(await p.locator('#submit').evaluate(b=>b.getBoundingClientRect().bottom<=innerHeight),lang);
   assert.equal(await p.inputValue('#seconds'),'3600');
   for(const [kind,href] of [['free','https://speechischeap.com/free-transcription/'],['pricing','https://speechischeap.com/pricing/']]){
    const link=p.locator('[data-out="'+kind+'"]');

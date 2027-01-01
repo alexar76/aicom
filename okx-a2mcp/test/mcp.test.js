@@ -674,3 +674,28 @@ test("without a hearth key there is no server for coding agents", async () => {
     assert.equal(r.status, 404);
   } finally { await s.close(); }
 });
+
+test("guide counts copies and successful samples separately from MCP clients, excluding automation", async () => {
+  const s = await serve();
+  try {
+    const event = (path, ua = "Mozilla/5.0") => fetch(s.base + "/tools/mcp/guide/" + path,
+      { method: "POST", headers: { "user-agent": ua } });
+    assert.equal((await event("symmartys/open?from=atlas")).status, 204);
+    assert.equal((await event("symmartys/copy-config?from=registry-emporion")).status, 204);
+    assert.equal((await event("symmartys/copy-url?from=private")).status, 204);
+    await event("symmartys/open?from=atlas", "ExampleScanner");
+    assert.equal((await event("__proto__/open")).status, 404);
+    assert.equal((await event("symmartys/arbitrary")).status, 404);
+    assert.equal(s.u.calls.length, 0);
+    const result = await s.rpc("symmartys?demo=guide&from=atlas", "tools/call",
+      { name: "vat_check", arguments: { vat: "NL004495445B01" } });
+    assert.equal(result.status, 200);
+    assert.ok(result.body.result && !result.body.result.isError);
+    const c = (await (await fetch(s.base + "/tools/mcp/_counters")).json()).counters;
+    assert.deepEqual(c["symmartys:guide:atlas:open"], { other: 1 });
+    assert.deepEqual(c["symmartys:guide:registry-emporion:copy-config"], { other: 1 });
+    assert.deepEqual(c["symmartys:guide:direct:copy-url"], { other: 1 });
+    assert.deepEqual(c["symmartys:guide:atlas:sample-ok"], { node: 1 });
+    assert.equal(Object.keys(c).length, 4);
+  } finally { await s.close(); }
+});

@@ -3,8 +3,8 @@
   "name": "dev.modelmarket/emporion",
   "title": "SYMMARTYS (formerly EMPORION) — compliance checks from public registers",
   "description": "Compliance and KYB checks: sanctions screening, EU VAT and EORI, company and LEI lookup. Free.",
-  "version": "1.0.12",
-  "websiteUrl": "https://modelmarket.dev/tools/",
+  "version": "1.0.13",
+  "websiteUrl": "https://modelmarket.dev/tools/mcp?from=registry-emporion#symmartys",
   "remotes": [
     {
       "type": "streamable-http",
@@ -14,8 +14,8 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "addonDeclaration": {
-        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/emporion/by-hash/45c0268730383f80947b1b3bbceb660f3256547330e27e05cbc1f1733b2d5b3d.json",
-        "hash": "sha256:45c0268730383f80947b1b3bbceb660f3256547330e27e05cbc1f1733b2d5b3d"
+        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/emporion/by-hash/6eab7e00666b080b9f28d4e1097b675ec910ad2c6a50e6718b9b8aaeb396fc56.json",
+        "hash": "sha256:6eab7e00666b080b9f28d4e1097b675ec910ad2c6a50e6718b9b8aaeb396fc56"
       }
     }
   }

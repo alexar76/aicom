@@ -5,6 +5,7 @@
 import express from "express";
 import { failure } from "../a2mcp.js";
 import { readFileSync } from "node:fs";
+import { DATED_EXAMPLE } from "./examples.js";
 import { LANGS } from "./i18n/index.js";
 import { ASSETS, TOOL_IDS, renderIndex, renderNearbySensors, renderNotFound, renderTool, robots, sitemap } from "./pages.js";
 import { createBadgeCache } from "./vet402.js";
@@ -30,7 +31,7 @@ export function html(res, status, body) {
   }).send(body);
 }
 
-export function mountTools(app, { services, allow, callerIdOf, origin, verification = "", badge = createBadgeCache() }) {
+export function mountTools(app, { services, allow, countHistory, callerIdOf, origin, verification = "", badge = createBadgeCache() }) {
   const opts = { origin, verification };
   const isLang = (l) => LANGS.includes(l) && l !== "en";
   const isTool = (id) => TOOL_IDS.includes(id) && services.has(id);
@@ -82,6 +83,10 @@ export function mountTools(app, { services, allow, callerIdOf, origin, verificat
       const params = req.body && typeof req.body === "object" && !Array.isArray(req.body) ? req.body : {};
       const [status, body] = await service.handle(params,
                                                   { callerId: callerIdOf(ip), web: true });
+      if (id === "histor-check" && body.history) {
+        const sample = Object.entries(DATED_EXAMPLE).every(([key, value]) => params[key] === value);
+        countHistory(req, sample, body.history.verdict, body.history.coverage);
+      }
       return res.status(status).set("Cache-Control", "no-store").json(body);
     } catch {
       return res.status(500).json(failure(service, "internal_error", "the check failed; try again"));

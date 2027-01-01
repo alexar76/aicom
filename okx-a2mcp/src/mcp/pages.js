@@ -7,7 +7,33 @@ import { PROFILES } from "./profiles.js";
 const PATH = "/tools/mcp";
 const PRIVACY = "/tools/privacy";
 
-const configJson = (origin, id) => JSON.stringify({ mcpServers: { [`modelmarket-${id}`]: { type: "http", url: `${origin}${PATH}/${id}` } } }, null, 2);
+const EXAMPLES = {
+  symmartys: ["vat_check", { vat: "NL004495445B01" }],
+  weather: ["weather_now", { latitude: 35.6762, longitude: 139.6503 }],
+  domains: ["domain_quote", { domain: "example.com" }],
+  security: ["check_server", { server: "npm:@playwright/mcp" }],
+  dev: ["package_check", { package: "pypi:requests" }],
+  esim: ["esim_prices", { country: "JP" }],
+};
+
+function setup(origin, id) {
+  const url = `${origin}${PATH}/${id}`;
+  const server = { [`modelmarket-${id}`]: { type: "http", url } };
+  const block = (kind, content) => `<pre data-copy-kind="${kind}"><code>${esc(typeof content === "string" ? content : JSON.stringify(content, null, 2))}</code></pre>`;
+  const [name, args] = EXAMPLES[id] || [];
+  return `<p>Paste this URL into your MCP client as a remote HTTP server.</p>
+${block("url", url)}
+<details><summary>Cursor · <code>mcp.json</code></summary>
+${block("config", { mcpServers: server })}</details>
+<details><summary>VS Code · <code>.vscode/mcp.json</code></summary>
+${block("vscode", { servers: server })}</details>
+${name ? `<div class="guide-demo">
+<button type="button" class="btn" data-demo hidden>Try ${esc(name)}</button>
+<span class="hint">Free sample · ${esc(Object.values(args).join(", "))}</span>
+<details><summary>View JSON-RPC request</summary>
+${block("example", { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } })}</details>
+<output aria-live="polite"></output></div>` : ""}`;
+}
 
 const JOB_GUIDES = `<div class="grid">
 <div><h3>Transcribe an audio or video file</h3>
@@ -22,11 +48,11 @@ const JOB_GUIDES = `<div class="grid">
 export function renderMcpDocs(origin) {
   const servers = Object.entries(PROFILES).map(([id, p]) => {
     const tools = p.tools.map((t) => `<li><code>${esc(t.name)}</code> — ${esc(t.description.split(". ")[0])}.</li>`).join("");
-    return `<section class="section card" id="${esc(id)}">
-<h2 class="section-title">${esc(p.title)}</h2>
+    return `<section class="section card guide" id="${esc(id)}" data-profile="${esc(id)}">
+<h2 class="section-title">${id === "symmartys" ? "SYMMARTYS · Business facts" : esc(p.title)}</h2>
 ${id === "x402" ? JOB_GUIDES : ""}
 <p class="section-note">${esc(p.description)}</p>
-<pre><code>${esc(`${origin}${PATH}/${id}`)}</code></pre>
+${setup(origin, id)}
 <ul class="checks">${tools}</ul>
 <p class="section-note">Free limits, shared by everyone: ${p.perMinute} tool calls a minute and ${p.perDay.toLocaleString("en-US")} a day (UTC). Past them a tool answers that the free capacity is used up${p.tools.some((t) => t.x402) ? ", and names the paid x402 route for agents with a wallet" : ""}.</p>
 ${id === "security" ? `<p class="section-note">All five security tools are read-only. Requests are limited to 1 MB, and the published input schemas declare the tool-list and field bounds. WARDEN scans locally, without connecting to the target MCP server. HISTOR lookups use its stored observations. The x402 checker verifies signatures without submitting payments. There is no account, token or standing authorization to revoke. Call outcomes and refusal codes are counted in aggregate without retaining the submitted arguments. <a href="${PRIVACY}">Data handling and logs</a>.</p>` : ""}
@@ -40,8 +66,8 @@ ${id === "security" ? `<p class="section-note">All five security tools are read-
 <section class="section">
 <p class="section-note"><a href="/services/transcription?from=mcp-tools">Try an 11-second transcription quote</a> · <a href="/services/audio/podcast-transcription-cost?from=mcp-tools">Estimate a podcast season</a></p>
 <h2 class="section-title">Connect</h2>
-<p class="section-note">In Claude: Settings → Connectors → Add custom connector, and paste one of the addresses below. In Cursor, VS Code or any client that takes a JSON config:</p>
-<pre><code>${esc(configJson(origin, "weather"))}</code></pre>
+<div class="mcp-links">${Object.keys(PROFILES).map(id => `<a href="#${id}">${id === "symmartys" ? "SYMMARTYS" : id}</a>`).join("")}</div>
+<p class="section-note">Choose a server and copy its URL or the configuration for your client. If you already have a configuration, merge the server entry into the existing map. Reconnect and list tools to verify setup.</p>
 <p class="section-note">The servers answer POST requests with JSON (no session, no server-sent stream). They speak MCP 2026-07-28 (<code>server/discover</code>, no handshake) and, through <code>initialize</code>, the revisions from 2024-11-05 to 2025-11-25. Use the current addresses below for weather, SYMMARTYS business facts, MCP security and domains.</p>
 </section>
 ${servers}
@@ -69,7 +95,7 @@ export function renderPrivacy(origin) {
   const body = `<header class="hero">
 <span class="eyebrow">Privacy policy</span>
 <h1><span class="grad">Privacy policy for the free tools and MCP servers</span></h1>
-<p class="tagline">Covers the pages and API under ${esc(origin)}/tools/ and the MCP servers under ${esc(origin)}${PATH}/. Last updated 26 December 2026. The rest of the site: <a href="/privacy">privacy policy</a>, <a href="/terms">terms of use</a>.</p>
+<p class="tagline">Covers the pages and API under ${esc(origin)}/tools/ and the MCP servers under ${esc(origin)}${PATH}/. Last updated 1 January 2027. The rest of the site: <a href="/privacy">privacy policy</a>, <a href="/terms">terms of use</a>.</p>
 </header>
 <section class="section">
 <h2 class="section-title">What we receive</h2>
@@ -84,7 +110,9 @@ export function renderPrivacy(origin) {
 <li>Arguments are used only to answer the call. The servers keep no copy of them: pasted tool lists and payments are checked in memory and answered.</li>
 <li>Web server logs are used to run the service, stop abuse and count demand. On the server they are rotated daily and deleted after 15 days. Our security monitor keeps a copy of the request lines, addresses included, for 90 days.</li>
 <li>To count distinct callers, the demand counter keeps a salted hash of an address, never the address. Published statistics are aggregate counts.</li>
+<li>For HISTOR date lookups we count the example and custom queries separately by verdict and coverage. These counts contain no dates or server names.</li>
 <li>For tagged links from the blog to the HISTOR form, we count arrivals, form submissions and answers by article. We estimate distinct visitors with a salted hash of the IP address and User-Agent. These counts use no cookies and contain no form inputs.</li>
+<li>The connection guide counts visits to a server section, successful clipboard writes and sample call outcomes by profile and link source (L’Atlas when the referring site is visible, registry links, tools or direct). These counts use no cookies or clipboard contents. A copy does not confirm installation.</li>
 <li>Each tool call is counted by tool and outcome. A call that fails is also counted under a short reason code, such as <code>input_required</code>, and a call where a field arrived under another name (<code>location</code> for <code>city</code>) is counted as such. The arguments themselves, and a tool name no server has, are not part of any count.</li>
 <li>Per-address rate limits are held in memory for a minute and never written down.</li>
 <li>When a call is answered by the AIMarket hub (weather, SYMMARTYS, domains), the hub records that a capability was invoked, when, how long it took and whether it succeeded, under this gateway's own account, with a signed receipt. Your address is not part of that record.</li>

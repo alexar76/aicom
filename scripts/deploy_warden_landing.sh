@@ -46,6 +46,10 @@ FRONT=1
 if ! curl -fsS -o /dev/null "https://registry.npmjs.org/@aimarket/warden/$VERSION"; then
   FRONT=0
   echo "npm does not serve @aimarket/warden@$VERSION yet: uploading /pin/ only, the front page stays as it is"
+# The page also names the rule set. Rules changed after a release, before the next version number, are not what npm installs.
+elif ! (cd "$ROOT/warden" && npm run -s build >/dev/null && npm run -s check:ruleset); then
+  FRONT=0
+  echo "the rule set in this tree is not the one npm serves as $VERSION: uploading /pin/ only, the front page stays as it is"
 fi
 
 echo "== verify the page against the code it describes =="
