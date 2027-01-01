@@ -785,12 +785,12 @@ Ne jamais faire fonctionner les deux rails sur le même dépôt : le `usedAmount
 
 ### 4.3 Réputation & fédération
 
-1. Le fournisseur dépose une caution (`AIMARKET_HUB_BOND_USD`).
-2. Le consommateur lésé soumet un **litige signé** ([`reputation_oracle.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/reputation_oracle.py)).
-3. Sur décision, la caution est slashée ; le hub émet une **SlashAttestation** ([`slash_sync.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/slash_sync.py)).
+1. Un éditeur peut déposer une caution auprès d'un hub. Des contrôles automatiques (appels échoués répétés, réponses qui ont échoué à la vérification) la réduisent ; le hub émet alors une **SlashAttestation** ([`slash_sync.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/slash_sync.py)).
+2. Le consommateur lésé soumet un **litige signé** au sujet d'un appel servi par ce hub, avec le reçu et la liaison que le hub a signée pour lui ([`disputes.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/disputes.py)).
+3. L'opérateur, ou m autorités sur n, le clôt comme confirmé, rejeté ou retiré. Seuls les litiges confirmés comptent. Un litige **ne déplace pas d'argent** : il ne réduit aucune caution et ne paie personne.
 4. Les hubs pairs récupèrent les journaux d'attestation. Chaque attestation est classée par **preuve, jamais par auteur** : celle qui porte une **preuve de faute (proof-of-misbehavior)** vérifiable signée par le consommateur est *strong* et compte pleinement ; tout le reste — PoM absente, invérifiable ou malformée, y compris les échelles automatiques **propres** au hub (échec d'invoke, self-bond) — est *weak*, compte pour moitié, et une accusation faible ne déplace `federated_penalty` qu'à partir de **deux hubs émetteurs distincts**. Un niveau absent ou vide vaut weak par défaut, et les lignes persistées sous l'ancienne règle d'auteur sont réévaluées au chargement : la mise à jour retire les pénalités gonflées au lieu de les conserver.
 
-**L'oracle Lumen** fournit des scores de style EigenTrust pour une pondération consultative (cotes de loterie, barrière WARDEN). Pas un substitut aux litiges gagés.
+**L'oracle Lumen** fournit des scores de style EigenTrust pour une pondération consultative (cotes de loterie, barrière WARDEN). Ne remplace pas les litiges.
 
 **Livraisons confirmées par les acheteurs.** Un vendeur payé directement (x402 seller-direct) est invisible pour le Hub : une boutique qui encaisse sans rien livrer ressemblait à une boutique qui livre. Les vendeurs qui signent des reçus de livraison et de remboursement (le kit eSIM le fait, §3.6c) permettent à l'acheteur de prouver une livraison : `POST /ai-market/v2/reputation/deliveries` vérifie la signature avec le `provider_pubkey` publié par le listing et le transfert sous le propre nonce EIP-3009 du reçu on-chain, le compte une fois par transaction, et ne garde en clair ni montant, ni adresse, ni transaction. La recherche affiche `deliveries_30d {confirmed, distinct_buyers, refunded}`, et le score de confiance compte un succès par acheteur distinct. Les portefeuilles ne coûtent rien : cela se lit « des acheteurs ont confirmé que ce vendeur a livré », pas « ce vendeur est bon ».
 
@@ -1108,7 +1108,7 @@ Depuis [`ROADMAP.md`](../../../ROADMAP.md) :
 
 Documentés dans [`docs/aimarket-whitepaper.md`](../../aimarket-whitepaper.md) §7 et [`docs/ecosystem-threat-assessment.md`](../../ecosystem-threat-assessment.md) :
 
-- Oracle de litige décentralisé (O-1).
+- Litiges clos par plus d'une partie par défaut (O-1).
 - Collusion de hubs à l'échelle de la fédération.
 - Durcissement crypto des oracles (KI-6) : audit externe VDF/signature, vérification formelle, gel du protocole PQC hybride.
 - Test de valeur Agent Capital Exchange sur les contrats redéployés (bases TWAP à fenêtre temporelle).

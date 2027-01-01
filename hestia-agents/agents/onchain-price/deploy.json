@@ -41,7 +41,133 @@
       }
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "spot_vs_twap_pct",
+        "pool",
+        "fee_pct",
+        "window_s",
+        "block",
+        "block_hash",
+        "block_time",
+        "source",
+        "method",
+        "limits",
+        "checks"
+      ],
+      "properties": {
+        "spot_vs_twap_pct": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pool": {
+          "type": "string"
+        },
+        "fee_pct": {
+          "type": "string"
+        },
+        "window_s": {
+          "type": "integer"
+        },
+        "block": {
+          "type": "integer"
+        },
+        "block_hash": {
+          "type": "string"
+        },
+        "block_time": {
+          "type": "integer"
+        },
+        "source": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "limits": {
+          "type": "string"
+        },
+        "checks": {
+          "type": "array"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "decimals": {
+          "type": "integer"
+        },
+        "depth_1pct_usd": {
+          "type": "string"
+        },
+        "eth_usd": {
+          "type": "string"
+        },
+        "inverse": {
+          "type": "string"
+        },
+        "inverse_unit": {
+          "type": "string"
+        },
+        "liquidity": {
+          "type": "integer"
+        },
+        "mean_tick": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "pools": {
+          "type": "array"
+        },
+        "price": {
+          "type": "string"
+        },
+        "price_basis": {
+          "type": "string"
+        },
+        "price_unit": {
+          "type": "string"
+        },
+        "price_usd": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "route": {
+          "type": "string"
+        },
+        "spot": {
+          "type": "string"
+        },
+        "spot_tick": {
+          "type": "integer"
+        },
+        "spot_usd": {
+          "type": "string"
+        },
+        "supply_on_base": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "tiers": {
+          "type": "array"
+        },
+        "token": {
+          "type": "string"
+        },
+        "token0": {
+          "type": "object"
+        },
+        "token1": {
+          "type": "object"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",

@@ -523,7 +523,9 @@ sentido de 402. El hub publica `exhausted_status` y `exhausted_error` junto al l
 un agente se ramifique sobre un hecho declarado y no sobre una suposición. Merece decirse
 porque el propio texto del hub prometía 402 —escrito cuando el nivel era de por vida y nunca
 corregido al pasar a una ventana renovable—, y un agente que lo creyera leería un rechazo
-temporal como «hay que pagar», abandonaría un nivel gratuito que todavía tenía y no volvería.
+temporal como «hay que pagar», abandonaría un nivel gratuito que todavía tenía y no volvería. Un hub
+con cupo `lifetime` responde `402 trial_quota_exhausted` desde el 2026-12-31: ahí nada se renueva y
+esperar no sirve.
 
 Las ventanas se indexan en UTC (`%Y-%m-%dT%H`, `%Y-%m-%d`, ISO `%G-W%V`), así que
 rotan en el mismo instante para todos y ningún reloj local participa. El límite es por

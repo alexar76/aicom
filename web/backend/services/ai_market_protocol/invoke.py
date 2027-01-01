@@ -23,7 +23,7 @@ from web.backend.services.ai_market_protocol.channels import (
     mark_payment_tx_unfulfilled,
     refund_channel,
 )
-from web.backend.services.ai_market_protocol.config import pilot_tuple
+from web.backend.services.ai_market_protocol.config import pilot_tuple, placeholder_answers_allowed
 from web.backend.services.ai_market_protocol.on_chain import (
     BIND_SENDER,
     is_evm_chain,
@@ -134,6 +134,29 @@ class CapabilityExecutionError(RuntimeError):
     """Raised when LLM execution fails; the caller must NOT charge the user."""
 
 
+def _hold_to_schema(cap: dict[str, Any], out: Any) -> dict[str, Any]:
+    """The answer with every member the listing requires, or CapabilityExecutionError (nothing is charged).
+
+    A model may answer in prose, or under a name of its own. Text that stands alone goes under the one text member
+    the schema requires; a member with a single allowed value is filled in; anything else missing is not delivered.
+    """
+    schema = cap.get("output_schema") or {}
+    properties = schema.get("properties") or {}
+    answer = dict(out) if isinstance(out, dict) else {"result": out}
+    missing = [m for m in schema.get("required") or [] if m not in answer]
+    for member in list(missing):
+        allowed = (properties.get(member) or {}).get("enum") or []
+        if len(allowed) == 1:
+            answer[member] = allowed[0]
+            missing.remove(member)
+    if len(missing) == 1 and set(answer) == {"result"} and isinstance(answer["result"], str) \
+            and (properties.get(missing[0]) or {}).get("type") == "string":
+        answer = {missing.pop(): answer["result"]}
+    if missing:
+        raise CapabilityExecutionError(f"the answer lacks {', '.join(missing)}, which the listing promises")
+    return answer
+
+
 async def _execute_capability(
     cap: dict[str, Any],
     product: dict[str, Any],
@@ -168,13 +191,11 @@ async def _execute_capability(
             raise CapabilityExecutionError(
                 f"LLM execution failed for {cap_name}: {exc.__class__.__name__}"
             ) from exc
-        return _parse_llm_result(raw, cap)
+        return _hold_to_schema(cap, _parse_llm_result(raw, cap))
 
-    # In production we must NEVER bill the user for a deterministic placeholder.
-    # If no LLM router is configured (or the capability has no real implementation),
-    # raise so the invoke handler returns 503 and refunds the channel instead of
-    # charging for mock output. The mock below is reachable only in dev / smoke-test.
-    if _is_production():
+    # Nobody is billed for a made-up answer: outside a development setup that asked for placeholders
+    # (config.placeholder_answers_allowed) the invoke handler returns 503 and refunds instead.
+    if _is_production() or not placeholder_answers_allowed():
         raise CapabilityExecutionError(
             f"Capability '{cap_name}' has no executable implementation "
             "(no LLM router / agent configured); refusing to bill for placeholder output."

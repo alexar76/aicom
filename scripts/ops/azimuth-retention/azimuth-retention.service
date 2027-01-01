@@ -1,0 +1,11 @@
+[Unit]
+Description=Azimuth: 14 days of history for ship positions and London cameras
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/azimuth-retention --apply
+Nice=15
+IOSchedulingClass=idle
+TimeoutStartSec=2h

@@ -530,7 +530,9 @@ un SKU ATLAS a un prix publié et un canal à ouvrir, ce qui est le sens de 402.
 fait déclaré plutôt que sur une supposition. Cela vaut d'être dit, car le texte du hub
 promettait 402 — écrit quand le palier était à vie, jamais corrigé au passage à une fenêtre
 renouvelable — et un agent qui l'aurait cru lirait un refus temporaire comme « il faut payer »,
-abandonnerait un palier gratuit qu'il avait encore, et ne reviendrait pas.
+abandonnerait un palier gratuit qu'il avait encore, et ne reviendrait pas. Un hub dont le quota est
+`lifetime` répond `402 trial_quota_exhausted` depuis le 2026-12-31 : rien ne s'y renouvelle, attendre
+ne servirait à rien.
 
 Les fenêtres sont indexées en UTC (`%Y-%m-%dT%H`, `%Y-%m-%d`, ISO `%G-W%V`) : elles
 basculent au même instant pour tout le monde et aucune horloge locale n'intervient. Le

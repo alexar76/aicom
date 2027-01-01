@@ -47,7 +47,39 @@
       }
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "matched",
+        "counts",
+        "items",
+        "truncated",
+        "cursor",
+        "feed",
+        "note"
+      ],
+      "properties": {
+        "matched": {
+          "type": "integer"
+        },
+        "counts": {
+          "type": "object"
+        },
+        "items": {
+          "type": "array"
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "cursor": {
+          "type": "integer"
+        },
+        "feed": {
+          "type": "object"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",

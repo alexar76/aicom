@@ -158,6 +158,49 @@ def test_pricing_overlay_only_federated_listing():
     assert body["acex_listings_live"] == 1
 
 
+def test_pricing_reports_what_nobody_measured_as_null():
+    """Sixteen products used to mean 4 open CapSense series, trust 0.95 a rise of 1 % in 24 hours,
+    and a capability without figures 97 % success and 80 % trust."""
+    caps = [{"product_id": f"p{i}", "capability_id": "x", "price_per_call_usd": 0.1} for i in range(16)]
+    body = build_pricing_snapshot(caps, limit=50)
+    assert body["capsense"]["open_series_count"] is None
+    assert {i["change_24h_pct"] for i in body["indices"]} == {None}
+    row = body["listings"][0]
+    assert row["avg_success_rate_30d"] is None and row["avg_trust_score"] is None
+    # the estimate is still made, and says what it assumed
+    assert row["share_price_usd"] > 0 and row["nav_assumed"] == ["success_rate_30d", "trust_score"]
+
+
+def test_pricing_does_not_pass_on_a_catalogues_placeholder():
+    """The factory's catalogue states 0.97 for every product and a hub 0.5 until the first call.
+    Seen live on 2026-12-31, right after the first version of this fix: 97 % on all 19 listings."""
+    from web.backend.services.ai_market_protocol.catalog import _synthesize_capabilities
+
+    row = build_pricing_snapshot(_synthesize_capabilities("prod-x", {"name": "X", "idea": "y"}))["listings"][0]
+    assert row["avg_success_rate_30d"] is None and row["nav_assumed"] == ["success_rate_30d", "trust_score"]
+    hub = {"product_id": "h", "capability_id": "a", "price_per_call_usd": 0.1, "success_rate_30d": 0.5,
+           "trust_score": 0.5, "observations_30d": 0, "reputation_basis": "unobserved"}
+    unseen = build_pricing_snapshot([hub])["listings"][0]
+    seen = build_pricing_snapshot([{**hub, "observations_30d": 4, "reputation_basis": "measured"}])["listings"][0]
+    assert unseen["avg_success_rate_30d"] is None and unseen["avg_trust_score"] is None
+    assert seen["avg_success_rate_30d"] == 0.5 and seen["avg_trust_score"] == 0.5 and seen["nav_assumed"] == []
+    # what the estimate is made from did not change, only what is claimed about it
+    assert unseen["share_price_usd"] == seen["share_price_usd"]
+
+
+def test_pricing_averages_only_measured_figures():
+    measured = {"product_id": "p", "price_per_call_usd": 0.1, "observations_30d": 2}
+    caps = [
+        {**measured, "capability_id": "a", "success_rate_30d": 0.0, "trust_score": 0.9},
+        {**measured, "capability_id": "b", "success_rate_30d": 0.5, "trust_score": 0.0},
+        {"product_id": "p", "capability_id": "c", "price_per_call_usd": 0.1, "success_rate_30d": 0.97, "trust_score": 0.1},
+    ]
+    row = build_pricing_snapshot(caps)["listings"][0]
+    assert row["avg_success_rate_30d"] == 0.25, "a capability that always fails counted as 97 %"
+    assert row["avg_trust_score"] == 0.9, "an unrated capability has no trust score to average in"
+    assert row["nav_assumed"] == []
+
+
 def test_hub_capital_pricing_route_source():
     # The capital routes live in hub_routes/capital.py since api.py was split into route modules.
     hub_api = Path(__file__).resolve().parents[1] / "aimarket-hub" / "aimarket_hub" / "hub_routes" / "capital.py"

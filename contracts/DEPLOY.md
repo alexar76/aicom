@@ -1,16 +1,23 @@
 # Deploy Runbook — AIMarket Smart Contracts
 
-Three contracts ship in this repo. Each is independent; deploy what you need.
+Two contracts here can be deployed. Each is independent; deploy what you need.
 
 | Contract | Path | Purpose | Required for |
 |---|---|---|---|
-| **AIMarketEscrow** | `evm/AIMarketEscrow.sol` | EVM payment channels (USDT/USDC) | Any chain in `payment_chains` |
-| **AIMarketCapabilityNFT** | `evm/AIMarketCapabilityNFT.sol` | ERC-721 transferable entitlements | NFT plugin / `OnChainNFTRegistry` |
-| **aimarket-escrow** | `solana/programs/aimarket-escrow/` | Solana payment channels (USDC) | Solana support |
+| **AIMarketEscrowV2** | `evm/src/AIMarketEscrowV2.sol` | EVM payment channels (USDT/USDC) | Any chain in `payment_chains` |
+| **AIMarketCapabilityNFT** | `evm/src/AIMarketCapabilityNFT.sol` | ERC-721 transferable entitlements | NFT plugin / `OnChainNFTRegistry` |
+
+Two must not be. **AIMarketEscrow** (V1, `evm/src/AIMarketEscrow.sol`) is superseded: a depositor could take back the
+deposit for calls already served ([`evm/ESCROW-V2.md`](evm/ESCROW-V2.md)). It stays for the local UNI chain and as the
+record of what ran. **aimarket-escrow** on Solana opens a channel on any token, a worthless one included (KI-12 in
+[`docs/known-issues.md`](../docs/known-issues.md)). Their deploy scripts refuse to run.
 
 ---
 
 ## ⚠️ Breaking changes vs. earlier revisions of this repo
+
+This table is about the sources of V1 and of the Solana program. What V2 changed is in
+[`evm/ESCROW-V2.md`](evm/ESCROW-V2.md).
 
 If you already deployed a previous version of `AIMarketEscrow.sol` or
 `aimarket-escrow` (Solana), the current sources are **not** ABI-compatible.
@@ -28,7 +35,7 @@ Off-chain clients (SDK, signer, JSON-RPC tooling) need to be updated:
 | Solana CPI signer seeds | `[b"channel", channel_id, vault_bump]` (broken) | `[b"vault", channel_id, vault_bump]` | Prior deployments could never settle/refund/expire — confirm tx history is empty before reusing. |
 
 If you have funds in an old deployment, drain them first (settle/refund),
-re-deploy from current sources, and update the hub `.env` addresses.
+deploy V2 (section 2), and update the hub `.env` addresses.
 
 ---
 
@@ -39,7 +46,7 @@ re-deploy from current sources, and update the hub `.env` addresses.
 curl -L https://foundry.paradigm.xyz | bash
 foundryup
 
-# Solana CLI + Anchor (only if deploying Solana)
+# Solana CLI + Anchor (only to build the Solana lottery program)
 # release.solana.com is deprecated; use the Anza mirror.
 sh -c "$(curl -sSfL https://release.anza.xyz/v1.18.26/install)"
 cargo install --locked --tag v0.30.1 --git https://github.com/coral-xyz/anchor anchor-cli
@@ -49,10 +56,8 @@ cargo install --locked --tag v0.30.1 --git https://github.com/coral-xyz/anchor a
 Plain `--private-key` exposes the key as an argv to `forge` / `cast` — visible in
 `ps aux` on multi-user hosts for the duration of the command.
 
-Both `deploy.sh` and `deploy-nft.sh` now support `--ledger` natively:
+`deploy-nft.sh` supports `--ledger` natively:
 ```bash
-./deploy.sh base --ledger
-./deploy.sh base --ledger --derivation "m/44'/60'/1'/0/0"
 ./deploy-nft.sh base --ledger
 ```
 
@@ -88,38 +93,32 @@ slither . --config-file slither.config.json --fail-high
 
 ---
 
-## 2 · EVM Escrow — Deploy (testnet → mainnet)
+## 2 · EVM Escrow V2 — Deploy (testnet → mainnet)
 
-The script reads the private key from console (hidden input) OR drives a
-Ledger directly. Key never leaves device on `--ledger`.
-
-### Base Sepolia (testnet — start here)
-```bash
-cd contracts/evm
-
-# REQUIRED — no safe defaults anymore. A typo here is much better than
-# silently shipping a "0x111…111 placeholder hub" or a mainnet-only USDC
-# address on a testnet.
-export INITIAL_HUBS=0xHUB1ADDRESS,0xHUB2ADDRESS                  # comma-separated
-export INITIAL_TOKENS=0x036CbD53842c5426634e7929541eC2318f3dCF7e  # USDC Base Sepolia
-
-# Ledger flow (recommended)
-./deploy.sh base-sepolia --ledger
-# OR private key paste
-./deploy.sh base-sepolia
-```
+One hub and one token per contract. `script/DeployEscrowV2.s.sol` reads both from the environment and checks after the
+deploy that they were stored. The key is read from the environment too, never from an argument; there is no Ledger path
+for this contract yet, so use a key made for the deploy and move the ownership to a multisig (section 9b).
 
 ### Base mainnet
+
 ```bash
-export INITIAL_HUBS=0xHUB1ADDRESS                                # one or more
-export INITIAL_TOKENS=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913  # USDC Base mainnet
-export BASESCAN_API_KEY=<your_basescan_key>                       # for verification
-./deploy.sh base --ledger
+./scripts/deploy_escrow_lottery_base.sh escrow-v2            # simulation, nothing is sent
+./scripts/deploy_escrow_lottery_base.sh escrow-v2 broadcast
 ```
 
-### Other chains
-- `./deploy.sh ethereum [--ledger]` — set `RPC_ETHEREUM` + `ETHERSCAN_API_KEY`
-- `./deploy.sh arbitrum [--ledger]` — set `RPC_ARBITRUM` + `ARBISCAN_API_KEY`
+The script pins our hub's key and Base USDC. What to change afterwards is in its header.
+
+### Another chain (start with a testnet)
+
+```bash
+cd contracts/evm
+export INITIAL_HUB=0xYOUR_HUB                                    # the key that may debit channels
+export INITIAL_TOKEN=0x036CbD53842c5426634e7929541eC2318f3dCF7e  # USDC on that chain; this is Base Sepolia
+read -rs PRIVATE_KEY && export PRIVATE_KEY                       # typed in, not kept in the shell history
+forge script script/DeployEscrowV2.s.sol --rpc-url "$RPC_URL"    # simulation
+forge script script/DeployEscrowV2.s.sol --rpc-url "$RPC_URL" --broadcast
+unset PRIVATE_KEY
+```
 
 **Token addresses cheatsheet:**
 | Chain | USDC | USDT |
@@ -172,61 +171,10 @@ The Python `make_nft_registry()` factory picks up these env vars and uses
 
 ---
 
-## 4 · Solana — Test + deploy
+## 4 · Solana
 
-```bash
-cd contracts/solana
-
-# Build & test on local validator
-anchor build
-anchor test                            # spins up local validator
-
-# Devnet — get free SOL
-solana config set --url https://api.devnet.solana.com
-solana airdrop 2
-
-# Deploy (key piped via stdin, never interpolated into shell)
-./deploy.sh devnet
-# Paste keypair (JSON byte array OR base58 string) when prompted
-
-# Real Program ID is now parsed from `solana program deploy` output —
-# copy the printed `Program ID: <pubkey>` line to .env.
-```
-
-### After deploy
-
-```
-AIMARKET_ESCROW_SOLANA_PROGRAM_ID=<base58_program_id>   # from deploy.sh output
-```
-
-### Initialize program config (one-time, fixes admin)
-
-```bash
-# Use Anchor CLI or a small TS script:
-anchor run init-config       # if you've added an Anchor task for it
-# OR direct CPI from a TS script with the IDL.
-```
-
-This calls `initialize_config`, which fixes the admin pubkey. After this,
-`authorize_hub(hub, true)` can only be called by that admin.
-
-### Authorize hubs (one PDA per hub)
-
-```bash
-# Pseudocode — actual call goes through the Anchor IDL or a TS script:
-#   program.methods.authorizeHub(hubPubkey, true).accounts({ ... }).rpc()
-```
-
-Each hub gets its own `AuthorizedHub` PDA at
-`[b"authorized_hub", hub_pubkey]`. Deauthorize the same way with `false`.
-
-### Mainnet
-
-```bash
-solana config set --url https://api.mainnet-beta.solana.com
-solana balance                  # need real SOL for rent + tx
-./deploy.sh mainnet
-```
+There is no Solana escrow to deploy: see KI-12 in [`docs/known-issues.md`](../docs/known-issues.md). `anchor build` in
+`contracts/solana` builds the lottery program only.
 
 ---
 
@@ -241,10 +189,6 @@ cast call $ESCROW_ADDR "domainSeparator()(bytes32)" --rpc-url $RPC_URL
 
 cast call $NFT_ADDR "owner()(address)" --rpc-url $RPC_URL
 cast call $NFT_ADDR "authorizedHubs(address)(bool)" 0xHUB --rpc-url $RPC_URL
-
-# Solana
-solana program show <PROGRAM_ID> --url <RPC>
-anchor idl fetch <PROGRAM_ID> --provider.cluster mainnet > deployed-idl.json
 ```
 
 A correct EVM deploy should emit `HubAuthorized(<hub>, true)` and
@@ -257,7 +201,6 @@ A correct EVM deploy should emit `HubAuthorized(<hub>, true)` and
 ```bash
 # ── Payment channels (set after EVM Escrow deploy) ─────────────────
 AIMARKET_ESCROW_EVM_ADDRESS=0x...
-AIMARKET_ESCROW_SOLANA_PROGRAM_ID=...   # base58 from solana program deploy
 
 # ── NFT entitlements (optional — only if NFT deployed) ─────────────
 AIMARKET_NFT_CONTRACT=0x...
@@ -340,7 +283,6 @@ commit a Verifier.sol generated by someone else.
 
 - [ ] `forge test` green, including the regression tests listed in Section 1.
 - [ ] `forge test --gas-report` — gas within expected bounds
-- [ ] `anchor test` green for Solana program
 - [ ] `slither contracts/evm/ --fail-high` clean
 - [ ] External audit completed (Trail of Bits / OpenZeppelin / Spearbit) — **strongly recommended before any real funds** (tracked as KI-2 in [`docs/known-issues.md`](../docs/known-issues.md))
 - [ ] Deployer key on hardware wallet (Ledger/Trezor) — used via `--ledger`
@@ -390,13 +332,11 @@ Open channels remain — users can still settle / expire / refund themselves.
 There is **no rugpull function** — contract cannot move user funds without
 their signed authorization.
 
-For Solana: same shape via `authorize_hub(hub, false)` per-hub.
-
 ---
 
 ## 9b · Production ownership — multisig (required before mainnet)
 
-`AIMarketEscrow` and `AIMarketCapabilityNFT` use **Ownable2Step** — the
+`AIMarketEscrowV2` and `AIMarketCapabilityNFT` use **Ownable2Step** — the
 deployer EOA should **not** remain the long-term owner on mainnet.
 
 1. Deploy a [Gnosis Safe](https://safe.global/) (or equivalent multisig) on

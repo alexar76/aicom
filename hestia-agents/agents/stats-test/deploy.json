@@ -88,7 +88,159 @@
       }
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "op"
+      ],
+      "properties": {
+        "op": {
+          "type": "string"
+        },
+        "alpha": {
+          "type": "number"
+        },
+        "alternative": {
+          "type": "string"
+        },
+        "assumptions": {
+          "type": "array"
+        },
+        "baseline": {
+          "type": "number"
+        },
+        "chi2": {
+          "type": "number"
+        },
+        "ci_a": {
+          "type": "array"
+        },
+        "ci_b": {
+          "type": "array"
+        },
+        "ci_difference": {
+          "type": "array"
+        },
+        "clopper_pearson": {
+          "type": "array"
+        },
+        "cohens_d": {
+          "type": "number"
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "cramers_v": {
+          "type": "number"
+        },
+        "df": {
+          "type": "number"
+        },
+        "difference": {
+          "type": "number"
+        },
+        "expected": {
+          "type": "array"
+        },
+        "fisher_p_value": {
+          "type": "number"
+        },
+        "iqr": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "mde": {
+          "type": "number"
+        },
+        "mean": {
+          "type": "number"
+        },
+        "mean_a": {
+          "type": "number"
+        },
+        "mean_b": {
+          "type": "number"
+        },
+        "median": {
+          "type": "number"
+        },
+        "method": {
+          "type": "string"
+        },
+        "metric": {
+          "type": "string"
+        },
+        "min": {
+          "type": "number"
+        },
+        "n": {
+          "type": "integer"
+        },
+        "outlier_count": {
+          "type": "integer"
+        },
+        "outlier_rule": {
+          "type": "string"
+        },
+        "outliers": {
+          "type": "array"
+        },
+        "p_value": {
+          "type": "number"
+        },
+        "per_group": {
+          "type": "integer"
+        },
+        "power": {
+          "type": "number"
+        },
+        "q1": {
+          "type": "number"
+        },
+        "q3": {
+          "type": "number"
+        },
+        "rate": {
+          "type": "number"
+        },
+        "rate_a": {
+          "type": "number"
+        },
+        "rate_b": {
+          "type": "number"
+        },
+        "relative_lift": {
+          "type": "number"
+        },
+        "sd": {
+          "type": "number"
+        },
+        "significant": {
+          "type": "boolean"
+        },
+        "small_counts": {
+          "type": "string"
+        },
+        "t": {
+          "type": "number"
+        },
+        "target": {
+          "type": "number"
+        },
+        "test": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "wilson": {
+          "type": "array"
+        },
+        "z": {
+          "type": "number"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",

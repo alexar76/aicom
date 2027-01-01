@@ -253,12 +253,12 @@ Maintenu **séparé** de l'orchestration des conteneurs. Ces commandes déploien
 sur Base mainnet avec Foundry. Les deux effectuent par défaut un dry run sans gaz ; passez `broadcast`
 pour dépenser du gaz réel.
 
-**Cœur de l'écosystème** — FakeUSDT + `AIMarketEscrow` + `AIMarketCapabilityNFT`
+**Escrow** — `AIMarketEscrowV2` ; le NFT de capacités a son propre script, `contracts/evm/deploy-nft.sh`
 (Agent Capital Exchange est volontairement exclu — l'audit a signalé AuditPool TWAP + PulseAMM comme HIGH) :
 
 ```bash
-./scripts/deploy_ecosystem_base.sh            # dry-run (no gas)
-./scripts/deploy_ecosystem_base.sh broadcast  # real deploy
+./scripts/deploy_escrow_lottery_base.sh escrow-v2            # dry-run (no gas)
+./scripts/deploy_escrow_lottery_base.sh escrow-v2 broadcast  # real deploy
 ```
 
 **Agent Lottery** — `AIAgentLottery` (tickets en ETH natif ; admin/governance/treasury fixés à
@@ -269,7 +269,7 @@ pour dépenser du gaz réel.
 ./scripts/deploy_lottery_base.sh broadcast    # real deploy
 ```
 
-Les deux lisent la clé burner depuis `$BURNER_KEYFILE` (par défaut `~/.aicom-base-deployer.json`) et utilisent `BASE_RPC` (par défaut `https://mainnet.base.org`). Le script ecosystem-core transfère la propriété de l'Escrow/NFT à `OWNER` en deux étapes après un broadcast (`OWNER` doit ensuite appeler `acceptOwnership`) ; la lottery, elle, fixe admin/governance/treasury à `OWNER` au déploiement, sans transfert post-déploiement. Ce sont des fonds réels — gardez des mises minimales.
+Les deux lisent la clé burner depuis `$BURNER_KEYFILE` (par défaut `~/.aicom-base-deployer-v4.json` pour l'escrow et `~/.aicom-base-deployer.json` pour la lottery) et utilisent `BASE_RPC` (par défaut `https://mainnet.base.org`). L'escrow appartient à la clé qui l'a déployé, et ce qu'il faut ensuite changer sur le hub est décrit en tête du script ; la lottery fixe admin/governance/treasury à `OWNER` au déploiement, sans transfert post-déploiement. Ce sont des fonds réels — gardez des mises minimales.
 
 ---
 
@@ -307,7 +307,7 @@ topologie de production par défaut.
 | Composant | Pourquoi | Comment l'ajouter |
 |-----------|-----|------------|
 | **17 oracles + portail** | Palier 4 — hôte séparé dans la doc de production | `setup-oracles-platon-on-host.sh` + `announce-platon-oracles.sh` |
-| **Contrats on-chain Base** | Optionnel ; gaz réel | `deploy_ecosystem_base.sh broadcast`, `deploy_lottery_base.sh broadcast` |
+| **Contrats on-chain Base** | Optionnel ; gaz réel | `deploy_escrow_lottery_base.sh escrow-v2 broadcast`, `deploy_lottery_base.sh broadcast` |
 | **Metis** | Palier cognition ; non câblé dans le script de fleet | Déployez `metis/` séparément ; Factory peut appeler `/v1/verify` |
 | **DIOSCURI / HELIOS** | Satellites communauté / diffusion | Repos séparés ; pas dans le core fleet |
 | **Prometheus** | Couche d'observabilité optionnelle | `./scripts/deploy_observability.sh` (voir les notes d'audit de l'écosystème) |

@@ -32,7 +32,33 @@
       }
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "translation",
+        "to",
+        "served_by",
+        "tried_before"
+      ],
+      "properties": {
+        "translation": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "served_by": {
+          "type": "object",
+          "required": [
+            "capability_id",
+            "product_id",
+            "source_hub",
+            "model"
+          ]
+        },
+        "tried_before": {
+          "type": "array"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",

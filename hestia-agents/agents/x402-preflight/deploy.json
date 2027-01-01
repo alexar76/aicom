@@ -44,7 +44,48 @@
       }
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "url",
+        "method",
+        "status",
+        "verdict"
+      ],
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer"
+        },
+        "verdict": {
+          "type": "string"
+        },
+        "checked_offer": {
+          "type": "integer"
+        },
+        "checks": {
+          "type": "array"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "hub_listing": {
+          "type": "object"
+        },
+        "offers": {
+          "type": "array"
+        },
+        "payee": {
+          "type": "object"
+        },
+        "x402_version": {
+          "type": "integer"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",

@@ -107,7 +107,7 @@ ORDER = Capability(
                   "description": "GitHub user or organization login, e.g. octocat"},
         "days": {"type": "integer", "minimum": 1, "maximum": 7, "default": 7,
                  "description": "How many days back, 1 to 7"}}},
-    {"type": "object", "properties": {
+    {"type": "object", "required": ["job_id", "status", "login", "days", "events_in_window"], "properties": {
         "job_id": {"type": "string"}, "status": {"type": "string"}, "login": {"type": "string"},
         "days": {"type": "integer"}, "events_in_window": {"type": "integer"},
         "result_capability": {"type": "string"}, "poll_after_s": {"type": "integer"}}},
@@ -121,7 +121,7 @@ RESULT = Capability(
     0.0, "research/github",
     {"type": "object", "required": ["job_id"], "additionalProperties": False, "properties": {
         "job_id": {"type": "string", "pattern": "^job_[0-9a-f]{32}$", "description": "job_id from the order"}}},
-    {"type": "object", "properties": {
+    {"type": "object", "required": ["job_id", "status"], "properties": {
         "job_id": {"type": "string"}, "status": {"type": "string", "enum": ["queued", "done"]},
         "digest": {"type": "object"}, "summary_by": {"type": "string", "enum": ["agent", "service"]}}},
 )

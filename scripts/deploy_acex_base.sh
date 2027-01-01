@@ -4,7 +4,7 @@
 #   ./scripts/deploy_acex_base.sh           # dry-run simulation (no gas, no broadcast)
 #   ./scripts/deploy_acex_base.sh broadcast # real deploy
 #
-# Mirrors scripts/deploy_ecosystem_base.sh: the private key is read from the keystore
+# As in scripts/deploy_escrow_lottery_base.sh, the private key is read from the keystore
 # INSIDE this script and exported only into forge's environment.
 #
 # After a broadcast, update config/deployments/base-mainnet.json with the printed

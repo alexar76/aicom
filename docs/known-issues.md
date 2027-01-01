@@ -707,6 +707,7 @@ Found by the source audit of 2026-12-02.
 is), `Anchor.toml` carries a placeholder program id, and no deployment is recorded. Nothing runs it.
 It was not changed in that audit pass because it cannot be built or tested in the tree as it stands,
 and an untested change to a payment program is worse than a written warning.
+`contracts/solana/deploy.sh` refuses to run (2026-12-31).
 
 **Required action, before any deployment:** keep the allowed mints in program state (a `Config`
 list or one PDA per mint, set by the admin as `authorize_hub` is), refuse `open_channel` for any

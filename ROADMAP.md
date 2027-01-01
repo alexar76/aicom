@@ -53,7 +53,7 @@ records the baseline and attribution limits.
 | **KI-4** | Multisig owner | `./scripts/multisig_transfer_runbook.sh` |
 | **KI-2** | External audit | **Waived** — Slither + [`docs/pet-project-trust.md`](docs/pet-project-trust.md) |
 | **O-1** | Set oracle authorities | `AIMARKET_ORACLE_AUTHORITIES` in hub env |
-| **O-1** | Dispute filing API | `POST /reputation/disputes` (consumer-signed or admin) |
+| **O-1** | Disputes: filed about served calls, closed with an outcome, kept in the database | done, [`aimarket-hub/docs/disputes.md`](aimarket-hub/docs/disputes.md) |
 | Checklist | Pre-mainnet self-check | `./scripts/pre_mainnet_checklist.sh` |
 
 ## Later — mainnet & ecosystem

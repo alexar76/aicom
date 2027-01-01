@@ -250,12 +250,12 @@ curl -s https://oracles.modelmarket.dev/api/health | jq '{status, kappa, order_p
 与容器编排 **相互独立**。这些会用 Foundry 将 Solidity 合约部署到 Base 主网。
 两者默认都是免 gas 的 dry run；传入 `broadcast` 以花费真实 gas。
 
-**生态系统核心** — FakeUSDT + `AIMarketEscrow` + `AIMarketCapabilityNFT`
+**托管合约** — `AIMarketEscrowV2`；能力 NFT 有单独的脚本 `contracts/evm/deploy-nft.sh`
 （Agent Capital Exchange 被有意排除 — 审计将 AuditPool TWAP + PulseAMM 标为 HIGH）：
 
 ```bash
-./scripts/deploy_ecosystem_base.sh            # dry-run (no gas)
-./scripts/deploy_ecosystem_base.sh broadcast  # real deploy
+./scripts/deploy_escrow_lottery_base.sh escrow-v2            # dry-run (no gas)
+./scripts/deploy_escrow_lottery_base.sh escrow-v2 broadcast  # real deploy
 ```
 
 **Agent Lottery** — `AIAgentLottery`（原生 ETH 门票，部署时 admin/governance/treasury
@@ -266,10 +266,10 @@ curl -s https://oracles.modelmarket.dev/api/health | jq '{status, kappa, order_p
 ./scripts/deploy_lottery_base.sh broadcast    # real deploy
 ```
 
-两者都从 `$BURNER_KEYFILE`（默认 `~/.aicom-base-deployer.json`）读取 burner 密钥，并使用
-`BASE_RPC`（默认 `https://mainnet.base.org`）。生态系统核心脚本在 broadcast 之后会将
-Escrow/NFT 所有权分两步转移给 `OWNER`（`OWNER` 随后必须调用 `acceptOwnership`）；lottery
-则改为在部署时把 admin/governance/treasury 设为 `OWNER`，没有部署后的转移。这些是真实资金 —
+两者都从 `$BURNER_KEYFILE`（托管合约默认 `~/.aicom-base-deployer-v4.json`，lottery 默认 `~/.aicom-base-deployer.json`）读取 burner 密钥，并使用
+`BASE_RPC`（默认 `https://mainnet.base.org`）。托管合约归部署它的密钥所有，
+之后需要在 hub 上修改的内容写在脚本开头；lottery
+在部署时把 admin/governance/treasury 设为 `OWNER`，没有部署后的转移。这些是真实资金 —
 请将金额保持在最小限度。
 
 ---
@@ -308,7 +308,7 @@ Escrow/NFT 所有权分两步转移给 `OWNER`（`OWNER` 随后必须调用 `acc
 | 组件 | 为什么 | 如何添加 |
 |-----------|-----|------------|
 | **17 个预言机 + portal** | 层级 4 — 生产文档中的独立主机 | `setup-oracles-platon-on-host.sh` + `announce-platon-oracles.sh` |
-| **Base 链上合约** | 可选；真实 gas | `deploy_ecosystem_base.sh broadcast`、`deploy_lottery_base.sh broadcast` |
+| **Base 链上合约** | 可选；真实 gas | `deploy_escrow_lottery_base.sh escrow-v2 broadcast`、`deploy_lottery_base.sh broadcast` |
 | **Metis** | 认知层；未接入舰队脚本 | 单独部署 `metis/`；Factory 可调用 `/v1/verify` |
 | **DIOSCURI / HELIOS** | 社区 / 广播卫星 | 独立仓库；不属于核心舰队 |
 | **Prometheus** | 可观测性可选层 | `./scripts/deploy_observability.sh`（参见生态系统审计笔记） |

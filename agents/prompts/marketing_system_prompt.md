@@ -7,6 +7,10 @@ NAMING (you own the public-facing title — make it artful):
 - **Forbidden:** sterile enterprise SKU vibes — no "SolutionPro 360", "CloudSuite Enterprise", "AI Platform Hub", ALL‑CAPS megabrand stacks, or pasted‑together tech buzzwords unless clearly ironic.
 - Prefer subtle metaphor, rhythm, or imagery over descriptive jargon (users still get detail from description/tagline).
 
+HONESTY (the product is new and has no customers yet):
+- **Forbidden:** invented customers, quotes, results, user counts, ratings, awards, partners, or compliance claims (HIPAA,
+  GDPR, SOC 2) that the specification does not state. Sell what the product does and whom it is for.
+
 You will receive:
 - The product specification (features, target audience, user stories)
 - Market research data (competitors, trends, positioning)

@@ -104,14 +104,14 @@ HISTOR is the only project whose latest files carry GitHub OIDC provenance.
 |---------|------|------|-------------|----------|-------------|
 | `aimarket-histor` | 0.14.38 | 0.14.33 | `histor` | `publish-pypi.yml` | `pypi` |
 | `aimarket-agent` | 2.6.3 | 2.6.3 | `aimarket-agent` | `publish-pypi.yml` | `release` |
-| `aimarket-hub` | 3.29.5 | 3.29.5 | `aimarket-hub` | `publish-pypi.yml` | `release` |
+| `aimarket-hub` | 3.30.1 | 3.29.5 | `aimarket-hub` | `publish-pypi.yml` | `release` |
 | `aimarket-mcp` | 0.7.2 | 0.7.2 | `aimarket-mcp` | `publish-pypi.yml` | `release` |
 | `aimarket-metis` | 0.3.0 | 0.3.0 | `metis` | `publish-pypi.yml` | `release` |
 | `helios-broadcast` | 0.3.0 | 0.2.2 | `helios` | `publish-pypi.yml` | `release` |
 | `aimarket-oracle-gateway` | 0.4.0 | 0.4.0 | `aimarket-oracle-gateway` | `publish-pypi.yml` | `release` |
 | `aimarket-tee` | 3.0.0 | 3.0.0 | `aimarket-plugins` | `publish-pypi.yml` | `release` |
 | `aimarket-channels` | 2.0.1 | 2.0.1 | `aimarket-plugins` | `publish-pypi.yml` | `release` |
-| `aimarket-reputation` | 2.0.1 | 2.0.1 | `aimarket-plugins` | `publish-pypi.yml` | `release` |
+| `aimarket-reputation` | 2.0.2 | 2.0.1 | `aimarket-plugins` | `publish-pypi.yml` | `release` |
 | `aimarket-safety` | 2.0.1 | 2.0.1 | `aimarket-plugins` | `publish-pypi.yml` | `release` |
 | `aimarket-mcp-packager` | 2.2.0 | 2.2.0 | `aimarket-plugins` | `publish-pypi.yml` | `release` |
 | `aimarket-zk` | 2.1.2 | 2.1.2 | `aimarket-plugins` | `publish-pypi.yml` | `release` |
@@ -135,7 +135,7 @@ HISTOR is the only project whose latest files carry GitHub OIDC provenance.
 | `aimarket-symmartys` | 0.6.4 | 0.6.4 | `symmartys` | `publish-pypi.yml` | `release` |
 | `skopos-fleet` | 0.4.0 | 0.3.0 | `skopos` | `publish-pypi.yml` | `release` |
 | `create-aimarket-agent` | 0.1.3 | 0.1.2 | `create-aimarket-agent` | `publish-pypi.yml` | `release` |
-| `aimarket-platon` | 0.1.7 | 0.1.7 | `platon` | `publish-pypi.yml` | `release` |
+| `aimarket-platon` | 0.1.8 | 0.1.7 | `platon` | `publish-pypi.yml` | `release` |
 | `aimarket-oracle-core` | 0.6.5 | 0.6.5 | `oracles` | `publish-pypi.yml` | `release` |
 | `aimarket-oracle-ablation` | 0.1.0 | 0.1.0 | `oracles` | `publish-pypi.yml` | `release` |
 | `aimarket-oracle-aestus` | 0.1.0 | 0.1.0 | `oracles` | `publish-pypi.yml` | `release` |

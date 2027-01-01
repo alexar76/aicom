@@ -23,6 +23,7 @@
  },
  "output_schema": {
   "type": "object",
+  "required": ["n", "factors", "method"],
   "properties": {
    "n": {
     "type": "integer"

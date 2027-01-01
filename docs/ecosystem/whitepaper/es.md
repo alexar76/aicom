@@ -771,12 +771,12 @@ Economía completa: [`docs/aimarket-whitepaper.md`](../../aimarket-whitepaper.md
 
 ### 4.3 Reputación y federación
 
-1. El proveedor publica garantía (`AIMARKET_HUB_BOND_USD`).
-2. El consumidor perjudicado envía **disputa firmada** ([`reputation_oracle.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/reputation_oracle.py)).
-3. Tras el fallo, se aplica slashing a la garantía; el hub emite **SlashAttestation** ([`slash_sync.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/slash_sync.py)).
+1. Un publicador puede depositar una garantía en un hub. La reducen comprobaciones automáticas (llamadas fallidas repetidas, respuestas que no pasaron la verificación); el hub emite entonces una **SlashAttestation** ([`slash_sync.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/slash_sync.py)).
+2. El consumidor perjudicado envía una **disputa firmada** sobre una llamada servida por este hub, con el recibo y la vinculación que el hub firmó para ella ([`disputes.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/disputes.py)).
+3. El operador, o m de n autoridades, la cierra como confirmada, rechazada o retirada. Solo cuentan las confirmadas. Una disputa **no mueve dinero**: no reduce ninguna garantía ni paga a nadie.
 4. Los hubs pares extraen logs de atestación. Cada atestación se clasifica por **evidencia, nunca por autoría**: la que lleva un **proof-of-misbehavior** verificable firmado por el consumidor es *strong* y cuenta entera; todo lo demás — PoM ausente, no verificable o malformado, incluidas las escaleras automáticas **propias** del hub (fallo de invoke, self-bond) — es *weak*, cuenta la mitad, y una acusación débil no mueve `federated_penalty` hasta que la emiten **al menos dos hubs distintos**. Un nivel ausente o en blanco se considera weak por defecto, y las filas persistidas bajo la antigua regla de autoría se rejuzgan al cargar, de modo que actualizar retira las penalizaciones infladas en lugar de heredarlas.
 
-El **oráculo Lumen** suministra puntuaciones estilo EigenTrust para ponderación consultiva (probabilidades de lotería, puerta WARDEN). No sustituye disputas con garantía.
+El **oráculo Lumen** suministra puntuaciones estilo EigenTrust para ponderación consultiva (probabilidades de lotería, puerta WARDEN). No sustituye las disputas.
 
 **Entregas confirmadas por los compradores.** Un vendedor al que se paga directamente (x402 seller-direct) es invisible para el Hub, así que una tienda que cobra y no entrega nada se veía igual que una que entrega. Los vendedores que firman recibos de entrega y de reembolso (el kit eSIM lo hace, §3.6c) permiten al comprador probar una entrega: `POST /ai-market/v2/reputation/deliveries` comprueba la firma con el `provider_pubkey` que publicó el listing y la transferencia bajo el propio nonce EIP-3009 del recibo on-chain, la cuenta una vez por transacción y no guarda en claro ni importes, ni direcciones, ni transacciones. La búsqueda muestra `deliveries_30d {confirmed, distinct_buyers, refunded}`, y la puntuación de confianza cuenta un éxito por cada comprador distinto. Las carteras no cuestan nada, así que se lee «los compradores confirmaron que este vendedor entregó», no «este vendedor es bueno».
 
@@ -1093,7 +1093,7 @@ De [`ROADMAP.md`](../../../ROADMAP.md):
 
 Documentado en [`docs/aimarket-whitepaper.md`](../../aimarket-whitepaper.md) §7 y [`docs/ecosystem-threat-assessment.md`](../../ecosystem-threat-assessment.md):
 
-- Oráculo de disputas descentralizado (O-1).
+- Disputas cerradas por más de una parte de forma predeterminada (O-1).
 - Colusión de hubs a escala de federación.
 - Value-testing Agent Capital Exchange en contratos redesplegados (líneas base TWAP con gate temporal).
 - mTLS entre Mesh y agentes registrados (Fase 2).

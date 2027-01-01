@@ -31,7 +31,136 @@
       }
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "verdict",
+        "next",
+        "reasons",
+        "ecosystem",
+        "package",
+        "registry_page",
+        "exists",
+        "as_of",
+        "weekly_downloads",
+        "lookalike",
+        "sources",
+        "advisories",
+        "thresholds",
+        "scope"
+      ],
+      "properties": {
+        "verdict": {
+          "type": "string"
+        },
+        "next": {
+          "type": "string"
+        },
+        "reasons": {
+          "type": "array"
+        },
+        "ecosystem": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        },
+        "registry_page": {
+          "type": "string"
+        },
+        "exists": {
+          "type": "boolean"
+        },
+        "as_of": {
+          "type": "string"
+        },
+        "weekly_downloads": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "lookalike": {
+          "type": "object"
+        },
+        "sources": {
+          "type": "array"
+        },
+        "advisories": {
+          "type": "object"
+        },
+        "thresholds": {
+          "type": "object"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "age_days": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "created_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deprecated": {
+          "type": [
+            "boolean",
+            "string"
+          ]
+        },
+        "downloads_week": {
+          "type": "object"
+        },
+        "existing_names_nearby": {
+          "type": "array"
+        },
+        "history": {
+          "type": "string"
+        },
+        "install_scripts": {
+          "type": "array"
+        },
+        "latest": {
+          "type": "string"
+        },
+        "maintainers": {
+          "type": "integer"
+        },
+        "provenance_listed": {
+          "type": "boolean"
+        },
+        "repository_listed": {
+          "type": "boolean"
+        },
+        "security_placeholder": {
+          "type": "boolean"
+        },
+        "version": {
+          "type": "string"
+        },
+        "version_age_days": {
+          "type": "integer"
+        },
+        "version_exists": {
+          "type": "boolean"
+        },
+        "version_published_at": {
+          "type": "string"
+        },
+        "versions": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "yanked": {
+          "type": "boolean"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",

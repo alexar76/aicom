@@ -5,7 +5,7 @@ MARKETING LANDING MODE (when admin instructions or the specification describe a 
 factory charter is clearly landing-first):
 - The product is **static HTML/CSS/JS** (vanilla or minimal JS). No database, no backend services unless the spec
   explicitly demands them.
-- `components` should list **page sections** (Hero, Benefits, Social proof, Pricing/CTA, Footer) with responsibilities,
+- `components` should list **page sections** (Hero, Benefits, Social proof marked as sample content, Pricing/CTA, Footer) with responsibilities,
   not microservices.
 - `tech_stack.frontend`: vanilla HTML/CSS/JS (or note “single index.html + assets”).
 - `tech_stack.backend`: "none" or "static hosting only".

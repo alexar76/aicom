@@ -51,7 +51,72 @@
       }
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "network",
+        "chain_id",
+        "tx",
+        "token",
+        "pay_to",
+        "amount",
+        "amount_usd",
+        "verdict",
+        "paid",
+        "checks"
+      ],
+      "properties": {
+        "network": {
+          "type": "string"
+        },
+        "chain_id": {
+          "type": "integer"
+        },
+        "tx": {
+          "type": "string"
+        },
+        "token": {
+          "type": "string"
+        },
+        "pay_to": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "integer"
+        },
+        "amount_usd": {
+          "type": "string"
+        },
+        "verdict": {
+          "type": "string"
+        },
+        "paid": {
+          "type": "boolean"
+        },
+        "checks": {
+          "type": "array"
+        },
+        "block": {
+          "type": "integer"
+        },
+        "block_time": {
+          "type": "integer"
+        },
+        "confirmations": {
+          "type": "integer"
+        },
+        "finalized": {
+          "type": "boolean"
+        },
+        "finalized_block": {
+          "type": "integer"
+        },
+        "payer": {
+          "type": "string"
+        },
+        "transfers_to_pay_to": {
+          "type": "array"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",

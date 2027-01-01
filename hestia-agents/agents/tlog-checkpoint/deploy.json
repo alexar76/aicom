@@ -47,7 +47,60 @@
       }
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "origin",
+        "size",
+        "root_hash",
+        "root_hash_hex",
+        "extensions",
+        "log_signature",
+        "witnesses",
+        "other_signers",
+        "verdict",
+        "problems"
+      ],
+      "properties": {
+        "origin": {
+          "type": "string"
+        },
+        "size": {
+          "type": "integer"
+        },
+        "root_hash": {
+          "type": "string"
+        },
+        "root_hash_hex": {
+          "type": "string"
+        },
+        "extensions": {
+          "type": "array"
+        },
+        "log_signature": {
+          "type": "object"
+        },
+        "witnesses": {
+          "type": "object"
+        },
+        "other_signers": {
+          "type": "array"
+        },
+        "verdict": {
+          "type": "string"
+        },
+        "problems": {
+          "type": "array"
+        },
+        "consistency": {
+          "type": "object"
+        },
+        "inclusion": {
+          "type": "object"
+        },
+        "warnings": {
+          "type": "array"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",

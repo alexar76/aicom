@@ -1,7 +1,7 @@
 # MTL — MCP Trust Label
 
 **Profile of:** AWR/2 (`awr/SPEC.md`, version 2.0.0)
-**Version:** MTL/1 (1.3.0, 2026-12-04; see "Revision 1.3", "Revision 1.2" and "Revision 1.1" below)
+**Version:** MTL/1 (1.4.0, 2027-01-01; see "Revision 1.4", "Revision 1.3", "Revision 1.2" and "Revision 1.1" below)
 **Status:** Draft profile, seeking implementation experience
 **License:** MIT
 **Profile namespace:** `https://verify.modelmarket.dev/ns/awr/mtl/v1`
@@ -69,6 +69,31 @@ Appendix B, and — where the statement is behavioural — by executing it. Noth
 from documentation or comments. The checks were re-run on 2026-07-31 (18:19–18:30 UTC) while
 revising this document; every codebase named is under active development, so a reviewer should
 re-run them rather than trust the prose.
+
+### Revision 1.4 (2027-01-01)
+
+A server that wants a login lists its tools only to a client that signs in, and what it lists may depend on the
+account, its plan and its permissions. An issuer that reads such a server with an account of its own (HISTOR since
+0.14.39: forty servers on 1 January 2027, among them Notion, Stripe and Vercel) observed the set that account was
+shown. A 1.3 label over that read said "this server advertised exactly these tools", and whose view it was stood only
+in the issuer's own API, outside the signature.
+
+1.4 adds two label members and changes no digest and no verdict (§6.3):
+
+- `access`: present when the issuer read the tool set with credentials of its own, as
+  `{"signedIn": true, "account": "<public description of the account>", "method": "oauth" | "token"}`, on an
+  observation, a pattern-scan and a continuity label over that read. `scope` then adds that the set is the one
+  advertised to the issuer's own signed-in account, and that another account or plan may be shown more or fewer
+  tools. On a 1.4 label its absence means the set was read without credentials. A failed read names no view.
+- `priorAccess`: on a continuity label whose prior label names other access, the prior's `access` (omitted when the
+  prior had none), and `scope` says a difference may be one of view rather than of the server. The verdict is still
+  about the subject digests alone; a consumer **SHOULD** compare `access` and `priorAccess` before reading a `fail`
+  as a change of the server.
+- An issuer **SHOULD** issue a continuity label at the first read whose access differs from the chain's latest label,
+  rather than at its next interval, so the log says whose view the set is when it was read.
+
+A 1.3 verifier ignores the new members (§6.3, unknown members), so 1.4 labels verify unchanged. A label from before
+1.4 names no access, and its silence says nothing about whether the issuer was signed in.
 
 ### Revision 1.3 (2026-12-04)
 
@@ -605,9 +630,10 @@ would have to grant one the other's authority.
   "observedAt": "2026-07-30T09:00:00Z",
   "reproducibility": "deterministic",
   "server": { "name": "com.example/weather", "registry": "urn:awr:mtl:1:registry:example" },
-  "profileRevision": "1.3.0",
+  "profileRevision": "1.4.0",
   "toolSet": { "count": 2, "digestSRI": "sha256-9+Gp…=",
                "extras": { "profile": "mcp-tool-set-digest/1#8.1", "digestSRI": "sha256-Ul…=" } },
+  "access": { "signedIn": true, "account": "HISTOR's free Notion workspace, no pages", "method": "oauth" },
   "scope": "…",
   "patternSet": { "id": "urn:…", "digestSRI": "sha256-…=" },
   "patternMatches": [],
@@ -626,7 +652,7 @@ would have to grant one the other's authority.
   read the label without holding the descriptor. It is not evidence of anything: only §4.6's
   recomputation binds the label to a server.
 - `profileRevision` (since 1.2) **MUST** be the revision of this document the issuer followed, as
-  `major.minor.patch` (`"1.3.0"`). It names the rules that decided the digest and every reason. A
+  `major.minor.patch` (`"1.4.0"`). It names the rules that decided the digest and every reason. A
   reader **MUST NOT** assume a revision for a label that lacks it.
 - `toolSet` **MUST** restate `count`, and **MUST** restate `digestSRI` when the MSD carried one.
 - `toolSet.extras` (since 1.3) is **OPTIONAL**. When present it **MUST** name its `profile`
@@ -635,6 +661,13 @@ would have to grant one the other's authority.
   `inputSchema` and `outputSchema`. It is not part of the subject and changes no verdict. A consumer
   that relied on an annotation (a host that did not ask because of `readOnlyHint`) **SHOULD** compare
   it, and **MUST NOT** read its absence as "no extras".
+- `access` (since 1.4) **MUST** be present when the issuer read the tool set with credentials of its own, with
+  `signedIn: true`, `account` (a public description of the account: the service, the plan, that it holds no data;
+  never a person's name or address) and `method` (`"oauth"` or `"token"`), and **MUST NOT** be present on a label
+  over a set read without credentials or on a failed read. `scope` **MUST** then say that the set is the one
+  advertised to that account. A consumer **MUST NOT** read a set observed signed in as what every client is shown.
+- `priorAccess` (since 1.4, continuity only) **MUST** be present when the prior label names an `access` different
+  from this label's, and restates it (§7.4).
 - `toolSet.noDigest` (since 1.2) **MUST** be present when a tool set was read and has no digest:
   `{"reason": "not_digestible", "code": "<the §11 code>"}`. `reason` is from a closed list:
   `not_observed` (no tool set was read) or `not_digestible` (a set was read and this revision
@@ -849,6 +882,9 @@ the same `server.name` and `server.registry`.
   when it has one and omitted when it has none, never guessed. A prior `not_digestible` from an
   older revision may have a digest under this one, and a consumer **SHOULD** re-observe rather than
   carry it forward.
+- `priorAccess` (since 1.4) **MUST** be present when the prior label names an `access` other than this label's, and
+  `scope` **MUST** then say that a difference may be one of view. When the prior names none and this read was signed
+  in, `priorAccess` is omitted and `scope` says the same.
 
 **Outcomes.**
 

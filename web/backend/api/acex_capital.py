@@ -107,7 +107,7 @@ async def _compute_pricing_snapshot(
     limit: int,
 ) -> dict:
     caps = await asyncio.wait_for(
-        asyncio.to_thread(list_factory_capabilities),
+        asyncio.to_thread(list_factory_capabilities, for_sale=False),
         timeout=_SNAPSHOT_BUILD_TIMEOUT_SEC,
     )
     overlay, audit_overlay = await asyncio.to_thread(_ipo_overlay)

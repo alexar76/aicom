@@ -2,7 +2,7 @@
 
 `warden_scan_expected.json` is what the same entry point (agents/warden-scan/src/entry.ts)
 returned when esbuild bundled it for Node with the real node:crypto, Buffer and TextDecoder
-(scripts/record_warden_scan_expected.sh; last recorded 2026-12-27 with WARDEN 0.45.0, ruleset 26,
+(scripts/record_warden_scan_expected.sh; last recorded 2027-01-01 with WARDEN 0.46.0, ruleset 26,
 first 2026-11-20 with 0.35.0), for the seven cases in `warden_scan_cases.json`: a clean tool, the classic
 <IMPORTANT> poisoning, an instruction hidden in base64url (Buffer and TextDecoder), fullwidth
 look-alikes with a fractional number (no canonical digest), a readOnlyHint tool, (WARDEN

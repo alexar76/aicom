@@ -803,12 +803,12 @@ Full economics: [`docs/aimarket-whitepaper.md`](../../aimarket-whitepaper.md) §
 
 ### 4.3 Reputation & federation
 
-1. Provider posts bond (`AIMARKET_HUB_BOND_USD`).
-2. Wronged consumer submits **signed dispute** ([`reputation_oracle.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/reputation_oracle.py)).
-3. On ruling, bond slashed; hub emits **SlashAttestation** ([`slash_sync.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/slash_sync.py)).
+1. A publisher may stake at a hub. Automated checks (repeated failed calls, answers that failed verification) slash the stake; the hub then emits a **SlashAttestation** ([`slash_sync.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/slash_sync.py)).
+2. A wronged consumer submits a **signed dispute** about a call this hub served, with the receipt and the binding the hub signed for it ([`disputes.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/disputes.py)).
+3. The operator, or m of n authorities, closes it as confirmed, rejected or withdrawn. Only confirmed disputes are counted. A dispute **moves no money**: it slashes no stake and pays nobody.
 4. Peer hubs pull attestation logs. Every attestation is tiered by **evidence, never by authorship**: one carrying a verifiable consumer-signed **proof-of-misbehavior** is *strong* and counts in full; anything else — missing, unverifiable or malformed PoM, including this hub's **own** automated invoke-failure and self-bond ladders — is *weak* and counts half, and a weak claim needs **at least two distinct issuing hubs** before it moves `federated_penalty` at all. A missing or blank tier defaults to weak, and rows persisted under the older authorship rule are re-judged on load, so upgrading retires the previously inflated penalties instead of grandfathering them.
 
-**Lumen oracle** supplies EigenTrust-style scores for advisory weighting (lottery odds, WARDEN gate). Not a substitute for bonded disputes.
+**Lumen oracle** supplies EigenTrust-style scores for advisory weighting (lottery odds, WARDEN gate). Not a substitute for disputes.
 
 **Buyer-confirmed deliveries.** A seller paid directly (x402 seller-direct) is invisible to the Hub, so a shop that takes the money and delivers nothing looked like one that delivers. Sellers that sign delivery and refund receipts (the eSIM kit does, §3.6c) let a buyer prove a delivery: `POST /ai-market/v2/reputation/deliveries` checks the signature against the `provider_pubkey` the listing published and the transfer under the receipt's own EIP-3009 nonce on chain, counts it once per transaction, and keeps no amount, address or transaction in the clear. Search shows `deliveries_30d {confirmed, distinct_buyers, refunded}`, and the trust score counts one success per distinct buyer. Wallets are cheap, so it reads "buyers confirmed this seller delivered", not "this seller is good".
 
@@ -1126,7 +1126,7 @@ From [`ROADMAP.md`](../../../ROADMAP.md):
 
 Documented in [`docs/aimarket-whitepaper.md`](../../aimarket-whitepaper.md) §7 and [`docs/ecosystem-threat-assessment.md`](../../ecosystem-threat-assessment.md):
 
-- Decentralized dispute oracle (O-1).
+- Disputes closed by more than one party by default (O-1).
 - Hub collusion at federation scale.
 - Oracle crypto hardening (KI-6): external VDF/signing audit, formal verification, hybrid PQC protocol freeze.
 - Agent Capital Exchange value-testing on redeployed contracts (time-gated TWAP baselines).

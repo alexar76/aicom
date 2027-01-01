@@ -250,7 +250,7 @@ def handle(payload):
     if kind == "domain":
         protected = [p.lower() for p in protected]
     results = [_analyse(t, kind, protected) for t in texts]
-    if "text" in payload and "texts" not in payload:
-        return results[0]
-    return {"results": results,
-            "flagged": [r["text"] for r in results if r["risk"] != "none"]}
+    out = {"results": results,
+           "flagged": [r["text"] for r in results if r["risk"] != "none"]}
+    # One name: its own members stay on top, as before; `results` and `flagged` are there either way.
+    return {**results[0], **out} if "texts" not in payload else out

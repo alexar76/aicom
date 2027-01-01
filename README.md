@@ -961,7 +961,7 @@ Release announcements are syndicated by [KERYX](https://github.com/alexar76/dios
 
 **Smart contracts** (`contracts/evm/`, `contracts/solana/`) use **Ownable-gated admin functions** — only the contract owner can authorize hubs and whitelist tokens. The escrow holds funds in a non-custodial model: users deposit directly into the contract; channel participants control their funds; and there is a 24-hour auto-refund path that does not depend on any privileged account. No upgradeable proxies are used.
 
-**Deployment:** always use the provided deploy scripts (`contracts/evm/script/Deploy.s.sol` for EVM, `contracts/solana/` Anchor scripts for Solana). **Do not deploy from a personal EOA** — use a dedicated deployer key or the project's multisig to avoid key leaks and ensure deterministic CREATE2 addresses across chains.
+**Deployment:** follow [`contracts/DEPLOY.md`](contracts/DEPLOY.md) (escrow V2 on EVM; the Solana escrow must not be deployed). **Do not deploy from a personal EOA** — use a dedicated deployer key or the project's multisig to avoid key leaks and ensure deterministic CREATE2 addresses across chains.
 
 - [Factory / ecosystem website architecture](docs/landing-separation.md) — EN / RU / ES / FR / 中文.
 

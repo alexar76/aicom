@@ -2,13 +2,13 @@
 
 > **Ecosystem:** [AICOM overview & live demos](https://ecosystem.modelmarket.dev/)
 
-Non-custodial **USDT/USDC payment channels** for the AIMarket federation — EVM and Solana.
+Non-custodial **USDT/USDC payment channels** for the AIMarket federation, on EVM chains.
 
 | Contract | Path | Purpose |
 |----------|------|---------|
-| **AIMarketEscrow** | [`evm/src/AIMarketEscrow.sol`](evm/src/AIMarketEscrow.sol) | EVM payment channels |
+| **AIMarketEscrowV2** | [`evm/src/AIMarketEscrowV2.sol`](evm/src/AIMarketEscrowV2.sol) | EVM payment channels. V1, `AIMarketEscrow.sol`, is superseded: [why](evm/ESCROW-V2.md) |
 | **AIMarketCapabilityNFT** | [`evm/src/AIMarketCapabilityNFT.sol`](evm/src/AIMarketCapabilityNFT.sol) | ERC-721 entitlements |
-| **aimarket-escrow** | [`solana/programs/aimarket-escrow/`](solana/programs/aimarket-escrow/) | Solana payment channels |
+| **aimarket-escrow** | [`solana/programs/aimarket-escrow/`](solana/programs/aimarket-escrow/) | Not deployed and must not be: KI-12 in [known issues](../docs/known-issues.md) |
 | **ZK verifier** | [`zk/`](zk/) | Optional ZK settlement helpers |
 
 **Deploy runbook:** [DEPLOY.md](DEPLOY.md)
@@ -19,4 +19,4 @@ Non-custodial **USDT/USDC payment channels** for the AIMarket federation — EVM
 
 **Recovery (operators):** [../docs/recovery-mechanisms.md](../docs/recovery-mechanisms.md)
 
-**Status:** Pre-mainnet — see [docs/known-issues.md](../docs/known-issues.md) (KI-2…KI-5; KI-1 ZK resolved).
+**Status:** escrow V2 has run on Base since 2026-10-08, without an external audit (KI-2) and with a single-key owner (KI-4): see [docs/known-issues.md](../docs/known-issues.md).

@@ -53,7 +53,26 @@
       }
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "signatures",
+        "verdict",
+        "valid_labels"
+      ],
+      "properties": {
+        "signatures": {
+          "type": "array"
+        },
+        "verdict": {
+          "type": "string"
+        },
+        "valid_labels": {
+          "type": "array"
+        },
+        "content_digest": {
+          "type": "object"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",

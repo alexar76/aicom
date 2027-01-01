@@ -840,7 +840,7 @@ def _list_products_build(query: ProductListQuery) -> dict[str, Any]:
                     "state": product.get("state"),
                     "created_at": product.get("created_at", 0),
                     "features": features,
-                    "rating": 4.5,
+                    "rating": None,  # nobody rated it; visitors' own ratings are in /api/feedback
                     "implementation_summary": implementation_summary,
                 }
                 card.update(marketplace_listing_card_fields(mq_ev))

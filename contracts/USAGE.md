@@ -1,13 +1,14 @@
 # AIMarket contracts — usage examples
 
 > **Audit recommendation:** Before mainnet, commission an **independent third-party audit** of
-> `AIMarketEscrow.sol`, `AIMarketCapabilityNFT.sol`, and the Solana escrow program. Track
+> `AIMarketEscrowV2.sol` and `AIMarketCapabilityNFT.sol`. Track
 > findings in [`audits/audit-response.md`](audits/audit-response.md) and run Slither locally via
 > [`../scripts/run_contract_audit.sh`](../scripts/run_contract_audit.sh). Internal reviews live in
 > [`audits/PAYMENT_LAYER_SECURITY_AUDIT.md`](audits/PAYMENT_LAYER_SECURITY_AUDIT.md) — they do **not**
 > replace external audit.
 
-**Status:** Pre-mainnet — testnet drills only until KI-2…KI-5 in [`../docs/known-issues.md`](../docs/known-issues.md) are closed.
+**Status:** escrow V2 has run on Base since 2026-10-08 ([`evm/ESCROW-V2.md`](evm/ESCROW-V2.md)). There has been no external audit and the
+owner is a single key, not a multisig: KI-2 and KI-4 in [`../docs/known-issues.md`](../docs/known-issues.md) are open, so keep deposits small.
 
 ---
 
@@ -15,35 +16,41 @@
 
 ```solidity
 // SPDX-License-Identifier: MIT
-import {AIMarketEscrow} from "./AIMarketEscrow.sol";
+import {AIMarketEscrowV2} from "./AIMarketEscrowV2.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 
-AIMarketEscrow escrow = AIMarketEscrow(escrowAddress);
+AIMarketEscrowV2 escrow = AIMarketEscrowV2(escrowAddress);
 IERC20 usdc = IERC20(usdcAddress);
 
 uint256 deposit = 100e6; // 100 USDC (6 decimals)
+bytes32 channelId = keccak256(abi.encode(msg.sender, block.timestamp)); // any id not used yet
 usdc.approve(address(escrow), deposit);
-escrow.openChannel(provider, deposit);
+escrow.openChannel(channelId, address(usdc), deposit);
 ```
 
-Full Foundry tests: [`evm/test/AIMarketEscrow.t.sol`](evm/test/AIMarketEscrow.t.sol).
+Full Foundry tests: [`evm/test/AIMarketEscrowV2.t.sol`](evm/test/AIMarketEscrowV2.t.sol).
 
 ---
 
 ## 2. EVM — EIP-712 debit authorization (off-chain sign → on-chain debit)
 
-The hub and SDKs sign a **DebitAuthorization** struct compatible with `AIMarketEscrow.debitChannel`.
+The hub and SDKs sign a **DebitAuthorization** struct compatible with `AIMarketEscrowV2.debitChannel`.
 
 **TypeScript (aimarket-sdks):**
 
 ```typescript
-import { MarketSigner } from "@aimarket/sdk";
+import { MarketSigner } from "@aimarket/agent";
 
-const signer = MarketSigner.fromPrivateKey(process.env.EVM_PRIVATE_KEY!);
+const { seedHex } = MarketSigner.generateEd25519Keypair();
+const signer = new MarketSigner(seedHex, process.env.EVM_PRIVATE_KEY!);
 const sig = signer.signDebitAuthorization({
   channelId: "0x…",
+  hub: "0x…", // the hub key that will submit the debit
+  token: usdcAddress,
   amount: 1_000_000n, // token minor units
-  nonce: 1n,
+  receiptId: "0x…", // 32 bytes, one per call
+  nonce: 0n, // the channel's current nonce
+  deadline: Math.floor(Date.now() / 1000) + 3600,
   chainId: 8453,
   verifyingContract: escrowAddress,
 });
@@ -67,23 +74,18 @@ store = ChannelStore(path="data/channels.db")
 
 ```bash
 cd contracts/evm
-cp .env.example .env   # RPC_URL, DEPLOYER_KEY, USDC_ADDRESS
 forge test -vv
-./deploy.sh            # or: forge script script/Deploy.s.sol --rpc-url $RPC_URL --broadcast
+forge script script/DeployEscrowV2.s.sol --rpc-url "$RPC_URL"   # simulation; settings in DEPLOY.md, section 2
 ```
 
 Runbook: [`DEPLOY.md`](DEPLOY.md). Transfer ownership after deploy: [`evm/script/AcceptOwnership.s.sol`](evm/script/AcceptOwnership.s.sol).
 
 ---
 
-## 4. Solana — escrow program
+## 4. Solana
 
-```bash
-cd contracts/solana
-anchor test   # 7 scenarios in tests/aimarket_escrow.ts
-```
-
-Program layout: [`solana/programs/aimarket-escrow/`](solana/programs/aimarket-escrow/).
+The Solana escrow program must not be deployed and this workspace does not build it: KI-12 in
+[`../docs/known-issues.md`](../docs/known-issues.md).
 
 ---
 

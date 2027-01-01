@@ -502,7 +502,8 @@ hub publishes both `exhausted_status` and `exhausted_error` next to the allowanc
 branches on a stated fact rather than a guess. Worth stating because the hub's own text used
 to promise 402 — written when the tier was lifetime, never corrected when it became a
 renewing window — and an agent that trusted it would read a temporary refusal as "must pay",
-abandon a free tier it still had, and not come back.
+abandon a free tier it still had, and not come back. A hub whose allowance is `lifetime` answers
+`402 trial_quota_exhausted` since 2026-12-31: nothing renews there, so waiting would not help.
 
 Windows are keyed in UTC (`%Y-%m-%dT%H`, `%Y-%m-%d`, ISO `%G-W%V`), so they roll
 over at the same instant for every caller and no local clock is involved. An

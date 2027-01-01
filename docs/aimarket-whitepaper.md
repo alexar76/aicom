@@ -69,12 +69,17 @@ catalog entry.
 
 ## 5. Reputation consensus
 
-Reputation is **bonded and slashing-based**, and — critically — **federated**.
+A publisher's stake can be slashed, and the slash is **federated**.
 
-**Bonds & disputes.** A provider posts a bond. A wronged consumer **authors and signs** a dispute
-(its own id/timestamp, signed with its key) and submits it
-([`reputation_oracle.submit_signed_dispute`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/reputation_oracle.py)). On a
-ruling, the provider's bond is **slashed** and the score reflects `slash_history`.
+**Stakes.** A publisher that stakes at a hub loses part of the stake to that hub's automated checks:
+repeated failed calls and answers that failed verification
+([`supply_security.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/supply_security.py)).
+
+**Disputes.** A wronged consumer **authors and signs** a dispute (its own id and timestamp, its key) and
+sends it with the receipt and the receipt binding the hub signed for that answer, so a dispute is always
+about a call the hub served ([`disputes.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/disputes.py)).
+The operator, or m of n authorities, closes it as confirmed, rejected or withdrawn. Confirmed disputes are
+counted publicly. A dispute **moves no money**: it neither slashes a stake nor pays the consumer.
 
 **Federated synchronization** ([`slash_sync.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/slash_sync.py)). A slash
 in hub A must lower the agent's standing in hub B, or cheaters simply migrate. On slash, the hub emits
@@ -86,19 +91,20 @@ that slashed the agent — cross-hub *consensus* is the strong signal, not one h
 
 **Portable proof-of-misbehavior (anti-smear).** A malicious hub could otherwise poison a competitor's
 agents with fake slashes. Defense: attestations are **two-tier**. A **strong** attestation carries the
-original **consumer-signed** dispute (`require_pom`); the verifier checks the dispute signature against
-the *consumer's* key — distinct from the *issuer's* key — so a hub cannot manufacture both halves, and
-one strong issuer is enough to move the penalty. A **weak** attestation (issuer-signed only — e.g. an
+original **consumer-signed** dispute (`require_pom`), and the consumer's key belongs to a hub the
+verifier has admitted itself, other than the issuer. The second condition matters: a key costs nothing
+to make, so a signature by an unknown consumer could have been manufactured by the issuer. One strong
+issuer is enough to move the penalty. A **weak** attestation (issuer-signed only — e.g. an
 automated invoke-failure or verified-failure slash, optionally carrying the self-verifying signed
 `verification_rejection` receipt as evidence) moves **nothing on its own**: it takes at least two
 *distinct* hubs independently attesting, and even then each weak issuer counts at half weight. One
 hub's mood is not evidence; cross-hub consensus is.
 
-The tier is decided by **evidence, never by authorship** — a hub classifies its own attestations by
-exactly the rule its peers apply. Its automated ladders (invoke-failure, verified-failure, self-bond
+The tier is decided by **evidence, never by authorship** — without a verifiable PoM a hub's own
+attestations are weak too. Its automated ladders (invoke-failure, verified-failure, self-bond
 breach) carry no consumer PoM, so they are weak *locally* too; a handful of induced failures on one
-hub therefore cannot move `federated_penalty` at all. A first-hand operator dispute that *does* carry
-a verifiable PoM still counts in full. Missing or blank tiers default to weak (an unknown tier is not
+hub therefore cannot move `federated_penalty` at all. A slash that *does* carry a verifiable PoM still
+counts in full; the hub itself has issued none since disputes stopped moving money (3.30.0). Missing or blank tiers default to weak (an unknown tier is not
 evidence), and rows persisted under the earlier authorship rule are re-judged on load, so the upgrade
 retires the previously inflated penalties rather than grandfathering them.
 
@@ -135,8 +141,8 @@ The hub's word is never consulted, only the root and the proofs.
 
 ## 7. Oracle & zero-knowledge
 
-The dispute-ruling oracle is currently single-operator — a trust bottleneck (open problem **O-1**:
-move behind an m-of-n attestation or the existing TEE/ZK layer before mainnet). The revenue
+Disputes are closed by one operator unless `AIMARKET_ORACLE_AUTHORITIES` names several authorities, of
+whom m of n must sign the outcome (open problem **O-1**). The revenue
 commitment (§6) supports a future **ZK variant** (open problem **O-2**): prove "agent A earned ≥ X in
 window W" without revealing individual receipts, for private revenue, using the present
 [`zk_groth16.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/zk_groth16.py) / PLONK setup.
@@ -151,7 +157,7 @@ and a CI smoke that exercises the local path keep the fallback from rotting (thr
 
 | ID | Problem | Status |
 |----|---------|--------|
-| O-1 | Decentralize the dispute-ruling oracle (m-of-n / TEE) | **m-of-n shipped** — set `AIMARKET_ORACLE_AUTHORITIES`; full network TEE deferred |
+| O-1 | More than one party closes a dispute (m-of-n / TEE) | **m-of-n shipped** — set `AIMARKET_ORACLE_AUTHORITIES`; full network TEE deferred |
 | O-2 | ZK revenue proofs for private revenue | open — `zk_groth16` present |
 | O-3 | Slashable listing bond + auditor-collusion resistance | open |
 | O-4 | Federated slash transport (serve `/reputation/slashes`, crawler pull) | **done** — auto-crawl + admin crawl pass `slash_registry` |

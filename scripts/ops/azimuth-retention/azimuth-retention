@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# azimuth-retention [--apply] — keep 14 days of history for two Azimuth sources, and everything for the rest.
+#
+# digitraffic-ais (ship positions) and tfl-jamcams (London traffic cameras, which do not move) write nine tenths of the
+# `observations` table; the owner chose 14 days for these two on 1 January 2027. Other sources are never touched. The newest
+# observation of every object stays whatever its age, so an object on the map keeps its last reading.
+#
+# Without --apply it only counts, read-only. With it, each object's old rows go in a transaction of their own, found by
+# the (entity_id, observed_at) index, with a pause between objects; then a plain VACUUM makes the space reusable inside
+# the table. The files on disk do not shrink: the table stops growing.
+set -euo pipefail
+C="${AZIMUTH_PG_CONTAINER:-azimuth-postgres-1}"; U="${AZIMUTH_PG_USER:-azimuth}"; DB="${AZIMUTH_PG_DB:-azimuth}"
+SOURCES="'digitraffic-ais', 'tfl-jamcams'"; PAUSE="${PAUSE:-0.05}"; MIN_FREE_GB="${MIN_FREE_GB:-4}"
+APPLY=0; case "${1:-}" in "") ;; --apply) APPLY=1 ;; *) echo "usage: azimuth-retention [--apply]" >&2; exit 2 ;; esac
+exec 9>"${LOCK:-/run/lock/azimuth-retention.lock}"; flock -n 9 || { echo "already running" >&2; exit 75; }
+psql_() { docker exec -i "$C" psql -X -q -v ON_ERROR_STOP=1 -U "$U" -d "$DB" -At -F ' | ' "$@"; }
+say() { echo "$(date -u +%FT%TZ) $*"; }
+# One cut for the whole run, by the database's clock.
+CUT="$(psql_ -c "SELECT to_char((now() - interval '14 days') AT TIME ZONE 'utc', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"')")"
+[[ "$CUT" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z$ ]] || { echo "no cut-off date from the database" >&2; exit 1; }
+count() {
+  psql_ <<SQL
+SET default_transaction_read_only = on; SET statement_timeout = '15min';
+SELECT e.source_id, 'objects ' || count(*), 'rows ' || sum(x.n), 'older than 14 days ' || sum(x.old), 'of them the newest of their object ' || sum(x.old - x.gone), 'to remove ' || sum(x.gone), 'oldest ' || min(x.first)::date
+FROM entities e CROSS JOIN LATERAL (
+  SELECT count(*) AS n, count(*) FILTER (WHERE o.observed_at < '$CUT') AS old, min(o.observed_at) AS first,
+         count(*) FILTER (WHERE o.observed_at < '$CUT' AND o.observed_at < m.newest) AS gone
+  FROM observations o, (SELECT max(observed_at) AS newest FROM observations WHERE entity_id = e.id) m
+  WHERE o.entity_id = e.id) x
+WHERE e.source_id IN ($SOURCES) GROUP BY e.source_id ORDER BY e.source_id;
+SQL
+}
+say "cut-off $CUT, mode $([[ $APPLY = 1 ]] && echo apply || echo 'count only')"; count
+[[ $APPLY = 1 ]] || exit 0
+free="$(df -BG --output=avail "${DATA_DIR:-/var/lib}" | tail -1 | tr -dc 0-9)"
+(( free >= MIN_FREE_GB )) || { echo "only ${free} GB free, ${MIN_FREE_GB} needed for the write-ahead log: nothing removed" >&2; exit 1; }
+psql_ <<SQL >/dev/null
+SET statement_timeout = '5min'; SET lock_timeout = '5s';
+SELECT format('DELETE FROM observations WHERE entity_id = %L AND observed_at < %L AND observed_at < (SELECT max(observed_at) FROM observations WHERE entity_id = %L)', id, '$CUT', id),
+       'SELECT pg_sleep($PAUSE)'
+FROM entities WHERE source_id IN ($SOURCES) ORDER BY id
+\gexec
+SQL
+say "removed; what is left:"; count
+psql_ -c "VACUUM (ANALYZE) observations"; say "vacuum done; table with indexes $(psql_ -c "SELECT pg_size_pretty(pg_total_relation_size('observations'))")"

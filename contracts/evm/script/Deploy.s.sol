@@ -6,16 +6,14 @@ import {AIMarketEscrow} from "../src/AIMarketEscrow.sol";
 
 /**
  * @title DeployScript
- * @notice Deploy AIMarketEscrow with initial authorized hubs and whitelisted tokens.
+ * @notice Deploy AIMarketEscrow (V1) on a LOCAL chain: the UNI bubble runs on it.
+ *
+ * V1 is superseded (ESCROW-V2.md), so this refuses every other chain. On a public one deploy V2:
+ * script/DeployEscrowV2.s.sol, through scripts/deploy_escrow_lottery_base.sh on Base.
  *
  * Usage:
- *   # Deploy to Base Sepolia
- *   PRIVATE_KEY=0x... RPC_BASE_SEPOLIA=<url> forge script script/Deploy.s.sol \
- *       --rpc-url base-sepolia --broadcast --verify
- *
- *   # Deploy to Base Mainnet
- *   PRIVATE_KEY=0x... RPC_BASE_MAINNET=<url> forge script script/Deploy.s.sol \
- *       --rpc-url base-mainnet --broadcast --verify
+ *   PRIVATE_KEY=0x... INITIAL_HUBS=0x... INITIAL_TOKENS=0x... forge script script/Deploy.s.sol \
+ *       --rpc-url http://127.0.0.1:8545 --broadcast
  */
 contract DeployScript is Script {
     /// @notice Initial hub addresses authorized to debit channels.
@@ -29,6 +27,12 @@ contract DeployScript is Script {
     address[] public initialTokens;
 
     function run() external returns (AIMarketEscrow) {
+        // Anvil and Hardhat, as in DeployFakeUSDT.s.sol.
+        require(
+            block.chainid == 31337 || block.chainid == 1337,
+            "escrow V1 is superseded: use DeployEscrowV2.s.sol on a public chain (ESCROW-V2.md)"
+        );
+
         // ── Read constructor args ───────────────────────────────────
         string memory hubsEnv = vm.envOr("INITIAL_HUBS", string(""));
         string memory tokensEnv = vm.envOr("INITIAL_TOKENS", string(""));

@@ -33,7 +33,33 @@
       }
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "ok",
+        "kind",
+        "provider",
+        "model"
+      ],
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer"
+        },
+        "error": {
+          "type": "string"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",

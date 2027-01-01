@@ -10,7 +10,31 @@
       "type": "object"
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "canonical",
+        "sha256",
+        "sha384",
+        "byte_length",
+        "algorithm"
+      ],
+      "properties": {
+        "canonical": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "sha384": {
+          "type": "string"
+        },
+        "byte_length": {
+          "type": "integer"
+        },
+        "algorithm": {
+          "type": "string"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",

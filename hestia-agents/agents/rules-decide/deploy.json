@@ -10,7 +10,53 @@
       "type": "object"
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "decision",
+        "reason",
+        "outcome",
+        "matched_rule",
+        "rules_considered",
+        "trace",
+        "policy_id",
+        "policy_sha256",
+        "facts_sha256"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "outcome": {
+          "type": "object"
+        },
+        "matched_rule": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rules_considered": {
+          "type": "integer"
+        },
+        "trace": {
+          "type": "array"
+        },
+        "policy_id": {
+          "type": "string"
+        },
+        "policy_sha256": {
+          "type": "string"
+        },
+        "facts_sha256": {
+          "type": "string"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",

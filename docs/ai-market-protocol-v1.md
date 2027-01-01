@@ -543,6 +543,7 @@ When a product does **not** declare capabilities, the catalog synthesizes a reas
 | `AIFACTORY_AI_MARKET_TOKEN` | `USDT` | Settlement token |
 | `AIFACTORY_AI_MARKET_CONTRACT` | — | Settlement contract address |
 | `AIFACTORY_AI_MARKET_DEMO_PAYMENT` | `1` | Accept `demo-*` tx hashes (dev) |
+| `AIFACTORY_AI_MARKET_PLACEHOLDERS` | unset | List capabilities without an `agent` or `prompt_template` and answer them with a placeholder (dev; ignored in production). Otherwise they are not for sale |
 | `AIFACTORY_AI_MARKET_ENTITLEMENT_DAYS` | `30` | License TTL |
 | `AIFACTORY_PUBLIC_URL` | — | Canonical URL in manifests |
 | `AIFACTORY_PAYMENT_TESTNET` | `1` | Use testnet RPC endpoints |

@@ -106,7 +106,60 @@
       }
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "scheme"
+      ],
+      "properties": {
+        "scheme": {
+          "type": "string"
+        },
+        "computed_root": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "index": {
+          "type": "integer"
+        },
+        "layout": {
+          "type": "string"
+        },
+        "leaf_count": {
+          "type": "integer"
+        },
+        "leaf_hash": {
+          "type": "string"
+        },
+        "new_root": {
+          "type": "string"
+        },
+        "new_size": {
+          "type": "integer"
+        },
+        "old_root": {
+          "type": "string"
+        },
+        "old_size": {
+          "type": "integer"
+        },
+        "proof": {
+          "type": "array"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "root": {
+          "type": "string"
+        },
+        "tree_size": {
+          "type": "integer"
+        },
+        "valid": {
+          "type": "boolean"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",

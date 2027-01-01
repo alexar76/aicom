@@ -22,7 +22,35 @@
       }
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "verdict",
+        "summary",
+        "signals",
+        "new_addresses",
+        "changes",
+        "digests"
+      ],
+      "properties": {
+        "verdict": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "object"
+        },
+        "signals": {
+          "type": "array"
+        },
+        "new_addresses": {
+          "type": "array"
+        },
+        "changes": {
+          "type": "array"
+        },
+        "digests": {
+          "type": "object"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",

@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily Azimuth history retention
+
+[Timer]
+# After the web read (01:00 to about 03:00 UTC) and the nightly backup (02:14 UTC).
+OnCalendar=*-*-* 05:30:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -458,7 +458,7 @@ Envíe `tools` (el array de `tools/list`, o el objeto de resultado completo que 
 quiere, `block_at`. Cada nombre, descripción, esquema de entrada y de salida, anotación y campo
 de extensión se compara con las reglas de WARDEN (conjunto 26): instrucciones inyectadas, también
 cuando las separan saltos de línea, tabuladores u otros caracteres de control, cargas ocultas o
-codificadas, nombres parecidos, indicios de exfiltración. El paquete es WARDEN 0.45.0. También marca un `readOnlyHint: true` o
+codificadas, nombres parecidos, indicios de exfiltración. El paquete es WARDEN 0.46.0. También marca un `readOnlyHint: true` o
 `destructiveHint: false` que la propia descripción de la herramienta contradice («Deletes the
 file», «This replaces the current labels») como `TOOL_HINT_CONTRADICTS_DESCRIPTION`, orientativo,
 igual que `warden scan`. La respuesta es `allow` o

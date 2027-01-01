@@ -243,12 +243,12 @@ económico están documentados en [`oracles/docs/en.md`](https://github.com/alex
 Se mantiene **separado** de la orquestación de contenedores. Estos despliegan contratos Solidity en
 Base mainnet con Foundry. Ambos hacen por defecto un dry run sin gas; pasa `broadcast` para gastar gas real.
 
-**Núcleo del ecosistema** — FakeUSDT + `AIMarketEscrow` + `AIMarketCapabilityNFT`
+**Escrow** — `AIMarketEscrowV2`; el NFT de capacidades tiene su propio script, `contracts/evm/deploy-nft.sh`
 (Agent Capital Exchange se excluye a propósito — la auditoría marcó AuditPool TWAP + PulseAMM como HIGH):
 
 ```bash
-./scripts/deploy_ecosystem_base.sh            # dry-run (no gas)
-./scripts/deploy_ecosystem_base.sh broadcast  # real deploy
+./scripts/deploy_escrow_lottery_base.sh escrow-v2            # dry-run (no gas)
+./scripts/deploy_escrow_lottery_base.sh escrow-v2 broadcast  # real deploy
 ```
 
 **Agent Lottery** — `AIAgentLottery` (boletos en ETH nativo; admin/governance/treasury fijados a
@@ -259,7 +259,7 @@ Base mainnet con Foundry. Ambos hacen por defecto un dry run sin gas; pasa `broa
 ./scripts/deploy_lottery_base.sh broadcast    # real deploy
 ```
 
-Ambos leen la clave burner desde `$BURNER_KEYFILE` (por defecto `~/.aicom-base-deployer.json`) y usan `BASE_RPC` (por defecto `https://mainnet.base.org`). El script ecosystem-core transfiere la propiedad de Escrow/NFT a `OWNER` en dos pasos tras un broadcast (`OWNER` debe luego llamar a `acceptOwnership`); la lotería, en cambio, fija admin/governance/treasury en `OWNER` durante el deploy, sin transferencia posterior. Son fondos reales — mantén los importes al mínimo.
+Ambos leen la clave burner desde `$BURNER_KEYFILE` (por defecto `~/.aicom-base-deployer-v4.json` para el escrow y `~/.aicom-base-deployer.json` para la lotería) y usan `BASE_RPC` (por defecto `https://mainnet.base.org`). El escrow pertenece a la clave que lo desplegó, y lo que hay que cambiar después en el hub está en la cabecera del script; la lotería fija admin/governance/treasury en `OWNER` durante el deploy, sin transferencia posterior. Son fondos reales — mantén los importes al mínimo.
 
 ---
 
@@ -290,7 +290,7 @@ Ambos leen la clave burner desde `$BURNER_KEYFILE` (por defecto `~/.aicom-base-d
 | Componente | Por qué | Cómo añadir |
 |-----------|---------|-------------|
 | **17 oráculos** | Nivel L4 | `setup-oracles-platon-on-host.sh` |
-| **On-chain Base** | opcional | `deploy_ecosystem_base.sh broadcast` |
+| **On-chain Base** | opcional | `deploy_escrow_lottery_base.sh escrow-v2 broadcast` |
 | **Metis** | no en fleet script | deploy separado |
 | **DIOSCURI / HELIOS** | satélites | repos aparte |
 | **Prometheus** | opcional | `deploy_observability.sh` |

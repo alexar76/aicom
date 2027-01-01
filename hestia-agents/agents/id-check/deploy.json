@@ -34,7 +34,87 @@
       }
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "valid"
+      ],
+      "properties": {
+        "valid": {
+          "type": [
+            "boolean",
+            "integer"
+          ]
+        },
+        "bank": {
+          "type": "string"
+        },
+        "branch": {
+          "type": "string"
+        },
+        "check_digits": {
+          "type": "string"
+        },
+        "checksum": {
+          "type": "boolean"
+        },
+        "country": {
+          "type": "string"
+        },
+        "gtin14": {
+          "type": "string"
+        },
+        "hash160": {
+          "type": "string"
+        },
+        "input": {
+          "type": "string"
+        },
+        "invalid": {
+          "type": "integer"
+        },
+        "isbn13": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "lou": {
+          "type": "string"
+        },
+        "network": {
+          "type": "string"
+        },
+        "normalized": {
+          "type": "string"
+        },
+        "nsin": {
+          "type": "string"
+        },
+        "print_format": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "results": {
+          "type": "array"
+        },
+        "script_pubkey": {
+          "type": "string"
+        },
+        "test_bic": {
+          "type": "boolean"
+        },
+        "type": {
+          "type": "string"
+        },
+        "witness_version": {
+          "type": "integer"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",

@@ -146,6 +146,24 @@ if [[ "$PKG" != "$PKG_ARG" ]]; then
   echo "Resolved '$PKG_ARG' → monorepo path $PKG/"
 fi
 
+# ── Trusted Publishing only ───────────────────────────────────────────────
+# These projects are published by their mirror's GitHub workflow from a version tag, with PEP 740
+# attestations (PyPI records which repository, tag and workflow built the files). An upload from here
+# carries none, and the version can never get one afterwards: a PyPI file cannot be replaced.
+# On 2026-12-31 aimarket-histor 0.14.38 went up from this script with an account token while §266 was
+# about to tag it; the bytes equalled main, but the release lost its attestation and PyPI mailed a
+# warning. --dry-run (build and checks only) and --testpypi stay allowed.
+TRUSTED_PUBLISHING_ONLY=(aimarket-histor)
+project_name="$(sed -nE 's/^name *= *"([^"]+)".*/\1/p' "$ROOT/$PKG/pyproject.toml" | head -1)"
+for trusted in "${TRUSTED_PUBLISHING_ONLY[@]}"; do
+  if [[ "$project_name" == "$trusted" && $DRY_RUN -eq 0 && $TEST_PYPI -eq 0 ]]; then
+    echo "error: $project_name is published only by Trusted Publishing, never from here." >&2
+    echo "Release it with the tag: scripts/check_release_mirror.py, then scripts/tag_satellite_release.sh" >&2
+    echo "vX.Y.Z <mirror>; the mirror's 'Publish PyPI' workflow builds and uploads it. Nothing uploaded." >&2
+    exit 3
+  fi
+done
+
 # ── Build Python ──────────────────────────────────────────────────────────────
 # macOS's `python3` is Xcode's 3.9, and almost every package here needs 3.11+: aimarket-hub's
 # setup.py runs ui_assets.py, whose `str | Path | None` annotations 3.9 cannot evaluate, so the

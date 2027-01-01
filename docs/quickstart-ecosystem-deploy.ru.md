@@ -252,12 +252,12 @@ curl -s https://oracles.modelmarket.dev/api/health | jq '{status, kappa, order_p
 Base mainnet через Foundry. Обе по умолчанию выполняют сухой прогон без газа; передайте `broadcast`,
 чтобы потратить реальный газ.
 
-**Ядро экосистемы** — FakeUSDT + `AIMarketEscrow` + `AIMarketCapabilityNFT`
+**Эскроу** — `AIMarketEscrowV2`; у NFT возможностей свой скрипт, `contracts/evm/deploy-nft.sh`
 (Agent Capital Exchange намеренно исключён — аудит пометил AuditPool TWAP + PulseAMM как HIGH):
 
 ```bash
-./scripts/deploy_ecosystem_base.sh            # dry-run (no gas)
-./scripts/deploy_ecosystem_base.sh broadcast  # real deploy
+./scripts/deploy_escrow_lottery_base.sh escrow-v2            # dry-run (no gas)
+./scripts/deploy_escrow_lottery_base.sh escrow-v2 broadcast  # real deploy
 ```
 
 **Agent Lottery** — `AIAgentLottery` (билеты на нативном ETH; admin/governance/treasury
@@ -268,7 +268,7 @@ Base mainnet через Foundry. Обе по умолчанию выполняю
 ./scripts/deploy_lottery_base.sh broadcast    # real deploy
 ```
 
-Обе читают burner-ключ из `$BURNER_KEYFILE` (по умолчанию `~/.aicom-base-deployer.json`) и используют `BASE_RPC` (по умолчанию `https://mainnet.base.org`). Скрипт ecosystem-core передаёт владение Escrow/NFT в `OWNER` двухшаговым transfer после broadcast (затем `OWNER` должен вызвать `acceptOwnership`); лотерея же задаёт admin/governance/treasury равными `OWNER` на деплое, без передачи после деплоя. Это реальные средства — держите ставки минимальными.
+Обе читают burner-ключ из `$BURNER_KEYFILE` (по умолчанию для эскроу `~/.aicom-base-deployer-v4.json`, для лотереи `~/.aicom-base-deployer.json`) и используют `BASE_RPC` (по умолчанию `https://mainnet.base.org`). Эскроу принадлежит ключу, которым его выложили, а что потом поменять в хабе, написано в начале скрипта; лотерея задаёт admin/governance/treasury равными `OWNER` на деплое, без передачи после деплоя. Это реальные средства — держите ставки минимальными.
 
 ---
 
@@ -300,7 +300,7 @@ Base mainnet через Foundry. Обе по умолчанию выполняю
 | Компонент | Почему | Как добавить |
 |-----------|--------|--------------|
 | **17 оракулов** | Уровень 4 | `setup-oracles-platon-on-host.sh` + `announce-platon-oracles.sh` |
-| **On-chain Base** | опционально | `deploy_ecosystem_base.sh broadcast` |
+| **On-chain Base** | опционально | `deploy_escrow_lottery_base.sh escrow-v2 broadcast` |
 | **Metis** | не в fleet-скрипте | отдельный deploy |
 | **DIOSCURI / HELIOS** | спутники | отдельные репо |
 | **Prometheus** | опционально | `deploy_observability.sh` |

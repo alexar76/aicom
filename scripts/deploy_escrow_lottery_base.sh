@@ -5,7 +5,6 @@
 #   ./scripts/deploy_escrow_lottery_base.sh escrow-v2 broadcast  # real deploy
 #   ./scripts/deploy_escrow_lottery_base.sh escrow-v2-independent [broadcast]
 #       the Independent node's own V2 (2026-10-13): its HORKOS 0x73D2… is the only hub
-#   ./scripts/deploy_escrow_lottery_base.sh escrow               # V1 (2026-09-04), kept for the record
 #   ./scripts/deploy_escrow_lottery_base.sh lottery
 #   ./scripts/deploy_escrow_lottery_base.sh lottery broadcast
 #
@@ -56,8 +55,9 @@ CAST="$HOME/.foundry/bin/cast"
 WHAT="${1:-}"
 MODE="${2:-dryrun}"
 case "$WHAT" in
-  escrow|escrow-v2|escrow-v2-independent|lottery) : ;;
-  *) echo "usage: $0 <escrow|escrow-v2|escrow-v2-independent|lottery> [broadcast]" >&2; exit 1 ;;
+  escrow-v2|escrow-v2-independent|lottery) : ;;
+  escrow) echo "escrow V1 is superseded and must not be deployed again: use escrow-v2 (contracts/evm/ESCROW-V2.md)" >&2; exit 1 ;;
+  *) echo "usage: $0 <escrow-v2|escrow-v2-independent|lottery> [broadcast]" >&2; exit 1 ;;
 esac
 
 [ -f "$KEYFILE" ] || { echo "keystore not found: $KEYFILE" >&2; exit 1; }
@@ -66,7 +66,7 @@ esac
 PK=$(python3 -c "import json;d=json.load(open('$KEYFILE'));a=d['accounts'][0] if 'accounts' in d else d;print(a['private_key'])")
 SENDER=$(python3 -c "import json;d=json.load(open('$KEYFILE'));a=d['accounts'][0] if 'accounts' in d else d;print(a['address'])")
 
-# Deploy.s.sol and DeployLottery.s.sol both read vm.envUint("PRIVATE_KEY").
+# DeployEscrowV2.s.sol and DeployLottery.s.sol both read vm.envUint("PRIVATE_KEY").
 export PRIVATE_KEY="$PK"
 
 OWNER="0x1218ff36C5d2e3B6A565CdB1A8B1AcCFc606Ad0a"
@@ -86,14 +86,7 @@ if [ "$SENDER" != "$OWNER" ]; then
 fi
 echo
 
-if [ "$WHAT" = "escrow" ]; then
-  cd "$ROOT/contracts/evm"
-  export INITIAL_HUBS="$HORKOS"
-  export INITIAL_TOKENS="$USDC"
-  TARGET="script/Deploy.s.sol:DeployScript"
-  echo "INITIAL_HUBS   = $INITIAL_HUBS   (HORKOS — the only authorized hub)"
-  echo "INITIAL_TOKENS = $INITIAL_TOKENS   (Base USDC)"
-elif [ "$WHAT" = "escrow-v2-independent" ]; then
+if [ "$WHAT" = "escrow-v2-independent" ]; then
   cd "$ROOT/contracts/evm"
   export INITIAL_HUB="$INDEPENDENT_HORKOS"
   export INITIAL_TOKEN="$USDC"

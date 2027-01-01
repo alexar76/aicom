@@ -33,7 +33,7 @@ aicom/
 │   │   ├── validator.py           # JSON Schema validator
 │   │   ├── trust.py               # Trust scorer (age+bond+success+volume)
 │   │   ├── safety_gate.py         # Pre/post-invoke safety classifier
-│   │   ├── reputation_oracle.py   # On-chain bond + signed outcomes + disputes
+│   │   ├── reputation_oracle.py   # In-memory model: bonds, outcomes, disputes
 │   │   ├── tee_attestation.py     # TEE (Nitro Enclaves) attestation service
 │   │   ├── spot_auction.py        # Real-time auction bus
 │   │   ├── agent_personas.py      # Auto-generated chat-native personas

@@ -38,7 +38,80 @@
       }
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "source",
+        "window",
+        "mode"
+      ],
+      "properties": {
+        "source": {
+          "type": "object"
+        },
+        "window": {
+          "type": "object"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "batches": {
+          "type": "array"
+        },
+        "countries": {
+          "type": "integer"
+        },
+        "country": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "falls": {
+          "type": "integer"
+        },
+        "largest_fall_pct": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "largest_rise_pct": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "last_price_change_at": {
+          "type": "string"
+        },
+        "next": {
+          "type": "string"
+        },
+        "per_1000_plans_per_day": {
+          "type": "number"
+        },
+        "plans": {
+          "type": "array"
+        },
+        "plans_matched": {
+          "type": "integer"
+        },
+        "plans_now": {
+          "type": "integer"
+        },
+        "plans_unchanged": {
+          "type": "integer"
+        },
+        "price_change_dates": {
+          "type": "array"
+        },
+        "price_changes": {
+          "type": "integer"
+        },
+        "rises": {
+          "type": "integer"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",

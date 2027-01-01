@@ -117,3 +117,14 @@ def demo_payment_bypass() -> bool:
         "true",
         "yes",
     )
+
+
+def placeholder_answers_allowed() -> bool:
+    """Whether a capability that nothing executes may be listed and answered with a made-up placeholder.
+
+    Development only, and only when asked for: ``AIFACTORY_AI_MARKET_PLACEHOLDERS=1`` outside production. Until
+    1 January 2027 it was on wherever the production flag was missing, and the live factory ran without that flag.
+    """
+    if _is_production_env():
+        return False
+    return os.environ.get("AIFACTORY_AI_MARKET_PLACEHOLDERS", "").strip().lower() in ("1", "true", "yes", "on")

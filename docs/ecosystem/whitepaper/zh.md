@@ -782,12 +782,12 @@ sequenceDiagram
 
 ### 4.3 声誉与联邦
 
-1. 提供方缴纳保证金（`AIMARKET_HUB_BOND_USD`）。
-2. 受损消费方提交**签名争议**（[`reputation_oracle.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/reputation_oracle.py)）。
-3. 裁决后，保证金被罚没；Hub 发出 **SlashAttestation**（[`slash_sync.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/slash_sync.py)）。
+1. 发布方可以在 Hub 上质押。自动检查（多次调用失败、未通过验证的回答）会扣减质押；Hub 随后发出 **SlashAttestation**（[`slash_sync.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/slash_sync.py)）。
+2. 受损消费方就本 Hub 实际服务过的调用提交**签名争议**，并附上收据以及 Hub 为其签名的收据绑定（[`disputes.py`](https://github.com/alexar76/aimarket-hub/blob/main/aimarket_hub/disputes.py)）。
+3. 由运营方或 n 名授权方中的 m 名以“确认”、“驳回”或“撤回”结案。只有确认的争议才计数。争议**不涉及资金转移**：不扣减质押，也不向任何人付款。
 4. 对等 Hub 拉取认证日志。每条认证按**证据分级，绝不按作者身份**：携带可验证的、由消费方签名的**违规证明（proof-of-misbehavior）**为 *strong*，全额计入；其余情形 —— PoM 缺失、不可验证或格式错误，包括 Hub **自身**的自动罚没阶梯（调用失败、self-bond）—— 均为 *weak*，按半权计入，且弱证据在**至少两个不同签发 Hub** 之前完全不会改变 `federated_penalty`。缺失或空白的等级默认视为 weak；按旧的作者身份规则写入的记录在加载时会被重新判定，因此升级会撤销此前被夸大的处罚，而不是沿用它们。
 
-**Lumen 预言机**提供 EigenTrust 风格的评分用于建议性加权（彩票概率、WARDEN 关卡）。它不是有保证金支撑的争议的替代品。
+**Lumen 预言机**提供 EigenTrust 风格的评分用于建议性加权（彩票概率、WARDEN 关卡）。它不能替代争议流程。
 
 **买家确认的交付。** 直接收款的卖家（x402 seller-direct）对 Hub 不可见，因此收了钱却不交付的商店看起来和真正交付的商店一样。签发交付和退款收据的卖家（eSIM 套件就是如此，§3.6c）让买家可以证明交付：`POST /ai-market/v2/reputation/deliveries` 用上架条目公布的 `provider_pubkey` 核对签名，并在链上核对收据自身 EIP-3009 nonce 下的转账，每笔交易只计一次，且不以明文保存金额、地址或交易。搜索会显示 `deliveries_30d {confirmed, distinct_buyers, refunded}`，信任分对每个不同买家计一次成功。钱包没有成本，所以它的含义是“买家确认这个卖家交付了”，而不是“这个卖家可靠”。
 
@@ -1105,7 +1105,7 @@ Monitor 加载父级 `aicom/.env`。ARGUS 配置：`~/.argus/argus.config.json`�
 
 记录于 [`docs/aimarket-whitepaper.md`](../../aimarket-whitepaper.md) §7 和 [`docs/ecosystem-threat-assessment.md`](../../ecosystem-threat-assessment.md)：
 
-- 去中心化争议预言机（O-1）。
+- 默认由多方共同结案争议（O-1）。
 - 联邦规模下的 Hub 合谋。
 - 预言机加密加固（KI-6）：外部 VDF/签名审计、形式化验证、混合 PQC 协议冻结。
 - 在重新部署的合约上进行 Agent Capital Exchange 价值测试（有时间门控的 TWAP 基线）。

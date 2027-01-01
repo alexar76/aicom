@@ -89,7 +89,7 @@ cat <<EOF
     ./scripts/announce-platon-oracles.sh      # federate from the factory host
 
   On-chain (optional, Base mainnet 8453):
-    ./scripts/deploy_ecosystem_base.sh broadcast
+    ./scripts/deploy_escrow_lottery_base.sh escrow-v2 broadcast
     ./scripts/deploy_lottery_base.sh broadcast
 
   Not in fleet script: Metis, DIOSCURI, HELIOS — see quickstart-ecosystem-deploy.md §9

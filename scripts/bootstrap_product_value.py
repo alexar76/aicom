@@ -82,10 +82,8 @@ VALUES: dict[str, tuple[str, str, str]] = {
     ),
     "plugins/aimarket-reputation": (
         "aimarket-reputation",
-        "Shows who you can trust on the marketplace. Providers put money at stake; cheaters lose it. "
-        "Buyers compare scores before paying — reputation becomes real, not fake stars.",
-        "Показывает, кому на маркетплейсе можно доверять. Продавцы ставят залог; мошенники его теряют. "
-        "Покупатели сравнивают баллы до оплаты — репутация настоящая, не накрученные звёзды.",
+        "Shows what is known about a seller before you pay: how its calls went and how many disputes about it were confirmed.",
+        "Показывает до оплаты, что известно о продавце: как проходили его вызовы и сколько споров о нём подтверждено.",
     ),
     "plugins/aimarket-channels": (
         "aimarket-channels",

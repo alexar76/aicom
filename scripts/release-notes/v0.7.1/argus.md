@@ -7,8 +7,8 @@ npm install -g @alexar76/argus3@0.7.1
 ```
 
 **WARDEN 0.45.0** (was 0.43.5). Static scan ruleset 26: an instruction that line breaks, tabs or other control
-characters split is read as one. WARDEN also checks an npm or PyPI package before its server starts: how old the
-version is, whether it was withdrawn, and whether it is on today's signed list of malicious packages.
+characters split is read as one. The list of malicious packages inside WARDEN, which ARGUS reads before it starts a server, is of
+26 December 2026.
 
 No other change in behaviour.
 

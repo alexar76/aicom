@@ -51,10 +51,11 @@ vulnerable. A single typed `{domain, nonce, deadline, payload}` envelope remains
 
 ### F2 / F6 — Federated reputation: local proof-of-misbehavior exists, cross-hub sync does not — **Confirmed (High)**
 
-`reputation_oracle.py` already implements the mechanism the concern says is missing **within a hub**:
-a bond is posted, a *signed* misbehavior claim is submitted, the oracle verifies it, **slashes the
-bond, and pays the affected party** (L5,13); trust score = f(bond, success_rate, age, volume,
-**slash_history**) (L14). Reputation events require a signature — anonymous poisoning is blocked
+`reputation_oracle.py` models the mechanism the concern says is missing **within a hub**: a bond, a
+*signed* misbehavior claim, a slash. *Corrected 2026-12-31:* it is a model in memory. A running hub never
+recorded a bond in it, so no dispute could be closed and nobody was ever paid. Since hub 3.30.0 a dispute
+is taken only about a call the hub served, is closed as confirmed, rejected or withdrawn, stays in the
+database, and moves no money (`aimarket-hub/docs/disputes.md`). Reputation events require a signature — anonymous poisoning is blocked
 (`api.py:739`).
 
 **The real gap:** none of this **propagates across federated hubs.** A slash in hub A leaves the
@@ -77,10 +78,13 @@ issuer's Ed25519 signature, so attestations are unforgeable and re-pulls are ide
 `compute_reputation_score(..., federated_penalty=…)` now folds the cross-hub slash consensus into the
 score, so misbehavior proven elsewhere lowers standing here (penalty saturates in the number of
 *distinct* hubs, not repeat-slashing by one). **F6 defense:** `require_pom` rejects any cross-hub
-slash lacking a **consumer-signed proof-of-misbehavior**, so a malicious hub cannot smear a
-competitor's agents. Tests: `tests/test_slash_sync.py` (propagation, forgery rejection, no-PoM
-rejection, saturation, idempotency, score impact). **Transport (O-4) shipped:** `resolve_dispute`
-emits to the registry; `GET /reputation/slashes` serves the signed log and
+slash lacking a **consumer-signed proof-of-misbehavior**. That alone did not stop a smear: the
+consumer's key came in the same envelope, and a malicious hub could make one for the occasion (found
+2026-12-25, closed 2026-12-31). A peer's slash is now strong only when the complainant's key belongs to
+a hub admitted here, other than the issuer; otherwise it is weak, and one weak issuer moves nothing.
+Two admitted hubs acting together can still smear. Tests: `tests/test_slash_sync.py` (propagation, forgery rejection, no-PoM
+rejection, saturation, idempotency, score impact). **Transport (O-4) shipped:** the automated
+slashes of a publisher's stake go to the registry (closing a dispute does not, since 3.30.0); `GET /reputation/slashes` serves the signed log and
 `GET /reputation/slashes/by-provider/{p}` the aggregated signal; the crawler pulls each peer's log and
 **binds the issuer identity to the peer's published key** (`expected_issuer_pubkey`) so a peer cannot
 serve attestations forged "from" another hub. Tests: `tests/test_slash_transport.py`.

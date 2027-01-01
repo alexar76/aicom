@@ -1247,6 +1247,13 @@ def handler_source(slug: str) -> str:
     return handler_path(slug).read_text(encoding="utf-8")
 
 
+#: capability_id -> what the agent's answer carries (output_schemas.json).
+OUTPUT_SCHEMAS: dict[str, dict[str, Any]] = {
+    k: v
+    for k, v in json.loads(Path(__file__).with_name("output_schemas.json").read_text(encoding="utf-8")).items()
+    if not k.startswith("_")
+}
+
 #: capability_id -> sample requests a buyer might make that the agent answers
 #: (representative_queries.json), written by the agents' publisher. HESTIA republishes them; hubs
 #: rank search by them, ARD registries index by them.
@@ -1276,7 +1283,7 @@ def deploy_body(
             "description": meta["description"],
             "price_per_call_usd": meta["price_per_call_usd"],
             "input_schema": meta.get("input_schema", {"type": "object"}),
-            "output_schema": {"type": "object"},
+            "output_schema": OUTPUT_SCHEMAS.get(meta["capability_id"], {"type": "object"}),
             "publisher_id": PUBLISHER_ID,
             "provider_pubkey": "",
             **({"representative_queries": REPRESENTATIVE_QUERIES[meta["capability_id"]]}

@@ -64,7 +64,98 @@
       }
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "pay_to",
+        "network",
+        "asset",
+        "window",
+        "activity",
+        "transfers",
+        "total_usd",
+        "payers",
+        "returning_payers",
+        "busiest_payer_share_pct",
+        "top_payers",
+        "common_amounts",
+        "by_hour",
+        "first_at",
+        "last_at",
+        "from_itself",
+        "notes",
+        "source"
+      ],
+      "properties": {
+        "pay_to": {
+          "type": "string"
+        },
+        "network": {
+          "type": "string"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "window": {
+          "type": "object"
+        },
+        "activity": {
+          "type": "string"
+        },
+        "transfers": {
+          "type": "integer"
+        },
+        "total_usd": {
+          "type": "string"
+        },
+        "payers": {
+          "type": "integer"
+        },
+        "returning_payers": {
+          "type": "integer"
+        },
+        "busiest_payer_share_pct": {
+          "type": "number"
+        },
+        "top_payers": {
+          "type": "array"
+        },
+        "common_amounts": {
+          "type": "array"
+        },
+        "by_hour": {
+          "type": "array"
+        },
+        "first_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "from_itself": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "array"
+        },
+        "source": {
+          "type": "string"
+        },
+        "at_price": {
+          "type": "integer"
+        },
+        "offer": {
+          "type": "object"
+        },
+        "price_usd": {
+          "type": "string"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",

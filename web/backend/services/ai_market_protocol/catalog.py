@@ -28,7 +28,7 @@ from typing import Any
 from core.paths import pipeline_json_path
 from core.delivery_profile import DESKTOP_APP, normalize_delivery_profile
 
-from web.backend.services.ai_market_protocol.config import pilot_tuple
+from web.backend.services.ai_market_protocol.config import pilot_tuple, placeholder_answers_allowed
 
 logger = logging.getLogger(__name__)
 
@@ -76,6 +76,7 @@ def _normalise_declared_cap(product_id: str, raw: dict[str, Any]) -> dict[str, A
     }
     out_s = raw.get("output_schema") or {
         "type": "object",
+        "required": ["result"],
         "properties": {"result": {"type": "string"}},
     }
     return {
@@ -135,6 +136,7 @@ def _schema_for(cap_name: str, product_name: str) -> tuple[dict[str, Any], dict[
         inp = text_field
         out = {
             "type": "object",
+            "required": ["translations"],
             "properties": {
                 "translations": {
                     "type": "object",
@@ -153,6 +155,7 @@ def _schema_for(cap_name: str, product_name: str) -> tuple[dict[str, Any], dict[
         }
         out = {
             "type": "object",
+            "required": ["issues", "risk_level"],
             "properties": {
                 "issues": {"type": "array", "items": {"type": "string"}},
                 "risk_level": {"type": "string"},
@@ -160,7 +163,7 @@ def _schema_for(cap_name: str, product_name: str) -> tuple[dict[str, Any], dict[
         }
     elif cap_name.startswith("summarize"):
         inp = text_field
-        out = {"type": "object", "properties": {"summary": {"type": "string"}}}
+        out = {"type": "object", "required": ["summary"], "properties": {"summary": {"type": "string"}}}
     else:
         inp = {
             "type": "object",
@@ -172,9 +175,11 @@ def _schema_for(cap_name: str, product_name: str) -> tuple[dict[str, Any], dict[
         }
         out = {
             "type": "object",
+            "required": ["result", "product"],
             "properties": {
                 "result": {"type": "string"},
-                "product": {"type": "string", "const": product_name[:80]},
+                # An enum of one, not `const`: a buyer's checker that knows the common keywords reads it too.
+                "product": {"type": "string", "enum": [product_name[:80]]},
             },
         }
     return inp, out
@@ -288,26 +293,36 @@ def _synthesize_capabilities(pid: str, p: dict[str, Any]) -> list[dict[str, Any]
 # Public API
 # ---------------------------------------------------------------------------
 
-def _capability_defs_for_product(pid: str, p: dict[str, Any]) -> list[dict[str, Any]]:
-    """Declared capabilities first, synthesised fallback when none declared."""
-    declared = _declared_capabilities(pid, p)
-    if declared:
-        return declared
-    return _synthesize_capabilities(pid, p)
+def has_executor(cap: dict[str, Any]) -> bool:
+    """Something does the work: an agent or a prompt for the model. Without either, a call has no answer to sell."""
+    return bool(cap.get("agent") or cap.get("prompt_template"))
 
 
-def list_capabilities() -> list[dict[str, Any]]:
+def _capability_defs_for_product(pid: str, p: dict[str, Any], *, for_sale: bool = True) -> list[dict[str, Any]]:
+    """Declared capabilities first, synthesised fallback when none declared.
+
+    ``for_sale`` keeps only those something executes, so a product gets its listings back by declaring an ``agent``
+    or a ``prompt_template``.
+    """
+    caps = _declared_capabilities(pid, p) or _synthesize_capabilities(pid, p)
+    if not for_sale or placeholder_answers_allowed():
+        return caps
+    return [c for c in caps if has_executor(c)]
+
+
+def list_capabilities(*, for_sale: bool = True) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     for row in list_shipped_products():
-        out.extend(_capability_defs_for_product(row["id"], row["raw"]))
+        out.extend(_capability_defs_for_product(row["id"], row["raw"], for_sale=for_sale))
     return out
 
 
-def list_factory_capabilities(*, exclude_smoke_demos: bool = True) -> list[dict[str, Any]]:
+def list_factory_capabilities(*, exclude_smoke_demos: bool = True, for_sale: bool = True) -> list[dict[str, Any]]:
     """Capabilities from real pipeline products that have generated code on disk.
 
     Uses the same SQLite/JSON source as the public storefront (not shipped-only JSON).
     Excludes external hub demo product ids and optional in-repo ``prod-demo-*`` smoke SKUs.
+    ``for_sale=False`` also returns capabilities nothing executes: a price board may show them, a shop may not.
     """
     try:
         from web.backend.api.products import _get_products_map, _product_has_code
@@ -319,7 +334,7 @@ def list_factory_capabilities(*, exclude_smoke_demos: bool = True) -> list[dict[
             "on-disk products",
             exc_info=True,
         )
-        return list_capabilities()
+        return list_capabilities(for_sale=for_sale)
 
     hub_demo_ids = frozenset({"prod-translate", "prod-legal", "prod-summarize", "prod-code"})
     out: list[dict[str, Any]] = []
@@ -334,7 +349,7 @@ def list_factory_capabilities(*, exclude_smoke_demos: bool = True) -> list[dict[
             continue
         display = str(product.get("name") or product.get("idea") or pid)[:160]
         state = str(product.get("state") or "").upper()
-        for cap in _capability_defs_for_product(pid, product):
+        for cap in _capability_defs_for_product(pid, product, for_sale=for_sale):
             row = dict(cap)
             desc = str(row.get("description") or "").strip()
             if desc.upper().startswith("[DEMO]"):

@@ -10,7 +10,47 @@
       "type": "object"
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "valid",
+        "computed",
+        "commitment",
+        "algorithm",
+        "layout",
+        "salt_bytes",
+        "value_bytes",
+        "binding",
+        "findings"
+      ],
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "computed": {
+          "type": "string"
+        },
+        "commitment": {
+          "type": "string"
+        },
+        "algorithm": {
+          "type": "string"
+        },
+        "layout": {
+          "type": "string"
+        },
+        "salt_bytes": {
+          "type": "integer"
+        },
+        "value_bytes": {
+          "type": "integer"
+        },
+        "binding": {
+          "type": "string"
+        },
+        "findings": {
+          "type": "array"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",

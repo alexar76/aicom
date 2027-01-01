@@ -44,19 +44,8 @@ coverage:
 
 # ── Deploy ────────────────────────────────────────────────────────────────────
 
-deploy-sepolia:
-	forge script script/Deploy.s.sol \
-		--rpc-url base-sepolia \
-		--broadcast \
-		--verify \
-		--etherscan-api-key ${BASESCAN_API_KEY}
-
-deploy-base:
-	forge script script/Deploy.s.sol \
-		--rpc-url base-mainnet \
-		--broadcast \
-		--verify \
-		--etherscan-api-key ${BASESCAN_API_KEY}
+deploy-sepolia deploy-base:
+	@./deploy.sh
 
 # ── Static Analysis ───────────────────────────────────────────────────────────
 

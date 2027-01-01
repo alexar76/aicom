@@ -30,7 +30,7 @@ PLUGINS: dict[str, dict] = {
     "plugins/aimarket-reputation": {
         "title": "aimarket-reputation",
         "category": "reputation",
-        "tagline": "Stake-bond + signed outcomes + dispute resolution",
+        "tagline": "Library: an in-memory model of bonds, signed outcomes and disputes",
         "install": "pip install aimarket-reputation",
         "endpoints": [
             ("GET", "/ai-market/v2/reputation/{hub_url}", "Trust score breakdown"),
@@ -40,8 +40,8 @@ PLUGINS: dict[str, dict] = {
         "integration_snippet": '''curl "https://modelmarket.dev/ai-market/v2/reputation/https://provider.example.com"''',
         "user_cases": [
             ("Consumer", "Compare trust scores before opening a payment channel"),
-            ("Provider", "Stake USDT bond to rank higher in federated search"),
-            ("Dispute auditor", "Slash bond when signed consumer dispute is upheld"),
+            ("Provider", "See which confirmed disputes count against a hub"),
+            ("Hub operator", "Close a dispute as confirmed, rejected or withdrawn"),
         ],
     },
     "plugins/aimarket-channels": {

@@ -36,6 +36,8 @@ def pytest_configure(config: pytest.Config) -> None:
 
 # Stable JWT for tests that instantiate ``SecurityManager()`` without a secret (e.g. TestClient(app)).
 os.environ.setdefault("JWT_SECRET_KEY", "0" * 48)
+# Most marketplace tests sell a product nothing executes; the live factory lists none (test_ai_market_no_executor.py).
+os.environ.setdefault("AIFACTORY_AI_MARKET_PLACEHOLDERS", "1")
 
 # ---------------------------------------------------------------------------
 # Fixtures

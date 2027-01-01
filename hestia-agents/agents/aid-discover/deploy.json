@@ -27,7 +27,48 @@
       }
     },
     "output_schema": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "domain",
+        "spec",
+        "record",
+        "verdict"
+      ],
+      "properties": {
+        "domain": {
+          "type": "string"
+        },
+        "spec": {
+          "type": "string"
+        },
+        "record": {
+          "type": "object"
+        },
+        "verdict": {
+          "type": "string"
+        },
+        "code": {
+          "type": "integer"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "endpoint": {
+          "type": "object"
+        },
+        "endpoint_host": {
+          "type": "string"
+        },
+        "error": {
+          "type": "string"
+        },
+        "exchange": {
+          "type": "object"
+        },
+        "proof": {
+          "type": "object"
+        }
+      }
     },
     "publisher_id": "aicom",
     "provider_pubkey": "",
