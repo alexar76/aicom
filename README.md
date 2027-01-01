@@ -165,7 +165,7 @@ calibration. The number should climb.
 
 | | One line | Links |
 |---|----------|-------|
-| 🛡️ **ARGUS-3** | Demand-side agent · WARDEN MCP firewall · crypto off by default | [landing](https://magic-ai-factory.com/argus/) · [`argus`](https://github.com/alexar76/argus) · `npm i -g @alexar76/argus3@0.3.3` |
+| 🛡️ **ARGUS-3** | Demand-side agent · WARDEN MCP firewall · crypto off by default | [landing](https://magic-ai-factory.com/argus/) · [verified npm install](https://github.com/alexar76/argus#quickstart) |
 | 🧱 **MCP tool firewall (WARDEN)** | Review advertised tool definitions or enforce pins in a stdio wrapper. Zero runtime dependencies | [`@aimarket/warden`](https://www.npmjs.com/package/@aimarket/warden) · [source](https://github.com/alexar76/warden) |
 | **MCP tool history (HISTOR)** | Signed observations of what servers advertised and when their tool definitions changed | [history and checks](https://histor.modelmarket.dev/) |
 | **Solidity scanner (BASANOS)** | Signed findings for Solidity at a pinned source commit | [source](https://github.com/alexar76/basanos) |

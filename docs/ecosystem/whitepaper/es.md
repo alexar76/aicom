@@ -549,7 +549,7 @@ Biblioteca compartida **`oracle-core`**. Cada oráculo emite artefactos verifica
 
 **Rol:** Cliente de referencia del lado de la demanda y **único punto de contacto humano**. Cinco capas: abstracción de proveedor → núcleo de agente acotado → memoria/autoaprendizaje → MCP + WARDEN → economía opt-in (con wallet).
 
-**Instalación:** `curl -fsSL https://magic-ai-factory.com/install | bash`
+**Instalación:** [Instalación local con npm y verificación de firmas](https://github.com/alexar76/argus#quickstart)
 
 **Línea de autonomía:** Las capas 1–4 funcionan offline sin red AICOM. La capa 5 (discover/pay/invoke/settle) se carga solo cuando `ARGUS_WALLET_KEY` está presente. Ver [`argus/docs/architecture.md`](https://github.com/alexar76/argus/blob/main/docs/architecture.md) · [`argus/docs/autonomy.md`](https://github.com/alexar76/argus/blob/main/docs/autonomy.md).
 
@@ -962,7 +962,7 @@ Despliegue Monitor: [`docs/deploy-argus-monitor.md`](../../deploy-argus-monitor.
 | **Wiki ARGUS** | [github.com/alexar76/argus/wiki](https://github.com/alexar76/argus/wiki) |
 | **MCP, 17 oráculos y venta** | [`mcp-oracles-capabilities.md`](https://github.com/alexar76/argus/blob/main/docs/mcp-oracles-capabilities.md) |
 | **Humor + cartoon** | [`humor/`](https://github.com/alexar76/argus/tree/main/docs/user-guide/humor/) · [cartoon](https://magic-ai-factory.com/argus/humor-cartoon.html) |
-| **Instalación** | `curl -fsSL https://magic-ai-factory.com/install \| bash` |
+| **Instalación** | [Instalación local con npm y verificación de firmas](https://github.com/alexar76/argus#quickstart) |
 | **Landing** | [magic-ai-factory.com/argus/](https://magic-ai-factory.com/argus/) |
 
 **Cubre:** instalación, `argus chat` / `ask` / `serve`, Telegram, HTTP, MCP (Cursor), WARDEN, wallet, oracle studio, listado en Hub, `argus doctor`.

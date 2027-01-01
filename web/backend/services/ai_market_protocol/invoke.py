@@ -11,6 +11,7 @@ from typing import Any
 from fastapi import HTTPException
 
 from web.backend.api import payment as payment_api
+from web.backend.services.ai_market_protocol import site_shop
 from web.backend.services.ai_market_protocol.catalog import (
     get_capability,
     list_shipped_products,
@@ -170,6 +171,9 @@ async def _execute_capability(
     fails, we raise CapabilityExecutionError — the caller refunds the channel
     instead of charging the user for placeholder output.
     """
+    if cap.get("agent") == site_shop.AGENT:
+        return site_shop.execute(cap, inp)
+
     cap_name, _ = parse_capability_ref(str(cap["capability_id"]))
     pname = str(product.get("name") or product.get("idea") or "")[:120]
 
@@ -355,7 +359,11 @@ async def invoke_capability_v1(
 
     reseller = reseller_label(x_api_key)
 
-    if reseller:
+    if price <= 0:
+        # A free listing asks nobody for a payment, whichever door the call came through.
+        paid = True
+        payment_kind = "free"
+    elif reseller:
         # A declared reseller has already taken the buyer's money on its own rail and is
         # the seller of record for this call — charging here would bill the same invoke
         # twice. Without this, a hub that lists our capabilities cannot complete a single
@@ -561,7 +569,7 @@ async def invoke_capability_v1(
     # 2026-08-31, it simply fails with `insufficient_balance`, flipping `success` to false
     # over a delivered result. The consumption is recorded in the stat below with its
     # payment_kind, which is what the operator reconciles the reseller's invoice against.
-    if success and paid and payment_kind != "reseller":
+    if success and paid and payment_kind not in ("reseller", "free"):
         from web.backend.services.uni_bridge import record_capability_settlement
 
         buyer_id = ""

@@ -484,15 +484,20 @@ footer .mark { margin-top: 13px; font: .75rem/1.45 var(--mono); }
   </section>
 
   <section id="install" aria-labelledby="install-title">
-    <h2 class="sec-title" id="install-title" data-i18n="qs_title">Up &amp; running in 2 minutes</h2>
+    <h2 class="sec-title" id="install-title" data-i18n="cta_primary">Install ARGUS</h2>
+    <p class="qs note">Node.js 22+ · npm</p>
     <div class="qs">
-      <div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><button type="button" class="copy-install" id="copy-install" aria-live="polite" hidden>Copy command</button></div>
-      <pre><span class="c"># one command — interactive setup wizard</span>
-<span id="install-command">curl -fsSL <span class="p">https://magic-ai-factory.com/install</span> | bash</span>
+      <div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><button type="button" class="copy-install" id="copy-install" aria-live="polite" hidden>Copy commands</button></div>
+      <pre><code id="install-command">mkdir -p "$HOME/.argus/agent" &amp;&amp;
+cd "$HOME/.argus/agent" &amp;&amp;
+(test -f package.json || npm init --yes) &amp;&amp;
+npm install --save-exact --ignore-scripts <span class="p">@alexar76/argus3@0.7.2</span> &amp;&amp;
+npm audit signatures &amp;&amp;
+./node_modules/.bin/argus setup &amp;&amp;
+./node_modules/.bin/argus doctor</code>
 
-<span class="c"># then talk to your agent</span>
-argus chat
-argus serve   <span class="c"># HTTP + optional Telegram + Arena</span></pre>
+./node_modules/.bin/argus chat
+./node_modules/.bin/argus serve   <span class="c"># HTTP + optional Telegram + Arena</span></pre>
     </div>
     <p class="qs note" data-i18n="qs_note">Your keys. Your wallet. Your machine. No wallet? It still runs — fully autonomous.</p>
   </section>
@@ -584,10 +589,10 @@ argus serve   <span class="c"># HTTP + optional Telegram + Arena</span></pre>
     th: ["WARDEN ตรวจสอบเครื่องมือ MCP ก่อนที่ ARGUS จะใช้งาน และตรวจจับการเปลี่ยนแปลงในนิยามเครื่องมือ", "WARDEN ตรวจสอบนิยามเครื่องมือ MCP และตรวจจับการเปลี่ยนแปลง"]
   };
   var COPY = {
-    en: ["Copy command", "Copied", "Couldn't copy"],
-    ru: ["Копировать команду", "Скопировано", "Не удалось скопировать"],
-    es: ["Copiar comando", "Copiado", "No se pudo copiar"],
-    fr: ["Copier la commande", "Copiée", "Échec de la copie"],
+    en: ["Copy commands", "Copied", "Couldn't copy"],
+    ru: ["Копировать команды", "Скопировано", "Не удалось скопировать"],
+    es: ["Copiar comandos", "Copiados", "No se pudo copiar"],
+    fr: ["Copier les commandes", "Copiées", "Échec de la copie"],
     zh: ["复制命令", "已复制", "无法复制"]
   };
   var sel = document.getElementById("lang");

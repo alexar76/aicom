@@ -27,7 +27,7 @@ def quote_capability_price(
             if isinstance(v, str):
                 size += len(v)
     # ~$0.05 per 1k chars above 2k
-    extra = max(0, size - 2000) / 1000.0 * 0.05
+    extra = 0.0 if cap.get("fixed_price") else max(0, size - 2000) / 1000.0 * 0.05
     price = round(base + extra, 4)
     return {
         "product_id": product_id,

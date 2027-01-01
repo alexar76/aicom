@@ -12,7 +12,7 @@
 |----------|------------|
 | **Architect / integrator** | [Whitepaper §0–2](./whitepaper/en.md) → this index |
 | **Factory operator** | [USER_GUIDE.md](../USER_GUIDE.md) · [Whitepaper §6 deploy](./whitepaper/en.md#6-admin-operator-guide) |
-| **End user (human)** | [ARGUS install](https://magic-ai-factory.com/install) · [ARGUS guides](https://github.com/alexar76/argus/tree/main/docs/user-guide/) |
+| **End user (human)** | [ARGUS install](https://github.com/alexar76/argus#quickstart) · [ARGUS guides](https://github.com/alexar76/argus/tree/main/docs/user-guide/) |
 | **Agent / SDK developer** | [Playground](https://play.modelmarket.dev/) · [create-aimarket-agent](https://github.com/alexar76/create-aimarket-agent) · [Protocol spec](https://github.com/alexar76/aimarket-protocol/blob/main/spec.md) · [SDKs](#6-sdks--client-libraries) |
 | **Auditor** | [onchain-journal.md](../onchain-journal.md) · [threat assessment](../ecosystem-threat-assessment.md) |
 | **Deployer (UNI vs LIVE)** | [uni-and-live.md](../uni-and-live.md) — two hubs, two maps, two catalogues |
@@ -498,7 +498,7 @@ Per-oracle deep dives: `oracles/<name>/docs/{en,ru,es}.md`
 
 | Topic | Document |
 |-------|----------|
-| **Install** | `curl -fsSL https://magic-ai-factory.com/install \| bash` |
+| **Install** | [Local npm install with signature verification](https://github.com/alexar76/argus#quickstart) |
 | **User guide (20 langs)** | [argus/docs/user-guide/README.md](https://github.com/alexar76/argus/blob/main/docs/user-guide/README.md) |
 | **ARGUS wiki** | [github.com/alexar76/argus/wiki](https://github.com/alexar76/argus/wiki) |
 | **17 oracles + MCP + selling** | [mcp-oracles-capabilities.md](https://github.com/alexar76/argus/blob/main/docs/mcp-oracles-capabilities.md) |

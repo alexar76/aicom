@@ -50,7 +50,7 @@ footer a{color:var(--cyan);text-decoration:none}
 .eye-logo{filter:drop-shadow(0 0 24px rgba(54,230,255,.55))}
 .end-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:10;background:rgba(5,6,15,.88);opacity:0;pointer-events:none;transition:opacity .6s}
 .end-card.show{opacity:1;pointer-events:auto}
-.end-card code{font-size:11px;background:rgba(54,230,255,.1);padding:10px 14px;border-radius:10px;border:1px solid var(--line);color:var(--cyan);display:block;margin:12px 0;max-width:90%;overflow-x:auto}
+.end-card a{font-size:11px;background:rgba(54,230,255,.1);padding:10px 14px;border-radius:10px;border:1px solid var(--line);color:var(--cyan);display:block;margin:12px 0}
 .glitch-overlay{position:absolute;inset:0;z-index:5;pointer-events:none;mix-blend-mode:screen;opacity:0;background:linear-gradient(90deg,rgba(54,230,255,.3),rgba(255,93,177,.3));transition:opacity .08s}
 </style>
 </head>
@@ -82,7 +82,7 @@ footer a{color:var(--cyan);text-decoration:none}
     <div class="end-card" id="endCard">
       <div style="font-size:48px">✅</div>
       <h2 id="endTitle" style="margin:8px 0;color:var(--green);font-family:var(--mono)">Scoped tasks work.</h2>
-      <code id="endCmd">curl -fsSL https://magic-ai-factory.com/install | bash</code>
+      <a id="endInstall" href="https://magic-ai-factory.com/argus/#install">Install ARGUS</a>
       <p id="endSub" style="color:var(--muted);font-size:13px;margin:0">Still want one? We won't judge. Much.</p>
     </div>
     <div class="scene-label" id="sceneLabel">Scene 1 / 4</div>
@@ -98,7 +98,7 @@ footer a{color:var(--cyan);text-decoration:none}
   </div>
   <footer>
     <a href="https://magic-ai-factory.com/argus/">ARGUS landing</a> ·
-    <a href="https://magic-ai-factory.com/install">install</a> · unofficial promo · 20 langs
+    <a href="https://magic-ai-factory.com/argus/#install">install</a> · unofficial promo · 20 langs
   </footer>
 </div>
 <script>window.__CARTOON_DATA__={
@@ -214,26 +214,26 @@ footer a{color:var(--cyan);text-decoration:none}
     "emoji": "✅",
     "accent": "#3df5a6",
     "dialogue": {
-      "en": ["Task: debug nginx 502 · scoped", "WARDEN: MCP OK · budget OK", "ARGUS: done in 47s. here's the fix.", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "ru": ["Задача: починить nginx 502 · чётко", "WARDEN: MCP OK · бюджет OK", "ARGUS: готово за 47с. вот фикс.", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "es": ["Tarea: arreglar nginx 502 · acotada", "WARDEN: MCP OK · presupuesto OK", "ARGUS: listo en 47s. aquí el fix.", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "zh": ["任务：修复 nginx 502 · 范围明确", "WARDEN：MCP 通过 · 预算 OK", "ARGUS：47秒完成。修复如下。", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "ja": ["タスク：nginx 502 修正 · スコープ明確", "WARDEN：MCP OK · 予算 OK", "ARGUS：47秒で完了。修正はこれ。", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "fr": ["Tâche : corriger nginx 502 · cadrée", "WARDEN : MCP OK · budget OK", "ARGUS : fait en 47s. voici le fix.", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "de": ["Aufgabe: nginx 502 fixen · scoped", "WARDEN: MCP OK · Budget OK", "ARGUS: fertig in 47s. hier der Fix.", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "pt": ["Tarefa: consertar nginx 502 · escopo claro", "WARDEN: MCP OK · orçamento OK", "ARGUS: pronto em 47s. aqui o fix.", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "hi": ["टास्क: nginx 502 ठीक करो · सीमित", "WARDEN: MCP OK · बजट OK", "ARGUS: 47s में हो गया। फिक्स यहाँ।", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "ar": ["المهمة: إصلاح nginx 502 · محددة", "WARDEN: MCP OK · الميزانية OK", "ARGUS: انتهى في 47ث. إليك الإصلاح.", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "ko": ["작업: nginx 502 수정 · 범위 명확", "WARDEN: MCP OK · 예산 OK", "ARGUS: 47초 완료. 수정안 여기.", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "it": ["Task: fix nginx 502 · scoped", "WARDEN: MCP OK · budget OK", "ARGUS: fatto in 47s. ecco il fix.", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "tr": ["Görev: nginx 502 düzelt · net kapsam", "WARDEN: MCP OK · bütçe OK", "ARGUS: 47sn'de bitti. fix burada.", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "id": ["Tugas: perbaiki nginx 502 · terbatas", "WARDEN: MCP OK · anggaran OK", "ARGUS: selesai 47d. ini fixnya.", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "vi": ["Nhiệm vụ: sửa nginx 502 · rõ ràng", "WARDEN: MCP OK · ngân sách OK", "ARGUS: xong trong 47s. đây là fix.", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "th": ["งาน: แก้ nginx 502 · ขอบเขตชัด", "WARDEN: MCP OK · งบ OK", "ARGUS: เสร็จ 47 วินาที นี่คือ fix", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "hr": ["Zadanie: napraw nginx 502 · scoped", "WARDEN: MCP OK · budżet OK", "ARGUS: gotowe w 47s. fix tutaj.", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "sk": ["Задача: полагодити nginx 502 · чітко", "WARDEN: MCP OK · бюджет OK", "ARGUS: готово за 47с. ось фікс.", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "nl": ["Taak: nginx 502 fixen · scoped", "WARDEN: MCP OK · budget OK", "ARGUS: klaar in 47s. hier de fix.", "curl -fsSL magic-ai-factory.com/install | bash"],
-      "fa": ["وظیفه: رفع nginx 502 · محدود", "WARDEN: MCP OK · بودجه OK", "ARGUS: در ۴۷ ثانیه تمام. فیکس اینجاست.", "curl -fsSL magic-ai-factory.com/install | bash"]
+      "en": ["Task: debug nginx 502 · scoped", "WARDEN: MCP OK · budget OK", "ARGUS: done in 47s. here's the fix.", "magic-ai-factory.com/argus/#install"],
+      "ru": ["Задача: починить nginx 502 · чётко", "WARDEN: MCP OK · бюджет OK", "ARGUS: готово за 47с. вот фикс.", "magic-ai-factory.com/argus/#install"],
+      "es": ["Tarea: arreglar nginx 502 · acotada", "WARDEN: MCP OK · presupuesto OK", "ARGUS: listo en 47s. aquí el fix.", "magic-ai-factory.com/argus/#install"],
+      "zh": ["任务：修复 nginx 502 · 范围明确", "WARDEN：MCP 通过 · 预算 OK", "ARGUS：47秒完成。修复如下。", "magic-ai-factory.com/argus/#install"],
+      "ja": ["タスク：nginx 502 修正 · スコープ明確", "WARDEN：MCP OK · 予算 OK", "ARGUS：47秒で完了。修正はこれ。", "magic-ai-factory.com/argus/#install"],
+      "fr": ["Tâche : corriger nginx 502 · cadrée", "WARDEN : MCP OK · budget OK", "ARGUS : fait en 47s. voici le fix.", "magic-ai-factory.com/argus/#install"],
+      "de": ["Aufgabe: nginx 502 fixen · scoped", "WARDEN: MCP OK · Budget OK", "ARGUS: fertig in 47s. hier der Fix.", "magic-ai-factory.com/argus/#install"],
+      "pt": ["Tarefa: consertar nginx 502 · escopo claro", "WARDEN: MCP OK · orçamento OK", "ARGUS: pronto em 47s. aqui o fix.", "magic-ai-factory.com/argus/#install"],
+      "hi": ["टास्क: nginx 502 ठीक करो · सीमित", "WARDEN: MCP OK · बजट OK", "ARGUS: 47s में हो गया। फिक्स यहाँ।", "magic-ai-factory.com/argus/#install"],
+      "ar": ["المهمة: إصلاح nginx 502 · محددة", "WARDEN: MCP OK · الميزانية OK", "ARGUS: انتهى في 47ث. إليك الإصلاح.", "magic-ai-factory.com/argus/#install"],
+      "ko": ["작업: nginx 502 수정 · 범위 명확", "WARDEN: MCP OK · 예산 OK", "ARGUS: 47초 완료. 수정안 여기.", "magic-ai-factory.com/argus/#install"],
+      "it": ["Task: fix nginx 502 · scoped", "WARDEN: MCP OK · budget OK", "ARGUS: fatto in 47s. ecco il fix.", "magic-ai-factory.com/argus/#install"],
+      "tr": ["Görev: nginx 502 düzelt · net kapsam", "WARDEN: MCP OK · bütçe OK", "ARGUS: 47sn'de bitti. fix burada.", "magic-ai-factory.com/argus/#install"],
+      "id": ["Tugas: perbaiki nginx 502 · terbatas", "WARDEN: MCP OK · anggaran OK", "ARGUS: selesai 47d. ini fixnya.", "magic-ai-factory.com/argus/#install"],
+      "vi": ["Nhiệm vụ: sửa nginx 502 · rõ ràng", "WARDEN: MCP OK · ngân sách OK", "ARGUS: xong trong 47s. đây là fix.", "magic-ai-factory.com/argus/#install"],
+      "th": ["งาน: แก้ nginx 502 · ขอบเขตชัด", "WARDEN: MCP OK · งบ OK", "ARGUS: เสร็จ 47 วินาที นี่คือ fix", "magic-ai-factory.com/argus/#install"],
+      "hr": ["Zadanie: napraw nginx 502 · scoped", "WARDEN: MCP OK · budżet OK", "ARGUS: gotowe w 47s. fix tutaj.", "magic-ai-factory.com/argus/#install"],
+      "sk": ["Задача: полагодити nginx 502 · чітко", "WARDEN: MCP OK · бюджет OK", "ARGUS: готово за 47с. ось фікс.", "magic-ai-factory.com/argus/#install"],
+      "nl": ["Taak: nginx 502 fixen · scoped", "WARDEN: MCP OK · budget OK", "ARGUS: klaar in 47s. hier de fix.", "magic-ai-factory.com/argus/#install"],
+      "fa": ["وظیفه: رفع nginx 502 · محدود", "WARDEN: MCP OK · بودجه OK", "ARGUS: در ۴۷ ثانیه تمام. فیکس اینجاست.", "magic-ai-factory.com/argus/#install"]
     }
   }
   ]
@@ -254,7 +254,7 @@ let SCENE_MS=9200;const TITLE_MS=3000,TRANS_MS=700;
 const el={
   lang:document.getElementById("lang"),play:document.getElementById("btnPlay"),skip:document.getElementById("btnSkip"),replay:document.getElementById("btnReplay"),
   titleCard:document.getElementById("titleCard"),titleText:document.getElementById("titleText"),titleSub:document.getElementById("titleSub"),
-  endCard:document.getElementById("endCard"),endTitle:document.getElementById("endTitle"),endSub:document.getElementById("endSub"),endCmd:document.getElementById("endCmd"),
+  endCard:document.getElementById("endCard"),endTitle:document.getElementById("endTitle"),endSub:document.getElementById("endSub"),endInstall:document.getElementById("endInstall"),
   sceneLabel:document.getElementById("sceneLabel"),sceneEmoji:document.getElementById("sceneEmoji"),
   subA:document.getElementById("subA"),subB:document.getElementById("subB"),prog:document.getElementById("prog"),
   theater:document.getElementById("theater"),stage:document.getElementById("stage"),glitch:document.getElementById("glitch")
@@ -275,6 +275,7 @@ function applyUi(){
   el.titleSub.textContent=u.sub||FALLBACK_UI.en.sub;
   el.endTitle.textContent=u.end||FALLBACK_UI.en.end;
   el.endSub.textContent=u.endSub||FALLBACK_UI.en.endSub;
+  el.endInstall.textContent=u.install||"Install ARGUS";
   document.documentElement.lang=lang;
   document.documentElement.dir=RTL[lang]?"rtl":"ltr";
 }

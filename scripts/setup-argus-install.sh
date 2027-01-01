@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# Publish the ARGUS curl installer to nginx static root on magic-ai-factory.com.
-#
-#   curl -fsSL https://magic-ai-factory.com/install | bash
+# Serve the legacy ARGUS installer from the nginx static root on magic-ai-factory.com.
+# Current installation instructions are in argus/README.md#quickstart.
 #
 # Run on the production host (as root):
 #   sudo ./scripts/setup-argus-install.sh
@@ -42,4 +41,4 @@ else
 fi
 
 echo ""
-echo "OK: curl -fsSL https://magic-ai-factory.com/install | bash"
+echo "Legacy ARGUS installer is served. For current installation, see https://github.com/alexar76/argus#quickstart"

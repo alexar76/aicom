@@ -378,6 +378,22 @@ def _safe_product_file(code_dir: Path, rel: str) -> Path | None:
     return path if path.is_file() else None
 
 
+def _classes_with_rules(code_dir: Path) -> set[str]:
+    """Every class the product styles itself, in its stylesheets or in a page's own <style>."""
+    found: set[str] = set()
+    for path in code_dir.rglob("*"):
+        if path.suffix.lower() not in {".css", ".scss", ".sass", ".less", ".html"} or "node_modules" in path.parts or not path.is_file():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        if path.suffix.lower() == ".html":
+            text = "\n".join(re.findall(r"(?is)<style\b[^>]*>(.*?)</style>", text))
+        found.update(re.findall(r"\.(-?[A-Za-z_][\w-]*)", text))
+    return found
+
+
 def strip_orphan_tailwind_classnames(code_dir: Path, relative_paths: list[str]) -> list[str]:
     """Drop Tailwind utilities from this round's markup when the product has no Tailwind.
 
@@ -387,6 +403,8 @@ def strip_orphan_tailwind_classnames(code_dir: Path, relative_paths: list[str]) 
     """
     if product_has_tailwind(code_dir):
         return []
+    # A page's own `.cursor` or `.container` is not a stray utility: dropping it stopped a headline's animation.
+    styled = _classes_with_rules(code_dir)
     changed: list[str] = []
     for rel in relative_paths:
         path = _safe_product_file(code_dir, rel)
@@ -399,7 +417,7 @@ def strip_orphan_tailwind_classnames(code_dir: Path, relative_paths: list[str]) 
 
         def _repl(match: re.Match[str]) -> str:
             prefix, quote, value = match.group(1), match.group(2), match.group(3)
-            kept = [tok for tok in value.split() if not _TAILWIND_UTILITY_RE.match(tok)]
+            kept = [tok for tok in value.split() if tok in styled or not _TAILWIND_UTILITY_RE.match(tok)]
             return f"{prefix}{quote}{' '.join(kept)}{quote}"
 
         updated = _CLASSNAME_ATTR_RE.sub(_repl, original)

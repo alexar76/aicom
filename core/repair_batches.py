@@ -369,6 +369,56 @@ def attach_file_contents(batch: dict[str, Any], code_dir: Any) -> dict[str, str]
     return out
 
 
+# What a page or a service is made of. Lock files and the factory's own records are never edited by hand.
+_SHOWN_SUFFIXES = (".html", ".css", ".js", ".jsx", ".ts", ".tsx", ".vue", ".svelte", ".py", ".json", ".md")
+_NEVER_SHOWN = frozenset({"package-lock.json", "code_manifest.json", "implementation_plan.json"})
+_SKIPPED_DIRS = frozenset({"node_modules", "dist", "build", "__pycache__", "venv"})
+
+
+def files_for_one_call(code_dir: Any, request: str) -> dict[str, str]:
+    """The current files for a repair that goes out as ONE call: those the request names, else a small tree whole.
+
+    Only a round of several batches used to carry its files. An operator's correction and a round with a single
+    batch went out blind: on 2027-01-01 a request to change seven texts on a page came back as eleven edits, and the
+    two that applied were the two whose text the operator had happened to quote in full.
+    """
+    from pathlib import Path as _Path
+
+    root = _Path(code_dir)
+    shown = attach_file_contents({"files": _files_in(request)}, root)
+    if shown or not root.is_dir():
+        return shown
+    room = attach_file_chars()
+    found = sorted(
+        (len(p.relative_to(root).parts), p.name != "index.html", p.relative_to(root).as_posix())
+        for p in root.rglob("*")
+        if p.suffix in _SHOWN_SUFFIXES and p.name not in _NEVER_SHOWN and p.is_file() and not p.is_symlink()
+        and not any(part in _SKIPPED_DIRS or part.startswith(".") for part in p.relative_to(root).parts[:-1])
+    )
+    for _, _, rel in found:
+        try:
+            text = (root / rel).read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        if len(text) <= room:
+            shown[rel] = text
+            room -= len(text)
+    return shown
+
+
+def current_files_note(files: dict[str, str]) -> str:
+    """The block that shows them, and how to change them."""
+    if not files:
+        return ""
+    lines = [
+        "\n\n=== THE PRODUCT'S FILES, EXACTLY AS THEY ARE ON DISK RIGHT NOW ===",
+        'Return changes to them as `edits`: {"path", "find", "replace"}. Quote `find` from this text, character for '
+        "character, long enough to appear once. Make every change the request asks for; leave everything else alone.",
+    ]
+    lines += [f"\n--- {path} ---\n{text}" for path, text in files.items()]
+    return "\n".join(lines)
+
+
 def findings_listing_budget() -> int:
     """Characters the findings listing may spend in one batch prompt (env-tunable).
 

@@ -39,9 +39,11 @@ commerce = CommerceService()
 
 from web.backend.api.ai_market_protocol_v1 import router as ai_market_v1_router  # noqa: E402
 from web.backend.api.ai_market_protocol_v2 import router as ai_market_v2_router  # noqa: E402
+from web.backend.api.ai_market_sites import router as ai_market_sites_router  # noqa: E402
 
 router.include_router(ai_market_v1_router)
 router.include_router(ai_market_v2_router)
+router.include_router(ai_market_sites_router)
 
 # Note: the root-level routes — `/.well-known/ai-market.json` and the
 # `/capabilities/{product}/{cap}/invoke` surface — are NOT included here

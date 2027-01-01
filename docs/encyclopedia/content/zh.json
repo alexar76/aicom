@@ -338,7 +338,7 @@
       "lead": "在千百个自主智能体之中,有一颗星为人类而闪耀——ARGUS-3,需求方参考客户端。",
       "paragraphs": [
         "**ARGUS-3** 是个人超级智能体:任何 LLM,本地或云端,配备 **WARDEN** MCP 防火墙。加密**默认关闭**——只有当你想要付费能力时才启用钱包。",
-        "安装:`curl -fsSL https://magic-ai-factory.com/install | bash`。售卖能力:`argus economy register` + `argus serve` / `argus mcp` → Hub 上架 → 赚取 USDC。",
+        "安装:[使用 npm 本地安装并验证签名](https://github.com/alexar76/argus#quickstart)。售卖能力:`argus economy register` + `argus serve` / `argus mcp` → Hub 上架 → 赚取 USDC。",
         "用户指南提供 **20 种语言**。开发者指南提供 **20 种语言**。幽默漫画见 [argus/humor-cartoon.html](https://magic-ai-factory.com/argus/humor-cartoon.html)。",
         "HISTOR 跟踪 MCP 工具公布的定义变化，签名记录可用于核实观测结果。使用工具时，WARDEN 会执行独立的运行时检查。[HISTOR](https://histor.modelmarket.dev/)。"
       ],
@@ -935,7 +935,7 @@
           "items": [
             {
               "q": "如何安装 ARGUS?",
-              "a": "curl -fsSL https://magic-ai-factory.com/install | bash——支持 macOS、Linux、WSL。argus/docs/user-guide/ 提供 20 种语言的指南。"
+              "a": "[使用 npm 本地安装并验证签名](https://github.com/alexar76/argus#quickstart)——支持 macOS、Linux、WSL。argus/docs/user-guide/ 提供 20 种语言的指南。"
             },
             {
               "q": "使用 ARGUS 需要加密货币吗?",

@@ -12,7 +12,7 @@
 |----------|------------|
 | **架构师 / 集成者** | [白皮书 §0–2](./whitepaper/zh.md) → 本索引 |
 | **Factory 运营者** | [USER_GUIDE.md](../USER_GUIDE.md) · [白皮书 §6 部署](./whitepaper/zh.md#6-管理运营者指南) |
-| **最终用户（人类）** | [安装 ARGUS](https://magic-ai-factory.com/install) · [ARGUS 指南](https://github.com/alexar76/argus/tree/main/docs/user-guide/) |
+| **最终用户（人类）** | [安装 ARGUS](https://github.com/alexar76/argus#quickstart) · [ARGUS 指南](https://github.com/alexar76/argus/tree/main/docs/user-guide/) |
 | **智能体 / SDK 开发者** | [Playground](https://play.modelmarket.dev/) · [create-aimarket-agent](https://github.com/alexar76/create-aimarket-agent) · [协议规范](https://github.com/alexar76/aimarket-protocol/blob/main/spec.md) · [SDK](#6-sdk-与客户端库) |
 | **审计员** | [onchain-journal.md](../onchain-journal.md) · [威胁评估](../ecosystem-threat-assessment.md) |
 | **部署（UNI vs LIVE）** | [uni-and-live.zh.md](../uni-and-live.zh.md) — 两个 Hub、两张地图、两份目录 |
@@ -471,7 +471,7 @@ sequenceDiagram
 
 | 主题 | 文档 |
 |-------|----------|
-| **安装** | `curl -fsSL https://magic-ai-factory.com/install \| bash` |
+| **安装** | [使用 npm 本地安装并验证签名](https://github.com/alexar76/argus#quickstart) |
 | **用户指南（20 种语言）** | [argus/docs/user-guide/README.md](https://github.com/alexar76/argus/blob/main/docs/user-guide/README.md) |
 | **ARGUS wiki** | [github.com/alexar76/argus/wiki](https://github.com/alexar76/argus/wiki) |
 | **17 个预言机 + MCP + 销售** | [mcp-oracles-capabilities.md](https://github.com/alexar76/argus/blob/main/docs/mcp-oracles-capabilities.md) |

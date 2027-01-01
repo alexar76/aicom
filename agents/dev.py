@@ -29,6 +29,8 @@ from core.repair_batches import (
     batch_instruction,
     batch_max_tokens,
     batching_enabled,
+    current_files_note,
+    files_for_one_call,
     plan_batches,
     unscoped_batch_max_files,
 )
@@ -130,6 +132,8 @@ class _DevTask:
     patch_mode_note: str
     reference_shell_block: str
     user_message: str
+    one_call: bool = False  # the last answer came from a single call, not from a round of batches
+    asked_again: bool = False  # edits that did not apply were sent back once
 
 
 @dataclass
@@ -858,6 +862,7 @@ class DeveloperAgent(BaseAgent):
             if isinstance(_findings_now, list) and _findings_now:
                 batch_plan = plan_batches(_findings_now, scope=_scope_now)
 
+        task.one_call = len(batch_plan) <= 1
         if len(batch_plan) > 1:
             code_data = await self._generate_repair_batches(
                 prompt=prompt,
@@ -869,6 +874,11 @@ class DeveloperAgent(BaseAgent):
                 code_root=self.data_root / "code" / product_id,
             )
         else:
+            if patch_mode:
+                prompt += current_files_note(files_for_one_call(
+                    self.data_root / "code" / product_id,
+                    f"{task.admin_instructions}\n{json.dumps(remediation, ensure_ascii=False, default=str)}",
+                ))
             response = await self._generate(
                 prompt,
                 config=config,
@@ -1272,6 +1282,13 @@ class DeveloperAgent(BaseAgent):
         ok, validation_msg = validate_saved_files(
             mode, saved_relative_paths, existing_on_disk
         )
+        if ok and patch_mode and rnd.edit_problems and task.one_call and not task.asked_again and attempt + 1 < max_attempts:
+            task.asked_again = True
+            self._log("WARNING", f"Asking again for {len(rnd.edit_problems)} edit(s) of {product_id} that did not apply")
+            return (
+                f"{len(rnd.edit_problems)} of your edits did not apply and are still to do; the others are already in "
+                "the files. Send only the missing ones, as `edits`: " + "; ".join(rnd.edit_problems[:12])
+            )
         if ok:
             # Cheap static self-check before handing off. Otherwise the agent
             # learns it broke an import ~15 minutes later, from a full QA round,

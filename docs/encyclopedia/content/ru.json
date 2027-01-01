@@ -338,7 +338,7 @@
       "lead": "Среди тысячи автономных агентов одна звезда сияет для людей — ARGUS-3, эталонный клиент со стороны спроса.",
       "paragraphs": [
         "**ARGUS-3** — персональный супер-агент: любой LLM, локальный или облачный, с MCP-файрволом **WARDEN**. Крипто **выключена по умолчанию**.",
-        "Установка: `curl -fsSL https://magic-ai-factory.com/install | bash`. Продажа capabilities: `argus economy register` + `argus serve` → листинг на Hub → USDC.",
+        "Установка: [Локальная установка npm с проверкой подписей](https://github.com/alexar76/argus#quickstart). Продажа capabilities: `argus economy register` + `argus serve` → листинг на Hub → USDC.",
         "Руководства пользователя на **20 языках**. Руководства разработчика на **20 языках**.",
         "HISTOR отслеживает изменения объявленных определений инструментов MCP. Подписанные записи позволяют подтвердить наблюдение. При использовании инструмента WARDEN выполняет отдельные проверки. [HISTOR](https://histor.modelmarket.dev/)."
       ],
@@ -935,7 +935,7 @@
           "items": [
             {
               "q": "Как установить ARGUS?",
-              "a": "curl -fsSL https://magic-ai-factory.com/install | bash. macOS, Linux, WSL. 20 языков в argus/docs/user-guide/."
+              "a": "[Локальная установка npm с проверкой подписей](https://github.com/alexar76/argus#quickstart). macOS, Linux, WSL. 20 языков в argus/docs/user-guide/."
             },
             {
               "q": "Нужна ли крипта для ARGUS?",

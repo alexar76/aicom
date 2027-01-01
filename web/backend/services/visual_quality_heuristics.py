@@ -39,6 +39,26 @@ def visual_app_checks_enabled() -> bool:
     return visual_quality_app_checks()
 
 
+_NAV_SELECTOR = re.compile(r"(?:^|[\s.#,>_-])(?:nav|navbar|menu|navigation)(?:$|[\s.#,:>_-])|nav[-_]?links", re.I)
+_TAILWIND_NAV_HIDDEN = re.compile(
+    r"<nav\b[^>]*\bclass(?:name)?=[^>]*\bhidden\s[^>]*\b(?:sm|md|lg):(?:flex|block|grid|inline-flex)"
+    r"|<nav\b[\s\S]{0,400}?\bclass(?:name)?=[\"'][^\"']*\bhidden\s[^\"']*\b(?:sm|md|lg):(?:flex|block|grid|inline-flex)"
+)
+
+
+def _phone_hides_navigation(css: str, markup_lower: str) -> bool:
+    """Do the page's links disappear on a narrow screen? Links that wrap or stay in place need no menu button."""
+    for query in re.finditer(r"@media[^{]*max-width[^{]*\{", css, re.I):
+        depth, end = 1, query.end()
+        while end < len(css) and depth:
+            depth += {"{": 1, "}": -1}.get(css[end], 0)
+            end += 1
+        for rule in re.finditer(r"([^{}]+)\{([^{}]*)\}", css[query.end(): end]):
+            if re.search(r"display\s*:\s*none", rule[2], re.I) and _NAV_SELECTOR.search(rule[1].strip()):
+                return True
+    return bool(_TAILWIND_NAV_HIDDEN.search(markup_lower))
+
+
 def is_app_like_surface(spec: Optional[dict]) -> bool:
     """Heuristic: SPA/dashboard/full_software-style UI expectations."""
     if not spec or not isinstance(spec, dict):
@@ -184,12 +204,11 @@ def analyze_visual_quality(
             lower,
         )
     )
-    has_mobile_mq = bool(re.search(r"@media\s*\([^)]*max-width", css_bundle, re.I))
-    if app_like and has_mobile_mq and not has_nav_toggle:
+    if app_like and not has_nav_toggle and _phone_hides_navigation(css_bundle, lower):
         issues.append(
             {
                 "code": "visual_no_responsive_nav_mobile",
-                "detail": "App-like UI: add a mobile nav toggle (button with aria-expanded / hamburger) alongside breakpoints.",
+                "detail": "The navigation is hidden on narrow screens and nothing opens it: keep the links visible, or add a working toggle (button with aria-expanded).",
             }
         )
 

@@ -11,6 +11,7 @@ per reseller, out of band, and nothing in the request body can grant it.
 from __future__ import annotations
 
 import inspect
+import re
 
 import pytest
 
@@ -68,5 +69,7 @@ def test_a_reseller_sale_does_not_charge_a_uni_wallet():
     complete the sale it had just charged for.
     """
     src = inspect.getsource(invoke_capability_v1)
-    assert 'if success and paid and payment_kind != "reseller":' in src
+    # The leg that settles on the internal ledger is skipped for a reseller's sale, and for a free listing.
+    leg = re.search(r"if success and paid and ([^\n]+):\n", src)
+    assert leg and [eval(leg[1], {"payment_kind": kind}) for kind in ("reseller", "free", "uni")] == [False, False, True]
     assert '"payment_kind": payment_kind,' in src

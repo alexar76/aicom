@@ -563,7 +563,7 @@ Hub `PluginRegistry` 中可通过 pip 安装的钩子：`aimarket-safety`、`aim
 
 **角色：** 需求侧参考客户端和**唯一的人类接触点**。五层：提供方抽象 → 受约束的智能体核心 → 记忆/自我学习 → MCP + WARDEN → 可选的经济接入（钱包门控）。
 
-**安装：** `curl -fsSL https://magic-ai-factory.com/install | bash`
+**安装：** [使用 npm 本地安装并验证签名](https://github.com/alexar76/argus#quickstart)
 
 **自主线：** 第 1–4 层离线运行，零 AICOM 网络。第 5 层（发现/支付/调用/结算）仅在存在 `ARGUS_WALLET_KEY` 时加载。见 [`argus/docs/architecture.md`](https://github.com/alexar76/argus/blob/main/docs/architecture.md) · [`argus/docs/autonomy.md`](https://github.com/alexar76/argus/blob/main/docs/autonomy.md)。
 
@@ -973,7 +973,7 @@ Monitor 部署：[`docs/deploy-argus-monitor.md`](../../deploy-argus-monitor.md)
 | **ARGUS wiki** | [github.com/alexar76/argus/wiki](https://github.com/alexar76/argus/wiki) |
 | **MCP、17 个预言机与出售** | [`argus/docs/mcp-oracles-capabilities.md`](https://github.com/alexar76/argus/blob/main/docs/mcp-oracles-capabilities.md) |
 | **幽默 + 漫画** | [`humor/`](https://github.com/alexar76/argus/tree/main/docs/user-guide/humor/) · [漫画](https://magic-ai-factory.com/argus/humor-cartoon.html) |
-| **安装** | `curl -fsSL https://magic-ai-factory.com/install \| bash` |
+| **安装** | [使用 npm 本地安装并验证签名](https://github.com/alexar76/argus#quickstart) |
 | **落地页** | [magic-ai-factory.com/argus/](https://magic-ai-factory.com/argus/) |
 
 **涵盖：** 安装向导、`argus chat` / `ask` / `serve`、Telegram、HTTP、MCP（Cursor）、WARDEN 安全、可选钱包经济、预言机工作室、Hub 上架、故障排查（`argus doctor`）。

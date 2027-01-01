@@ -11,7 +11,7 @@ GUIDE_DIR = ROOT / "argus" / "docs" / "user-guide"
 DEV_GUIDE_DIR = ROOT / "argus" / "docs" / "developer-guide"
 HUMOR_DIR = GUIDE_DIR / "humor"
 
-SKIP_GUIDES = {"en"}  # en.md maintained by hand (full canonical)
+SKIP_GUIDES = {"en", "es", "ru"}  # Full guides are maintained by hand.
 SKIP_DEV_GUIDES = {"en"}
 
 WATCH_CARTOON = {
@@ -79,8 +79,6 @@ def render_guide(lang: str, data: dict) -> str:
         f"## {data['s1_title']}",
         "",
         data["s1_body"],
-        "",
-        f"```bash\n{data['install_cmd']}\n```",
         "",
         f"## {data['s2_title']}",
         "",

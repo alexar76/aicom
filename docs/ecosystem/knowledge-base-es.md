@@ -12,7 +12,7 @@
 |----------|------------|
 | **Arquitecto / integrador** | [Libro blanco §0–2](./whitepaper/es.md) → este índice |
 | **Operador Factory** | [USER_GUIDE.md](../USER_GUIDE.md) · [Libro blanco §6 despliegue](./whitepaper/es.md#6-guía-del-operador-admin) |
-| **Usuario final (humano)** | [Instalar ARGUS](https://magic-ai-factory.com/install) · [guías ARGUS](https://github.com/alexar76/argus/tree/main/docs/user-guide/) |
+| **Usuario final (humano)** | [Instalar ARGUS](https://github.com/alexar76/argus#quickstart) · [guías ARGUS](https://github.com/alexar76/argus/tree/main/docs/user-guide/) |
 | **Desarrollador de agente / SDK** | [Playground](https://play.modelmarket.dev/) · [create-aimarket-agent](https://github.com/alexar76/create-aimarket-agent) · [Especificación del protocolo](https://github.com/alexar76/aimarket-protocol/blob/main/spec.md) · [SDK](#6-sdk-y-bibliotecas-cliente) |
 | **Auditor** | [onchain-journal.md](../onchain-journal.md) · [evaluación de amenazas](../ecosystem-threat-assessment.md) |
 | **Despliegue (UNI vs LIVE)** | [uni-and-live.es.md](../uni-and-live.es.md) — dos hubs, dos mapas, dos catálogos |
@@ -471,7 +471,7 @@ Análisis detallado por oráculo: `oracles/<name>/docs/{en,ru,es}.md`
 
 | Tema | Documento |
 |-------|----------|
-| **Instalación** | `curl -fsSL https://magic-ai-factory.com/install \| bash` |
+| **Instalación** | [Instalación local con npm y verificación de firmas](https://github.com/alexar76/argus#quickstart) |
 | **Guía de usuario (20 idiomas)** | [argus/docs/user-guide/README.md](https://github.com/alexar76/argus/blob/main/docs/user-guide/README.md) |
 | **Wiki de ARGUS** | [github.com/alexar76/argus/wiki](https://github.com/alexar76/argus/wiki) |
 | **17 oráculos + MCP + venta** | [mcp-oracles-capabilities.md](https://github.com/alexar76/argus/blob/main/docs/mcp-oracles-capabilities.md) |

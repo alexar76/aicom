@@ -164,7 +164,7 @@ def apply_visual_gate_autofix(code_root: Path) -> list[str]:
         logger.debug("api.js/api.ts dedupe skipped: %s", exc)
 
     try:
-        for rel in _ensure_mobile_nav_toggle_tokens(code_root):
+        for rel in _remove_dead_nav_toggle(code_root):
             if rel not in actions:
                 actions.append(rel)
     except Exception as exc:
@@ -191,85 +191,36 @@ def apply_visual_gate_autofix(code_root: Path) -> list[str]:
     return actions
 
 
-_NAV_TOGGLE_NEEDLE = re.compile(
-    r"(aria-expanded|menu-toggle|nav-toggle|hamburger|burger|drawer-open)",
-    re.I,
+# What this module used to add so that ``visual_no_responsive_nav_mobile`` passed: a button that opened an empty menu.
+_DEAD_NAV_TOGGLE = (
+    re.compile(
+        r'(?:<!-- aicom-visual-gate-autofix mobile nav -->)?<button type="button" class="aicom-autofix-nav-toggle"[^>]*>Menu</button>'
+        r'<nav id="aicom-autofix-nav" class="aicom-autofix-nav" hidden></nav>'
+    ),
+    re.compile(
+        r"\n?/\* aicom-visual-gate-autofix mobile nav \*/\n\.aicom-autofix-nav-toggle\{display:none\}\n"
+        r"@media \(max-width: 768px\)\{\.aicom-autofix-nav-toggle\{display:inline-flex\}\}\n?"
+    ),
 )
-_MOBILE_MQ = re.compile(r"@media\s*\([^)]*max-width", re.I)
 
 
-def _ensure_mobile_nav_toggle_tokens(code_root: Path) -> list[str]:
-    """Satisfy ``visual_no_responsive_nav_mobile`` without waiting on LLM regen.
-
-    When CSS already has ``@media (max-width: …)`` but no hamburger / aria-expanded
-    token exists in the tree, inject a tiny accessible toggle into the SPA shell
-    (and a matching CSS hook). Heuristic only — does not rewrite product chrome.
-    """
-    css_blob = ""
-    html_js_blob = ""
+def _remove_dead_nav_toggle(code_root: Path) -> list[str]:
+    """Take out the "Menu" button that did nothing. A page whose links are out of reach on a phone is the developer's to
+    repair; ``visual_quality_heuristics`` says so when it is the case."""
+    changed: list[str] = []
     for path in _iter_text_files(code_root):
         try:
             text = path.read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
-        if path.suffix.lower() == ".css":
-            css_blob += "\n" + text
-        else:
-            html_js_blob += "\n" + text
-    if not _MOBILE_MQ.search(css_blob):
-        return []
-    if _NAV_TOGGLE_NEEDLE.search(html_js_blob) or _NAV_TOGGLE_NEEDLE.search(css_blob):
-        return []
-
-    changed: list[str] = []
-    snippet = (
-        '<!-- aicom-visual-gate-autofix mobile nav -->'
-        '<button type="button" class="aicom-autofix-nav-toggle" '
-        'aria-expanded="false" aria-controls="aicom-autofix-nav" '
-        'aria-label="Open menu">Menu</button>'
-        '<nav id="aicom-autofix-nav" class="aicom-autofix-nav" hidden></nav>'
-    )
-    css_hook = (
-        "\n/* aicom-visual-gate-autofix mobile nav */\n"
-        ".aicom-autofix-nav-toggle{display:none}\n"
-        "@media (max-width: 768px){.aicom-autofix-nav-toggle{display:inline-flex}}\n"
-    )
-
-    for rel in ("public/index.html", "index.html", "frontend/index.html"):
-        target = code_root / rel
-        if not target.is_file():
+        if "aicom-autofix-nav" not in text:
             continue
-        try:
-            html = target.read_text(encoding="utf-8", errors="replace")
-        except OSError:
-            continue
-        if "aicom-autofix-nav-toggle" in html or _NAV_TOGGLE_NEEDLE.search(html):
-            continue
-        updated = _inject_before_body_close(html, snippet)
-        if updated != html:
-            target.write_text(updated, encoding="utf-8")
-            changed.append(rel)
-            break
-
-    css_targets = [
-        code_root / "style.css",
-        code_root / "public" / "style.css",
-        code_root / "frontend" / "src" / "index.css",
-        code_root / "frontend" / "src" / "App.css",
-    ]
-    for css_path in css_targets:
-        if not css_path.is_file():
-            continue
-        try:
-            css = css_path.read_text(encoding="utf-8", errors="replace")
-        except OSError:
-            continue
-        if "aicom-autofix-nav-toggle" in css:
-            break
-        css_path.write_text(css.rstrip() + css_hook, encoding="utf-8")
-        changed.append(str(css_path.relative_to(code_root)))
-        break
-
+        updated = text
+        for dead in _DEAD_NAV_TOGGLE:
+            updated = dead.sub("", updated)
+        if updated != text:
+            path.write_text(updated, encoding="utf-8")
+            changed.append(str(path.relative_to(code_root)))
     return changed
 
 

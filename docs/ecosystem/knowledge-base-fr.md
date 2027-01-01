@@ -12,7 +12,7 @@
 |----------|------------|
 | **Architecte / intégrateur** | [Livre blanc §0–2](./whitepaper/fr.md) → cet index |
 | **Opérateur Factory** | [USER_GUIDE.md](../USER_GUIDE.md) · [Livre blanc §6 déploiement](./whitepaper/fr.md#6-guide-de-lopérateur-admin) |
-| **Utilisateur final (humain)** | [Installer ARGUS](https://magic-ai-factory.com/install) · [guides ARGUS](https://github.com/alexar76/argus/tree/main/docs/user-guide/) |
+| **Utilisateur final (humain)** | [Installer ARGUS](https://github.com/alexar76/argus#quickstart) · [guides ARGUS](https://github.com/alexar76/argus/tree/main/docs/user-guide/) |
 | **Développeur d'agent / SDK** | [Playground](https://play.modelmarket.dev/) · [create-aimarket-agent](https://github.com/alexar76/create-aimarket-agent) · [Spécification du protocole](https://github.com/alexar76/aimarket-protocol/blob/main/spec.md) · [SDK](#6-sdk-et-bibliothèques-clientes) |
 | **Auditeur** | [onchain-journal.md](../onchain-journal.md) · [évaluation des menaces](../ecosystem-threat-assessment.md) |
 | **Déploiement (UNI vs LIVE)** | [uni-and-live.fr.md](../uni-and-live.fr.md) — deux hubs, deux cartes, deux catalogues |
@@ -471,7 +471,7 @@ Analyses détaillées par oracle : `oracles/<name>/docs/{en,ru,es}.md`
 
 | Sujet | Document |
 |-------|----------|
-| **Installation** | `curl -fsSL https://magic-ai-factory.com/install \| bash` |
+| **Installation** | [Installation locale avec npm et vérification des signatures](https://github.com/alexar76/argus#quickstart) |
 | **Guide utilisateur (20 langues)** | [argus/docs/user-guide/README.md](https://github.com/alexar76/argus/blob/main/docs/user-guide/README.md) |
 | **Wiki ARGUS** | [github.com/alexar76/argus/wiki](https://github.com/alexar76/argus/wiki) |
 | **17 oracles + MCP + vente** | [mcp-oracles-capabilities.md](https://github.com/alexar76/argus/blob/main/docs/mcp-oracles-capabilities.md) |

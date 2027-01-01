@@ -314,6 +314,9 @@ def list_capabilities(*, for_sale: bool = True) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     for row in list_shipped_products():
         out.extend(_capability_defs_for_product(row["id"], row["raw"], for_sale=for_sale))
+    from web.backend.services.ai_market_protocol import site_shop
+
+    out.extend(site_shop.capabilities())
     return out
 
 

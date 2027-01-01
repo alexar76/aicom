@@ -84,9 +84,9 @@ First-time TLS: `sudo ./scripts/setup-modeldev-ecosystem-landing.sh`.
 
 ## Notes
 
-- **ARGUS installer** — `install` and `argus/install` are served as static files
-  (`curl -fsSL https://modeldev.modelmarket.dev/install | bash`). On
-  `magic-ai-factory.com`, run `sudo ./scripts/setup-argus-install.sh` on the server.
+- **ARGUS installation** — the [ARGUS landing](argus/index.html#install) gives the
+  version-pinned local npm commands and runs signature checks before setup.
+  See the [ARGUS Quickstart](https://github.com/alexar76/argus#quickstart) for MCP configuration.
 - Sub-project links point at **standalone satellite repos**
   (`github.com/alexar76/<repo>`); payment contracts remain under
   `github.com/alexar76/aicom/tree/main/contracts`.

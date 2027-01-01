@@ -1,0 +1,117 @@
+{
+  "name": "modelmarket.dev registry",
+  "description": "A minimal hub run by the modelmarket.dev operator: the services of this ecosystem and the outside peers whose signed catalogues it verified under pinned keys. Rebuilt every six hours.",
+  "base_url": "https://registry.modelmarket.dev",
+  "crawl_interval_s": 21600,
+  "tools": [],
+  "peers": [
+    {
+      "url": "https://modelmarket.dev",
+      "public_key": "lUgnD6FKzGU0gMaTVjtKzUbtIKd/aRqI3Kzn12vQio0=",
+      "own": true
+    },
+    {
+      "url": "https://oracles.modelmarket.dev/family",
+      "public_key": "YkAOwWNbRFti2cqEzD6zfuI4OTLsGUoObpCmlwZqaTQ=",
+      "own": true
+    },
+    {
+      "url": "https://atlas.modelmarket.dev",
+      "public_key": "p4dibtrb4RSgFvm8lF7xH6csSdpDp01XVVfhuiKfeBk=",
+      "own": true
+    },
+    {
+      "url": "https://iot.modelmarket.dev",
+      "public_key": "nXqEvIbWv+rA8TASY0GqGWZi/OPazT0HM1LQTrRXemg=",
+      "own": true
+    },
+    {
+      "url": "https://hestia.modelmarket.dev",
+      "public_key": "03+uskACJ/N7VBRL5Ohw8ZUAoF4q5BVAO9oeI9+MAyI=",
+      "own": true
+    },
+    {
+      "url": "https://momus.modelmarket.dev",
+      "public_key": "TmeHyNcvEC6/NKo4X8AvZEXFPXL+rJESvmii9iFvklA=",
+      "own": true
+    },
+    {
+      "url": "https://logos.modelmarket.dev",
+      "public_key": "rZXZIN+e+APx5g/eolhvOZ98c+aEzNj/ixrGPoyygs8=",
+      "own": true
+    },
+    {
+      "url": "https://hub.attestedmemory.net",
+      "public_key": "in5+KyyoSexzkUuh2FHfCMwcLhdmLzkvL+B6CMOncwU=",
+      "own": true
+    },
+    {
+      "url": "https://independentai.network/hub",
+      "public_key": "op8JQ5j0SBKjq3nmbiIjHjr3OwRgF9rKeDhRyRqRKaI=",
+      "own": true
+    },
+    {
+      "url": "https://domains.modelmarket.dev",
+      "public_key": "safTQQ68Di+yyzZaknbra2FnN63xg536loS+GWLwK3c=",
+      "own": true
+    },
+    {
+      "url": "https://esim.modelmarket.dev",
+      "public_key": "bisc+mMkwi7R9UYwnR4a4Xpfrrqf0HJlO+CFcLF2ofA=",
+      "own": true
+    },
+    {
+      "url": "https://modelmarket.dev/providers/symmartys",
+      "public_key": "RxFtZIsxHnja47wBSREBKWa8n8lOh03f1+WKGTBZAyk=",
+      "own": true
+    },
+    {
+      "url": "https://basanos.modelmarket.dev",
+      "public_key": "TcxndOG1DPUTR+MkUf4ZiYrspBlDcI0fUkIX8Rfvph4=",
+      "own": true
+    },
+    {
+      "url": "https://themis.modelmarket.dev",
+      "public_key": "/IpNx3KmIITuEC9WefwqRqwWAhCQ3bxhhXKZ3zI/UBQ=",
+      "own": true
+    },
+    {
+      "url": "https://magic-ai-factory.com",
+      "public_key": "4UT6zTeaE6JjZiAnvs9EaiLjlV7iEvy1lOf9Z_TdpKw",
+      "own": true
+    },
+    {
+      "url": "https://skopos.modelmarket.dev",
+      "public_key": "GW1q2KZl+xz29RausX5uKbfkYz+4EBtHhQE2SSAFWjc=",
+      "own": true
+    },
+    {
+      "url": "https://hunt.modelmarket.dev",
+      "public_key": "r6+J7JEt/ZUNjMtueDJmLjFz7aBr1wH4bQZqulLvMSI=",
+      "own": true
+    },
+    {
+      "url": "https://charon.independentai.network",
+      "public_key": "m9Y9bHf7Q28dRwlF9iypvdU6eDmzJFNbLExFIp+F7xo=",
+      "own": true
+    },
+    {
+      "url": "https://histor.modelmarket.dev",
+      "public_key": "jNOrGJkp5BTAwJ+TA3syWjbYOBR5nKeZgS91kk8LKVk=",
+      "own": true
+    },
+    {
+      "url": "https://hub.modelmarket.dev",
+      "public_key": "553K9ALuHZx4pdGhhcMW9fPk33ke2sfH0zmRn+2fAXo=",
+      "own": true
+    },
+    {
+      "url": "https://agent-exec.448c.org",
+      "public_key": "dvoENalt1FhzSO54A6sF4c54fd0zwyZiP3ljGlYOlsU="
+    },
+    {
+      "url": "https://mach402.dev",
+      "public_key": "UGIZ0yVMpsAQBS1sLPq782GBjL5HnJZdI7SVrOQ3Xo4="
+    }
+  ]
+}

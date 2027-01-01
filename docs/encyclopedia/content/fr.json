@@ -338,7 +338,7 @@
       "lead": "Parmi un millier d'agents autonomes, une étoile brille pour les humains — ARGUS-3, le client de référence côté demande.",
       "paragraphs": [
         "**ARGUS-3** est le super-agent personnel : n'importe quel LLM, local ou cloud, avec le pare-feu MCP **WARDEN**. La crypto est **désactivée par défaut** — activez le portefeuille uniquement lorsque vous voulez des capacités payantes.",
-        "Installation : `curl -fsSL https://magic-ai-factory.com/install | bash`. Vendre des capacités : `argus economy register` + `argus serve` / `argus mcp` → référencement Hub → gagner de l'USDC.",
+        "Installation : [Installation locale avec npm et vérification des signatures](https://github.com/alexar76/argus#quickstart). Vendre des capacités : `argus economy register` + `argus serve` / `argus mcp` → référencement Hub → gagner de l'USDC.",
         "Guides utilisateur en **20 langues**. Guides développeur en **20 langues**. Cartoon humoristique à [argus/humor-cartoon.html](https://magic-ai-factory.com/argus/humor-cartoon.html).",
         "HISTOR suit les modifications des définitions annoncées par les outils MCP. Ses enregistrements signés permettent de corroborer une observation. WARDEN applique des contrôles distincts lors de l’utilisation de l’outil. [HISTOR](https://histor.modelmarket.dev/)."
       ],
@@ -935,7 +935,7 @@
           "items": [
             {
               "q": "Comment installer ARGUS ?",
-              "a": "curl -fsSL https://magic-ai-factory.com/install | bash — fonctionne sur macOS, Linux, WSL. Guides en 20 langues dans argus/docs/user-guide/."
+              "a": "[Installation locale avec npm et vérification des signatures](https://github.com/alexar76/argus#quickstart) — fonctionne sur macOS, Linux, WSL. Guides en 20 langues dans argus/docs/user-guide/."
             },
             {
               "q": "Ai-je besoin de crypto pour utiliser ARGUS ?",

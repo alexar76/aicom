@@ -5,6 +5,8 @@ from __future__ import annotations
 import tempfile
 from pathlib import Path
 
+import pytest
+
 from web.backend.services.visual_gate_autofix import apply_visual_gate_autofix
 
 
@@ -108,19 +110,50 @@ def test_autofix_dedupes_api_js_when_api_ts_exists(tmp_path: Path):
     assert not (front / "api.js").is_file()
 
 
-def test_autofix_injects_mobile_nav_when_mq_without_toggle(tmp_path: Path):
-    (tmp_path / "style.css").write_text(
-        "@media (max-width: 720px) { body { padding: 8px; } }\n",
-        encoding="utf-8",
-    )
+DEAD_BUTTON = (
+    '<!-- aicom-visual-gate-autofix mobile nav --><button type="button" class="aicom-autofix-nav-toggle" '
+    'aria-expanded="false" aria-controls="aicom-autofix-nav" aria-label="Open menu">Menu</button>'
+    '<nav id="aicom-autofix-nav" class="aicom-autofix-nav" hidden></nav>'
+)
+DEAD_CSS = (
+    "\n/* aicom-visual-gate-autofix mobile nav */\n.aicom-autofix-nav-toggle{display:none}\n"
+    "@media (max-width: 768px){.aicom-autofix-nav-toggle{display:inline-flex}}\n"
+)
+
+
+def test_a_page_never_gets_a_menu_button_that_opens_nothing(tmp_path: Path):
+    (tmp_path / "style.css").write_text("@media (max-width: 720px) { body { padding: 8px; } }\n", encoding="utf-8")
     (tmp_path / "index.html").write_text(
-        "<!DOCTYPE html><html><body><header>App</header></body></html>",
-        encoding="utf-8",
-    )
+        '<!DOCTYPE html><html><body><nav><a href="#faq">FAQ</a></nav></body></html>', encoding="utf-8")
+    apply_visual_gate_autofix(tmp_path)
+    assert "nav-toggle" not in (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "nav-toggle" not in (tmp_path / "style.css").read_text(encoding="utf-8")
+
+
+def test_the_button_an_earlier_round_added_is_taken_out(tmp_path: Path):
+    page, css = '<!DOCTYPE html><html><body><nav><a href="#faq">FAQ</a></nav>', "nav { display: flex }"
+    (tmp_path / "style.css").write_text(css + DEAD_CSS, encoding="utf-8")
+    (tmp_path / "index.html").write_text(page + DEAD_BUTTON + "</body></html>", encoding="utf-8")
     apply_visual_gate_autofix(tmp_path)
     html = (tmp_path / "index.html").read_text(encoding="utf-8")
-    assert "aria-expanded" in html
-    assert "aicom-autofix-nav-toggle" in html
+    assert '<a href="#faq">FAQ</a>' in html and "aicom-autofix-nav" not in html
+    assert "aicom-autofix-nav" not in (tmp_path / "style.css").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("css, nav, hidden", [
+    ("@media (max-width: 768px) { .nav { justify-content: center; flex-wrap: wrap } }", "<nav class='nav'>", False),
+    ("@media (max-width: 768px) { .ad { display: none } .hero { padding: 0 } }", "<nav>", False),
+    ("nav.print { display: none } @media (max-width: 768px) { body { padding: 0 } }", "<nav>", False),
+    ("@media (max-width: 768px) { .hero { padding: 0 } .nav-links { display: none } }", "<nav>", True),
+    ("@media screen and (max-width: 40em) { header nav { display:none } }", "<nav>", True),
+    ("", '<nav class="hidden md:flex">', True),
+    ("", '<nav class="flex"><ul class="hidden gap-4 md:flex">', True),
+    ("", '<nav class="flex gap-4">', False),
+])
+def test_a_menu_is_asked_for_only_where_a_phone_hides_the_links(css, nav, hidden):
+    from web.backend.services.visual_quality_heuristics import _phone_hides_navigation
+
+    assert _phone_hides_navigation(css, nav) is hidden
 
 
 def test_autofix_injects_page_shell_css_and_repairs_bare_main(tmp_path: Path):

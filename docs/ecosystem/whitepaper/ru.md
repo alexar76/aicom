@@ -549,7 +549,7 @@ ARGUS фильтрует discover по `ARGUS_MIN_HUB_TRUST` (по умолча�
 
 **Роль:** Эталонный клиент на стороне спроса и **единственная точка контакта для человека**. Пять слоёв: абстракция провайдера → ограниченное ядро агента → память/самообучение → MCP + WARDEN → опциональная экономика (с кошельком).
 
-**Установка:** `curl -fsSL https://magic-ai-factory.com/install | bash`
+**Установка:** [Локальная установка npm с проверкой подписей](https://github.com/alexar76/argus#quickstart)
 
 **Линия автономии:** Слои 1–4 работают оффлайн без сети AICOM. Слой 5 (discover/pay/invoke/settle) загружается только при наличии `ARGUS_WALLET_KEY`. См. [`argus/docs/architecture.md`](https://github.com/alexar76/argus/blob/main/docs/architecture.md) · [`argus/docs/autonomy.md`](https://github.com/alexar76/argus/blob/main/docs/autonomy.md).
 
@@ -963,7 +963,7 @@ curl -s http://127.0.0.1:9100/api/health
 | **Wiki ARGUS** | [github.com/alexar76/argus/wiki](https://github.com/alexar76/argus/wiki) |
 | **MCP, 17 оракулов и продажа** | [`mcp-oracles-capabilities.md`](https://github.com/alexar76/argus/blob/main/docs/mcp-oracles-capabilities.md) |
 | **Юмор + мульт** | [`humor/`](https://github.com/alexar76/argus/tree/main/docs/user-guide/humor/) · [cartoon](https://magic-ai-factory.com/argus/humor-cartoon.html) |
-| **Установка** | `curl -fsSL https://magic-ai-factory.com/install \| bash` |
+| **Установка** | [Локальная установка npm с проверкой подписей](https://github.com/alexar76/argus#quickstart) |
 | **Лендинг** | [magic-ai-factory.com/argus/](https://magic-ai-factory.com/argus/) |
 
 **Охватывает:** мастер установки, `argus chat` / `ask` / `serve`, Telegram, HTTP, MCP (Cursor), WARDEN, кошелёк, oracle studio, листинг на Hub, `argus doctor`.

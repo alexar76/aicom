@@ -71,6 +71,22 @@ def _nearest_text(text: str, needle: str, span: int = 6) -> str:
     )
 
 
+# One character each, so a position in the folded text is the same position in the file.
+_LOOKALIKES = str.maketrans({"“": '"', "”": '"', "„": '"', "‘": "'", "’": "'", "–": "-", "—": "-", "\u00a0": " "})
+
+
+def _as_on_disk(text: str, find: str) -> str | None:
+    """``find`` the way the file spells it, when they differ only in typographic quotes, dashes or a hard space.
+
+    None unless exactly one place matches: a guess between two places is how a fix lands in the wrong one.
+    """
+    folded, wanted = text.translate(_LOOKALIKES), find.translate(_LOOKALIKES)
+    if folded.count(wanted) != 1:
+        return None
+    at = folded.index(wanted)
+    return text[at : at + len(find)]
+
+
 def apply_edits(
     code_root: Path,
     edits: Any,
@@ -126,6 +142,10 @@ def apply_edits(
             problems.append(f"{rel}: unreadable ({exc})")
             continue
 
+        if find not in text:
+            if len(replace) > 20 and replace in text:
+                continue  # an earlier attempt of this round already made this change
+            find = _as_on_disk(text, find) or find
         occurrences = text.count(find)
         if occurrences == 0:
             # Quote the nearest real text back. "Does not appear" is a verdict; the actual lines are an
@@ -168,7 +188,7 @@ def apply_edits(
     if changed:
         log(
             "INFO",
-            f"Applied {len(edits)} edit(s) for {product_id} across {len(changed)} file(s) without "
+            f"Applied {len(edits) - len(problems)} of {len(edits)} edit(s) for {product_id} across {len(changed)} file(s) without "
             f"rewriting them: {', '.join(changed[:6])}",
         )
     if problems:

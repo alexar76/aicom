@@ -12,7 +12,7 @@
 |----------|------------|
 | **Архитектор / интегратор** | [Белая книга §0–2](./whitepaper/ru.md) → этот индекс |
 | **Оператор Factory** | [USER_GUIDE.md](../USER_GUIDE.md) · [Белая книга §6 деплой](./whitepaper/ru.md#6-руководство-оператора-администратора) |
-| **Конечный пользователь (человек)** | [Установка ARGUS](https://magic-ai-factory.com/install) · [гайды ARGUS](https://github.com/alexar76/argus/tree/main/docs/user-guide/) |
+| **Конечный пользователь (человек)** | [Установка ARGUS](https://github.com/alexar76/argus#quickstart) · [гайды ARGUS](https://github.com/alexar76/argus/tree/main/docs/user-guide/) |
 | **Разработчик агента / SDK** | [Playground](https://play.modelmarket.dev/) · [create-aimarket-agent](https://github.com/alexar76/create-aimarket-agent) · [Спецификация протокола](https://github.com/alexar76/aimarket-protocol/blob/main/spec.md) · [SDK](#6-sdk-и-клиентские-библиотеки) |
 | **Аудитор** | [onchain-journal.md](../onchain-journal.md) · [оценка угроз](../ecosystem-threat-assessment.md) |
 | **Деплой (UNI vs LIVE)** | [uni-and-live.ru.md](../uni-and-live.ru.md) — два хаба, две карты, два каталога |
@@ -473,7 +473,7 @@ sequenceDiagram
 
 | Тема | Документ |
 |-------|----------|
-| **Установка** | `curl -fsSL https://magic-ai-factory.com/install \| bash` |
+| **Установка** | [Локальная установка npm с проверкой подписей](https://github.com/alexar76/argus#quickstart) |
 | **Руководство пользователя (20 языков)** | [argus/docs/user-guide/README.md](https://github.com/alexar76/argus/blob/main/docs/user-guide/README.md) |
 | **Вики ARGUS** | [github.com/alexar76/argus/wiki](https://github.com/alexar76/argus/wiki) |
 | **17 оракулов + MCP + продажа** | [mcp-oracles-capabilities.md](https://github.com/alexar76/argus/blob/main/docs/mcp-oracles-capabilities.md) |

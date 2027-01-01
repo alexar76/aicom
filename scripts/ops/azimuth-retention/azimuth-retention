@@ -42,4 +42,5 @@ FROM entities WHERE source_id IN ($SOURCES) ORDER BY id
 \gexec
 SQL
 say "removed; what is left:"; count
-psql_ -c "VACUUM (ANALYZE) observations"; say "vacuum done; table with indexes $(psql_ -c "SELECT pg_size_pretty(pg_total_relation_size('observations'))")"
+# PARALLEL 0: the container has 64 MB of shared memory and a parallel vacuum asks for more (1 January 2027).
+psql_ -c "VACUUM (ANALYZE, PARALLEL 0) observations"; say "vacuum done; table with indexes $(psql_ -c "SELECT pg_size_pretty(pg_total_relation_size('observations'))")"
