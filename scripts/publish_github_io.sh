@@ -78,6 +78,10 @@ if ! bash "$ROOT/scripts/verify_mirror_secrets.sh" "$WORKDIR/repo"; then
   echo "error: ${REPO} failed the secret scan — nothing committed or pushed" >&2
   exit 1
 fi
+if ! python3 "$ROOT/scripts/aicom_publish_config.py" check-private-correspondence "$WORKDIR/repo"; then
+  echo "error: ${REPO} holds private correspondence — nothing committed or pushed" >&2
+  exit 1
+fi
 
 cd "$WORKDIR/repo"
 git add -A

@@ -742,3 +742,165 @@ test("HISTOR date tool requires a bounded query and forwards exact selectors and
     assert.equal((await call({ ...exact, argument: "stripped" })).isError, true);
   } finally { await s.close(); }
 });
+
+test("HISTOR repairs target selection locally and accepts metadata filters and a one-use retry", async () => {
+  const calls = [];
+  const s = await serve({ now: () => Date.parse("2027-01-02T12:00:00Z"), fetchImpl: async (url, init) => {
+    const input = JSON.parse(init.body);
+    calls.push(input);
+    return json(200, { type: "histor.changes-by-date/v1", verdict: "unknown", coverage: "none",
+      filter: { tool: input.tool, field: input.field }, window: {}, changes: [], reasons: ["metadata-unrecorded"] });
+  } });
+  try {
+    const name = "histor_changes_by_date";
+    const call = async (args, meta) => (await s.rpc("security", "tools/call", { name, arguments: args, _meta: meta })).body.result;
+    const endpoint = "https://example.test/mcp";
+    const since = "2026-12-03";
+    let hint;
+    const reasons = ["missing_target", "selector_alias", "multiple_targets", "empty_target", "target_id",
+      "unknown_field", "target_suffix", "endpoint_format"];
+    for (const [i, args] of [{}, { url: "SECRET" }, { endpoint, name: "SECRET" }, { endpoint: " " },
+      { targetId: "SECRET" }, { endpoint, SECRET: true }, { endpoint: endpoint + "?token=SECRET" },
+      { endpoint: "https://user:SECRET@example.test" }].entries()) {
+      hint = await call({ ...args, since });
+      assert.equal(hint.isError, true);
+      assert.equal(hint.structuredContent.error, "bad_target");
+      assert.equal(hint.structuredContent.repair.reason, reasons[i]);
+      assert.ok(!JSON.stringify(hint).includes("SECRET"));
+    }
+    assert.equal(calls.length, 0);
+    const retry = hint._meta;
+    assert.ok(retry["modelmarket.dev/input-retry"]);
+    assert.ok(!(await call(hint.structuredContent.repair.example, retry)).isError);
+    for (const field of ["annotations", "title"]) {
+      const request = { endpoint, since, field, tool: "example" };
+      assert.ok(!(await call(request, retry)).isError);
+      assert.deepEqual(calls.at(-1), request);
+      assert.ok((await call({ ...request, argument: "x" })).isError);
+    }
+    assert.equal(calls.length, 3);
+    const counters = (await (await fetch(s.base + "/tools/mcp/_counters")).json()).counters;
+    assert.deepEqual(counters["security:tools/retry:histor_changes_by_date:ok"], { node: 1 });
+    for (const reason of reasons) assert.deepEqual(counters["security:tools/refused:" + name + ":" + reason], { node: 1 });
+    assert.ok(!JSON.stringify(counters).includes("SECRET"));
+  } finally { await s.close(); }
+});
+
+test("every business tool handles empty input locally and its public example passes the schema", async () => {
+  const { default: Ajv } = await import("ajv");
+  const ajv = new Ajv({ strict: false });
+  const s = await serve();
+  try {
+    for (const t of PROFILES.symmartys.tools) {
+      assert.equal(t.build({}), null);
+      const n = s.u.calls.length;
+      const call = (args) => s.rpc("symmartys", "tools/call", { name: t.name, arguments: args });
+      const { body: { result } } = await call({ unknown_field: "private" });
+      assert.equal(result.isError, true);
+      assert.equal(s.u.calls.length, n);
+      assert.ok(!JSON.stringify(result).includes("private"));
+      const hint = result.structuredContent;
+      assert.deepEqual(JSON.parse(result.content[0].text), hint);
+      assert.ok(hint.accepts.length && hint.missing.length);
+      assert.ok(ajv.validate(t.inputSchema, hint.example), t.name);
+      assert.equal((await call(hint.example)).body.result.isError, false);
+      assert.deepEqual(s.u.calls.at(-1).body.input, hint.example);
+    }
+  } finally { await s.close(); }
+});
+
+test("SYM and EMPORION combine required and anyOf, keep valid aliases and reject blank alternatives", async () => {
+  const s = await serve();
+  try {
+    const call = async (name, args) => (await s.rpc("emporion", "tools/call", { name, arguments: args })).body.result;
+    assert.deepEqual((await call("company_lookup", { country: "NO" })).structuredContent.accepts,
+      [["company_number"], ["name"]]);
+    const withoutCountry = (await call("company_lookup", { name: "client input" })).structuredContent;
+    assert.deepEqual(withoutCountry.accepts, [["country"]]);
+    assert.deepEqual(withoutCountry.example, { country: "NO", name: "Equinor" });
+    assert.deepEqual((await call("fx_rate", { from: "USD" })).structuredContent.missing, ["quote"]);
+    for (const bad of [[], [""], ["a", null], "CZ", 4]) {
+      assert.ok((await call("eori_check", { eoris: bad })).isError);
+    }
+    for (let i = 0; i < 31; i++) assert.ok((await call("lei_lookup", { lei: "    ", name: {} })).isError);
+    assert.equal(s.u.calls.length, 0);
+    assert.equal((await call("lei_lookup", { name: " ", company: "Danone", parents: false })).isError, false);
+    assert.deepEqual(s.u.calls.at(-1).body.input, { name: "Danone", parents: false });
+    assert.equal((await call("eori_check", { eoris: ["CZ00177041"] })).isError, false);
+  } finally { await s.close(); }
+});
+
+test("count only explicit single-use repairs for the same tool within five minutes, isolated from demos", async () => {
+  const s = await serve();
+  try {
+    const call = async (args, meta, profile = "symmartys", name = "lei_lookup") =>
+      (await s.rpc(profile, "tools/call", { name, arguments: args, _meta: meta })).body.result;
+    const hint = await call({});
+    assert.ok(hint._meta["modelmarket.dev/input-retry"]);
+    assert.equal((await call({}, null, "symmartys?demo=guide"))._meta, undefined);
+    await call({ name: "Danone" }, hint._meta, "symmartys", "company_verify");
+    await call({ name: "Danone" }, hint._meta, "emporion");
+    await call({ name: "Danone" }, hint._meta);
+    const expired = await call({});
+    s.tick(300_001);
+    await call({ name: "Danone" }, expired._meta);
+    const c = (await (await fetch(s.base + "/tools/mcp/_counters")).json()).counters;
+    assert.deepEqual(c["symmartys:tools/repair:lei_lookup:local"], { node: 2 });
+    assert.deepEqual(c["symmartys:tools/retry:lei_lookup:ok"], { node: 1 });
+    assert.ok(!c["symmartys:tools/retry:company_verify:ok"]);
+    assert.ok(!JSON.stringify([s.u.calls, c]).includes(hint._meta["modelmarket.dev/input-retry"]));
+  } finally { await s.close(); }
+});
+
+test("a hub refusal keeps safe missing fields and never forwards arbitrary fields or prose", async () => {
+  let accepts = [["name"]];
+  const s = await serve({ fetchImpl: async () => json(400,
+    { error: "incomplete_input", detail: "private", missing: ["name"], accepts }) });
+  try {
+    const call = async () => (await s.rpc("symmartys", "tools/call",
+      { name: "lei_lookup", arguments: { lei: "private" } })).body.result;
+    const first = await call();
+    assert.deepEqual(first.structuredContent.missing, ["name"]);
+    assert.deepEqual(first.structuredContent.example, { name: "Danone" });
+    assert.ok(!JSON.stringify(first).includes("private"));
+    accepts = [["private", "__proto__"]];
+    const second = await call();
+    assert.deepEqual(second.structuredContent.accepts, [["lei"], ["name"]]);
+    assert.ok(!JSON.stringify(second).includes("private"));
+  } finally { await s.close(); }
+});
+
+test("versioned stdio menus and connection links are available without access to the hub", async () => {
+  const s = await serve({ hubApiKey: "" });
+  try {
+    const html = await (await fetch(s.base + "/tools/mcp")).text();
+    for (const [file, count] of [["argus-0.7.2", 3], ["warden-0.46.0", 9]]) {
+      const path = "/tools/mcp/menus/" + file + ".json";
+      const r = await fetch(s.base + path);
+      assert.equal(r.status, 200);
+      const menu = await r.json();
+      assert.equal(menu.toolCount, count);
+      assert.equal(new Set(menu.tools).size, count);
+      assert.equal(menu.method, "tools/list");
+      assert.equal(menu.transport, "stdio");
+      assert.ok(html.includes(path));
+      for (const name of menu.tools) assert.ok(html.includes("<code>" + name + "</code>"));
+    }
+    assert.equal((await fetch(s.base + "/tools/mcp/menus/unknown-9.9.9.json")).status, 404);
+    assert.deepEqual(s.u.calls, []);
+  } finally { await s.close(); }
+});
+
+test("separate an exact guide input from other answers without storing caller text", async () => {
+  const s = await serve();
+  try {
+    for (const vat of ["NL004495445B01", "FR27552032534"]) {
+      await s.rpc("symmartys", "tools/call", { name: "vat_check", arguments: { vat } });
+    }
+    const c = (await (await fetch(s.base + "/tools/mcp/_counters")).json()).counters;
+    for (const type of ["guide-example", "other"]) {
+      assert.deepEqual(c["symmartys:tools/input:vat_check:" + type], { node: 1 });
+    }
+    assert.ok(!JSON.stringify(c).includes("FR27552032534"));
+  } finally { await s.close(); }
+});

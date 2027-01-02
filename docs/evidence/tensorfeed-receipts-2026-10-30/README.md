@@ -1,6 +1,6 @@
 # TensorFeed AFTA receipts and AIMarket receipts: one verifier, 2026-10-30
 
-TensorFeed answered our letter of 29 October. It said the receipt format and key are public and the verify endpoint is free, so we could map the two without waiting for them. This directory is that mapping. No payment was made. The TensorFeed receipt comes from its advertised free trial (100 calls per IP per day), and the AIMarket receipts come from a free capability.
+TensorFeed publishes its receipt format and key, and its verify endpoint is free. This directory maps the two formats. No payment was made. The TensorFeed receipt comes from its advertised free trial (100 calls per IP per day), and the AIMarket receipts come from a free capability.
 
 ## What was collected
 

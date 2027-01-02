@@ -1,0 +1,23 @@
+{
+  "package": "@aimarket/warden",
+  "version": "0.46.1",
+  "transport": "stdio",
+  "command": "warden-mcp",
+  "args": [],
+  "protocolVersion": "2025-03-26",
+  "method": "tools/list",
+  "scope": "Default stdio server. Task mode and wrapped servers have separate menus.",
+  "toolCount": 9,
+  "tools": [
+    "approve_mcp_server",
+    "canonicalize_json",
+    "check_egress_url",
+    "classify_sensitive_tools",
+    "list_scan_rules",
+    "revoke_mcp_server",
+    "static_scan_tools",
+    "status_mcp_server",
+    "vet_mcp_server"
+  ],
+  "entrypointSha256": "41c0617b4eafbd9fb4fa574c55d296db719466c4c6b05ccd92839c530117e9b0"
+}

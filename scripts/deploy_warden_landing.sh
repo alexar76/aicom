@@ -93,7 +93,18 @@ BOOTSTRAP
   fi"
 fi
 
-if [[ "$FRONT" -eq 1 ]]; then rsync -az -e "$rsync_rsh" "$SOURCE" "$REMOTE:$REMOTE_ROOT/index.html"; fi
+FRONT_FILE="$SOURCE"
+if [[ "$FRONT" -eq 1 ]]; then
+  MENU="$ROOT/okx-a2mcp/src/mcp/menus/warden-$VERSION.json"
+  node "$ROOT/scripts/mcp-release-menu.mjs" "$ROOT/warden" --check "$MENU"
+  curl -fsS "https://modelmarket.dev/tools/mcp/menus/warden-$VERSION.json" |
+    python3 -c 'import json,sys; sys.exit(json.load(sys.stdin) != json.load(open(sys.argv[1])))' "$MENU"
+  FRONT_FILE="$(mktemp)"
+  trap 'rm -f "$FRONT_FILE"' EXIT
+  python3 "$ROOT/scripts/render_warden_menu.py" "$SOURCE" "$MENU" "$FRONT_FILE"
+  chmod 644 "$FRONT_FILE"
+  rsync -az -e "$rsync_rsh" "$FRONT_FILE" "$REMOTE:$REMOTE_ROOT/index.html"
+fi
 # The social card and the crawler files sit beside the page; without them nginx answered
 # /robots.txt and /sitemap.xml with the page itself (200 text/html).
 for extra in og.png robots.txt sitemap.xml; do
@@ -127,7 +138,7 @@ if [[ "$INSTALL_NGINX" -eq 1 ]]; then
   fi"
 fi
 
-local_sum="$(shasum -a 256 "$SOURCE" | awk '{print $1}')"
+local_sum="$(shasum -a 256 "$FRONT_FILE" | awk '{print $1}')"
 remote_sum="$(remote_exec "sha256sum '$REMOTE_ROOT/index.html'" | awk '{print $1}')"
 [[ "$FRONT" -eq 0 || "$local_sum" == "$remote_sum" ]] || { echo "checksum mismatch after upload" >&2; exit 1; }
 

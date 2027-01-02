@@ -87,6 +87,8 @@
   var wanted = listing && listing[1];
   if (wanted === "emporion") wanted = "symmartys";
   if (wanted === "mcp-security") wanted = "security";
+  if (wanted === "coding-agents") wanted = "dev";
+  if (wanted === "x402-jobs") wanted = "x402";
   document.querySelectorAll('.mcp-links a[href^="/tools/mcp?from=tools#"]').forEach(function (link) {
     var id = link.hash.slice(1);
     if (directory) link.search = "?from=" + (id === "symmartys" ? guideSource : directory);
@@ -490,7 +492,10 @@
   var HISTOR_KIND = { "no-digest": "info", "not-listed": "warn", "not-observed": "warn" };
   function drawHistory(data) {
     var t = D.history, target = data.target || {};
-    var out = [verdictHead(data.verdict === "unknown" ? "warn" : "info", t[data.verdict], t[data.coverage])];
+    var scoped = ["title", "annotations"].includes(data.filter?.field);
+    var heading = scoped ? t.metadata + " · " + data.filter.field : t[data.verdict];
+    var out = [verdictHead(data.verdict === "unknown" ? "warn" : "info", heading,
+      (scoped ? t.metaStatus[data.verdict] + " · " : "") + t[data.coverage])];
     function reading(row) {
       if (!row) return t.missing;
       return [row.observedAt, row.status === "ok" ? row.toolCount + " " + L.tools : row.status,
@@ -543,8 +548,15 @@
       })));
     }
     if (!data.filter?.argument && data.sameAtBounds && data.verdict === "changed") out.push(h("p", { text: t.reverted }));
-    data.changes.concat(data.comparisons || []).forEach(function (event) {
+    var metadata = data.metadata;
+    if (metadata && Array.isArray(metadata.changes)) {
+      out.push(section(t.metadata, h("p", { text: t.metaStatus[metadata.verdict] + " · " + t[metadata.coverage] }),
+        h("p", { class: "muted small", text: t.metaNote }),
+        metadata.reasons.length ? code(metadata.reasons.join(", ")) : null));
+    }
+    data.changes.concat(data.comparisons || [], metadata?.changes || []).forEach(function (event) {
       var computed = event.source === "computed-across-logs";
+      var isMetadata = event.source === "observed-metadata";
       var lines = [];
       if (event.added.length) lines.push("+ " + event.added.join(", "));
       if (event.removed.length) lines.push("− " + event.removed.join(", "));
@@ -564,7 +576,11 @@
       });
       if (event.truncated) lines.push("…");
       if (computed) lines.unshift(event.fromObservedAt + " → " + event.toObservedAt, event.from, event.to);
-      out.push(section(computed ? t.computed : event.observedAt, h("div", { class: "diff", text: lines.join("\n") }),
+      var total = event.counts ? event.counts.added + event.counts.removed + event.counts.modified : event.modifiedCount;
+      var title = computed ? t.computed : isMetadata ? t.metadata + " · " + event.observedAt : event.observedAt;
+      if (Number.isInteger(total)) title += " · " + total + " " + L.tools;
+      out.push(section(title, h("div", { class: "diff", text: lines.join("\n") }),
+        event.truncated && !computed && !isMetadata ? h("p", { class: "muted small", text: t.more }) : null,
         /^https:\/\/histor\.modelmarket\.dev\/(log\/)?api\/v1\/changes\/[0-9]+$/.test(event.url)
           ? h("a", { href: event.url, text: t.evidence + " ↗", target: "_blank", rel: "noopener" }) : null));
     });
@@ -751,7 +767,14 @@
     ["argument", "operation", "fromType", "toType"].forEach(function (k) { field(k).value = ""; });
     document.getElementById("type-filters").hidden = true;
   }
+  function syncArgument() {
+    var disabled = !!val("field") && val("field") !== "inputSchema";
+    if (disabled) clearArgument();
+    ["argument", "operation", "fromType", "toType"].forEach(function (k) { field(k).disabled = disabled; });
+  }
   if (TOOL === "histor-check") {
+    field("field").addEventListener("change", syncArgument);
+    syncArgument();
     field("operation").addEventListener("change", function () {
       document.getElementById("type-filters").hidden = val("operation") !== "type-changed";
     });
@@ -763,6 +786,7 @@
       field("until").value = datedExample.until;
       field("tool").value = datedExample.tool || "";
       field("field").value = datedExample.field || "";
+      syncArgument();
       note.hidden = true;
       run();
     });
@@ -782,12 +806,12 @@
     else if (TOOL === "mcp-diff") { fill("old", ex.old); fill("new", ex.new); }
     else if (TOOL === "warden-scan") { fill("tools", ex.tools); }
     else if (TOOL === "tool-list-cost") { fill("tools", ""); fill("server", ex.server); }
-    else { clearArgument(); fill("query", ex.query); fill("since", ""); fill("until", ""); fill("tool", ""); fill("field", ""); }
+    else { clearArgument(); fill("query", ex.query); fill("since", ""); fill("until", ""); fill("tool", ""); fill("field", ""); syncArgument(); }
     note.hidden = false;
     run();
   });
   document.getElementById("clear").addEventListener("click", function () {
-    if (TOOL === "histor-check") { clearArgument(); field("field").value = ""; }
+    if (TOOL === "histor-check") { clearArgument(); field("field").value = ""; syncArgument(); }
     Array.prototype.forEach.call(form.querySelectorAll("textarea, input"), function (f) { f.value = ""; });
     note.hidden = true;
     result.hidden = true;

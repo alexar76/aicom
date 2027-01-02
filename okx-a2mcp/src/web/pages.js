@@ -9,7 +9,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { HUB_TOOLS } from "../hub.js";
 import { priceOf } from "../x402.js";
-import { operations, schemaTypes } from "../historyFilters.js";
+import { historyFields, operations, schemaTypes } from "../historyFilters.js";
 import { HISTORY } from "./i18n/history.js";
 import { DATED_EXAMPLE, EXAMPLES } from "./examples.js";
 import { VET402_RECORD_URL } from "./vet402.js";
@@ -171,6 +171,8 @@ export function renderIndex(lang, { origin, verification = "" }) {
 <a href="/tools/mcp?from=tools#weather">GAIA · Weather</a>
 <a href="/tools/mcp?from=tools#domains">Domains</a>
 <a href="/tools/mcp?from=tools#security">MCP Security</a>
+<a href="/tools/mcp?from=tools#dev">Coding Agents</a>
+<a href="/tools/mcp?from=tools#x402">x402 Jobs</a>
 </div>
 <section class="tool-grid" aria-label="${esc(t.site.tools)}">
 ${cards}
@@ -234,7 +236,7 @@ function formFor(id, tt, history) {
 <input id="f-tool" name="tool" maxlength="256" placeholder="company_lookup" aria-describedby="h-dates"></div>
 <div class="field"><label for="f-field">${esc(history.field)}</label>
 <select id="f-field" name="field" aria-describedby="h-dates">
-<option value="">${esc(history.all)}</option><option>inputSchema</option><option>outputSchema</option><option>description</option>
+<option value="">${esc(history.all)}</option>${historyFields.map(key => `<option>${key}</option>`).join("")}
 </select></div></div>
 <div class="field-pair">
 <div class="field"><label for="f-argument">${esc(history.argument)}</label>

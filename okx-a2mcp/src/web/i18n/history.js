@@ -1,5 +1,9 @@
 export const HISTORY = {
   en: {
+    metadata: "Tool metadata",
+    metaNote: "Changes to title and annotations are shown separately from the MTL/1 tool set.",
+    metaStatus: { changed: "Metadata changed", unchanged: "No metadata changes observed", unknown: "Insufficient metadata history" },
+    more: "Some details were omitted. Open the recorded change or narrow the search to one tool or argument.",
     external: "External report from ScraperWatch", externalNote: "These reports do not affect the HISTOR verdict.", csvRow: "CSV row",
     impact: { breaking: "May break existing calls", conditional: "May affect some calls", "non-breaking": "No break reported" },
     argument: "Input argument (optional)",
@@ -23,6 +27,10 @@ export const HISTORY = {
     gaps: "Coverage limits", choose: "Several servers match. Enter one of these URLs.",
   },
   ru: {
+    metadata: "Метаданные инструментов",
+    metaNote: "Изменения title и annotations показаны отдельно от набора инструментов MTL/1.",
+    metaStatus: { changed: "Метаданные изменились", unchanged: "Изменений метаданных не обнаружено", unknown: "Недостаточно данных о метаданных" },
+    more: "Показаны не все детали. Откройте запись об изменении или уточните имя инструмента или аргумента.",
     external: "Внешние сведения ScraperWatch", externalNote: "Эти сведения не влияют на вывод HISTOR.", csvRow: "Строка CSV",
     impact: { breaking: "Возможна поломка существующих вызовов", conditional: "Затронута часть вызовов", "non-breaking": "О поломке не сообщается" },
     argument: "Входной аргумент (необязательно)",
@@ -46,6 +54,10 @@ export const HISTORY = {
     gaps: "Ограничения данных", choose: "Найдено несколько серверов. Укажите один из этих адресов.",
   },
   es: {
+    metadata: "Metadatos de herramientas",
+    metaNote: "Los cambios de title y annotations se muestran por separado del conjunto MTL/1.",
+    metaStatus: { changed: "Cambiaron los metadatos", unchanged: "Sin cambios de metadatos observados", unknown: "Historial de metadatos insuficiente" },
+    more: "Faltan detalles. Abra el cambio registrado o filtre por herramienta o argumento.",
     external: "Informe externo de ScraperWatch", externalNote: "Estos datos no cambian el veredicto de HISTOR.", csvRow: "Fila CSV",
     impact: { breaking: "Puede romper llamadas existentes", conditional: "Puede afectar a algunas llamadas", "non-breaking": "Sin roturas reportadas" },
     argument: "Argumento de entrada (opcional)",
@@ -69,6 +81,10 @@ export const HISTORY = {
     gaps: "Límites de cobertura", choose: "Hay varios servidores. Indica una de estas URL.",
   },
   fr: {
+    metadata: "Métadonnées des outils",
+    metaNote: "Les changements de title et annotations figurent à part du jeu d’outils MTL/1.",
+    metaStatus: { changed: "Métadonnées modifiées", unchanged: "Aucun changement des métadonnées observé", unknown: "Historique des métadonnées insuffisant" },
+    more: "Certains détails sont omis. Ouvrez la modification enregistrée ou filtrez par outil ou argument.",
     external: "Rapport externe de ScraperWatch", externalNote: "Ces données ne changent pas le verdict de HISTOR.", csvRow: "Ligne CSV",
     impact: { breaking: "Risque pour les appels existants", conditional: "Risque pour certains appels", "non-breaking": "Aucune rupture signalée" },
     argument: "Argument d’entrée (facultatif)",
@@ -92,6 +108,10 @@ export const HISTORY = {
     gaps: "Limites des relevés", choose: "Plusieurs serveurs correspondent. Saisissez une de ces URL.",
   },
   zh: {
+    metadata: "工具元数据",
+    metaNote: "title 和 annotations 的变化与 MTL/1 工具集分开显示。",
+    metaStatus: { changed: "元数据有变化", unchanged: "未观察到元数据变化", unknown: "元数据历史记录不足" },
+    more: "部分详情已省略。请查看变更记录，或按工具或参数筛选。",
     external: "ScraperWatch 外部报告", externalNote: "这些记录不影响 HISTOR 的判断。", csvRow: "CSV 行",
     impact: { breaking: "可能破坏现有调用", conditional: "可能影响部分调用", "non-breaking": "未报告兼容性问题" },
     argument: "输入参数（可选）",

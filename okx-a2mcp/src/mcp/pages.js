@@ -2,12 +2,14 @@
 // (/tools/privacy), in the chrome of the /tools/ pages. English: directory reviewers and most MCP
 // clients read it; the server list and the limits come from profiles.js, so they cannot drift.
 import { esc, page } from "../web/pages.js";
+import { menus } from "./menus.js";
 import { PROFILES } from "./profiles.js";
 
 const PATH = "/tools/mcp";
 const PRIVACY = "/tools/privacy";
 
-const EXAMPLES = {
+export const EXAMPLES = {
+  x402: ["check_carrier", { dot: "44110" }],
   symmartys: ["vat_check", { vat: "NL004495445B01" }],
   weather: ["weather_now", { latitude: 35.6762, longitude: 139.6503 }],
   domains: ["domain_quote", { domain: "example.com" }],
@@ -28,8 +30,8 @@ ${block("config", { mcpServers: server })}</details>
 <details><summary>VS Code · <code>.vscode/mcp.json</code></summary>
 ${block("vscode", { servers: server })}</details>
 ${name ? `<div class="guide-demo">
-<button type="button" class="btn" data-demo hidden>Try ${esc(name)}</button>
-<span class="hint">Free sample · ${esc(Object.values(args).join(", "))}</span>
+${id === "x402" ? '<span class="hint">Example quote request · Review the USDOT number before sending it. No payment is submitted.</span>' : `<button type="button" class="btn" data-demo hidden>Try ${esc(name)}</button>
+<span class="hint">Free sample · ${esc(Object.values(args).join(", "))}</span>`}
 <details><summary>View JSON-RPC request</summary>
 ${block("example", { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } })}</details>
 <output aria-live="polite"></output></div>` : ""}`;
@@ -53,6 +55,8 @@ export function renderMcpDocs(origin) {
 ${id === "x402" ? JOB_GUIDES : ""}
 <p class="section-note">${esc(p.description)}</p>
 ${setup(origin, id)}
+${id === "symmartys" ? `<details><summary>Fix an incomplete request</summary>
+<p>For <code>lei_lookup</code> send a <code>lei</code> or company <code>name</code>. For <code>eori_check</code> use a single <code>eori</code> or a nonempty <code>eoris</code> list. Each group in <code>accepts</code> gives one way to complete your request. Replace the sample values in <code>example</code> with your own.</p></details>` : ""}
 <ul class="checks">${tools}</ul>
 <p class="section-note">Free limits, shared by everyone: ${p.perMinute} tool calls a minute and ${p.perDay.toLocaleString("en-US")} a day (UTC). Past them a tool answers that the free capacity is used up${p.tools.some((t) => t.x402) ? ", and names the paid x402 route for agents with a wallet" : ""}.</p>
 ${id === "security" ? `<p class="section-note">All six security tools are read-only. Requests are limited to 1 MB, and the published input schemas declare the tool-list and field bounds. WARDEN scans locally, without connecting to the target MCP server. HISTOR uses stored observations. <a href="/tools/histor-check">Search by date and tool</a> to see which schema paths changed. The example shows a required argument changing from <code>number</code> to <code>company_number</code>. The x402 checker verifies signatures without submitting payments. There is no account, token or standing authorization to revoke. Call outcomes and refusal codes are counted in aggregate without retaining the submitted arguments. <a href="${PRIVACY}">Data handling and logs</a>.</p>` : ""}
@@ -71,6 +75,16 @@ ${id === "security" ? `<p class="section-note">All six security tools are read-o
 <p class="section-note">The servers answer POST requests with JSON (no session, no server-sent stream). They speak MCP 2026-07-28 (<code>server/discover</code>, no handshake) and, through <code>initialize</code>, the revisions from 2024-11-05 to 2025-11-25. Use the current addresses below for weather, SYMMARTYS business facts, MCP security and domains.</p>
 </section>
 ${servers}
+<section class="section" id="stdio">
+<h2 class="section-title">Installed MCP servers · stdio</h2>
+<p>These menus come from <code>initialize</code> and <code>tools/list</code> on clean npm installations. Start the installed binary in your MCP client and request <code>tools/list</code> to compare.</p>
+<div class="grid">${menus.map(({ id, path, menu }) => `<article id="${id}-menu">
+<h3>${id.toUpperCase()} · ${menu.version}</h3>
+<p><code>${menu.package}</code> · ${menu.toolCount} tools</p>
+<p>Launch <code>${[menu.command, ...menu.args].join(" ")}</code>. ${menu.scope}</p>
+<details><summary>Default tool names</summary><ul>${menu.tools.map(name => `<li><code>${name}</code></li>`).join("")}</ul></details>
+<p><a href="${path}">Download ${id.toUpperCase()} ${menu.version} menu (JSON)</a></p></article>`).join("")}</div>
+</section>
 <section class="section">
 <h2 class="section-title">What the answers are</h2>
 <ul class="checks">
@@ -114,6 +128,7 @@ export function renderPrivacy(origin) {
 <li>For tagged links from the blog to the HISTOR form, we count arrivals, form submissions and answers by article. We estimate distinct visitors with a salted hash of the IP address and User-Agent. These counts use no cookies and contain no form inputs.</li>
 <li>The connection guide counts visits to a server section, successful clipboard writes and sample call outcomes by profile and link source (L’Atlas when the referring site is visible, registry links, tools or direct). These counts use no cookies or clipboard contents. A copy does not confirm installation.</li>
 <li>Each tool call is counted by tool and outcome. A call that fails is also counted under a short reason code, such as <code>input_required</code>, and a call where a field arrived under another name (<code>location</code> for <code>city</code>) is counted as such. The arguments themselves, and a tool name no server has, are not part of any count.</li>
+<li>SYMMARTYS can return a random retry token after incomplete input. Echoing it in request metadata is optional. It can count one retry on that tool within five minutes. The bounded in-memory table holds only random tokens, tool names and expiration times.</li>
 <li>Per-address rate limits are held in memory for a minute and never written down.</li>
 <li>When a call is answered by the AIMarket hub (weather, SYMMARTYS, domains), the hub records that a capability was invoked, when, how long it took and whether it succeeded, under this gateway's own account, with a signed receipt. Your address is not part of that record.</li>
 </ul>

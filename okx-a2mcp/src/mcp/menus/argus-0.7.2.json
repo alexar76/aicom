@@ -1,0 +1,19 @@
+{
+  "package": "@alexar76/argus3",
+  "version": "0.7.2",
+  "transport": "stdio",
+  "command": "argus",
+  "args": [
+    "mcp"
+  ],
+  "protocolVersion": "2025-06-18",
+  "method": "tools/list",
+  "scope": "Agent-internal operations are not MCP tools.",
+  "toolCount": 3,
+  "tools": [
+    "argus_ask",
+    "argus_capabilities",
+    "argus_status"
+  ],
+  "entrypointSha256": "c0704e86c0210574932983a7429afcb8075f251dfe8812fd01503b7b4770ed95"
+}

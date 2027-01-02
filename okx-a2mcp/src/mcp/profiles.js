@@ -9,7 +9,8 @@
 //   service  — this gateway's own free services (WARDEN scan, HISTOR lookup, tool-list cost);
 //   hearth   — a HESTIA agent on the hearth's shared free budget (x402 check).
 // mcp.tools.diff stays off MCP: its answer quotes injected text back into the caller's model.
-import { argumentFilters } from "../historyFilters.js";
+import { businessInput } from "./business-input.js";
+import { argumentFilters, historyFields } from "../historyFilters.js";
 import { readFileSync } from "node:fs";
 import { HUB_TOOLS } from "../hub.js";
 import { ESIM_COUNTRIES } from "../esim.js";
@@ -114,17 +115,6 @@ const SYMMARTYS_EXAMPLES = {
                     company_number: ["923609016"], country: ["NO"], name: ["Danone"], domain: ["danone.com"] },
 };
 
-// What a tool needs before the hub is asked. business_days names a calendar by a country or a market;
-// until SYMMARTYS 0.6.1 its schema said country defaulted to DE, which no code applied: a call naming
-// neither was refused and the hub passed the refusal on as a server error (reproduced 2026-12-04; all
-// six failed business_days calls of 2026-12-03/04, counted as upstream_failed, each a hub call). 0.6.1
-// declares it (anyOf country / market); the door answers such a call itself, without asking the hub.
-const SYMMARTYS_NEEDS = {
-  business_days: { oneOf: ["country", "market"],
-                   need: "send country (ISO 3166 alpha-2, e.g. DE) or market (e.g. XECB for TARGET2, XNYS, XLON)" },
-};
-const given = (v) => v !== undefined && v !== null && v !== "";
-
 /** `schema` with a description and examples on each named property that has none; the provider's own wins. */
 export function describedSchema(schema, texts, examples) {
   if ((!texts && !examples) || !schema?.properties) return schema;
@@ -169,7 +159,7 @@ export function withAliases(params, aliases) {
   if (!aliases) return [params, false];
   const out = { ...params };
   let used = false;
-  const present = (v) => v !== undefined && v !== null && v !== "";
+  const present = (v) => v != null && (typeof v !== "string" || v.trim() !== "");
   for (const [field, others] of Object.entries(aliases)) {
     if (present(out[field])) continue;
     const other = others.find((k) => present(params[k]));
@@ -209,21 +199,16 @@ export const PROFILES = {
     title: "Business facts from public registers (SYMMARTYS)",
     description: "Check a counterparty in one call from whatever you have (an LEI, an EU VAT number, a register number, a name or a domain), or ask one source: EU VAT and EORI validity, sanctions screening (OFAC, EU, UK, UN), company and LEI lookup, ECB exchange rates, business days and domain registration data — answered from the official public sources, each with a signed receipt. Free, no key.",
     perMinute: 30, perDay: 300,
-    tools: SYMMARTYS.tools.map((t) => ({
-      name: t.name, title: SYMMARTYS_TITLES[t.name] ?? t.name.replace(/_/g, " "), kind: "hub",
-      call: { product_id: t.product_id, capability_id: t.capability_id, source_hub: SYMMARTYS.source_hub },
-      // Only the fields the schema names go on: an alias the caller used (number for
-      // company_number) stays here, and so does anything else a model added.
-      build: (p) => {
-        if (!p || typeof p !== "object" || Array.isArray(p)) return null;
-        const input = Object.fromEntries(Object.entries(p).filter(([k]) => Object.hasOwn(t.input_schema.properties ?? {}, k)));
-        const needs = SYMMARTYS_NEEDS[t.name];
-        return needs && !needs.oneOf.some((k) => given(input[k])) ? null : input;
-      },
-      need: SYMMARTYS_NEEDS[t.name]?.need ?? "send the input the schema describes",
-      description: SYMMARTYS_DESCRIPTIONS[t.name] ?? unpaid(t.description),
-      inputSchema: describedSchema(t.input_schema, SYMMARTYS_PARAMS[t.name], SYMMARTYS_EXAMPLES[t.name]), aliases: SYMMARTYS_ALIASES[t.name],
-    })),
+    tools: SYMMARTYS.tools.map((t) => {
+      const inputSchema = describedSchema(t.input_schema, SYMMARTYS_PARAMS[t.name], SYMMARTYS_EXAMPLES[t.name]);
+      return {
+        name: t.name, title: SYMMARTYS_TITLES[t.name] ?? t.name.replace(/_/g, " "), kind: "hub",
+        call: { product_id: t.product_id, capability_id: t.capability_id, source_hub: SYMMARTYS.source_hub },
+        ...businessInput(inputSchema),
+        description: SYMMARTYS_DESCRIPTIONS[t.name] ?? unpaid(t.description),
+        inputSchema, aliases: SYMMARTYS_ALIASES[t.name],
+      };
+    }),
   },
   domains: {
     title: "Domain availability and price quotes (Domain Operator Kit demo)",
@@ -282,7 +267,7 @@ export const PROFILES = {
             until: { type: "string", format: "date", description: "Through this UTC day, defaults to now", examples: ["2026-12-03"] },
             tool: { type: "string", minLength: 1, maxLength: 256, description: "Exact tool name", examples: ["company_lookup"] },
             ...argumentFilters,
-            field: { type: "string", enum: ["inputSchema", "outputSchema", "description"], description: "Only edits to this field. Requires tool.", examples: ["inputSchema"] },
+            field: { type: "string", enum: historyFields, description: "Requires tool. For title or annotations the verdict is about metadata alone. Without field, metadata has its own verdict.", examples: ["inputSchema", "annotations"] },
           } } },
       { name: "histor_check", title: "Server history (HISTOR)", kind: "service", service: "histor-check",
         aliases: { endpoint: ["url", "server_url", "mcp_url"], name: ["server_name", "registry_name"] },

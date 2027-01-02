@@ -99,7 +99,7 @@ def state(record: dict[str, Any], seller: dict[str, Any], now: datetime) -> str:
 
 
 def notice(seller: dict[str, Any], title: str, source: str, rid: str) -> str:
-    """The e-mail a seller who asked for notices gets when a new passage is filed. The owner sends it;
+    """The e-mail a seller who asked for notices gets when a new passage is filed. A person sends it;
     the address is kept off the repository, in ~/.config/seller-review/contacts.json."""
     return (f"NOTIFY  e-mail {seller['name']} (address: contacts.json \"{seller['id']}\"), one paragraph per line:\n"
             f"  Subject: New passage for your review: {title or source}\n"

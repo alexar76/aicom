@@ -156,6 +156,15 @@ DEFAULT_HISTOR_STATS = "https://histor.modelmarket.dev/api/v1/stats"
 # day cannot be made up later, so the stop is told the same day. A day refused by the log leaves the old one standing.
 DEFAULT_HISTOR_WEB = "https://histor.modelmarket.dev/web/latest.json"
 HISTOR_WEB_STALE_HOURS = 32
+# HISTOR's answers about dated changes carry ScraperWatch's December 2026 report where its own verdict is unknown
+# (artifacts/histor-external-evidence-2027-01-01). The record comes from a separate query process that must load the
+# reviewed index. A process started without it, or the nginx route sent back to the main process, answers 200 without
+# the record and looks healthy, so ask the documented AstroWay question (F7 row 31) and look for the record itself.
+DEFAULT_HISTOR_EVIDENCE = "https://histor.modelmarket.dev/api/v1/changes-by-date"
+HISTOR_EVIDENCE_QUESTION = {"endpoint": "https://mcp.astroway.info/mcp/human-design", "tool": "astroway_hd_circuitry",
+                            "argument": "ayanamsaId", "operation": "type-changed",
+                            "since": "2026-12-10", "until": "2026-12-10"}
+HISTOR_EVIDENCE_SOURCE = "ef09d22046ef6530285a4292ea9595975a25f1227751616caa8d2d858b16a74b"
 HISTOR_BACKLOG_RATIO = 0.2
 HISTOR_BACKLOG_GRACE_S = 2 * 3600
 # A new log (HISTOR log v2 on switch day, artifacts/histor-v2-takeover-2026-12-20) starts with every endpoint due and
@@ -999,6 +1008,21 @@ def probe_histor_web(url: str, timeout: float = 20.0, now: float | None = None) 
         return [Check("histor_web_daily", False, f"{url}: listed and read are not numbers")]
     detail = f"reading of {day.get('date')} ended {age:.1f} h ago, {read:,} of {listed:,} sites"
     return [Check("histor_web_daily", age <= HISTOR_WEB_STALE_HOURS and read >= 0.9 * listed > 0, detail)]
+
+
+def probe_histor_evidence(url: str, timeout: float = 20.0) -> list[Check]:
+    """Does HISTOR's dated-changes answer still carry the reviewed ScraperWatch record for F7 row 31?"""
+    status, body, err = _post(url, HISTOR_EVIDENCE_QUESTION, timeout)
+    if status != 200 or not isinstance(body, dict):
+        return [Check("histor_external_evidence", False, f"{url} -> {err or status}")]
+    found = body.get("externalEvidence")
+    total = found.get("total") if isinstance(found, dict) else None
+    ok = (isinstance(found, dict) and found.get("provider") == "ScraperWatch"
+          and found.get("sourceSha256") == HISTOR_EVIDENCE_SOURCE and isinstance(total, int) and total >= 1)
+    detail = ("the AstroWay question (F7 row 31) carries ScraperWatch's reviewed record" if ok else
+              "the AstroWay question (F7 row 31) answers without ScraperWatch's reviewed record "
+              f"(verdict {body.get('verdict')}, evidence {_short_digest(found and found.get('sourceSha256'))})")
+    return [Check("histor_external_evidence", ok, detail)]
 
 
 def probe_histor_backlog(url: str, timeout: float = 20.0, now: float | None = None,
@@ -1954,6 +1978,12 @@ _EN: dict[str, tuple[str, str, str]] = {
         "the daily record of website tools has stopped or is incomplete", "the daily record of website tools is running again",
         "a day not read is lost for good; look at histor-web-read on the reading host, then histor-web-publish on HISTOR's "
         "(a refused day names its reason in the journal; histor/webmcp/README.md)"),
+    "histor_external_evidence": (
+        "HISTOR answers about dated changes without ScraperWatch's December report",
+        "HISTOR's answers about dated changes carry ScraperWatch's December report again",
+        "16 rows where HISTOR's own verdict is unknown lose the attributed third-party record; look at the query process "
+        "histor-query-01442-evidence on histor-new and /etc/nginx/snippets/histor-queries.conf "
+        "(artifacts/histor-external-evidence-2027-01-01, artifacts/histor-query-relabel-2027-01-02)"),
     "histor_remote_keeps_pace": (
         "HISTOR has fallen behind with its remote reads", "HISTOR keeps pace with its remote reads again",
         "its reads of remote MCP servers, ours included, grow old: door-vs-statement checks may report stale reads "
@@ -2271,6 +2301,12 @@ _RU: dict[str, tuple[str, str, str]] = {
         "ежедневная запись инструментов сайтов остановилась или неполная", "ежедневная запись инструментов сайтов снова идёт",
         "пропущенный день уже не восстановить; смотреть histor-web-read на хосте чтения, потом histor-web-publish на хосте "
         "HISTOR (причина отказа от дня — в журнале службы; histor/webmcp/README.md)"),
+    "histor_external_evidence": (
+        "HISTOR отвечает об изменениях по датам без декабрьского отчёта ScraperWatch",
+        "в ответах HISTOR об изменениях по датам снова есть декабрьский отчёт ScraperWatch",
+        "в 16 строках, где собственный вердикт HISTOR unknown, пропадает запись стороннего источника; смотреть процесс "
+        "поиска histor-query-01442-evidence на histor-new и /etc/nginx/snippets/histor-queries.conf "
+        "(artifacts/histor-external-evidence-2027-01-01, artifacts/histor-query-relabel-2027-01-02)"),
     "histor_remote_keeps_pace": (
         "HISTOR отстаёт с чтением удалённых серверов", "HISTOR снова успевает читать удалённые серверы",
         "его чтения удалённых MCP-серверов, включая наши, стареют: проверки «дверь против заявления» могут "
@@ -2848,7 +2884,7 @@ def collect(mode: str, *, hub: str, signer: str, status_url: str, settlement_url
             remediation_url: str = "", hestia_guard_url: str = "",
             declared_url: str = "", declared_names: list[str] | None = None,
             declared_history: dict[str, Any] | None = None,
-            histor_web_url: str = "", histor_stats_url: str = "", histor_backlog_history: dict[str, Any] | None = None,
+            histor_web_url: str = "", histor_evidence_url: str = "", histor_stats_url: str = "", histor_backlog_history: dict[str, Any] | None = None,
             deposit_hubs: list[str] | None = None,
             backup_url: str = "", backup_hosts: list[str] | None = None,
             fleet_url: str = "", fleet_token: str = "", fleet_hosts: list[str] | None = None,
@@ -2912,6 +2948,8 @@ def collect(mode: str, *, hub: str, signer: str, status_url: str, settlement_url
         checks += probe_hestia_guard(hestia_guard_url, timeout)
     if histor_web_url.strip():
         checks += probe_histor_web(histor_web_url, timeout)
+    if histor_evidence_url.strip():
+        checks += probe_histor_evidence(histor_evidence_url, timeout)
     stale_note = ""
     if histor_stats_url.strip():
         backlog, stale_note = probe_histor_backlog(histor_stats_url, timeout, history=histor_backlog_history)
@@ -3007,6 +3045,7 @@ def _run(args: argparse.Namespace) -> int:
     hestia_guard_url = os.environ.get("AICOM_ALERT_HESTIA_GUARD_URL", "")
     declared_url = os.environ.get("AICOM_ALERT_DECLARED_URL", DEFAULT_DECLARED)
     histor_web_url = os.environ.get("AICOM_ALERT_HISTOR_WEB_URL", DEFAULT_HISTOR_WEB)
+    histor_evidence_url = os.environ.get("AICOM_ALERT_HISTOR_EVIDENCE_URL", DEFAULT_HISTOR_EVIDENCE)
     histor_stats_url = os.environ.get("AICOM_ALERT_HISTOR_STATS_URL", DEFAULT_HISTOR_STATS)
     deposit_hubs = [h.strip() for h in os.environ.get("AICOM_ALERT_DEPOSIT_HUBS", DEFAULT_DEPOSIT_HUBS).split(",")
                     if h.strip()]
@@ -3055,7 +3094,7 @@ def _run(args: argparse.Namespace) -> int:
                      uni_chain_url=uni_chain_url, quality_url=quality_url,
                      remediation_url=remediation_url, hestia_guard_url=hestia_guard_url,
                      declared_url=declared_url, declared_history=state.setdefault("declared_differs", {}),
-                     histor_web_url=histor_web_url, histor_stats_url=histor_stats_url, histor_backlog_history=state.setdefault("histor_backlog", {}),
+                     histor_web_url=histor_web_url, histor_evidence_url=histor_evidence_url, histor_stats_url=histor_stats_url, histor_backlog_history=state.setdefault("histor_backlog", {}),
                      deposit_hubs=deposit_hubs,
                      backup_url=backup_url, backup_hosts=backup_hosts,
                      fleet_url=fleet_url, fleet_token=fleet_token, fleet_hosts=fleet_hosts,

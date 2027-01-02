@@ -2450,6 +2450,12 @@ _commit_and_push() (
     echo "  ⛔ ${repo}: secret scan failed — refusing to publish." >&2
     return 1
   fi
+  # Letters and notes about private mail stay on Gitea (owner, 2 January 2027). Same place as the
+  # secret gate for the same reason: every export path comes through here before its first commit.
+  if ! python3 "$ROOT/scripts/aicom_publish_config.py" check-private-correspondence "$clone"; then
+    echo "  ⛔ ${repo}: private correspondence — refusing to publish." >&2
+    return 1
+  fi
 
   if git remote get-url origin &>/dev/null; then
     git remote set-url origin "$remote_url"

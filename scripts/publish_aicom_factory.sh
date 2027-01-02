@@ -310,8 +310,7 @@ run_factory_mirror_secrets() {
 }
 
 # Fail closed on records about a seller who reviews what is published about them
-# (scripts/seller_review_registry.json). Until 31 December 2026 nothing checked this, and
-# folders with a seller's mail and route-level results reached alexar76/aicom. A file that
+# (scripts/seller_review_registry.json). A file that
 # names such a seller ships only if SELLER_NAMED_PUBLIC lists it with the reason.
 run_factory_seller_records() {
   local tree="$1"

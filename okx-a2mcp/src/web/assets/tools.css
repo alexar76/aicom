@@ -156,6 +156,7 @@
 .checks li { position: relative; padding-left: 22px; color: var(--ink); line-height: 1.5; }
 .checks li::before { content: "◆"; position: absolute; left: 0; top: 1px; color: var(--cyan); font-size: 10px; }
 .checks a { color: var(--cyan); }
+.agents pre, .agents pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .section > pre, .section .pre-wrap { margin-top: 12px; }
 .section-note + .section-note, .pre-wrap + .section-note, pre + .section-note { margin-top: 12px; }
 .agents { border: 1px solid var(--brd); border-radius: var(--radius); padding: 20px; background: var(--panel); }

@@ -3,7 +3,7 @@
   "name": "dev.modelmarket/mcp-security",
   "title": "MCP security checks — WARDEN and HISTOR",
   "description": "Compare MCP tools and schema changes by date with HISTOR. Scan tool definitions with WARDEN. Free.",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "websiteUrl": "https://modelmarket.dev/tools/mcp?from=registry#security",
   "remotes": [
     {
@@ -14,8 +14,8 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "addonDeclaration": {
-        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/mcp-security/by-hash/d5a863148a7a7fd504903a8922ce53ec4048015981acbd2e0e8da6a6f73fc3e2.json",
-        "hash": "sha256:d5a863148a7a7fd504903a8922ce53ec4048015981acbd2e0e8da6a6f73fc3e2"
+        "url": "https://modelmarket.dev/.well-known/addon-declaration/dev.modelmarket/mcp-security/by-hash/e4cbff5f10f6b078d45fe9d4f07da826740951e6ea0e43a86cfddd21398e9691.json",
+        "hash": "sha256:e4cbff5f10f6b078d45fe9d4f07da826740951e6ea0e43a86cfddd21398e9691"
       }
     }
   }

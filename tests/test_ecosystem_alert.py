@@ -1822,6 +1822,31 @@ def test_the_daily_record_of_websites_is_watched(monkeypatch):
         assert [c.ok for c in alert.probe_histor_web("https://x", now=now)] == [False]
 
 
+def test_histor_answers_keep_the_scraperwatch_record(monkeypatch):
+    record = {"provider": "ScraperWatch", "sourceSha256": alert.HISTOR_EVIDENCE_SOURCE, "total": 1}
+    asked = []
+
+    def answer(body):
+        def post(url, payload, timeout, **_):
+            asked.append(payload)
+            return body
+        return post
+
+    monkeypatch.setattr(alert, "_post", answer((200, {"verdict": "unknown", "externalEvidence": record}, "")))
+    assert [c.ok for c in alert.probe_histor_evidence("https://x")] == [True]
+    assert asked[-1] == alert.HISTOR_EVIDENCE_QUESTION
+    for bad in ((200, {"verdict": "unknown"}, ""),  # route back on the main process: 200, no record
+                (200, {"externalEvidence": {**record, "sourceSha256": "0" * 64}}, ""),
+                (200, {"externalEvidence": {**record, "total": 0}}, ""),
+                (200, {"externalEvidence": {**record, "total": "1"}}, ""),
+                (200, {"externalEvidence": {**record, "provider": "other"}}, ""),
+                (502, None, "HTTP 502"), (0, None, "timeout"), (200, None, "")):
+        monkeypatch.setattr(alert, "_post", answer(bad))
+        checks = alert.probe_histor_evidence("https://x")
+        assert [(c.name, c.ok) for c in checks] == [("histor_external_evidence", False)], bad
+    assert "histor_external_evidence" in alert._EN and "histor_external_evidence" in alert._RU
+
+
 def _uni_health(ready: bool, lottery: str = "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9") -> dict:
     return {"status": "ok", "mode": "universe", "blockchain_ready": ready,
             "contracts": {"evm_lottery": lottery}}

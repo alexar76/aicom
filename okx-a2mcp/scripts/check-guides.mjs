@@ -60,6 +60,8 @@ try {
     });
     const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), page.url());
     for (const [referer, id, label] of [
+      ["https://latlas.dev/en/mcp/dev.modelmarket/coding-agents", "dev", "atlas"],
+      ["https://contextdog.com/s/dev.modelmarket/x402-jobs", "x402", "contextdog"],
       ["https://www.stork.ai/mcp/dev-modelmarket-mcp-security", "security", "stork"],
       ["https://contextdog.com/s/dev.modelmarket/weather", "weather", "contextdog"],
       ["https://latlas.dev/en/mcp/dev.modelmarket/emporion?secret=ignored", "symmartys", "atlas-emporion"],
@@ -81,10 +83,11 @@ try {
     await page.locator('a[href="/tools/mcp?from=tools#symmartys"]').click();
     await page.waitForURL("**/mcp?from=tools#symmartys");
     assert.equal(calls.length, before);
-    for (const id of ["symmartys", "weather", "domains", "security"]) {
+    for (const id of ["symmartys", "weather", "domains", "security", "dev", "x402"]) {
       await page.goto(base + "/tools/mcp?from=registry#" + id, { referer: "https://latlas.dev/" });
       const card = page.locator("#" + id);
-      await card.locator("[data-demo]").waitFor();
+      if (id === "x402") assert.equal(await card.locator("[data-demo]").count(), 0);
+      else await card.locator("[data-demo]").waitFor();
       await page.waitForFunction(id => {
         const top = document.getElementById(id).getBoundingClientRect().top;
         return top >= 60 && top < 145;

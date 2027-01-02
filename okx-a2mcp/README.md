@@ -27,6 +27,13 @@ With HISTOR 0.14.42 use `argument` with `tool` to inspect one input property. Op
 alternative explicitly. A missing upstream filter echo is an error. [The example and evidence guide](../histor/docs/changes-by-date.md#find-the-edit-to-one-tool)
 explain coverage, scope and schema paths. The free comparison is separate from the paid API.
 
+With [HISTOR 0.14.44](../histor/docs/changes-by-date.md#large-events-and-metadata), large changes
+include counts when known. Read `history.metadata` independently of the MTL/1 verdict.
+Select `tool` with `field: title` or `field: annotations` for a metadata-only answer.
+Invalid inputs include a fixed example in `repair.example` and a correction in `repair.message`.
+Clients may return the opaque `_meta["modelmarket.dev/input-retry"]` once in the next
+`tools/call` params for the same tool. It records only the retry outcome and never authorizes a call.
+
 The tools index offers Cursor JSON for SYMMARTYS (also EMPORION), domains, weather and security.
 When a directory still links to the index, an exact L’Atlas, ContextDog or Stork listing referrer promotes the
 matching guide. Origin-only referrers retain all choices. Only the directory label reaches the guide counter.

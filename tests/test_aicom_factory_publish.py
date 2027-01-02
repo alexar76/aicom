@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -16,6 +17,8 @@ from aicom_publish_config import (
     classify_root,
     factory_exclude_paths,
     factory_local_exclude_paths,
+    LETTERS_PUBLIC,
+    letter_hits,
     private_correspondence_hits,
     purge_factory_local_paths,
     rsync_exclude_args,
@@ -662,6 +665,8 @@ def test_the_intended_factory_tree_has_no_private_correspondence(tmp_path):
     purge_factory_local_paths(target)
     hits = private_correspondence_hits(target)
     assert hits == [], hits
+    letters = letter_hits(target)
+    assert letters == [], letters
     for folder in (
         "artifacts/hub-delivery-record-yutao-2026-12-31",
         "artifacts/hub-yutao-route-reconciliation-2026-11-24",
@@ -672,3 +677,84 @@ def test_the_intended_factory_tree_has_no_private_correspondence(tmp_path):
         assert (ROOT / folder).exists(), f"Gitea copy must stay: {folder}"
     assert (ROOT / "artifacts/hub-yutao-route-reconciliation-2026-11-24/private-review.txt").is_file()
 
+
+LETTER = """# Notes
+
+Hi Jordan,
+
+Thank you for the log excerpt. We will compare it with ours.
+
+Best regards,
+Sam
+"""
+
+
+def test_a_letter_in_an_ordinary_readme_stops_the_publish(tmp_path):
+    """A mail pasted into README.md is found by its text, not by the file's name."""
+    _write_tree(tmp_path, {
+        "docs/evidence/example-2027-01-02/README.md": LETTER,
+        "docs/quoted.md": "As received:\n\n> Dear Jordan Example,\n>\n> Text.\n>\n> Thanks,\n> Sam\n",
+        "docs/page.html": "<p>Hi Jordan,</p><p>Text.</p><p>Best,<br>Sam</p>",
+        "docs/russian.md": "Здравствуйте, Иван!\n\nТекст.\n\nС уважением,\nСэм\n",
+        "docs/thread.txt": "From: Jordan <jordan@example.test>\nDate: Mon, 4 Jan 2027\nSubject: logs\n\ntext\n",
+        "docs/notes.md": "Reply draft: the owner " "sends it in the same " "thread.\n",
+        "docs/notes.ru.md": "Ответ продавцу " "отправляет владелец.\n",
+    })
+    hits = {rel.rsplit(":", 1)[0] for rel, _why in letter_hits(tmp_path)}
+    assert hits == {p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*") if p.is_file()}
+
+
+def test_ordinary_documents_are_not_letters(tmp_path):
+    _write_tree(tmp_path, {
+        "docs/greeting.md": "Hi there,\n\nThis page explains the kit.\n\nThanks,\nThe team\n",
+        "docs/template.md": "Hi Jordan,\n\nan example without a closing.\n",
+        "docs/mail-feature.md": "ARGUS reads mail from your mailbox and drafts a reply. Report privately by email.\n",
+        "docs/roles.ru.md": "- Черновики никому не отправляй: их отправляет владелец, если решит.\n",
+        "src/letter.py": "TEXT = \"\"\"\n" + LETTER + "\"\"\"\n",
+    })
+    assert letter_hits(tmp_path) == []
+
+
+def test_a_letter_is_public_only_with_an_entry_that_says_why(tmp_path):
+    import subprocess
+
+    _write_tree(tmp_path, {rel: LETTER for rel in (
+        "docs/malware-feed-accuracy.md", "docs/malware-feed-accuracy.ru.md")})
+    assert letter_hits(tmp_path) == []
+    assert all(reason.strip() for reason in LETTERS_PUBLIC.values())
+    _write_tree(tmp_path, {"docs/other.md": LETTER})
+    refused = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "aicom_publish_config.py"), "check-private-correspondence", str(tmp_path)],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert refused.returncode == 6
+    assert "docs/other.md:3" in refused.stderr
+    assert "LETTERS_PUBLIC" in refused.stderr
+
+
+def test_every_mirror_runs_the_correspondence_check_before_its_first_commit():
+    text = (ROOT / "scripts" / "mirror_satellites.sh").read_text(encoding="utf-8")
+    body = text[text.index("\n_commit_and_push() ("):]
+    assert body.index('check-private-correspondence "$clone"') < body.index("\n  git add -A\n")
+    site = (ROOT / "scripts" / "publish_github_io.sh").read_text(encoding="utf-8")
+    assert site.index("check-private-correspondence") < site.index("git add -A")
+
+
+def test_a_note_about_a_private_mail_is_found_in_data_and_code_too(tmp_path):
+    """Not only documents: a registry, a source comment."""
+    at, by = "E-mail to our " + "contact address", "mail " + "of 2026-11-07"
+    _write_tree(tmp_path, {
+        "scripts/registry.json": '{"answered": "' + at + ', 15 November: wait for approval"}\n',
+        "deploy/witnesses.json": '{"source": "the operator, ' + by + '"}\n',
+        "src/gate.py": "# what he " + "wrote by mail, his refusal\n",
+        "src/letter.py": "TEXT = \"\"\"\n" + LETTER + "\"\"\"\n",
+        "data/plain.json": '{"kind": "mail", "text": "an email of the customer, 2026-11-07"}\n',
+    })
+    assert {rel.rsplit(":", 1)[0] for rel, _why in letter_hits(tmp_path)} == {
+        "scripts/registry.json", "deploy/witnesses.json", "src/gate.py"}
+
+
+def test_the_public_seller_registry_says_nothing_about_private_mail():
+    registry = json.loads((ROOT / "scripts/seller_review_registry.json").read_text(encoding="utf-8"))
+    for seller in registry["sellers"].values():
+        assert "answered" not in seller and seller["asked"].startswith("alexar76/")

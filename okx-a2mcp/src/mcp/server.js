@@ -1,12 +1,14 @@
 // MCP over Streamable HTTP, stateless: POST /tools/mcp/<profile> takes one JSON-RPC message and
 // answers it as application/json. No session, no server-to-client stream (GET is 405), which the
 // transport allows for a server that only answers requests.
+import { retryTickets, RETRY_KEY } from "./business-input.js";
 import express from "express";
 import { hubInvoke } from "../hub.js";
 import { WARDEN_VERSION } from "../services.js";
 import { PROFILE_ALIASES, PROFILES, withAliases } from "./profiles.js";
 import { mountCards } from "./card.js";
-import { renderMcpDocs, renderPrivacy } from "./pages.js";
+import { menus } from "./menus.js";
+import { EXAMPLES, renderMcpDocs, renderPrivacy } from "./pages.js";
 import { html } from "../web/routes.js";
 import { check, finish, isModern, META_CLIENT_INFO, MODERN_VERSIONS, Refusal } from "./modern.js";
 
@@ -145,19 +147,32 @@ export function mountMcp(app, { counters = {}, services, hub, origin, callerIdOf
     return reason;
   };
 
-  async function callTool(name, profileId, profile, args, ip, family, names, guide = null) {
+  const tickets = retryTickets(now);
+  async function callTool(name, profileId, profile, params, ip, family, names, guide = null) {
     const tool = profile.tools.find((t) => t.name === name);
     if (!tool) {
       // The name a caller invented is the caller's text: counted, not kept.
       count(ip, `${profileId}:tools/call:unknown_tool`, family);
       return null;
     }
-    const { out, reason, aliased } = await runTool(tool, profileId, profile, args, ip, names);
+    const retry = !guide && (tool.hint || tool.dated) && tickets.consume(name, params?._meta?.[RETRY_KEY]);
+    const { out, reason, aliased, repair } = await runTool(tool, profileId, profile, params?.arguments, ip, names);
     const outcome = out.isError ? (out.structuredContent?.error === "free_capacity" ? "capacity" : "error") : "ok";
     if (guide) {
       if (isUserTraffic({ own: ownIps.has(ip), names })) count(ip, `${profileId}:guide:${guide}:sample-${outcome}`, family);
       return out;
     }
+    const sample = EXAMPLES[profileId];
+    if (outcome === "ok" && isUserTraffic({ own: ownIps.has(ip), names })) {
+      const known = sample && name === sample[0] &&
+        Object.entries(sample[1]).every(([k, v]) => params?.arguments?.[k] === v);
+      count(ip, `${profileId}:tools/input:${name}:${known ? "guide-example" : "other"}`, family);
+    }
+    if (repair) {
+      count(ip, `${profileId}:tools/repair:${name}:${repair}`, family);
+      out._meta = { [RETRY_KEY]: tickets.issue(name) };
+    }
+    if (retry) count(ip, `${profileId}:tools/retry:${name}:${outcome}`, family);
     count(ip, `${profileId}:tools/call:${name}:${outcome}`, family);
     if (outcome === "error") count(ip, `${profileId}:tools/refused:${name}:${bounded(`${profileId}:${name}`, reason)}`, family);
     if (aliased) count(ip, `${profileId}:tools/alias:${name}:${outcome}`, family);
@@ -168,15 +183,24 @@ export function mountMcp(app, { counters = {}, services, hub, origin, callerIdOf
     const sent = args && typeof args === "object" && !Array.isArray(args) ? args : {};
     const [params, aliased] = withAliases(sent, tool.aliases);
     const refused = (value, status) => ({ out: toolText(value, true), reason: reasonOf(value, status), aliased });
+    // Keep the IP limiter, but reserve the shared hub budget for complete requests.
+    const input = tool.kind === "hub" ? tool.build(params) : null;
+    if (tool.hint && !input) {
+      const hint = tool.hint(params);
+      if (tool.name === "business_days") hint.message = "Send country (e.g. DE) or market (e.g. XNYS).";
+      return { ...refused({ error: "input_required", ...hint }), repair: "local" };
+    }
     const over = budgets[profileId]();
     if (over) {
       const pay = tool.x402 ? ` Agents with a wallet can pay per call over x402 at ${origin}${tool.x402}.` : "";
       return refused({ error: "free_capacity", message: `The free ${over === "day" ? "daily" : "per-minute"} capacity of this server is used up; try again ${over === "day" ? "tomorrow (UTC)" : "in a minute"}.${pay}` });
     }
     if (tool.kind === "hub") {
-      const input = tool.build(params);
       if (!input) return refused({ error: "input_required", message: tool.need });
       const r = await hubInvoke(hub, tool.call, input);
+      if (r.error === "incomplete_input" && tool.hint) {
+        return { ...refused({ error: r.error, ...tool.hint(params, r) }, r.status), repair: "hub" };
+      }
       if (r.status !== 200) return refused({ error: r.error, message: r.message }, r.status);
       return { out: toolText({ capability_id: tool.call.capability_id, result: r.result, receipt: r.receipt }), aliased };
     }
@@ -184,10 +208,16 @@ export function mountMcp(app, { counters = {}, services, hub, origin, callerIdOf
     const [status, body] = await service.handle(params, { callerId: callerIdOf(ip), web: true, dated: tool.dated,
       userTraffic: isUserTraffic({ own: ownIps.has(ip), names }) });
     const clean = unquote(body);
+    if (tool.dated && status === 400 && body.repair) {
+      return { ...refused(clean, status), reason: body.repair.reason, repair: "local" };
+    }
     if (status >= 400 || body?.status === "error" || body?.status === "input_required") return refused(clean, status);
     return { out: toolText(clean), aliased };
   }
 
+  for (const { path, menu } of menus) {
+    app.get(path, (_req, res) => res.set("Cache-Control", "public, max-age=3600").json(menu));
+  }
   const r = express.Router();
   // For the demand exporter on this host only: nginx adds X-Forwarded-For to everything it
   // passes on, so a request carrying it came from outside and is refused.
@@ -263,7 +293,8 @@ export function mountMcp(app, { counters = {}, services, hub, origin, callerIdOf
         if (method === "tools/list") return done({ tools: listTools(profile) });
         if (method === "resources/list") return done({ resources: [] });
         if (method === "prompts/list") return done({ prompts: [] });
-        const out = await callTool(String(params?.name || ""), profileId, profile, params?.arguments, ip, family, [req.get("user-agent"), named]);
+        const out = await callTool(String(params?.name || ""), profileId, profile, params, ip, family, [req.get("user-agent"), named],
+          req.query.demo === "guide" ? guideSource(req) : null);
         if (!out) return res.json(rpcError(id, -32602, `unknown tool: ${String(params?.name || "").slice(0, 80)}`));
         return done(out);
       } catch {
@@ -291,7 +322,7 @@ export function mountMcp(app, { counters = {}, services, hub, origin, callerIdOf
       if (method === "resources/list") return res.json(rpcResult(id, { resources: [] }));
       if (method === "prompts/list") return res.json(rpcResult(id, { prompts: [] }));
       if (method === "tools/call") {
-        const out = await callTool(String(params?.name || ""), profileId, profile, params?.arguments, ip, family, [req.get("user-agent")],
+        const out = await callTool(String(params?.name || ""), profileId, profile, params, ip, family, [req.get("user-agent")],
           req.query.demo === "guide" ? guideSource(req) : null);
         if (!out) return res.json(rpcError(id, -32602, `unknown tool: ${String(params?.name || "").slice(0, 80)}`));
         return res.json(rpcResult(id, out));

@@ -294,14 +294,12 @@ FACTORY_LOCAL_EXCLUDES = [
     # x402 paid-volume measurement packs include .xz logs that trip the raw-key
     # seed-shape heuristic (compressed binary ≠ a signing key). Gitea only.
     "artifacts/x402-paid-volume-*",
-    # Records about a seller who reviews what is published about him (YuTao: Insight and
-    # PriorSeal; scripts/seller_review_registry.json). His rule of 13 November 2026: nothing that
-    # names his services next to a number is published before he has seen it. These folders hold
-    # what he wrote by mail (his log excerpts, his refusal, his OK), texts prepared for his
-    # private review, and route-level results of his services. Gitea only. A new record about a
+    # Records about a seller who reviews what is published about them
+    # (scripts/seller_review_registry.json): nothing that names their services next to a number is
+    # published before they have seen it. These folders are private working records. Gitea only. A new record about a
     # registered seller that is neither here nor in SELLER_NAMED_PUBLIC stops the publish
-    # (check-seller-records); the folders below were public until 31 December 2026 and are
-    # removed from the factory clone by purge_factory_local_paths.
+    # (check-seller-records); the folders below are
+    # also removed from the factory clone by purge_factory_local_paths.
     "artifacts/hub-delivery-record-yutao-*",
     "artifacts/hub-yutao-route-reconciliation-*",
     "artifacts/hub-probe-ms-2026-11-25",
@@ -1021,14 +1019,13 @@ def unreviewed_seller_records(tree: Path) -> list[tuple[str, str]]:
 
 # ── Private correspondence must not reach the public factory ────────────────────────────────
 #
-# On 31 December 2026 YuTao's private-review.txt, his log excerpts and route-level results
-# under artifacts/ were published to alexar76/aicom because factory sync shipped those
-# packs. artifacts/* and the seller-name gate now keep that class of file off the trimmed
+# Private review packs stay on Gitea.
+# artifacts/* and the seller-name gate now keep that class of file off the trimmed
 # tree; this check is the fail-closed backstop. It judges paths, not file bytes, so the
 # gate's own tests (which name private-review.txt) can ship. A hit refuses export and push.
 # Gitea keeps the monorepo copies.
 
-#: The four folders that were public until 31 December 2026.
+#: Private review folders, named one by one.
 YUTAO_PRIVATE_FACTORY_FOLDERS = (
     "artifacts/hub-delivery-record-yutao-*",
     "artifacts/hub-yutao-route-reconciliation-*",
@@ -1075,7 +1072,7 @@ def private_correspondence_reason(rel: str) -> str | None:
     if pack is not None:
         for pattern in YUTAO_PRIVATE_FACTORY_FOLDERS:
             if _pack_matches(pack, pattern):
-                return "YuTao private-review folder"
+                return "seller private-review folder"
         for pattern in ARTIFACT_CORRESPONDENCE_PACKS:
             if _pack_matches(pack, pattern):
                 return "artifacts review or correspondence pack"
@@ -1128,6 +1125,93 @@ def private_correspondence_hits(tree: Path) -> list[tuple[str, str]]:
             consider(rel)
             if path.is_symlink():
                 continue
+    return found
+
+
+# ── Letters inside ordinary documents ───────────────────────────────────────────────────────
+#
+# The path rules above see a file called private-review.txt; they do not see a letter pasted into
+# a README. This reads the text documents of a tree that is about to become public, of the factory
+# and of every mirror, and refuses it when one holds a letter or a working note about a mail.
+
+#: Letters that may be public. Owner's rule of 2 January 2027: another person's letter goes into our
+#: public documents only when the owner asks for it directly. Each entry names that occasion.
+LETTERS_PUBLIC = {
+    "docs/malware-feed-accuracy.md": "Vulnetix's two letters, printed at Vulnetix's request; confirmed by the owner 2 January 2027",
+    "docs/malware-feed-accuracy.??.md": "translations of the same page",
+}
+
+_LETTER_SUFFIXES = {".md", ".mdx", ".markdown", ".txt", ".rst", ".adoc", ".html", ".htm"}
+#: Data and code are read for a note about a mail only: a greeting there is a test text or a template.
+_NOTE_SUFFIXES = {".json", ".yaml", ".yml", ".toml", ".py", ".sh", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".csv"}
+_LETTER_MAX_BYTES = 8 << 20
+_QUOTE = r"[ \t>*_|]*"
+_LETTER_GREETING = re.compile(
+    r"^" + _QUOTE + r"(?:(?:Hi|Hello|Dear|Hey)[ ]+(?!(?:there|all|team|everyone|everybody|folks|world|HN|user)\b)"
+    r"[^\W\d_][\w.'’-]*(?:[ ][^\W\d_][\w.'’-]*){0,3}"
+    r"|(?:Здравствуйте|Добрый день|Привет|Уважаем\w+)[ ,]+[^\W\d_][\w.-]*(?:[ ][^\W\d_][\w.-]*){0,2})[,!:]?[ \t]*\r?$",
+    re.M | re.I)
+_LETTER_SIGN_OFF = re.compile(
+    r"^" + _QUOTE + r"(?:Best|Best regards|Kind regards|Warm regards|Regards|Best wishes|Many thanks|Thanks|Thank you|"
+    r"Cheers|Sincerely|С уважением|Спасибо)[,.!]?[ \t]*\r?\n(?:" + _QUOTE + r"\r?\n)?" + _QUOTE
+    + r"[^\W\d_][\w.'’-]*(?:[ ][\w.'’-]+){0,3}[ \t]*\r?$", re.M | re.I)
+_LETTER_HEADERS = re.compile(
+    r"^" + _QUOTE + r"(?:From|От|От кого):[^\n]*@[^\n]*\n(?:[^\n]*\n){0,6}?" + _QUOTE + r"(?:Subject|Тема):", re.M | re.I)
+#: Spelled so that no pattern matches its own source here ([ ] is a space).
+_LETTER_NOTE = re.compile(
+    r"\bowner sends (?:it|this|from|in)\b|\bsends? (?:it )?in the same thread\b|\bprivate e?-?mail\s*[\"“«]|"
+    r"\b(?:his|her|their) e?-?mail of \d|\banswered by e?-?mail\b|\bwrote to (?:us|me) by e?-?mail\b|"
+    r"\be?-?mail of \d{4}-\d\d-\d\d|\be-?mail to our contact address\b|\b(?:he|she|they) wrote by e?-?mail\b|"
+    r"(?:письмо|ответ|черновик)[^\n.;:]{0,40} отправляет владелец|отправляет владелец[ ]с \S+@|ответ\w* письмом|черновик[ ]письма|из (?:личной|частной) переписки", re.I)
+#: A greeting and a sign-off this far apart are read as one letter.
+_LETTER_SPAN = 12_000
+
+
+def letter_reason(text: str, *, notes_only: bool = False) -> tuple[int, str] | None:
+    """``(line, why)`` when *text* holds a letter or a note about one, else None."""
+    def line(at: int) -> int:
+        return text.count("\n", 0, at) + 1
+
+    if notes_only:
+        m = _LETTER_NOTE.search(text)
+        return (line(m.start()), "a working note about a private letter") if m else None
+    ends = [m.start() for m in _LETTER_SIGN_OFF.finditer(text)]
+    for hello in _LETTER_GREETING.finditer(text):
+        if any(hello.end() <= end <= hello.end() + _LETTER_SPAN for end in ends):
+            return line(hello.start()), "a letter: greeting by name and a signed closing"
+    if (m := _LETTER_HEADERS.search(text)):
+        return line(m.start()), "mail headers"
+    if (m := _LETTER_NOTE.search(text)):
+        return line(m.start()), "a working note about a private letter"
+    return None
+
+
+def letter_hits(tree: Path) -> list[tuple[str, str]]:
+    """``(relative path, reason)`` for each document under *tree* with a letter in it, and each data or
+    code file with a note about one, that has no entry in LETTERS_PUBLIC. ``.git`` is not read and a symlink is skipped; an unreadable file is a hit."""
+    tree = tree.resolve()
+    found: list[tuple[str, str]] = []
+    for root, dirs, files in os.walk(tree):
+        dirs[:] = sorted(d for d in dirs if d != ".git" and not (Path(root) / d).is_symlink())
+        for name in sorted(files):
+            path = Path(root) / name
+            suffix = path.suffix.lower()
+            if suffix not in _LETTER_SUFFIXES | _NOTE_SUFFIXES or path.is_symlink():
+                continue
+            rel = path.relative_to(tree).as_posix()
+            if any(fnmatch.fnmatchcase(rel, pattern) for pattern in LETTERS_PUBLIC):
+                continue
+            try:
+                with path.open("rb") as fh:
+                    text = fh.read(_LETTER_MAX_BYTES).decode("utf-8", "replace")
+            except OSError:
+                found.append((rel, "cannot be read"))
+                continue
+            if path.suffix.lower() in {".html", ".htm"}:
+                text = re.sub(r"<(?:br|/p|/div|/li)[^>]*>", "\n", text, flags=re.I)
+                text = re.sub(r"<[^>]{0,2000}>", "", text)
+            if (why := letter_reason(text, notes_only=suffix in _NOTE_SUFFIXES)):
+                found.append((f"{rel}:{why[0]}", why[1]))
     return found
 
 
@@ -1297,14 +1381,16 @@ def main() -> int:
     if cmd == "check-private-correspondence":
         if len(sys.argv) != 3:
             raise SystemExit("usage: aicom_publish_config.py check-private-correspondence <candidate-tree>")
-        hits = private_correspondence_hits(Path(sys.argv[2]))
+        hits = [*private_correspondence_hits(Path(sys.argv[2])), *letter_hits(Path(sys.argv[2]))]
         if hits:
-            print("private correspondence or seller private-review material in the factory tree "
+            print("private correspondence or seller private-review material in the tree "
                   "— refusing to publish:", file=sys.stderr)
             for rel, reason in hits:
                 print(f"  {rel}  [{reason}]", file=sys.stderr)
             print("Keep each on Gitea. Do not copy private-review.txt, correspondence, mailbox "
-                  "dumps or the YuTao review packs onto the GitHub factory tree.", file=sys.stderr)
+                  "dumps or seller review packs onto GitHub. A letter may be public only when the "
+                  "owner asked for it directly; then add the file to LETTERS_PUBLIC with that reason.",
+                  file=sys.stderr)
             return 6
         print("no private correspondence or seller private-review material in the tree")
         return 0

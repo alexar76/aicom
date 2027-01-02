@@ -1,0 +1,34 @@
+#!/bin/sh
+# Refuses every push from this repository to GitHub. Owner, 2 January 2027: «Поставь».
+#
+# The monorepo is closed. GitHub gets only what the publish
+# scripts (publish_aicom_factory.sh, mirror_satellites.sh, publish_github_io.sh, publish_factory_product_catalog.sh)
+# build and check in clones of their own, and hooks of this repository do not run there. Gitea is not affected.
+#
+# Install, once per clone; all worktrees share it:
+#   cp scripts/git-hooks/pre-push "$(git rev-parse --git-common-dir)/hooks/" && chmod +x "$(git rev-parse --git-common-dir)/hooks/pre-push"
+#
+# git calls it after connecting and before sending anything: $1 is the remote's name, $2 its address.
+url=$2
+case $url in
+  *://*) rest=${url#*://}; host=${rest%%/*} ;;
+  /* | ./* | ../*) exit 0 ;;                        # a folder on this machine
+  *:*) host=${url%%:*} ;;                           # git@host:path
+  *) exit 0 ;;
+esac
+host=${host##*@}
+host=$(printf %s "${host%%:*}" | tr '[:upper:]' '[:lower:]')
+# A name from ~/.ssh/config may stand for GitHub.
+case $url in
+  http://* | https://*) real=$host ;;
+  *) real=$(ssh -G -- "$host" 2>/dev/null | awk '$1 == "hostname" { print tolower($2); exit }') ;;
+esac
+for h in "$host" "$real"; do
+  case $h in
+    github.com | *.github.com)
+      echo "STOPPED: a direct push from the closed monorepo to GitHub ($1, $h). Nothing was sent." >&2
+      echo "It would publish the closed history. Use the publish scripts; for Gitea: scripts/push_gitea_monorepo.sh" >&2
+      exit 1 ;;
+  esac
+done
+exit 0
